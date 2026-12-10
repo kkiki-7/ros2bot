@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "domain": 91,
+  "real_hardware_tested": false,
+  "checks": [
+    "mapping_refuses_existing_amcl",
+    "uncontested_mapping_still_activates"
+  ]
+}

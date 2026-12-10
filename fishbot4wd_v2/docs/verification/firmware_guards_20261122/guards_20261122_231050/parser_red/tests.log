@@ -1,0 +1,2 @@
+FAIL field_bounds: config.split_str(text.c_str(), r.fields) == (length == 31 ? CONFIG_PARSE_OK : CONFIG_PARSE_ERROR)
+/tmp/fishbot_parser_nuhbzlww/parser.inc:12:41: runtime error: index 32 out of bounds for type 'char [32]'

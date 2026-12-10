@@ -1,0 +1,51 @@
+{
+  "run_id": "real_hardware_debug_6_20261124_150715Z",
+  "status": "PARTIAL",
+  "observation": {
+    "duration_seconds": 300.007,
+    "started_utc": "2026-11-24T15:11:31.104291Z",
+    "finished_utc": "2026-11-24T15:16:31.111756Z",
+    "supplemental_tf_resource_seconds": 60.04,
+    "terminal_status_snapshot_utc": "2026-11-24T15:40:33Z"
+  },
+  "configuration": {
+    "scan_queue_size": 5,
+    "minimum_time_interval": 0.1,
+    "transform_timeout": 0.3,
+    "use_sim_time": false,
+    "windows_sha256": "789aa77ae1838d8b20bf1d6f9cb6e6516ab84704256f96f5b27197aecc7ebfe0",
+    "ubuntu_sha256": "789aa77ae1838d8b20bf1d6f9cb6e6516ab84704256f96f5b27197aecc7ebfe0"
+  },
+  "topics": {
+    "scan": {"count": 2842, "rate_hz": 9.473, "frame_id": "laser_frame"},
+    "odom": {"count": 5988, "rate_hz": 19.96, "frame_pair": "odom->base_footprint"},
+    "map": {"count": 151, "rate_hz": 0.503, "width": 237, "height": 172, "resolution_m": 0.05, "known_cells_start": 1796, "known_cells_end": 1796, "invalid_messages": 0}
+  },
+  "slam": {
+    "lifecycle": "active [3]",
+    "pid": 14112,
+    "queue_full_new_during_300s": 0,
+    "old_tf_new_during_300s": 0,
+    "old_tf_total_at_archive": 14,
+    "old_tf_before_window": 5,
+    "old_tf_after_window": 9,
+    "old_tf_new_during_300s": 0,
+    "old_tf_first_after_window_utc": "2026-11-24T15:16:36.365Z",
+    "old_tf_latest_at_archive_utc": "2026-11-24T15:35:08.860Z",
+    "latest_old_tf_scan_stamp_lag_seconds": 0.905
+  },
+  "tf": {
+    "main_window_map_to_odom": {"success": 1140, "queries": 1143, "success_rate": 0.9974, "failures_were_initial_warmup": true},
+    "supplemental_window": {
+      "odom_to_base_footprint": {"success": 227, "queries": 227},
+      "base_footprint_to_base_link": {"success": 226, "queries": 227},
+      "base_link_to_laser_frame": {"success": 226, "queries": 227},
+      "odom_to_laser_frame": {"success": 226, "queries": 227},
+      "map_to_odom": {"success": 226, "queries": 227, "mean_ros_now_minus_stamp_s": -0.2823, "max_ros_now_minus_stamp_s": -0.2412, "interpretation": "average stamp lead 0.2823 s; at least 0.2412 s lead; maximum lead not bounded by captured summary"}
+    },
+    "stamp_backwards_in_supplemental_60s": 0
+  },
+  "resources": {"cpu_avg_one_core_percent": 1.52, "cpu_max_one_core_percent": 2.0, "rss_kb_start": 63108, "rss_kb_end": 63108},
+  "safety": {"cmd_vel_publishers": 0, "nav2": "NOT_RUN", "explorer": "NOT_RUN", "velocity_gate": "NOT_RUN", "motion_services": "NOT_RUN", "motion_commands": "NOT_RUN", "firmware_flash": "NOT_RUN"},
+  "readiness_for_motion_map_quality": "BLOCKED_TIME_ALIGNMENT_AND_HARDWARE_SAFETY_GATE"
+}

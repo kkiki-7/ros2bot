@@ -1,0 +1,7 @@
+PASS transport_return_failure
+PASS transport_return_success
+PASS hardware_failure
+PASS task_creation_failure
+PASS transport_failure_latched
+PASS normal_path
+PASS stop_clears_all

@@ -1,0 +1,55 @@
+{
+  "regions": {
+    "pid_configuration_handoff": {
+      "unchanged": true,
+      "before_sha256": "21e83080b6653e513148014dfbba2ffb1ca38f1a08fe9ac954bfbf726a24e23e",
+      "after_sha256": "21e83080b6653e513148014dfbba2ffb1ca38f1a08fe9ac954bfbf726a24e23e"
+    },
+    "slow_io": {
+      "unchanged": true,
+      "before_sha256": "3b1443830abd176a04d326010a64e18b2d1ab8d097b83777704c87166dcded82",
+      "after_sha256": "3b1443830abd176a04d326010a64e18b2d1ab8d097b83777704c87166dcded82"
+    }
+  },
+  "pins": {
+    "motor": [
+      {
+        "expected": "motor.attachMotor(0, 5, 4)",
+        "present": false
+      },
+      {
+        "expected": "motor.attachMotor(1, 15, 16)",
+        "present": false
+      },
+      {
+        "expected": "motor.attachMotor(2, 3, 8)",
+        "present": false
+      },
+      {
+        "expected": "motor.attachMotor(3, 46, 9)",
+        "present": false
+      }
+    ],
+    "encoder": [
+      {
+        "expected": "encoders[0].init(0, 6, 7)",
+        "present": false
+      },
+      {
+        "expected": "encoders[1].init(1, 18, 17)",
+        "present": false
+      },
+      {
+        "expected": "encoders[2].init(2, 20, 19)",
+        "present": false
+      },
+      {
+        "expected": "encoders[3].init(3, 11, 10)",
+        "present": false
+      }
+    ]
+  },
+  "production_rearm_callers": [],
+  "no_threshold_setter": true,
+  "note": "Manual review plus source hashes; native static checks cover six application conditions. No WCET or physical guarantee."
+}

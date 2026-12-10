@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/fishbot.cpp",
+    "sha256": "e404cd76383279a37c4ba688112254ec91627f075eaa4bc562b8576ee17f2dd1",
+    "bytes": 39562,
+    "modified": "2026-11-16T17:06:24.9195274+08:00"
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "sha256": "fee07088965b7a25b15fdc55113b6eaeb86b4baa9e85ac001534a1028d2ae60b",
+    "bytes": 27736,
+    "modified": "2026-11-22T22:28:23.2079611+08:00"
+  },
+  {
+    "path": "src/fishbot_config.cpp",
+    "sha256": "166fccad15f960f35927b93a47587cbc5282d78285c1c39d6ac81ade75d3a40e",
+    "bytes": 11559,
+    "modified": "2026-11-14T15:23:21.0000000+08:00"
+  }
+]

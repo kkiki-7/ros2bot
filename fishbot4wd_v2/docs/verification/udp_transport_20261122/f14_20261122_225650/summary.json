@@ -1,0 +1,29 @@
+{
+  "run_id": "f14_20261122_225650",
+  "ended": "2026-11-22T23:02:10.932093+08:00",
+  "native_groups_this_batch": 9,
+  "inherited_latest_config_groups": 20,
+  "unique_latest_native_groups": 29,
+  "native_status": "PASS",
+  "platformio": "PASS",
+  "firmware_sha256": "a96ca208654228823aaf5f187bf70dbf9577527e4e4ba1f1398766e84c563688",
+  "flashed": false,
+  "nodes_started": false,
+  "agent_restarted": false,
+  "ros_services_called": false,
+  "motion_commands_published": false,
+  "domain0_resampled": false,
+  "real_hardware_measurements": null,
+  "not_measured_reason": "user reports whole vehicle off; no independent motor inhibit or separable sensor supply",
+  "real_link": "BLOCKED",
+  "current_source_sha256": {
+    "src/fishbot.cpp": "632483d6ed945a58bed9449a4a2645b7656e51d1f400e788470433dec2deb8a1",
+    "src/fishbot_config.cpp": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336",
+    "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "tools/verify_config_service.py": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c",
+    "tools/verify_udp_transport.py": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2",
+    "test/native_config_service/test_config_service.cpp": "cbee7be611105df6032ee1e0e4eaac96a20635bd57c7219dacb770f1723ead49",
+    "test/native_udp_transport/test_udp_transport.cpp": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9",
+    "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e"
+  }
+}

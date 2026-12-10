@@ -1,0 +1,365 @@
+{
+  "start_requested": true,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.08598023332563268,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.2489307220366997,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.03549100310010545,
+      "wz": 0.29999999999999993,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.12,
+      "wz": 0.17026870245133882,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.1199085165998622,
+      "wz": 0.014900995414314059,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.039720348799892245,
+      "wz": 0.0665780596490816,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.08307772150071056,
+      "wz": 0.04237595773585698,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 9,
+      "next_goal": {
+        "x": 0.6380018215243526,
+        "y": 0.0009599305827272531,
+        "yaw": -0.28734969615275513,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 839,
+        "score": 0.1328427233948265
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 9,
+      "next_goal": {
+        "x": 0.6380018215243526,
+        "y": 0.0009599305827272531,
+        "yaw": -0.28734969615275513,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 839,
+        "score": 0.1328427233948265
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 9,
+      "next_goal": {
+        "x": 0.6380018215243526,
+        "y": 0.0009599305827272531,
+        "yaw": -0.28734969615275513,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 839,
+        "score": 0.1328427233948265
+      }
+    },
+    {
+      "state": "started",
+      "enabled": true,
+      "candidate_count": 9
+    },
+    {
+      "state": "navigating",
+      "enabled": true,
+      "candidate_count": 9,
+      "goal": {
+        "x": 0.6380018215243526,
+        "y": 0.0009599305827272531,
+        "yaw": -0.28734969615275513,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 839,
+        "score": 0.1328427233948265
+      }
+    },
+    {
+      "state": "goal_finished",
+      "enabled": true,
+      "candidate_count": 27,
+      "result_status": 4
+    },
+    {
+      "state": "navigating",
+      "enabled": true,
+      "candidate_count": 26,
+      "goal": {
+        "x": 0.8880018252496429,
+        "y": -0.5928538115211186,
+        "yaw": -0.9247920316793923,
+        "path_distance": 1.0000000149011612,
+        "frontier_cells": 81,
+        "score": 0.7605551478202502
+      }
+    },
+    {
+      "state": "stopped_by_user",
+      "enabled": false,
+      "candidate_count": 26
+    },
+    {
+      "state": "goal_finished",
+      "enabled": false,
+      "candidate_count": 26,
+      "result_status": 5
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 539,
+  "nonzero_command_count": 329,
+  "scan_count": 297,
+  "odom_count": 506,
+  "map": {
+    "width": 221,
+    "height": 220,
+    "known_cells": 9806,
+    "occupied_cells": 760
+  },
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "start_response": {
+    "success": true,
+    "message": "start requested; check /autonomy/exploration_status"
+  },
+  "run_started": true,
+  "elapsed_s": 20.002411536999716,
+  "stop_response": {
+    "success": true,
+    "message": "stopping exploration and motion"
+  },
+  "disable_response": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "maximum_odom_displacement_m": 0.5203625826981132,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

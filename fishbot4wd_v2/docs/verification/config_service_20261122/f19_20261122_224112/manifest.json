@@ -1,0 +1,155 @@
+{
+  "run_id": "f19_20261122_224112",
+  "files": [
+    {
+      "path": "RECORD.md",
+      "bytes": 6033,
+      "sha256": "73e0f11e9cab70b358bba17886d1dee14704451e6d3ca22aa9b4701f991aed88"
+    },
+    {
+      "path": "before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 27736,
+      "sha256": "fee07088965b7a25b15fdc55113b6eaeb86b4baa9e85ac001534a1028d2ae60b"
+    },
+    {
+      "path": "before/include/fishbot_config.h",
+      "bytes": 5890,
+      "sha256": "39ee9971755223e44f7e332b4f45cbbd42e58b65366466929025e9ba33f634c3"
+    },
+    {
+      "path": "before/platformio.ini",
+      "bytes": 1036,
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+    },
+    {
+      "path": "before/src/fishbot.cpp",
+      "bytes": 39562,
+      "sha256": "e404cd76383279a37c4ba688112254ec91627f075eaa4bc562b8576ee17f2dd1"
+    },
+    {
+      "path": "before/src/fishbot_config.cpp",
+      "bytes": 11559,
+      "sha256": "166fccad15f960f35927b93a47587cbc5282d78285c1c39d6ac81ade75d3a40e"
+    },
+    {
+      "path": "before_ubuntu.json",
+      "bytes": 683,
+      "sha256": "b087400a522c9f1c1f4e17642cef8e4162f5fd17a08f89cccee48af83d709d71"
+    },
+    {
+      "path": "before_windows.json",
+      "bytes": 661,
+      "sha256": "df25b5140bf19a812b3f4cb3149f77a77b9fcc717148b62727422620153426b3"
+    },
+    {
+      "path": "changes.json",
+      "bytes": 1067,
+      "sha256": "f33814be0033ec12f3b67ea38f56df2fa7c1614596d7ea2d3cdfdd62502c1493"
+    },
+    {
+      "path": "dependency_api_excerpt.txt",
+      "bytes": 638,
+      "sha256": "f0e68df15d3eb484b137582fb638ebf34242ea3e7dc81f29a58f51bd7325425a"
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "bytes": 897376,
+      "sha256": "28ca371133da96a6b9bca4f8cbcb1fc57debd8f899af7be95579670466e0c477"
+    },
+    {
+      "path": "green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "green/report.json",
+      "bytes": 1322,
+      "sha256": "9a1707e390bf8c65de62ba8a8abe0f7c981eb40eaeade72d73820cd0b3db4762"
+    },
+    {
+      "path": "green/tests.log",
+      "bytes": 316,
+      "sha256": "c4f0b7da5cd843015362eb15544ed3bcd3dc55dbb5eff08965f26f7685926773"
+    },
+    {
+      "path": "inputs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 29306,
+      "sha256": "4e8b0b5a17917f0f2efcf0b6fe6102579cab7efbe52a6d5572aca6eabe09d5eb"
+    },
+    {
+      "path": "inputs/src/fishbot.cpp",
+      "bytes": 41922,
+      "sha256": "3c48adea36074de3fbc90478ecd634a39f5acd5891bb7b3746d46152a1fc8a24"
+    },
+    {
+      "path": "inputs/src/fishbot_config.cpp",
+      "bytes": 11589,
+      "sha256": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336"
+    },
+    {
+      "path": "inputs/test/native_config_service/test_config_service.cpp",
+      "bytes": 9842,
+      "sha256": "fce0f8a8931ae09a27be9fcea3240ef64a8528569c19190a97fc7c54fb4a1c9c"
+    },
+    {
+      "path": "inputs/tools/verify_config_service.py",
+      "bytes": 3890,
+      "sha256": "2e20b7192aaa63b1274ce148a28bee756f1806ec5e6dcb50d177801079966c32"
+    },
+    {
+      "path": "platformio_build.log",
+      "bytes": 3778,
+      "sha256": "e829c3782b396fded8059d8ba5f2b624257f5532a657328e8afaf284e5e69c6b"
+    },
+    {
+      "path": "red/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "red/report.json",
+      "bytes": 1391,
+      "sha256": "30373d425cd7b7a58d4c0a50abcdd856a2402442029d72ef463eb37a210207e7"
+    },
+    {
+      "path": "red/tests.log",
+      "bytes": 76,
+      "sha256": "116aebab7f52078c3cdfa0a1c67d90994a0ecd0095da12460bd4cc80e11499c1"
+    },
+    {
+      "path": "red_runner.log",
+      "bytes": 1391,
+      "sha256": "30373d425cd7b7a58d4c0a50abcdd856a2402442029d72ef463eb37a210207e7"
+    },
+    {
+      "path": "sources/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 29306,
+      "sha256": "4e8b0b5a17917f0f2efcf0b6fe6102579cab7efbe52a6d5572aca6eabe09d5eb"
+    },
+    {
+      "path": "sources/src/fishbot.cpp",
+      "bytes": 41922,
+      "sha256": "3c48adea36074de3fbc90478ecd634a39f5acd5891bb7b3746d46152a1fc8a24"
+    },
+    {
+      "path": "sources/src/fishbot_config.cpp",
+      "bytes": 11589,
+      "sha256": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336"
+    },
+    {
+      "path": "sources/test/native_config_service/test_config_service.cpp",
+      "bytes": 9842,
+      "sha256": "fce0f8a8931ae09a27be9fcea3240ef64a8528569c19190a97fc7c54fb4a1c9c"
+    },
+    {
+      "path": "sources/tools/verify_config_service.py",
+      "bytes": 3890,
+      "sha256": "2e20b7192aaa63b1274ce148a28bee756f1806ec5e6dcb50d177801079966c32"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 523,
+      "sha256": "83af5ca79c3aa887131879557759a5820c70677d51a8fcc78e5faed9c4d79114"
+    }
+  ]
+}

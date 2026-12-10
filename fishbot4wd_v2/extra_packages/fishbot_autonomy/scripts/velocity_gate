@@ -1,0 +1,3 @@
+#!/usr/bin/python3
+from fishbot_autonomy.velocity_gate import main
+main()

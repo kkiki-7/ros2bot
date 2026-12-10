@@ -1,0 +1,14 @@
+stage,task,status,evidence,next_gate
+0,承接上一阶段报告,PASS,"实际报告 software_feature_optimization_2_20261124_141629；2A 文件名缺失已记录","保持当前主机改动哈希"
+1,ESP32-S3/Ubuntu设备识别,PARTIAL,"Ubuntu 已识别 CH340 /dev/ttyUSB0；板型和固件仍待确认","确认串口对应板型和固件版本"
+1,YDLIDAR设备识别,BLOCKED,"仅确认 ydlidar 安装文件，未发现真实设备/发布者","确认雷达设备路径和供电"
+2,主机ROS包部署,PASS,"fishbot_bringup 与 fishbot_autonomy source/install 哈希一致","进入只读ROS链路检查"
+2,主机ROS包构建,PASS,"colcon --base-paths src；2 packages finished","保留备份和构建日志"
+2,ESP32固件构建,BLOCKED,"PlatformIO 6.2.0/config解析通过；依赖缓存缺失，未下载","固定依赖提交并准备可写缓存"
+3,micro-ROS握手,PARTIAL,"/fishbot_motion_control 已注册并发布 odom/imu/wheel_speeds；断线重连和端到端控制未测","完成断线/恢复与消息时序检查"
+4,雷达/里程计/TF,PARTIAL,"odom约20Hz且轮速零；/scan和TF仍缺失","接入雷达并验证scan/TF"
+5,SLAM与地图,NOT_RUN,"前置真实scan/odom/TF不存在","前置阶段通过后再启动"
+6,Nav2导航,NOT_RUN,"未启动Nav2业务节点","静态地图和定位链路通过后再启动"
+7,底盘运动,NOT_RUN,"未上电、未发布运动命令","现场观察和安全条件满足后单独授权"
+8,整体验收,BLOCKED,"真实数据链缺失","所有关键阶段取得现场证据"
+

@@ -1,0 +1,1 @@
+2026-11-19 user reported physical contact with an obstacle during first A run. Software no_reachable_frontiers is not collision detection. A/B suspended. No B run. Physical motor-power confirmation pending.

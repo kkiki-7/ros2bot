@@ -1,0 +1,36 @@
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: fishbot_velocity_gate
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Topic type hash: RIHS01_9c45bf16fe0983d80e3cfe750d6835843d265a9a6c46bd2e609fcddde6fb8d2a
+Endpoint type: PUBLISHER
+GID: 01.0f.41.fa.f2.4e.c9.df.00.00.00.00.00.00.15.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: fishbot_motion_control
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Topic type hash: INVALID
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.41.fa.0b.00.bc.52.00.00.00.00.00.00.04.04
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): KEEP_LAST (1)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+

@@ -1,0 +1,2 @@
+   2315    2259 日 11月 22 20:37:29 2026  01:41:24 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+   2598    2315 日 11月 22 20:37:32 2026  01:41:20 /uros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888

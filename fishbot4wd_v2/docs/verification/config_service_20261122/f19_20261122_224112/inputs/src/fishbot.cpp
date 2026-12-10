@@ -1,0 +1,868 @@
+/**
+ * @file fishbot.cpp
+ * @author fishros (fishros@foxmail.com)
+ * @brief 核心文件，硬件控制以及通讯控制
+ * @version V1.0.0
+ * @date 2023-01-04
+ *
+ * @copyright Copyright (c) fishros.com & fishros.org.cn 2023
+ *
+ */
+#include "fishbot.h"
+#include <cmath>
+#include <cstring>
+#include <std_msgs/msg/float32_multi_array.h>
+
+/*==================MicroROS消息============================*/
+geometry_msgs__msg__Twist twist_msg; // 机器人的速度控制指令
+nav_msgs__msg__Odometry odom_msg;
+static rcl_publisher_t wheel_speed_pub;
+static std_msgs__msg__Float32MultiArray wheel_speed_msg;
+static float wheel_speed_data[4];    // 机器人的里程计信息
+sensor_msgs__msg__Imu imu_msg;
+char odom_frame_id[16];                                     // 用于存储机器人里程计信息中的坐标系名称
+fishbot_interfaces__srv__FishBotConfig_Response config_res; // 机器人的配置信息
+fishbot_interfaces__srv__FishBotConfig_Request config_req;  // 请求机器人的配置信息
+static micro_ros_utilities_memory_conf_t conf = {0};        // 配置 Micro-ROS 库中的静态的内存管理器
+static int keyvalue_capacity = 100;                         // 机器人配置信息中键值对（key-value）的最大容量，即最多能存储多少个键值对
+
+/*==================MicroROS订阅发布者服务========================*/
+rcl_publisher_t odom_publisher;      // 用于发布机器人的里程计信息（Odom）
+rcl_publisher_t imu_publisher;       // 用于发布机器人的IMU信息（Imu）
+rcl_subscription_t twist_subscriber; // 用于订阅机器人的速度控制指令（Twist）
+rcl_service_t config_service;        // 用于提供机器人的配置信息
+rcl_wait_set_t wait_set;             // 用于管理一组等待中的事件，例如发布者、订阅者、服务等
+
+/*==================MicroROS相关执行器&节点===================*/
+rclc_executor_t executor;  // 用于在单个线程中处理多个 ROS 2 资源的回调函数。
+rclc_support_t support;    // 用于在 ROS 2 上下文中初始化和配置执行器、节点等资源
+rcl_allocator_t allocator; // 用于在 ROS 2 节点中分配和释放内存
+rcl_node_t node;           // 代表一个 ROS 2 系统中的节点，用于与其他节点通信
+rcl_timer_t timer;         // 用于在指定的时间间隔内执行回调函数
+static bool support_initialized = false;
+static uint8_t session_check_failures = 0;
+
+// Transport and motor control run on different cores. Keep one coherent
+// command snapshot; the motor task independently enforces the timeout even
+// when WiFi, executor, or the host stops making progress.
+static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
+static portMUX_TYPE motion_command_mux = portMUX_INITIALIZER_UNLOCKED;
+static struct MotionCommand {
+    float wheel[4] = {0, 0, 0, 0};
+    uint32_t received_ms = 0;
+    bool valid = false;
+} motion_command;
+
+static void invalidate_motion_command()
+{
+    portENTER_CRITICAL(&motion_command_mux);
+    motion_command.valid = false;
+    portEXIT_CRITICAL(&motion_command_mux);
+}
+
+// 初始化失败必须中止本轮，不能用只记录错误的 RCSOFTCHECK 冒充连接成功。
+#define TRANSPORT_INIT_CHECK(fn)                                                \
+    do {                                                                      \
+        rcl_ret_t rc = (fn);                                                   \
+        if (rc != RCL_RET_OK) {                                                \
+            fishlog_debug("ros2", "transport init failed line=%d rc=%d",       \
+                          __LINE__, (int)rc);                                  \
+            rcl_reset_error();                                                \
+            return false;                                                     \
+        }                                                                     \
+    } while (0)
+enum states
+{
+    WAITING_AGENT,
+    AGENT_AVAILABLE,
+    AGENT_CONNECTED,
+    AGENT_DISCONNECTED
+} state;                           // 定义了一个枚举类型 states，用于表示机器人当前的状态
+fishbot_wifi_status_t wifi_status; // 创建WIFI状态存储
+
+/*========================FishBot控制相关====================*/
+// Stream *microros_serial;         // Serial 模式下microros使用的串口指针
+PidController pid_controller[4]; // PID 控制器数组，用于控制机器人的左右两个电机。
+Esp32PcntEncoder encoders[4];    // ESP32 PCNT 编码器数组，用于读取机器人的左右两个电机的旋转角度。
+Esp32McpwmMotor motor;           // ESP32 MCPWM 电机对象，用于控制机器人的左右两个电机
+Kinematics kinematics;           // 计算机器人的运动学模型
+FishBotConfig config;            // 存储机器人的各种配置信息，例如电机功率、PID 参数等
+FishBotDisplay display;          // 用于显示机器人的状态信息，例如电池电量、运动状态等
+float battery_voltage;           // 存储机器人的电池电压
+OneButton button(0, true);       // 单按钮（Button）对象，用于检测机器人上的一个按钮是否被按下
+MPU6050 mpu(Wire);               // 初始化MPU6050对象
+ImuDriver imu(mpu);              // 初始化Imu对象
+imu_t imu_data;                  // IMU 数据对象
+
+// WiFiEventCB 的回调函数,捕获 ESP32 系统中的 WiFi 事件
+// WiFiEvent_t event 是一个 WiFi 事件类型的变量，用于存储捕获到的 WiFi 事件。
+void WiFiEventCB(WiFiEvent_t event, WiFiEventInfo_t info)
+{
+    Serial.println("WIFI EVENT!");
+    // 根据不同的 WiFi 事件类型进行不同的处理
+    switch (event)
+    {
+        // 断开连接原因提示
+    case SYSTEM_EVENT_STA_DISCONNECTED:
+        fishlog_debug("wifi", "WIFI DISCONNECTED REASON:%d", info.wifi_sta_disconnected.reason);
+        if (info.wifi_sta_disconnected.reason == 15)
+        {
+            display.updateWIFIInfo("password error", FISHBOT_WIFI_STATUS_PASD_ERROR);
+            wifi_status = FISHBOT_WIFI_STATUS_PASD_ERROR;
+        }
+        else if (info.wifi_sta_disconnected.reason == 201)
+        {
+            display.updateWIFIInfo("wifi not found", FISHBOT_WIFI_STATUS_NO_FOUND);
+            wifi_status = FISHBOT_WIFI_STATUS_NO_FOUND;
+        }
+        else
+        {
+            display.updateWIFIInfo(String("unknow:") + String(int(info.wifi_sta_disconnected.reason)), FISHBOT_WIFI_STATUS_UNKNOW);
+            wifi_status = FISHBOT_WIFI_STATUS_UNKNOW;
+        }
+        break;
+
+    // 处理当 ESP32 成功连接到 WiFi 并获取到 IP 地址时的情况
+    case SYSTEM_EVENT_STA_GOT_IP:
+        // 更新机器人的 IP 地址信息
+        wifi_status = FISHBOT_WIFI_STATUS_GOT_IP;
+        display.updateWIFIInfo("got ip", FISHBOT_WIFI_STATUS_GOT_IP);
+        display.updateWIFIIp(WiFi.localIP().toString());
+        break;
+    // 处理当 ESP32 失去 WiFi 连接时的情况
+    case SYSTEM_EVENT_STA_LOST_IP:
+        // 调用 display.updateWIFIIp 函数，显示 "wait connect!"
+        wifi_status = FISHBOT_WIFI_STATUS_WAIT_CONNECT;
+        display.updateWIFIInfo("wait connect", FISHBOT_WIFI_STATUS_WAIT_CONNECT);
+        break;
+    };
+}
+
+void longPressClick()
+{
+    fishlog_debug("key", "longPressClick() detected.");
+    if (config.motion_mode() == CONFIG_MOTION_MODE_MECANUM)
+    {
+        config.config("motion", CONFIG_MOTION_MODE_DIFFERENTIAL);
+    }
+    else
+    {
+        config.config("motion", CONFIG_MOTION_MODE_MECANUM);
+    }
+    esp_restart();
+}
+
+// 用于处理机器人上的按钮双击事件
+void doubleClick()
+{
+    fishlog_debug("key", "doubleClick() detected.");
+    // 用于判断当前 Micro-ROS 传输模式是否为 WiFi UDP 客户端模式
+    if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_WIFI_UDP_CLIENT)
+    {
+        // 当前 Micro-ROS 传输模式为 WiFi UDP 客户端模式，函数将会将传输模式改为串口模式
+        config.config("microros_mode", "serial");
+    }
+    else
+    {
+        // 函数将会将传输模式改为 WiFi UDP 客户端模式
+        config.config("microros_mode", "udp_client");
+    }
+    // 用于重新启动 ESP32 系统。
+    esp_restart();
+}
+
+void oneClick()
+{
+    static uint8_t display_mode = 0;
+    display.updateDisplayMode(display_mode++);
+}
+
+/**
+ * @brief 【上电初始化】把用到的硬件全部初始化好，只执行一次
+ *        顺序：串口 → 配置 → OLED → 按键 → IMU → 电机/编码器 → PID → 运动学 → 电池
+ */
+bool setup_fishbot()
+{
+    // 1.初始化
+    Serial.begin(115200);
+    fishlog_set_target(Serial);
+    config.init(CONFIG_NAME_NAMESPACE);
+    Serial.println(FIRST_START_TIP);
+    Serial.println(config.config_str());
+    // 初始化LED
+    pinMode(48, OUTPUT);  // GPIO48 = 板载 LED，用于心跳闪烁
+    // 初始化显示
+    display.updateVersionCode(VERSION_CODE);
+    display.init();
+    display.updateTransMode(config.microros_transport_mode());
+    display.updateBaudRate(config.serial_baudrate());
+    display.updateStartupInfo();
+    display.updateMotionMode(config.motion_mode());
+    // 初始化按键
+    button.attachDoubleClick(doubleClick);
+    button.attachClick(oneClick);
+    button.attachLongPressStop(longPressClick);
+    // 初始化IMU
+    imu.begin(12, 13);  // IMU 的 I2C：SDA=GPIO12, SCL=GPIO13（与 OLED 共用）
+    // 2.设置IO 电机&编码器
+    motor.attachMotor(0, 5, 4);  // 轮1：IN1=GPIO5  IN2=GPIO4
+    motor.attachMotor(1, 15, 16);  // 轮2：IN1=GPIO15 IN2=GPIO16
+    motor.attachMotor(2, 3, 8);  // 轮3：IN1=GPIO3  IN2=GPIO8
+    motor.attachMotor(3, 46, 9);  // 轮4：IN1=GPIO46 IN2=GPIO9
+    encoders[0].init(0, 6, 7);  // 编码器1：PCNT单元0, A=GPIO6, B=GPIO7
+    encoders[1].init(1, 18, 17);  // 编码器2：A=GPIO18, B=GPIO17
+    encoders[2].init(2, 20, 19);  // 编码器3：A=GPIO20, B=GPIO19
+    encoders[3].init(3, 11, 10);  // 编码器4：A=GPIO11, B=GPIO10
+    // 3.设置PID
+    for (int i = 0; i < 4; i++)
+    {
+        pid_controller[i].update_target(0.0);
+        pid_controller[i].update_pid(config.kinematics_pid_kp(), config.kinematics_pid_ki(), config.kinematics_pid_kd());
+        pid_controller[i].out_limit(-config.kinematics_pid_out_limit(), config.kinematics_pid_out_limit());
+        kinematics.set_motor_param(i, (config.motion_mode() == CONFIG_MOTION_MODE_MECANUM ? config.motor_param_mspeed_factor() : config.motor_param_dspeed_factor()) * 1000);
+    }
+    // 4.设置运动学参数
+    kinematics.set_kinematic_calib(config.kinematics_calib_mx(), config.kinematics_calib_dx(), config.kinematics_calib_myaw(), config.kinematics_calib_dyaw());
+    kinematics.set_motion_model(config.motion_mode() == CONFIG_MOTION_MODE_MECANUM ? MOTION_OMNIDIRECTIONAL : MOTION_DIFFERENTIAL_DRIVE);
+    kinematics.set_kinematic_param(config.kinematics_wheel_distance());  // 差速轮距 L（实测 170mm），影响角速度计算
+    kinematics.set_kinematic_param(config.kinematics_wheel_distance_a(), config.kinematics_wheel_distance_b());
+    // 5.设置电压测量引脚
+    pinMode(14, INPUT);  // GPIO14 = 电池电压分压采样引脚
+    analogReadResolution(12);
+    analogSetAttenuation(ADC_11db);
+    battery_voltage = 5.02 * ((float)analogReadMilliVolts(14) * 1e-3);
+    return true;
+}
+
+static void deal_command(char key[32], char value[32])
+{
+    // 检查传入的 "key" 是否为 "command"
+    if (strcmp(key, "command") == 0)
+    {
+        // 检查 "value" 是否为 "restart"
+        if (strcmp(value, "restart") == 0)
+        {
+            // 通过调用 "esp_restart" 函数来重新启动 ESP8266
+            esp_restart();
+        }
+        // 检查 "value" 是否 "read_config"
+        else if (strcmp(value, "read_config") == 0)
+        {
+            // 调用 "config.config_str()" 函数来获取当前配置，并通过串口输出到终端
+            // "config.config_str()" 函数的作用是将当前配置转化为一个字符串类型，以便于输出或存储
+            Serial.print(config.config_str());
+        }
+        return;
+    }
+    // 传入的命令不是 "restart" 或 "read_config"
+    else
+    {
+        // 判断参数是否为pid_kp、pid_ki或pid_kd，如果是则更新PID参数
+        if (strcmp(key, "pid_kp") == 0)
+        {
+            float kp = atof(value);
+            for (size_t i = 0; i < 4; i++)
+            {
+                pid_controller[i].update_pid(kp, config.kinematics_pid_ki(), config.kinematics_pid_kd());
+            }
+        }
+        else if (strcmp(key, "pid_ki") == 0)
+        {
+            float ki = atof(value);
+            for (size_t i = 0; i < 4; i++)
+            {
+                pid_controller[i].update_pid(config.kinematics_pid_kp(), ki, config.kinematics_pid_kd());
+            }
+        }
+        else if (strcmp(key, "pid_kd") == 0)
+        {
+            float kd = atof(value);
+            for (size_t i = 0; i < 4; i++)
+            {
+                pid_controller[i].update_pid(config.kinematics_pid_kp(), config.kinematics_pid_ki(), kd);
+            }
+        }
+        // 创建两个 String 对象 "recv_key" 和 "recv_value"
+        // 并将传入的 "key" 和 "value" 分别作为参数来初始化这两个对象。
+        String recv_key(key);
+        String recv_value(value);
+        // 调用 "config.config" 方法，将 "recv_key" 和 "recv_value" 作为参数传递给它，将它们存储到当前配置中
+        config.config(recv_key, recv_value);
+        Serial.print("$result=ok\n");
+    }
+}
+
+// 用于设置小鱼机器人传输模式，并返回设置是否成功的状态
+/**
+ * @brief 【选择通信方式】WiFi-UDP 还是 串口，并调用对应的初始化
+ */
+bool setup_fishbot_transport()
+{
+    bool setup_success = true;
+    // 函数检查配置中的传输模式是否为 "CONFIG_TRANSPORT_MODE_WIFI_UDP_CLIENT"
+    if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_WIFI_UDP_CLIENT)
+    {
+        // 将日志输出目标设置为串口，并注册一个回调函数 "WiFiEventCB"，以便在 WiFi 连接状态发生变化时进行处理。
+        fishlog_set_target(Serial);
+        WiFi.onEvent(WiFiEventCB);
+        // WiFiEvent_t::ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+        // 启动 UDP 客户端传输模式，并更新显示器的传输模式为 "udp_client"
+        setup_success = microros_setup_transport_udp_client_();
+        display.updateTransMode("udp_client");
+    }
+    // 检查配置中的传输模式是否为 "CONFIG_TRANSPORT_MODE_SERIAL
+    if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_SERIAL)
+    {
+        // 将日志输出目标设置为蓝牙串口
+        fishlog_set_target_null(); // 不输出日志
+        microros_setup_transport_serial_(Serial);
+        display.updateTransMode("serial");
+    }
+    // 返回 true，表示传输模式设置成功
+    return true;
+}
+
+// 用于创建 FishBot 的通信节点和相关通信组件的函数。
+/**
+ * @brief 【建 ROS 实体】和 agent 建立会话后，创建 node / 发布者 / 订阅者 / 服务 / 定时器 / executor
+ */
+bool create_fishbot_transport()
+{
+    support = {};
+    node = rcl_get_zero_initialized_node();
+    odom_publisher = rcl_get_zero_initialized_publisher();
+    imu_publisher = rcl_get_zero_initialized_publisher();
+    wheel_speed_pub = rcl_get_zero_initialized_publisher();
+    twist_subscriber = rcl_get_zero_initialized_subscription();
+    config_service = rcl_get_zero_initialized_service();
+    timer = rcl_get_zero_initialized_timer();
+    executor = rclc_executor_get_zero_initialized_executor();
+    // 获取配置文件中定义的 ROS 2 节点名称、命名空间、扭矩和里程计主题名称、里程计帧 ID 等信息
+    String nodename = config.ros2_nodename();
+    String ros2namespace = config.ros2_namespace();
+    String twist_topic = config.ros2_twist_topic_name();
+    String odom_topic = config.ros2_odom_topic_name();
+    String odom_frameid_str = config.ros2_odom_frameid(); // 存储里程计帧 ID
+    String odom_child_frameid_str = config.ros2_odom_child_frameid();
+    // 使用 micro_ros_string_utilities_set 函数设置到 odom_msg.header.frame_id 中
+    odom_msg.header.frame_id = micro_ros_string_utilities_set(odom_msg.header.frame_id, odom_frameid_str.c_str());
+    odom_msg.child_frame_id = micro_ros_string_utilities_set(odom_msg.child_frame_id, odom_child_frameid_str.c_str());
+    imu_msg.header.frame_id = micro_ros_string_utilities_set(imu_msg.header.frame_id, "imu");
+    const unsigned int timer_timeout = config.odom_publish_period();
+    delay(500);
+    // 默认的内存分配器 allocator
+    allocator = rcl_get_default_allocator();
+    // 初始化失败立即返回，由状态机清理已经创建的资源后重试。
+    // 调用 rclc_support_init 函数初始化 ROS 2 运行时的支持库，传入 allocator
+    TRANSPORT_INIT_CHECK(rclc_support_init(&support, 0, NULL, &allocator));
+    support_initialized = true;
+    // 调用 rclc_node_init_default 函数初始化 ROS 2 节点，传入节点名称、命名空间和支持库
+    TRANSPORT_INIT_CHECK(rclc_node_init_default(&node, nodename.c_str(), ros2namespace.c_str(), &support));
+    // 调用 rclc_publisher_init_best_effort 函数初始化 ROS 2 发布者，传入节点、消息类型和主题名称。
+    TRANSPORT_INIT_CHECK(rclc_publisher_init_best_effort(
+        &odom_publisher,
+        &node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(nav_msgs, msg, Odometry),
+        odom_topic.c_str()));
+    TRANSPORT_INIT_CHECK(rclc_publisher_init_best_effort(
+        &imu_publisher,
+        &node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, Imu),
+        "imu"));
+    // 调用 rclc_subscription_init_best_effort 函数初始化 ROS 2 订阅者，传入节点、消息类型和主题名称。
+    TRANSPORT_INIT_CHECK(rclc_publisher_init_best_effort(
+        &wheel_speed_pub,
+        &node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32MultiArray),
+        "wheel_speeds"));
+    TRANSPORT_INIT_CHECK(rclc_subscription_init_best_effort(
+        &twist_subscriber,
+        &node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist),
+        twist_topic.c_str()));
+    // 调用 rclc_service_init_default 函数初始化 ROS 2 服务，传入节点、服务类型和服务名称
+    TRANSPORT_INIT_CHECK(rclc_service_init_default(
+        &config_service,
+        &node,
+        ROSIDL_GET_SRV_TYPE_SUPPORT(fishbot_interfaces, srv, FishBotConfig),
+        "/fishbot_config"));
+    // 调用 rclc_timer_init_default 函数初始化 ROS 2 定时器，传入支持库、定时器周期和回调函数
+    TRANSPORT_INIT_CHECK(rclc_timer_init_default(&timer, &support, RCL_MS_TO_NS(timer_timeout), callback_sensor_publisher_timer_));
+    // 调用 rclc_executor_init 函数初始化 ROS 2 执行器，传入支持库、执行器线程数和内存分配器
+    wheel_speed_msg.data.data = wheel_speed_data;
+    wheel_speed_msg.data.size = 4;
+    wheel_speed_msg.data.capacity = 4;
+    TRANSPORT_INIT_CHECK(rclc_executor_init(&executor, &support.context, 3, &allocator));
+    // 调用 rclc_executor_add_subscription 函数将订阅者添加到执行器中，传入执行器、订阅者、消息和回调函数。
+    TRANSPORT_INIT_CHECK(rclc_executor_add_subscription(&executor, &twist_subscriber, &twist_msg, &callback_twist_subscription_, ON_NEW_DATA));
+    // 调用 rclc_executor_add_timer 函数将定时器添加到执行器中，传入执行器和定时器。
+    TRANSPORT_INIT_CHECK(rclc_executor_add_timer(&executor, &timer));
+    // 调用 rclc_executor_add_service 函数添加一个服务（Service）的操作
+    TRANSPORT_INIT_CHECK(rclc_executor_add_service(&executor, &config_service, &config_req, &config_res, callback_config_service_));
+    session_check_failures = 0;
+    fishlog_debug("ros2", "transport ready heap=%u", ESP.getFreeHeap());
+    return true;
+}
+
+// 用于销毁 ROS 2 节点中的一些资源
+/**
+ * @brief 【销毁 ROS 实体】断线时清理，避免下次创建时资源泄漏
+ */
+bool destory_fishbot_transport()
+{
+    // agent 已离线时，不等待远端确认；先释放 executor 的 wait set。
+    if (rcl_context_is_valid(&support.context))
+    {
+        rmw_context_t *context = rcl_context_get_rmw_context(&support.context);
+        if (context != NULL)
+            (void)rmw_uros_set_context_entity_destroy_session_timeout(context, 0);
+    }
+    RCSOFTCHECK(rclc_executor_fini(&executor));
+    if (timer.impl != NULL) RCSOFTCHECK(rcl_timer_fini(&timer));
+    if (config_service.impl != NULL) RCSOFTCHECK(rcl_service_fini(&config_service, &node));
+    if (twist_subscriber.impl != NULL) RCSOFTCHECK(rcl_subscription_fini(&twist_subscriber, &node));
+    if (wheel_speed_pub.impl != NULL) RCSOFTCHECK(rcl_publisher_fini(&wheel_speed_pub, &node));
+    if (imu_publisher.impl != NULL) RCSOFTCHECK(rcl_publisher_fini(&imu_publisher, &node));
+    if (odom_publisher.impl != NULL) RCSOFTCHECK(rcl_publisher_fini(&odom_publisher, &node));
+    if (node.impl != NULL) RCSOFTCHECK(rcl_node_fini(&node));
+    if (support_initialized)
+    {
+        RCSOFTCHECK(rclc_support_fini(&support));
+        support_initialized = false;
+    }
+    else if (support.context.impl != NULL)
+    {
+        // support 初始化中途失败时，clock 尚未创建，单独释放 context。
+        if (rcl_context_is_valid(&support.context)) RCSOFTCHECK(rcl_shutdown(&support.context));
+        RCSOFTCHECK(rcl_context_fini(&support.context));
+    }
+    rcl_reset_error();
+    fishlog_debug("ros2", "transport cleared heap=%u", ESP.getFreeHeap());
+    return true;
+}
+
+/**
+ * @brief 【主控制循环】约 100Hz：读编码器 → 算里程计 → PID → 输出 PWM
+ */
+void loop_fishbot_control()
+{
+    static float out_motor_speed[4];
+    static uint64_t last_update_info_time = millis();
+    static uint8_t index = 0;
+    MotionCommand command;
+    portENTER_CRITICAL(&motion_command_mux);
+    command = motion_command;
+    portEXIT_CRITICAL(&motion_command_mux);
+    const bool command_fresh = command.valid &&
+        static_cast<uint32_t>(millis() - command.received_ms) <= CMD_VEL_TIMEOUT_MS;
+    for (int i = 0; i < 4; ++i)
+    {
+        const float target = command_fresh ? command.wheel[i] : 0.0f;
+        if (target == 0.0f && pid_controller[i].target_ != 0.0f)
+            pid_controller[i].reset();
+        pid_controller[i].update_target(target);
+    }
+    kinematics.update_motor_ticks(micros(), encoders[0].getTicks(), encoders[1].getTicks(), encoders[2].getTicks(), encoders[3].getTicks());  // 读四个编码器 → 算轮速 → 更新里程计（内部按 dt 计算）
+    for (index = 0; index < 4; index++)
+    {
+        // 目标速度为0时停止控制，解决 #https://fishros.org.cn/forum/topic/1372 问题
+        if (pid_controller[index].target_ == 0)
+        {
+            out_motor_speed[index] = 0;  // 目标为0时直接停，避免 PID 积分残留导致轮子蠕动
+        }
+        else
+        {
+            // 使用 pid_controller 控制器对电机速度进行 PID 控制
+            out_motor_speed[index] = pid_controller[index].update(kinematics.motor_speed(index));  // PID：输入实测速度，输出 PWM
+        }
+        // 将 PID 控制器的输出值作为电机的目标速度进行控制
+        motor.updateMotorSpeed(index, out_motor_speed[index]);  // 把 PWM 下发给电机驱动，负值表示反转
+    }
+    // 电量信息
+    // 电机速度为零，则读取电池电压
+    if (out_motor_speed[0] == 0 && out_motor_speed[1] == 0)
+    {
+        // 将电池电压信息显示在屏幕上
+        battery_voltage = 5.02 * ((float)analogReadMilliVolts(14) * 1e-3);
+        display.updateBatteryInfo(battery_voltage);
+    }
+    // 更新系统信息
+    display.updateCurrentTime(rmw_uros_epoch_millis());
+    // 刷新显示屏幕
+    display.updateDisplay();
+    // 用于处理按钮事件等操作
+    button.tick();
+    imu.update();
+}
+
+/**
+ * @brief 【通信状态机】跑在独立任务里：处理串口命令 + 维护与 agent 的连接
+ */
+void loop_fishbot_transport()
+{
+    static char result[10][32];
+    static int config_result; // 用于存储解析配置数据的结果
+    // 不断读取串口数据，直到串口中没有数据可读
+    while (Serial.available())
+    {
+        int c = Serial.read();
+        // 调用config对象的loop_config_uart函数，该函数用于解析读取到的配置数据，并将解析结果存储在result数组中
+        // config_result表示解析结果的状态
+        config_result = config.loop_config_uart(c, result);
+        if (config_result == CONFIG_PARSE_OK)
+        {
+            // 调用deal_command函数处理解析结果。
+            deal_command(result[0], result[1]);
+        }
+        // 调用deal_command函数处理解析结果。
+        else if (config_result == CONFIG_PARSE_ERROR)
+        {
+            Serial.print("$result=error parse\n");
+        }
+    }
+    // 函数根据当前的状态执行不同的操作
+    switch (state)
+    {
+
+    // 对于WAITING_AGENT状态，函数会每500毫秒执行一次RMW_RET_OK == rmw_uros_ping_agent(100, 1)语句
+    // 该语句用于向MicroROS代理发送ping消息，并检查是否能够收到pong消息。
+    // 如果收到pong消息，则将状态设置为AGENT_AVAILABLE；否则保持等待状态。
+    case WAITING_AGENT:  // 还没连上 agent：每 2 秒 ping 一次，闪灯提示
+        EXECUTE_EVERY_N_MS(2000, state = (RMW_RET_OK == rmw_uros_ping_agent(100, 5)) ? AGENT_AVAILABLE : WAITING_AGENT;);
+        digitalWrite(2, !digitalRead(2));
+        if (state == WAITING_AGENT && wifi_status == FISHBOT_WIFI_STATUS_GOT_IP)
+        {
+            display.updateWIFIInfo("ping timeout", FISHBOT_WIFI_STATUS_PING_FAILED);
+        }
+        break;
+
+    // 对于AGENT_AVAILABLE状态，函数将尝试创建fishbot传输，并将状态设置为AGENT_CONNECTED。
+    // 如果创建成功，则继续保持AGENT_CONNECTED状态；否则将状态设置为WAITING_AGENT，并销毁fishbot传输。
+    case AGENT_AVAILABLE:  // ping 通了：创建 ROS 实体，成功则进入已连接状态
+        state = (true == create_fishbot_transport()) ? AGENT_CONNECTED : WAITING_AGENT;
+        if (state == AGENT_CONNECTED)
+        {
+            display.updateWIFIInfo("ping ok", FISHBOT_WIFI_STATUS_OK);
+        }
+        if (state == WAITING_AGENT)
+        {
+            destory_fishbot_transport();
+        };
+        break;
+    // 对于AGENT_CONNECTED状态，函数会每200毫秒执行一次RMW_RET_OK == rmw_uros_ping_agent(100, 1)语句
+    // 该语句用于向MicroROS代理发送ping消息，并检查是否能够收到pong消息。
+    // 如果收到pong消息，则保持AGENT_CONNECTED状态，并尝试同步时间。
+    case AGENT_CONNECTED:  // 已连接：每 2 秒复查连接，然后 spin 处理所有回调
+        // 三次连续失败才重连，避免单次 WiFi 丢包触发重建。
+        // 当前 micro-ROS 的 ping 会检查会话，无需频繁时间同步阻塞发布。
+        EXECUTE_EVERY_N_MS(2000, {
+            bool healthy = rmw_uros_ping_agent(100, 3) == RMW_RET_OK;
+            session_check_failures = healthy ? 0 : session_check_failures + 1;
+            if (session_check_failures >= 3) {
+                fishlog_debug("ros2", "session lost; reconnecting");
+                state = AGENT_DISCONNECTED;
+            }
+        });
+        if (state == AGENT_DISCONNECTED && wifi_status == FISHBOT_WIFI_STATUS_GOT_IP)
+        {
+            display.updateWIFIInfo("ping timeout", FISHBOT_WIFI_STATUS_PING_FAILED);
+        }
+        if (state == AGENT_CONNECTED)
+        {
+            if (!rmw_uros_epoch_synchronized())
+            {
+                RCSOFTCHECK(rmw_uros_sync_session(1000));
+                // 如果时间同步成功，则将当前时间设置为MicroROS代理的时间，并输出调试信息。
+                if (rmw_uros_epoch_synchronized())
+                {
+                    // 该函数的参数是一个Unix时间戳，表示自1970年1月1日0时0分0秒以来的秒数
+                    // rmw_uros_epoch_millis()返回MicroROS代理的当前时间（毫秒），除以1000将其转换为秒数。
+                    // SECS_PER_HOUR表示一小时的秒数，乘以8表示东八区的时差。
+                    // 因此，整个计算表达式的结果是将MicroROS代理的时间转换为本地时间
+                    setTime(rmw_uros_epoch_millis() / 1000 + SECS_PER_HOUR * 8);
+                    fishlog_debug("fishbot", "current_time:%ld", rmw_uros_epoch_millis());
+                }
+                delay(10);
+                return;
+            }
+            // 闪烁LED
+            digitalWrite(48, !digitalRead(48));
+            // 函数调用rclc_executor_spin_some函数，在100毫秒内执行一些待处理的 ROS2 消息。
+            rcl_ret_t spin_result = rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+            if (spin_result != RCL_RET_OK && spin_result != RCL_RET_TIMEOUT)
+            {
+                fishlog_debug("ros2", "executor failed rc=%d; reconnecting", (int)spin_result);
+                rcl_reset_error();
+                state = AGENT_DISCONNECTED;
+            }
+        }
+        break;
+    // 当状态为AGENT_DISCONNECTED时，函数将销毁fishbot传输并将状态设置为WAITING_AGENT，表示等待MicroROS代理连接。
+    // AGENT_DISCONNECTED状态下无法与MicroROS代理通信，需要重新连接
+    case AGENT_DISCONNECTED:  // 断线：销毁实体，回到等待状态重连
+        invalidate_motion_command();
+        destory_fishbot_transport();
+        state = WAITING_AGENT;
+        break;
+    default:
+        break;
+    }
+
+    if (state != AGENT_CONNECTED)
+    {
+        delay(10);
+    }
+}
+// 用于设置MicroROS客户端的UDP传输。它不接受任何参数
+/**
+ * @brief 【WiFi 初始化】连 WiFi、设置 UDP 传输目标（agent 的 IP:端口）
+ */
+bool microros_setup_transport_udp_client_()
+{
+    // 从config对象中获取WiFi的SSID、密码、MicroROS客户端连接的IP地址和端口号等配置信息，并初始化数据接收配置
+    String ssid = config.wifi_sta_ssid();
+    String ip = config.microros_uclient_server_ip();
+    String password = config.wifi_sta_pswd();
+    uint32_t agent_port = config.microros_uclient_server_port();
+
+    // 初始化数据接收配置
+    config_req.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_req.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_res.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_res.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+
+    display.updateWIFISSID(ssid);
+    display.updateWIFIPSWD(password);
+    display.updateWIFIServerIp(ip + ":" + String(agent_port));
+
+    IPAddress agent_ip;
+    // 将IP地址转换为IPAddress类型
+    agent_ip.fromString(ip);
+    // 调用set_microros_wifi_transports函数，该函数用于设置MicroROS的WiFi传输，并将WiFi的SSID、密码、代理IP地址、代理端口和设备名称传递给它
+    if (!set_microros_wifi_transports((char *)ssid.c_str(), (char *)password.c_str(), agent_ip, agent_port, config.board_name()))
+    {
+        return false;
+    }
+    return true;
+}
+
+bool microros_setup_transport_serial_(HardwareSerial &serial)
+{
+    // 从config对象中获取ROS 2节点名称、ROS 2命名空间、Twist和Odom等主题名称以及Odom帧ID等配置信息。
+    String nodename = config.ros2_nodename();
+    String ros2namespace = config.ros2_namespace();
+    String twist_topic = config.ros2_twist_topic_name();
+    String odom_topic = config.ros2_odom_topic_name();
+    String odom_frameid_str = config.ros2_odom_frameid();
+    String odom_child_frameid_str = config.ros2_odom_child_frameid();
+    // 用于将odom_frameid_str的C字符串值设置为odom_msg的帧ID。
+    // 该函数会将odom_msg中的帧ID指针所指向的字符串缓冲区中的数据替换为odom_frameid_str的C字符串值，并返回指向新字符串的指针。
+    // 这样可以确保odom_msg的帧ID与配置中的值一致。
+    odom_msg.header.frame_id = micro_ros_string_utilities_set(odom_msg.header.frame_id, odom_frameid_str.c_str());
+    odom_msg.child_frame_id = micro_ros_string_utilities_set(odom_msg.child_frame_id, odom_frameid_str.c_str());
+    imu_msg.header.frame_id = micro_ros_string_utilities_set(imu_msg.header.frame_id, "imu");
+    const unsigned int timer_timeout = config.odom_publish_period();
+    // 初始化数据接收配置
+    // 初始化了四个名为config_req和config_res的结构体变量。
+    // 这些结构体变量包含两个名为key和value的指针，它们用于在MicroROS配置请求和响应中存储键值对数据
+    // micro_ros_string_utilities_init_with_size函数用于初始化一个指定大小的字符串缓冲区，并返回指向该缓冲区的指针。
+    // 在这里，keyvalue_capacity是一个预定义的常量，它表示缓冲区的大小。
+    // 这些缓冲区将用于存储MicroROS配置请求和响应中的键值对数据
+    config_req.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_req.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_res.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    config_res.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+    // 获取串口波特率
+    uint32_t serial_baudraate = config.serial_baudrate();
+    // 使用Serial.updateBaudRate函数更新串口波特率
+    serial.updateBaudRate(serial_baudraate);
+    if (!set_microros_serial_transports(serial))
+    {
+        return false;
+    }
+    return true;
+}
+
+// 用于在定时器触发时发布机器人的位置和速度信息
+/**
+ * @brief 【发布定时器】每 50ms 触发一次，发布 /odom、/imu、/wheel_speeds
+ */
+void callback_sensor_publisher_timer_(rcl_timer_t *timer, int64_t last_call_time)
+{
+    RCLC_UNUSED(last_call_time);
+    if (timer != NULL)
+    {
+        // 用于获取当前的时间戳，并将其存储在消息的头部中
+        int64_t stamp = rmw_uros_epoch_millis();
+        // 获取机器人的位置和速度信息，并将其存储在一个ROS消息（odom_msg）中
+        odom_t odom = kinematics.odom();
+        odom_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+        odom_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
+        odom_msg.pose.pose.position.x = odom.x;
+        odom_msg.pose.pose.position.y = odom.y;
+
+        odom_msg.pose.pose.orientation.w = odom.quaternion.w;
+        odom_msg.pose.pose.orientation.x = odom.quaternion.x;
+        odom_msg.pose.pose.orientation.y = odom.quaternion.y;
+        odom_msg.pose.pose.orientation.z = odom.quaternion.z;
+
+        odom_msg.twist.twist.angular.z = odom.angular_speed;
+        odom_msg.twist.twist.linear.x = odom.linear_x_speed;
+        odom_msg.twist.twist.linear.y = odom.linear_y_speed;
+
+        display.updateBotAngular(odom.angular_speed);
+        display.updateBotLinear(odom.linear_x_speed);
+
+        for (int wi = 0; wi < 4; wi++)
+        {
+            wheel_speed_data[wi] = kinematics.motor_speed(wi);
+        }
+        RCSOFTCHECK(rcl_publish(&wheel_speed_pub, &wheel_speed_msg, NULL));
+
+        RCSOFTCHECK(rcl_publish(&odom_publisher, &odom_msg, NULL));  // 发布 /odom（曾因 MTU=512 一直失败）
+
+        if (imu.isEnable())
+        {
+            imu.getImuDriverData(imu_data);
+
+            imu_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+            imu_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
+
+            imu_msg.angular_velocity.x = imu_data.angular_velocity.x;
+            imu_msg.angular_velocity.y = imu_data.angular_velocity.y;
+            imu_msg.angular_velocity.z = imu_data.angular_velocity.z;
+
+            imu_msg.linear_acceleration.x = imu_data.linear_acceleration.x;
+            imu_msg.linear_acceleration.y = imu_data.linear_acceleration.y;
+            imu_msg.linear_acceleration.z = imu_data.linear_acceleration.z;
+
+            imu_msg.orientation.x = imu_data.orientation.x;
+            imu_msg.orientation.y = imu_data.orientation.y;
+            imu_msg.orientation.z = imu_data.orientation.z;
+            imu_msg.orientation.w = imu_data.orientation.w;
+
+            RCSOFTCHECK(rcl_publish(&imu_publisher, &imu_msg, NULL));
+        }
+    }
+}
+
+// 用于处理接收到的Twist类型的ROS消息
+/**
+ * @brief 【速度指令回调】收到 /cmd_vel 时：逆解成四轮目标速度，设置给 PID
+ */
+void callback_twist_subscription_(const void *msgin)
+{
+    const geometry_msgs__msg__Twist *msg = (const geometry_msgs__msg__Twist *)msgin;
+    if (!std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
+        !std::isfinite(msg->angular.z))
+    {
+        invalidate_motion_command();
+        return;
+    }
+    float target_motor_speed1, target_motor_speed2, target_motor_speed3, target_motor_speed4;
+    kinematics.kinematic_inverse(msg->linear.x * 1000, msg->linear.y * 1000, msg->angular.z,  // ×1000：ROS 用 m/s，固件内部用 mm/s
+                                 target_motor_speed1, target_motor_speed2, target_motor_speed3, target_motor_speed4);
+    portENTER_CRITICAL(&motion_command_mux);
+    motion_command.wheel[0] = target_motor_speed1;
+    motion_command.wheel[1] = target_motor_speed2;
+    motion_command.wheel[2] = target_motor_speed3;
+    motion_command.wheel[3] = target_motor_speed4;
+    motion_command.received_ms = millis();
+    motion_command.valid = true;
+    portEXIT_CRITICAL(&motion_command_mux);
+}
+
+/**
+ * @brief 【配置服务回调】处理 /fishbot_config 调用（改配置 / 重启）
+ */
+void callback_config_service_(const void *req, void *res)
+{
+    const auto *req_in = static_cast<const fishbot_interfaces__srv__FishBotConfig_Request *>(req);
+    auto *res_in = static_cast<fishbot_interfaces__srv__FishBotConfig_Response *>(res);
+    if (res_in == nullptr)
+    {
+        fishlog_debug("fishbot", "config response unavailable");
+        return;
+    }
+    // The wire interface has no success field: an empty response key denotes
+    // failure. Never return an earlier request's response or log secret values.
+    const auto fail = [res_in](const char *reason)
+    {
+        res_in->key.size = 0;
+        res_in->value.size = 0;
+        if (res_in->key.data != nullptr && res_in->key.capacity > 0)
+            res_in->key.data[0] = '\0';
+        if (res_in->value.data != nullptr && res_in->value.capacity > 0)
+        {
+            const size_t length = std::strlen(reason);
+            const size_t count = length < res_in->value.capacity ? length : res_in->value.capacity - 1;
+            std::memcpy(res_in->value.data, reason, count);
+            res_in->value.data[count] = '\0';
+            res_in->value.size = count;
+        }
+        fishlog_debug("fishbot", "config rejected: %s", reason);
+    };
+    const auto valid_string = [](const rosidl_runtime_c__String &str)
+    {
+        return str.data != nullptr && str.size < str.capacity &&
+               str.data[str.size] == '\0' && std::memchr(str.data, '\0', str.size) == nullptr;
+    };
+    if (req_in == nullptr || !valid_string(req_in->key) || !valid_string(req_in->value))
+    {
+        fail("error:invalid_request");
+        return;
+    }
+    // ESP-IDF NVS allows at most 15 key bytes. Preferences::putString returns
+    // zero for both an empty value and an error; reject that ambiguous case
+    // before writing. This service is a write/echo API, not a readback API.
+    if (req_in->key.size == 0 || req_in->key.size > 15 || req_in->value.size == 0)
+    {
+        fail("error:unsupported_length");
+        return;
+    }
+    if (res_in->key.data == nullptr || res_in->value.data == nullptr ||
+        res_in->key.capacity <= req_in->key.size || res_in->value.capacity <= req_in->value.size)
+    {
+        fail("error:response_capacity");
+        return;
+    }
+    String recv_key(req_in->key.data);
+    String recv_value(req_in->value.data);
+    if (recv_key.length() != req_in->key.size || recv_value.length() != req_in->value.size)
+    {
+        fail("error:allocation_failed");
+        return;
+    }
+    if (!config.config(recv_key, recv_value))
+    {
+        fail("error:storage_failed");
+        return;
+    }
+    // PID相关配置
+    if (recv_key.startsWith("pid_"))
+    {
+        pid_controller[0].update_pid(config.kinematics_pid_kp(), config.kinematics_pid_ki(), config.kinematics_pid_kd());  // 注意：这里只更新了轮1/轮2 的 PID，轮3/轮4 需要重启才生效
+        pid_controller[1].update_pid(config.kinematics_pid_kp(), config.kinematics_pid_ki(), config.kinematics_pid_kd());
+        pid_controller[0].out_limit(-config.kinematics_pid_out_limit(), config.kinematics_pid_out_limit());
+        pid_controller[1].out_limit(-config.kinematics_pid_out_limit(), config.kinematics_pid_out_limit());
+    }
+    // 系统相关配置
+    if (recv_key.equalsIgnoreCase("system"))
+    {
+        if (recv_value.equalsIgnoreCase("restart"))
+        {
+            if (xTaskCreate([](void *param)
+                        {for(int i=0;i<3;i++)delay(1000);esp_restart(); },
+                        "restart_task", 1024, NULL, 1, NULL) != pdPASS)
+            {
+                fail("error:restart_schedule_failed");
+                return;
+            }
+        }
+    }
+    std::memcpy(res_in->key.data, req_in->key.data, req_in->key.size + 1);
+    std::memcpy(res_in->value.data, req_in->value.data, req_in->value.size + 1);
+    res_in->key.size = req_in->key.size;
+    res_in->value.size = req_in->value.size;
+    fishlog_debug("fishbot", "config stored; runtime application depends on key");
+}

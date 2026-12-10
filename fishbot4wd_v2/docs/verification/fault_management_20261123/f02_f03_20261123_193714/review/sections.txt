@@ -1,0 +1,287 @@
+
+/home/kiki/fishbot4wd_v2/docs/verification/fault_management_20261123/f02_f03_20261123_193714/firmware/firmware.elf:     file format elf32-xtensa-le
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .rtc.text     00000000  600fe000  600fe000  0019a733  2**0
+                  CONTENTS
+  1 .rtc.dummy    00000000  600fe000  600fe000  0019a733  2**0
+                  CONTENTS
+  2 .rtc.force_fast 00000000  600fe000  600fe000  0019a733  2**0
+                  CONTENTS
+  3 .rtc_noinit   00000010  50000000  50000000  0019b000  2**3
+                  ALLOC
+  4 .rtc.force_slow 00000000  50000010  50000010  0019a733  2**0
+                  CONTENTS
+  5 .iram0.vectors 00000403  40374000  40374000  000e4000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  6 .iram0.text   000101e7  40374404  40374404  000e4404  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  7 .dram0.dummy  0000c5ec  3fc88000  3fc88000  000d1000  2**0
+                  ALLOC
+  8 .dram0.data   000066d0  3fc945f0  3fc945f0  000dd5f0  2**4
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .noinit       00000000  3fc9acc0  3fc9acc0  0019a733  2**0
+                  CONTENTS
+ 10 .dram0.bss    000158b8  3fc9acc0  3fc9acc0  000e3cc0  2**3
+                  ALLOC
+ 11 .flash.text   000a5713  42000020  42000020  000f5020  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 12 .flash_rodata_dummy 000b0000  3c000020  3c000020  00001020  2**0
+                  ALLOC
+ 13 .flash.appdesc 00000100  3c0b0020  3c0b0020  000b1020  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 14 .flash.rodata 0001f9a0  3c0b0120  3c0b0120  000b1120  2**4
+                  CONTENTS, ALLOC, LOAD, DATA
+ 15 .flash.rodata_noload 00003e60  3c0cfac0  3c0cfac0  000d0ac0  2**0
+                  ALLOC, READONLY
+ 16 .iram0.text_end 00000000  403845eb  403845eb  0019a733  2**0
+                  CONTENTS
+ 17 .iram0.data   00000001  403845eb  403845eb  000f45eb  2**0
+                  ALLOC
+ 18 .iram0.bss    00000000  403845ec  403845ec  0019a733  2**0
+                  CONTENTS
+ 19 .dram0.heap_start 00000000  3fcb0578  3fcb0578  0019a733  2**0
+                  CONTENTS
+ 20 .xt.prop      00089844  00000000  00000000  0019a733  2**0
+                  CONTENTS, READONLY
+ 21 .xt.lit       00004810  00000000  00000000  00223f77  2**0
+                  CONTENTS, READONLY
+ 22 .xtensa.info  00000038  00000000  00000000  00228787  2**0
+                  CONTENTS, READONLY
+ 23 .comment      0000008c  00000000  00000000  002287bf  2**0
+                  CONTENTS, READONLY
+ 24 .xt.lit._ZNSt17_Function_handlerIFv18arduino_event_id_t20arduino_event_info_tEPS2_E9_M_invokeERKSt9_Any_dataOS0_OS1_ 00000008  00000000  00000000  0022884b  2**0
+                  CONTENTS, READONLY
+ 25 .xt.lit._ZNK6String10startsWithEPKc 00000008  00000000  00000000  00228853  2**0
+                  CONTENTS, READONLY
+ 26 .xt.lit._ZN7FishLog11getInstanceEv 00000008  00000000  00000000  0022885b  2**0
+                  CONTENTS, READONLY
+ 27 .xt.lit._ZN7FishLog3logEhPKcz 00000008  00000000  00000000  00228863  2**0
+                  CONTENTS, READONLY
+ 28 .xt.prop._ZNSt17_Function_handlerIFv18arduino_event_id_t20arduino_event_info_tEPS2_E9_M_invokeERKSt9_Any_dataOS0_OS1_ 00000030  00000000  00000000  0022886b  2**0
+                  CONTENTS, READONLY
+ 29 .xt.prop._ZNK6String10startsWithEPKc 00000048  00000000  00000000  0022889b  2**0
+                  CONTENTS, READONLY
+ 30 .xt.prop._ZN7FishLog11getInstanceEv 00000030  00000000  00000000  002288e3  2**0
+                  CONTENTS, READONLY
+ 31 .xt.prop._ZN7FishLog3logEhPKcz 0000006c  00000000  00000000  00228913  2**0
+                  CONTENTS, READONLY
+ 32 .xt.prop._ZNSt14_Function_base13_Base_managerIPFv18arduino_event_id_t20arduino_event_info_tEE10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation 0000003c  00000000  00000000  0022897f  2**0
+                  CONTENTS, READONLY
+ 33 .xt.prop._ZNK6String6lengthEv 00000048  00000000  00000000  002289bb  2**0
+                  CONTENTS, READONLY
+ 34 .xt.prop._ZNSt14_Function_baseD2Ev 00000024  00000000  00000000  00228a03  2**0
+                  CONTENTS, READONLY
+ 35 .xt.prop._ZN14fishbot_safety7seriousENS_6ReasonE 0000003c  00000000  00000000  00228a27  2**0
+                  CONTENTS, READONLY
+ 36 .xt.prop._ZNK14fishbot_safety12FaultManager6lockedEv 0000003c  00000000  00000000  00228a63  2**0
+                  CONTENTS, READONLY
+ 37 .xt.prop._ZGVZN7FishLog11getInstanceEvE8instance 0000000c  00000000  00000000  00228a9f  2**0
+                  CONTENTS, READONLY
+ 38 .xt.prop._ZZN7FishLog11getInstanceEvE8instance 0000000c  00000000  00000000  00228aab  2**0
+                  CONTENTS, READONLY
+ 39 .xt.prop._ZN5Print17availableForWriteEv 00000024  00000000  00000000  00228ab7  2**0
+                  CONTENTS, READONLY
+ 40 .xt.prop._ZN6Stream9readBytesEPhj 00000024  00000000  00000000  00228adb  2**0
+                  CONTENTS, READONLY
+ 41 .xt.prop._ZTV7TwoWire 0000000c  00000000  00000000  00228aff  2**0
+                  CONTENTS, READONLY
+ 42 .xt.prop._ZN7TwoWire5writeEi 00000024  00000000  00000000  00228b0b  2**0
+                  CONTENTS, READONLY
+ 43 .xt.prop._ZN5Print5flushEv 00000024  00000000  00000000  00228b2f  2**0
+                  CONTENTS, READONLY
+ 44 .xt.prop._ZTV16Adafruit_SSD1306 0000000c  00000000  00000000  00228b53  2**0
+                  CONTENTS, READONLY
+ 45 .xt.lit._ZN15WiFiEventCbListC5Ev 00000008  00000000  00000000  00228b5f  2**0
+                  CONTENTS, READONLY
+ 46 .xt.lit._ZNSt8functionIFv18arduino_event_id_t20arduino_event_info_tEEC5ERKS3_ 00000000  00000000  00000000  00228b67  2**0
+                  CONTENTS, READONLY
+ 47 .xt.lit._ZN15WiFiEventCbListC5ERKS_ 00000000  00000000  00000000  00228b67  2**0
+                  CONTENTS, READONLY
+ 48 .xt.lit._ZNSt8functionIFv18arduino_event_id_t20arduino_event_info_tEE4swapERS3_ 00000000  00000000  00000000  00228b67  2**0
+                  CONTENTS, READONLY
+ 49 .xt.lit._ZNSt6vectorI15WiFiEventCbListSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_ 00000008  00000000  00000000  00228b67  2**0
+                  CONTENTS, READONLY
+ 50 .xt.lit._ZNSt6vectorI15WiFiEventCbListSaIS0_EE9push_backERKS0_ 00000000  00000000  00000000  00228b6f  2**0
+                  CONTENTS, READONLY
+ 51 .xt.prop._ZN15WiFiEventCbListC5Ev 0000000c  00000000  00000000  00228b6f  2**0
+                  CONTENTS, READONLY
+ 52 .xt.prop._ZNSt8functionIFv18arduino_event_id_t20arduino_event_info_tEEC5ERKS3_ 00000000  00000000  00000000  00228b7b  2**0
+                  CONTENTS, READONLY
+ 53 .xt.prop._ZN15WiFiEventCbListC5ERKS_ 00000000  00000000  00000000  00228b7b  2**0
+                  CONTENTS, READONLY
+ 54 .xt.prop._ZNSt8functionIFv18arduino_event_id_t20arduino_event_info_tEE4swapERS3_ 00000030  00000000  00000000  00228b7b  2**0
+                  CONTENTS, READONLY
+ 55 .xt.prop._ZNSt6vectorI15WiFiEventCbListSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_ 000000a8  00000000  00000000  00228bab  2**0
+                  CONTENTS, READONLY
+ 56 .xt.prop._ZNSt6vectorI15WiFiEventCbListSaIS0_EE9push_backERKS0_ 0000003c  00000000  00000000  00228c53  2**0
+                  CONTENTS, READONLY
+ 57 .xt.prop._ZN15WiFiEventCbListC2Ev 00000024  00000000  00000000  00228c8f  2**0
+                  CONTENTS, READONLY
+ 58 .xt.prop._ZNSt8functionIFv18arduino_event_id_t20arduino_event_info_tEEC2ERKS3_ 0000003c  00000000  00000000  00228cb3  2**0
+                  CONTENTS, READONLY
+ 59 .xt.prop._ZN15WiFiEventCbListC2ERKS_ 00000024  00000000  00000000  00228cef  2**0
+                  CONTENTS, READONLY
+ 60 .xt.prop._ZSt34__uninitialized_move_if_noexcept_aIP15WiFiEventCbListS1_SaIS0_EET0_T_S4_S3_RT1_$isra$30 0000003c  00000000  00000000  00228d13  2**0
+                  CONTENTS, READONLY
+ 61 .xt.prop._ZN14HardwareSerial9readBytesEPcj 00000024  00000000  00000000  00228d4f  2**0
+                  CONTENTS, READONLY
+ 62 .xt.prop._ZTV14HardwareSerial 0000000c  00000000  00000000  00228d73  2**0
+                  CONTENTS, READONLY
+ 63 .xt.lit._ZN9IPAddressD5Ev 00000000  00000000  00000000  00228d7f  2**0
+                  CONTENTS, READONLY
+ 64 .xt.prop._ZN9IPAddressD5Ev 00000000  00000000  00000000  00228d7f  2**0
+                  CONTENTS, READONLY
+ 65 .xt.prop._ZN9IPAddressD2Ev 00000024  00000000  00000000  00228d7f  2**0
+                  CONTENTS, READONLY
+ 66 .xt.prop._ZN9IPAddressD0Ev 00000024  00000000  00000000  00228da3  2**0
+                  CONTENTS, READONLY
+ 67 .xt.prop._ZTV9IPAddress 0000000c  00000000  00000000  00228dc7  2**0
+                  CONTENTS, READONLY
+ 68 .xt.lit._ZN5Print5writeEPKc 00000000  00000000  00000000  00228dd3  2**0
+                  CONTENTS, READONLY
+ 69 .xt.prop._ZN5Print5writeEPKc 00000030  00000000  00000000  00228dd3  2**0
+                  CONTENTS, READONLY
+ 70 .xt.lit._ZN6String4initEv 00000008  00000000  00000000  00228e03  2**0
+                  CONTENTS, READONLY
+ 71 .xt.prop._ZN6String4initEv 00000030  00000000  00000000  00228e0b  2**0
+                  CONTENTS, READONLY
+ 72 .xt.prop._ZNK6String3lenEv 0000003c  00000000  00000000  00228e3b  2**0
+                  CONTENTS, READONLY
+ 73 .xt.prop._ZN6String6setLenEi 00000048  00000000  00000000  00228e77  2**0
+                  CONTENTS, READONLY
+ 74 .xt.lit._ZN3nvs4Lock4initEv 00000000  00000000  00000000  00228ebf  2**0
+                  CONTENTS, READONLY
+ 75 .xt.prop._ZN3nvs4Lock4initEv 00000048  00000000  00000000  00228ebf  2**0
+                  CONTENTS, READONLY
+ 76 .xt.prop._ZN14intrusive_listI14NVSHandleEntryE5eraseENS1_8iteratorE 00000054  00000000  00000000  00228f07  2**0
+                  CONTENTS, READONLY
+ 77 .xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv 00000000  00000000  00000000  00228f5b  2**0
+                  CONTENTS, READONLY
+ 78 .xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv 0000006c  00000000  00000000  00228f5b  2**0
+                  CONTENTS, READONLY
+ 79 .xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_ 0000003c  00000000  00000000  00228fc7  2**0
+                  CONTENTS, READONLY
+ 80 .xt.prop._ZTVN3nvs15NVSHandleSimpleE 0000000c  00000000  00000000  00229003  2**0
+                  CONTENTS, READONLY
+ 81 .xt.lit._ZN3nvs12NVSPartitionD5Ev 00000000  00000000  00000000  0022900f  2**0
+                  CONTENTS, READONLY
+ 82 .xt.prop._ZN3nvs12NVSPartitionD5Ev 00000000  00000000  00000000  0022900f  2**0
+                  CONTENTS, READONLY
+ 83 .xt.prop._ZN3nvs12NVSPartitionD2Ev 00000024  00000000  00000000  0022900f  2**0
+                  CONTENTS, READONLY
+ 84 .xt.prop._ZN3nvs12NVSPartitionD0Ev 00000024  00000000  00000000  00229033  2**0
+                  CONTENTS, READONLY
+ 85 .xt.prop._ZTVN3nvs12NVSPartitionE 0000000c  00000000  00000000  00229057  2**0
+                  CONTENTS, READONLY
+ 86 .xt.lit._ZN3nvs19NVSPartitionManagerD5Ev 00000000  00000000  00000000  00229063  2**0
+                  CONTENTS, READONLY
+ 87 .xt.prop._ZN3nvs19NVSPartitionManagerD5Ev 00000000  00000000  00000000  00229063  2**0
+                  CONTENTS, READONLY
+ 88 .xt.prop._ZN3nvs19NVSPartitionManagerD2Ev 00000024  00000000  00000000  00229063  2**0
+                  CONTENTS, READONLY
+ 89 .xt.prop._ZN3nvs19NVSPartitionManagerD0Ev 00000024  00000000  00000000  00229087  2**0
+                  CONTENTS, READONLY
+ 90 .xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE 00000054  00000000  00000000  002290ab  2**0
+                  CONTENTS, READONLY
+ 91 .xt.prop._ZN14intrusive_listIN3nvs15NVSHandleSimpleEE5eraseENS2_8iteratorE 00000054  00000000  00000000  002290ff  2**0
+                  CONTENTS, READONLY
+ 92 .xt.prop._ZTVN3nvs19NVSPartitionManagerE 0000000c  00000000  00000000  00229153  2**0
+                  CONTENTS, READONLY
+ 93 .xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE 00000054  00000000  00000000  0022915f  2**0
+                  CONTENTS, READONLY
+ 94 .xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch 00000000  00000000  00000000  002291b3  2**0
+                  CONTENTS, READONLY
+ 95 .xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch 00000000  00000000  00000000  002291b3  2**0
+                  CONTENTS, READONLY
+ 96 .xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE 00000030  00000000  00000000  002291b3  2**0
+                  CONTENTS, READONLY
+ 97 .xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch 0000003c  00000000  00000000  002291e3  2**0
+                  CONTENTS, READONLY
+ 98 .xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_ 00000030  00000000  00000000  0022921f  2**0
+                  CONTENTS, READONLY
+ 99 .xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv 00000008  00000000  00000000  0022924f  2**0
+                  CONTENTS, READONLY
+100 .xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv 00000048  00000000  00000000  00229257  2**0
+                  CONTENTS, READONLY
+101 .xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_ 0000003c  00000000  00000000  0022929f  2**0
+                  CONTENTS, READONLY
+102 .xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE 00000054  00000000  00000000  002292db  2**0
+                  CONTENTS, READONLY
+103 .xt.prop._ZTISt9exception 0000000c  00000000  00000000  0022932f  2**0
+                  CONTENTS, READONLY
+104 .xt.prop._ZTISt9bad_alloc 0000000c  00000000  00000000  0022933b  2**0
+                  CONTENTS, READONLY
+105 .xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE 0000000c  00000000  00000000  00229347  2**0
+                  CONTENTS, READONLY
+106 .xt.prop._ZTISt17bad_function_call 0000000c  00000000  00000000  00229353  2**0
+                  CONTENTS, READONLY
+107 .xt.prop._ZTVSt17bad_function_call 0000000c  00000000  00000000  0022935f  2**0
+                  CONTENTS, READONLY
+108 .xt.prop._ZTVSt9bad_alloc 0000000c  00000000  00000000  0022936b  2**0
+                  CONTENTS, READONLY
+109 .xt.prop._ZTVN10__cxxabiv117__class_type_infoE 0000000c  00000000  00000000  00229377  2**0
+                  CONTENTS, READONLY
+110 .xt.lit._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv 00000008  00000000  00000000  00229383  2**0
+                  CONTENTS, READONLY
+111 .xt.lit._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv 00000008  00000000  00000000  0022938b  2**0
+                  CONTENTS, READONLY
+112 .xt.lit._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev 00000008  00000000  00000000  00229393  2**0
+                  CONTENTS, READONLY
+113 .xt.lit._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev 00000008  00000000  00000000  0022939b  2**0
+                  CONTENTS, READONLY
+114 .xt.lit._ZN9__gnu_cxx7__mutex4lockEv 00000008  00000000  00000000  002293a3  2**0
+                  CONTENTS, READONLY
+115 .xt.lit._ZN9__gnu_cxx13__scoped_lockD5Ev 00000008  00000000  00000000  002293ab  2**0
+                  CONTENTS, READONLY
+116 .xt.prop._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv 00000030  00000000  00000000  002293b3  2**0
+                  CONTENTS, READONLY
+117 .xt.prop._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv 00000030  00000000  00000000  002293e3  2**0
+                  CONTENTS, READONLY
+118 .xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev 0000000c  00000000  00000000  00229413  2**0
+                  CONTENTS, READONLY
+119 .xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev 0000000c  00000000  00000000  0022941f  2**0
+                  CONTENTS, READONLY
+120 .xt.prop._ZN9__gnu_cxx7__mutex4lockEv 00000030  00000000  00000000  0022942b  2**0
+                  CONTENTS, READONLY
+121 .xt.prop._ZN9__gnu_cxx13__scoped_lockD5Ev 0000000c  00000000  00000000  0022945b  2**0
+                  CONTENTS, READONLY
+122 .xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD2Ev 00000024  00000000  00000000  00229467  2**0
+                  CONTENTS, READONLY
+123 .xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD2Ev 00000024  00000000  00000000  0022948b  2**0
+                  CONTENTS, READONLY
+124 .xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD0Ev 00000024  00000000  00000000  002294af  2**0
+                  CONTENTS, READONLY
+125 .xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD0Ev 00000024  00000000  00000000  002294d3  2**0
+                  CONTENTS, READONLY
+126 .xt.prop._ZN9__gnu_cxx13__scoped_lockD2Ev 00000048  00000000  00000000  002294f7  2**0
+                  CONTENTS, READONLY
+127 .xt.prop._ZTIN9__gnu_cxx24__concurrence_lock_errorE 0000000c  00000000  00000000  0022953f  2**0
+                  CONTENTS, READONLY
+128 .xt.prop._ZTIN9__gnu_cxx26__concurrence_unlock_errorE 0000000c  00000000  00000000  0022954b  2**0
+                  CONTENTS, READONLY
+129 .xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE 0000000c  00000000  00000000  00229557  2**0
+                  CONTENTS, READONLY
+130 .xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE 0000000c  00000000  00000000  00229563  2**0
+                  CONTENTS, READONLY
+131 .xt.prop._ZTV12Adafruit_GFX 0000000c  00000000  00000000  0022956f  2**0
+                  CONTENTS, READONLY
+132 .xt.prop._ZTV7WiFiUDP 0000000c  00000000  00000000  0022957b  2**0
+                  CONTENTS, READONLY
+133 .debug_frame  0002c810  00000000  00000000  00229588  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+134 .debug_info   007b6590  00000000  00000000  00255d98  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+135 .debug_abbrev 000a3ad1  00000000  00000000  00a0c328  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+136 .debug_loc    0016ef1e  00000000  00000000  00aafdf9  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+137 .debug_aranges 000117e0  00000000  00000000  00c1ed18  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+138 .debug_ranges 00031c40  00000000  00000000  00c304f8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+139 .debug_line   00368a1e  00000000  00000000  00c62138  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+140 .debug_str    000ab46a  00000000  00000000  00fcab56  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

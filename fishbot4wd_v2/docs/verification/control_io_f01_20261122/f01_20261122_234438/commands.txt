@@ -1,0 +1,10 @@
+cd /home/kiki/fishbot4wd_v2
+/usr/bin/python3 tools/verify_control_io_isolation.py --audit-only --source docs/verification/control_io_f01_20261122/f01_20261122_234438/before/src/fishbot.cpp --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/red_audit_03 # expected return 1
+/usr/bin/python3 tools/verify_control_io_isolation.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/io_04
+/usr/bin/python3 tools/verify_control_boundary.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/control_02
+/usr/bin/python3 tools/verify_config_service.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/config_02
+/usr/bin/python3 tools/verify_sensor_snapshot.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/sensor_03
+/usr/bin/python3 tools/verify_firmware_startup.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/startup_02
+/usr/bin/python3 tools/verify_kinematics_boundaries.py --output-dir docs/verification/control_io_f01_20261122/f01_20261122_234438/kinematics_boundaries_02
+/home/kiki/.platformio/penv/bin/pio run # build only
+# Existing output directories are immutable evidence; reruns require fresh output names.

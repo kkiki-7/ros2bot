@@ -1,0 +1,337 @@
+{
+  "start_requested": true,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": "scan_stale"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.06842735907578648,
+      "wz": 0.004966675911419165,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.015053936199547025,
+      "wz": -0.0602157447981881,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.05053653947646408,
+      "wz": -0.12695606876723914,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.032120103422819124,
+      "wz": -0.10938362288395236,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.007891953302519497,
+      "wz": -0.028946899696603932,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.04725490259627502,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.15019607851902644,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.19185567496790706,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.22,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.22,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0556902664618084,
+      "wz": -0.17500000000000002,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 4,
+      "next_goal": {
+        "x": 0.5212888894971743,
+        "y": -0.11781963274254004,
+        "yaw": -0.31438585133496666,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 241,
+        "score": 0.15000001117587092
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 4,
+      "next_goal": {
+        "x": 0.5212888894971743,
+        "y": -0.11781963274254004,
+        "yaw": -0.31438585133496666,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 241,
+        "score": 0.15000001117587092
+      }
+    },
+    {
+      "state": "started",
+      "enabled": true,
+      "candidate_count": 4
+    },
+    {
+      "state": "navigating",
+      "enabled": true,
+      "candidate_count": 4,
+      "goal": {
+        "x": 0.5212888894971743,
+        "y": -0.11781963274254004,
+        "yaw": -0.31438585133496666,
+        "path_distance": 0.45000000670552254,
+        "frontier_cells": 241,
+        "score": 0.15000001117587092
+      }
+    },
+    {
+      "state": "goal_finished",
+      "enabled": true,
+      "candidate_count": 9,
+      "result_status": 4
+    },
+    {
+      "state": "navigating",
+      "enabled": true,
+      "candidate_count": 9,
+      "goal": {
+        "x": 0.4131700211096545,
+        "y": -0.4178196372128884,
+        "yaw": -1.5328905178141126,
+        "path_distance": 0.4000000059604645,
+        "frontier_cells": 92,
+        "score": 0.10000001043081286
+      }
+    },
+    {
+      "state": "time_budget_finished",
+      "enabled": false,
+      "candidate_count": 9
+    },
+    {
+      "state": "goal_finished",
+      "enabled": false,
+      "candidate_count": 9,
+      "result_status": 5
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 15,
+      "next_goal": {
+        "x": 0.6375752721934989,
+        "y": 0.5321803769432147,
+        "yaw": 1.396104513447144,
+        "path_distance": 0.4000000059604645,
+        "frontier_cells": 26,
+        "score": 0.7715773220837887
+      }
+    },
+    {
+      "state": "stopped_by_user",
+      "enabled": false,
+      "candidate_count": 15
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 594,
+  "nonzero_command_count": 343,
+  "scan_count": 308,
+  "odom_count": 570,
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "map": {
+    "width": 100,
+    "height": 174,
+    "known_cells": 2321,
+    "occupied_cells": 350
+  },
+  "start_response": {
+    "success": true,
+    "message": "start requested; check /autonomy/exploration_status"
+  },
+  "stop_response": {
+    "success": true,
+    "message": "stopping exploration and motion"
+  },
+  "disable_response": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "maximum_odom_displacement_m": 0.2742439515461042,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

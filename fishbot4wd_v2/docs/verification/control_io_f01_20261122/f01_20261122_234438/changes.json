@@ -1,0 +1,163 @@
+[
+  {
+    "path": "src/fishbot.cpp",
+    "before_sha256": "770886d9c46e1b614cf28f6a6af4b5c692701d077e23585e167ff29bbdc1bcbe",
+    "after_sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "src/main.cpp",
+    "before_sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560",
+    "after_sha256": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "include/fishbot.h",
+    "before_sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+    "after_sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+    "changed": false,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "tools/verify_control_boundary.py",
+    "before_sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+    "after_sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+    "changed": false,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "test/native_control/test_control.cpp",
+    "before_sha256": "361a37d452cb619f2b343fa566b092395ffcb805306ec4a2b6df5f7c712074b3",
+    "after_sha256": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "tools/verify_sensor_snapshot.py",
+    "before_sha256": "6ee4fb066d51a62931b9a5a820017c6b0df845f7a8c765a1d35b375a46794ae6",
+    "after_sha256": "b0eb4fc2fbfb1f00bdf5aa1e1eb0dfc9077e332898df5a545ae2fc9b86b6f74d",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+    "before_sha256": "5f53946af210e3aae048732e70e4fb17dd8b56028490b7b04663385fc2338dc2",
+    "after_sha256": "90757a57148b3e9f207e2255014d4aec7b3127f562185cc92b455616474a6e34",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "tools/verify_firmware_startup.py",
+    "before_sha256": "a9298293fcd79065e823555ec699fb7f7bac541cd28ba67aba80f0fd84ec1379",
+    "after_sha256": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "test/native_startup/test_startup.cpp",
+    "before_sha256": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda",
+    "after_sha256": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "test/native_config_service/test_config_service.cpp",
+    "before_sha256": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443",
+    "after_sha256": "87f2b6a53a087c487540a2be2d584d2bf4909fc32506d701d63c1146e0a718cf",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "before_sha256": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435",
+    "after_sha256": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "tools/verify_control_io_isolation.py",
+    "before_sha256": null,
+    "after_sha256": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "tools/verify_kinematics_boundaries.py",
+    "before_sha256": null,
+    "after_sha256": "5464fa427615ae19555fa8da26935fe07ba0549b03e6d7caf2cfb78a367d3458",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "test/native_control_io/test_io.cpp",
+    "before_sha256": null,
+    "after_sha256": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "test/native_kinematics/test_kinematics.cpp",
+    "before_sha256": "44bd42cbb56169baede19254e7292b402d335d8f9c7e834e88bf7678389330b1",
+    "after_sha256": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+    "changed": true,
+    "baseline_kind": "backed_up_before"
+  },
+  {
+    "path": "test/native_kinematics/Arduino.h",
+    "before_sha256": null,
+    "after_sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "lib/Kinematics/Kinematics.cpp",
+    "before_sha256": null,
+    "after_sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "lib/Kinematics/Kinematics.h",
+    "before_sha256": null,
+    "after_sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "lib/Imu/ImuDriver.cpp",
+    "before_sha256": null,
+    "after_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "lib/Imu/ImuDriver.h",
+    "before_sha256": null,
+    "after_sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+    "before_sha256": null,
+    "after_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "src/fishbot_config.cpp",
+    "before_sha256": null,
+    "after_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  },
+  {
+    "path": "platformio.ini",
+    "before_sha256": null,
+    "after_sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+    "changed": null,
+    "baseline_kind": "new_or_unchanged_dependency_snapshot"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "file": "/tmp/agent_udp_30s.pcap",
+  "reader": "reading from file /tmp/agent_udp_30s.pcap, link-type EN10MB (Ethernet), snapshot length 262144",
+  "packet_count": 14327,
+  "actual_span_s": 141.962928,
+  "first_30s": {
+    "packet_count": 3031,
+    "flows": [
+      {
+        "source": "192.168.1.126.8888",
+        "destination": "192.168.1.124.8888",
+        "packets": 601,
+        "max_gap_s": 0.065989,
+        "payload_lengths": {
+          "60": 601
+        }
+      },
+      {
+        "source": "192.168.1.126.8888",
+        "destination": "192.168.1.130.8888",
+        "packets": 615,
+        "max_gap_s": 0.069054,
+        "payload_lengths": {
+          "60": 600,
+          "36": 15
+        }
+      },
+      {
+        "source": "192.168.1.130.8888",
+        "destination": "192.168.1.126.8888",
+        "packets": 1815,
+        "max_gap_s": 0.122897,
+        "payload_lengths": {
+          "40": 600,
+          "732": 600,
+          "324": 600,
+          "16": 15
+        }
+      }
+    ]
+  },
+  "full_capture_flows": [
+    {
+      "source": "192.168.1.126.8888",
+      "destination": "192.168.1.124.8888",
+      "packets": 2839,
+      "max_gap_s": 0.107087,
+      "payload_lengths": {
+        "60": 2839
+      }
+    },
+    {
+      "source": "192.168.1.126.8888",
+      "destination": "192.168.1.130.8888",
+      "packets": 2911,
+      "max_gap_s": 0.105624,
+      "payload_lengths": {
+        "60": 2839,
+        "36": 72
+      }
+    },
+    {
+      "source": "192.168.1.130.8888",
+      "destination": "192.168.1.126.8888",
+      "packets": 8577,
+      "max_gap_s": 0.134535,
+      "payload_lengths": {
+        "40": 2835,
+        "732": 2835,
+        "324": 2835,
+        "16": 72
+      }
+    }
+  ],
+  "unparsed_count": 0,
+  "unparsed_examples": []
+}

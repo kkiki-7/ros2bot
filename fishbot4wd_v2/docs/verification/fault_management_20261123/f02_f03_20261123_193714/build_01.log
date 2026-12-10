@@ -1,0 +1,149 @@
+Processing fishbot_motion_control_four_driver_v2 (platform: espressif32@6.8.1; board: fishbot_motion_control_four_driver_v2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/fishbot_motion_control_four_driver_v2.html
+PLATFORM: Espressif 32 (6.8.1) > Espressif ESP32-S3-DevKitC-1-N8 (4 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Installing importlib-resources with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install importlib-resources
+Requirement already satisfied: importlib-resources in /home/kiki/.platformio/penv/lib/python3.14/site-packages (7.1.0)
+Installing pyyaml with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install pyyaml
+Requirement already satisfied: pyyaml in /home/kiki/.platformio/penv/lib/python3.14/site-packages (6.0.3)
+Installing markupsafe==2.0.1 with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install markupsafe==2.0.1
+Requirement already satisfied: markupsafe==2.0.1 in /home/kiki/.platformio/penv/lib/python3.14/site-packages (2.0.1)
+Installing empy==3.3.4 with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install empy==3.3.4
+Requirement already satisfied: empy==3.3.4 in /home/kiki/.platformio/penv/lib/python3.14/site-packages (3.3.4)
+Configuring fishbot_motion_control_four_driver_v2 with transport custom
+micro-ROS already built
+Found 49 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- MPU6050_light @ 1.2.1+sha.d3e10a2
+|-- ESP32-TWAI-CAN @ 1.1.0+sha.01251a4
+|-- Esp32McpwmMotor @ 0.1.0+sha.145c06d
+|-- Esp32PcntEncoder @ 0.1.0+sha.7cce8d0
+|-- micro_ros_platformio @ 0.0.1+sha.cfee17f
+|-- Adafruit SSD1306 @ 2.5.17
+|-- OneButton @ 2.6.2
+|-- Time @ 1.6.1
+|-- Displays
+|-- FishbotUtils
+|-- MicroRosRwm
+|-- Imu
+|-- Kinematics
+|-- PidController
+|-- WiFi @ 2.0.0
+|-- Preferences @ 2.0.0
+Building in release mode
+Compiling .pio/build/fishbot_motion_control_four_driver_v2/src/checked_control_io.cpp.o
+Compiling .pio/build/fishbot_motion_control_four_driver_v2/src/fishbot.cpp.o
+In file included from src/checked_control_io.cpp:1:
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:17: error: expected unqualified-id before numeric constant
+ #define bit(b) (1UL << (b))
+                 ^~~
+include/control_faults.h:18:20: note: in expansion of macro 'bit'
+ constexpr uint32_t bit(Reason r) { return uint32_t{1} << static_cast<unsigned>(r); }
+                    ^~~
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:17: error: expected ')' before numeric constant
+ #define bit(b) (1UL << (b))
+                ~^~~
+include/control_faults.h:18:20: note: in expansion of macro 'bit'
+ constexpr uint32_t bit(Reason r) { return uint32_t{1} << static_cast<unsigned>(r); }
+                    ^~~
+include/control_faults.h: In member function 'void fishbot_safety::Validation::add(fishbot_safety::Reason, uint8_t)':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+include/control_faults.h:49:20: note: in expansion of macro 'bit'
+         reasons |= bit(r); wheel_masks[static_cast<size_t>(r)] |= wheels;
+                    ^~~
+include/control_faults.h: In member function 'void fishbot_safety::FaultManager::report(fishbot_safety::Reason, uint8_t, uint32_t)':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+include/control_faults.h:121:28: note: in expansion of macro 'bit'
+         status_.reasons |= bit(reason);
+                            ^~~
+*** [.pio/build/fishbot_motion_control_four_driver_v2/src/checked_control_io.cpp.o] Error 1
+In file included from /home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/libraries/WiFi/src/WiFiClient.h:24,
+                 from /home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/libraries/WiFi/src/WiFi.h:37,
+                 from include/fishbot.h:14,
+                 from src/fishbot.cpp:11:
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:17: error: expected unqualified-id before numeric constant
+ #define bit(b) (1UL << (b))
+                 ^~~
+include/control_faults.h:18:20: note: in expansion of macro 'bit'
+ constexpr uint32_t bit(Reason r) { return uint32_t{1} << static_cast<unsigned>(r); }
+                    ^~~
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:17: error: expected ')' before numeric constant
+ #define bit(b) (1UL << (b))
+                ~^~~
+include/control_faults.h:18:20: note: in expansion of macro 'bit'
+ constexpr uint32_t bit(Reason r) { return uint32_t{1} << static_cast<unsigned>(r); }
+                    ^~~
+include/control_faults.h: In member function 'void fishbot_safety::Validation::add(fishbot_safety::Reason, uint8_t)':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+include/control_faults.h:49:20: note: in expansion of macro 'bit'
+         reasons |= bit(r); wheel_masks[static_cast<size_t>(r)] |= wheels;
+                    ^~~
+include/control_faults.h: In member function 'void fishbot_safety::FaultManager::report(fishbot_safety::Reason, uint8_t, uint32_t)':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+include/control_faults.h:121:28: note: in expansion of macro 'bit'
+         status_.reasons |= bit(reason);
+                            ^~~
+src/fishbot.cpp: In function 'void notify_control_deadline()':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:16: error: expected unqualified-id before '(' token
+ #define bit(b) (1UL << (b))
+                ^
+src/fishbot.cpp:151:53: note: in expansion of macro 'bit'
+     pending_control_faults.fetch_or(fishbot_safety::bit(Reason::DEADLINE), std::memory_order_release);
+                                                     ^~~
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+src/fishbot.cpp:151:53: note: in expansion of macro 'bit'
+     pending_control_faults.fetch_or(fishbot_safety::bit(Reason::DEADLINE), std::memory_order_release);
+                                                     ^~~
+src/fishbot.cpp: In function 'void notify_control_startup_failure()':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:16: error: expected unqualified-id before '(' token
+ #define bit(b) (1UL << (b))
+                ^
+src/fishbot.cpp:156:53: note: in expansion of macro 'bit'
+     pending_control_faults.fetch_or(fishbot_safety::bit(Reason::INIT), std::memory_order_release);
+                                                     ^~~
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+src/fishbot.cpp:156:53: note: in expansion of macro 'bit'
+     pending_control_faults.fetch_or(fishbot_safety::bit(Reason::INIT), std::memory_order_release);
+                                                     ^~~
+src/fishbot.cpp: In function 'void callback_twist_subscription_(const void*)':
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:16: error: expected unqualified-id before '(' token
+ #define bit(b) (1UL << (b))
+                ^
+src/fishbot.cpp:1085:57: note: in expansion of macro 'bit'
+         pending_control_faults.fetch_or(fishbot_safety::bit(Reason::INVALID_COMMAND), std::memory_order_release);
+                                                         ^~~
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/cores/esp32/Arduino.h:106:21: error: no match for 'operator<<' (operand types are 'long unsigned int' and 'fishbot_safety::Reason')
+ #define bit(b) (1UL << (b))
+                 ~~~~^~~~~~
+src/fishbot.cpp:1085:57: note: in expansion of macro 'bit'
+         pending_control_faults.fetch_or(fishbot_safety::bit(Reason::INVALID_COMMAND), std::memory_order_release);
+                                                         ^~~
+*** [.pio/build/fishbot_motion_control_four_driver_v2/src/fishbot.cpp.o] Error 1
+========================= [FAILED] Took 13.15 seconds =========================

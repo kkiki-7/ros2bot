@@ -1,0 +1,300 @@
+{
+  "generated": "2026-11-23T20:07:47.699013+08:00",
+  "build_root": "/home/kiki/fishbot4wd_v2",
+  "files": [
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "actual_path": "/home/kiki/fishbot4wd_v2/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d",
+      "size": 39084,
+      "role": "test_or_context"
+    },
+    {
+      "path": "extra_packages/fishbot_interfaces/srv/FishBotConfig.srv",
+      "actual_path": "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_interfaces/srv/FishBotConfig.srv",
+      "sha256": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5",
+      "size": 51,
+      "role": "test_or_context"
+    },
+    {
+      "path": "include/README",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/README",
+      "sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4",
+      "size": 1386,
+      "role": "test_or_context"
+    },
+    {
+      "path": "include/checked_control_io.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/checked_control_io.h",
+      "sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+      "size": 773,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "include/control_faults.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/control_faults.h",
+      "sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "size": 8105,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "include/fishbot.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/fishbot.h",
+      "sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43",
+      "size": 3293,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "include/fishbot_config.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/fishbot_config.h",
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "size": 6026,
+      "role": "test_or_context"
+    },
+    {
+      "path": "include/fishlog.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/include/fishlog.h",
+      "sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c",
+      "size": 2500,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/Imu/ImuDriver.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/Imu/ImuDriver.cpp",
+      "sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "size": 2569,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/Imu/ImuDriver.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/Imu/ImuDriver.h",
+      "sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+      "size": 1562,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp",
+      "sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+      "size": 14760,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.h",
+      "sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+      "size": 5832,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/MicroRosRwm/micro_ros_transport_serial.cpp",
+      "sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825",
+      "size": 1012,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/MicroRosRwm/micro_ros_transport_serial.h",
+      "sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a",
+      "size": 709,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "size": 2363,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/MicroRosRwm/micro_ros_transport_wifi_udp.h",
+      "sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef",
+      "size": 2731,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/PidController/PidController.cpp",
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "size": 3733,
+      "role": "test_or_context"
+    },
+    {
+      "path": "lib/PidController/PidController.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/lib/PidController/PidController.h",
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "size": 668,
+      "role": "test_or_context"
+    },
+    {
+      "path": "platformio.ini",
+      "actual_path": "/home/kiki/fishbot4wd_v2/platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "size": 1036,
+      "role": "test_or_context"
+    },
+    {
+      "path": "src/checked_control_io.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/src/checked_control_io.cpp",
+      "sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+      "size": 4022,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/src/fishbot.cpp",
+      "sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "size": 56298,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/src/fishbot_config.cpp",
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "size": 14065,
+      "role": "test_or_context"
+    },
+    {
+      "path": "src/main.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/src/main.cpp",
+      "sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+      "size": 3580,
+      "role": "modified_or_new_production"
+    },
+    {
+      "path": "test/native_config_service/test_config_service.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp",
+      "sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+      "size": 17771,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_control/test_control.cpp",
+      "sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "size": 7912,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_control_io/test_io.cpp",
+      "sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727",
+      "size": 6666,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_faults/stubs/Arduino.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_faults/stubs/Arduino.h",
+      "sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd",
+      "size": 623,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/mcpwm.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_faults/stubs/driver/mcpwm.h",
+      "sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198",
+      "size": 810,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/pcnt.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_faults/stubs/driver/pcnt.h",
+      "sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7",
+      "size": 1092,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_faults/test_faults.cpp",
+      "sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3",
+      "size": 23233,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_kinematics/Arduino.h",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_kinematics/Arduino.h",
+      "sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+      "size": 220,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_kinematics/test_kinematics.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_kinematics/test_kinematics.cpp",
+      "sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+      "size": 3740,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_sensor_snapshot/test_snapshot.cpp",
+      "sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893",
+      "size": 6124,
+      "role": "test_or_context"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "actual_path": "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp",
+      "sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f",
+      "size": 6607,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_config_service.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_config_service.py",
+      "sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+      "size": 6034,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_control_boundary.py",
+      "sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "size": 3468,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_control_io_isolation.py",
+      "sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "size": 5014,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_fault_management.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_fault_management.py",
+      "sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b",
+      "size": 3706,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_firmware_startup.py",
+      "sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0",
+      "size": 3381,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_kinematics_boundaries.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_kinematics_boundaries.py",
+      "sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7",
+      "size": 2758,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_pcnt_original_failures.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_pcnt_original_failures.py",
+      "sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72",
+      "size": 3704,
+      "role": "test_or_context"
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "actual_path": "/home/kiki/fishbot4wd_v2/tools/verify_sensor_snapshot.py",
+      "sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a",
+      "size": 3757,
+      "role": "test_or_context"
+    }
+  ]
+}

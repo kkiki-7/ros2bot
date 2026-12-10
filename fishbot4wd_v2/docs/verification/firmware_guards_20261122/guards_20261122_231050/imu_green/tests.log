@@ -1,0 +1,4 @@
+PASS gyro_rad
+PASS acceleration_si
+PASS orientation_preserved
+PASS zero_values

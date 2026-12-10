@@ -1,0 +1,277 @@
+{
+  "start_requested": true,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728474,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728476,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728474,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728474,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728474,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "started",
+      "enabled": true,
+      "candidate_count": 16
+    },
+    {
+      "state": "map_tf_missing",
+      "enabled": false,
+      "candidate_count": 16
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001295474728472,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 344,
+  "nonzero_command_count": 0,
+  "scan_count": 164,
+  "odom_count": 297,
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "map": {
+    "width": 304,
+    "height": 269,
+    "known_cells": 24899,
+    "occupied_cells": 2843
+  },
+  "start_response": {
+    "success": true,
+    "message": "start requested; check /autonomy/exploration_status"
+  },
+  "run_started": true,
+  "elapsed_s": 1.006594103999305,
+  "ended_early": "map_tf_missing",
+  "stop_response": {
+    "success": false,
+    "message": "service timed out"
+  },
+  "disable_response": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "maximum_odom_displacement_m": 0.0,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

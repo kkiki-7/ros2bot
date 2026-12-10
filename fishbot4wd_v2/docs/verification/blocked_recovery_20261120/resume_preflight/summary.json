@@ -1,0 +1,58 @@
+{
+  "elapsed_s": 60.01207289000013,
+  "termination_reason": "observer_duration_finished",
+  "start_response": {
+    "success": true,
+    "message": "start requested; check /autonomy/exploration_status"
+  },
+  "stop_response": {
+    "success": true,
+    "message": "stopping exploration and motion"
+  },
+  "disable_response": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "scan_count": 720,
+  "odom_count": 1271,
+  "run_odom_displacement_m": 0.6035,
+  "map_start": {
+    "width": 284,
+    "height": 331,
+    "known_cells": 23239,
+    "occupied_cells": 2025,
+    "resolution": 0.05000000074505806,
+    "t_s": 1.9532533749988943,
+    "phase": "run"
+  },
+  "map_end": {
+    "width": 284,
+    "height": 331,
+    "known_cells": 24078,
+    "occupied_cells": 2182,
+    "resolution": 0.05000000074505806
+  },
+  "nonzero_command_count": 1045,
+  "cmd_vel_max_linear": 0.15,
+  "cmd_vel_max_angular": 0.25,
+  "gate_reason_counts": {
+    "disabled": 5,
+    "command_stale": 9,
+    "": 50
+  },
+  "exploration_states": {
+    "ready_disabled": 11,
+    "started": 1,
+    "selecting_frontiers": 2,
+    "navigating": 2,
+    "goal_finished": 2,
+    "stopped_by_user": 1
+  },
+  "recovery_stages_seen": [
+    ""
+  ],
+  "faults": [],
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

@@ -1,0 +1,24 @@
+/tmp/fishbot_f19_k_p24blc/handoff.inc: In function ‘void stage_pid_configuration()’:
+/tmp/fishbot_f19_k_p24blc/handoff.inc:16:24: error: expected unqualified-id before ‘&’ token
+   16 |     portENTER_CRITICAL(&pid_configuration_mux);
+      |                        ^
+/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp:77:48: note: in definition of macro ‘portENTER_CRITICAL’
+   77 | #define portENTER_CRITICAL(lock) (lock)->mutex.lock()
+      |                                                ^~~~
+/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp:77:52: error: no match for call to ‘(portMUX_TYPE) ()’
+   77 | #define portENTER_CRITICAL(lock) (lock)->mutex.lock()
+/tmp/fishbot_f19_k_p24blc/handoff.inc:16:5: note: in expansion of macro ‘portENTER_CRITICAL’
+   16 |     portENTER_CRITICAL(&pid_configuration_mux);
+      |     ^~~~~~~~~~~~~~~~~~
+/tmp/fishbot_f19_k_p24blc/handoff.inc: In function ‘void apply_pending_pid_configuration()’:
+/tmp/fishbot_f19_k_p24blc/handoff.inc:24:24: error: expected unqualified-id before ‘&’ token
+   24 |     portENTER_CRITICAL(&pid_configuration_mux);
+      |                        ^
+/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp:77:48: note: in definition of macro ‘portENTER_CRITICAL’
+   77 | #define portENTER_CRITICAL(lock) (lock)->mutex.lock()
+      |                                                ^~~~
+/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp:77:52: error: no match for call to ‘(portMUX_TYPE) ()’
+   77 | #define portENTER_CRITICAL(lock) (lock)->mutex.lock()
+/tmp/fishbot_f19_k_p24blc/handoff.inc:24:5: note: in expansion of macro ‘portENTER_CRITICAL’
+   24 |     portENTER_CRITICAL(&pid_configuration_mux);
+      |     ^~~~~~~~~~~~~~~~~~

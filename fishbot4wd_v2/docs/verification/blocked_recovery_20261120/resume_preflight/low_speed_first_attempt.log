@@ -1,0 +1,3 @@
+{"event": "run_started", "run_started": true}
+{"event": "progress", "elapsed_s": 1.8003511030001391, "gate": {"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "paused": false, "fault_reason": "", "health_reason": ""}, "exploration": {"state": "started", "enabled": true, "candidate_count": 0, "recovery_stage": "", "recovery_attempts": 0, "recovery_reason": ""}, "map": {"width": 284, "height": 331, "known_cells": 23239, "occupied_cells": 2025, "resolution": 0.05000000074505806}, "nonzero_command_count": 0}
+{"event": "report_saved", "output": "/home/kiki/fishbot_runs/recovery_smoke_20261120.json", "elapsed_s": 3.8568029929992917, "termination_reason": "gate_status_stale"}

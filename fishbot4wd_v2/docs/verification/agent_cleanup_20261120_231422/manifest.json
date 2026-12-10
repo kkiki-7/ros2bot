@@ -1,0 +1,211 @@
+{
+  "run_id": "20261120_231422",
+  "result": "PASS",
+  "files": [
+    {
+      "name": "SUMMARY.md",
+      "bytes": 1956,
+      "sha256": "ed104936ea75e4976b19856be639ab931ca1941ff157467fe91cc2ac3a9b234b"
+    },
+    {
+      "name": "agent_cleanup_preparation_20261120.txt",
+      "bytes": 2290,
+      "sha256": "ff206d86de515b006b62b54d143a0b8d1ec95711179b64ba81898dd135190dce"
+    },
+    {
+      "name": "agent_help_20261120.txt",
+      "bytes": 556,
+      "sha256": "52f6dfe5520ab7db073d9afe762c79ac0c49fa880dc380ede09125b55b263de0"
+    },
+    {
+      "name": "agent_udp_30s.pcap",
+      "bytes": 4282718,
+      "sha256": "370eab06af8065fac55b41080cd3f568c9af59a90a70c8faf7660fe52879be9e"
+    },
+    {
+      "name": "agent_udp_30s_summary_20261120.json",
+      "bytes": 1765,
+      "sha256": "fdafba5cb1b561549f44c50a0a2ab13a15636662ea161164a10035a30e458936"
+    },
+    {
+      "name": "agent_udp_ss_20261120.txt",
+      "bytes": 15985,
+      "sha256": "5ba13adde2115a6e5b296834b1e76b5d2a37aee93bd078e59bf0d3e23b78fa2d"
+    },
+    {
+      "name": "before_agent_cleanup_20261120_225453.pgm",
+      "bytes": 94019,
+      "sha256": "5b0ca8b75443e45ecf6fa1eb3d155c4187b68a29143e86fdefa8c9b242657e22"
+    },
+    {
+      "name": "before_agent_cleanup_20261120_225453.yaml",
+      "bytes": 158,
+      "sha256": "0a5cf133bc460135e9403541a7f2b6cfbdf39b59cb9fe9e060cd7a6eed7305d5"
+    },
+    {
+      "name": "before_agent_restart_20261120_231422.pgm",
+      "bytes": 94019,
+      "sha256": "5b0ca8b75443e45ecf6fa1eb3d155c4187b68a29143e86fdefa8c9b242657e22"
+    },
+    {
+      "name": "before_agent_restart_20261120_231422.yaml",
+      "bytes": 158,
+      "sha256": "b0f90a122431a81318df4aa2c436daad21871623ef39338958c151d5a6f07d3f"
+    },
+    {
+      "name": "map_odom_before_cleanup_20261120.txt",
+      "bytes": 3253,
+      "sha256": "19c9af25a6dadc9133dd6eac7b7143793701a770f6e3392744ab475fad0782de"
+    },
+    {
+      "name": "post_restart_20261120_231422_agent_logs.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post_restart_20261120_231422_cmd_vel_endpoints.txt",
+      "bytes": 922,
+      "sha256": "59e9d518f9da411c4671f973950980a49f7bd925e56d858b0585b693c20d8e09"
+    },
+    {
+      "name": "post_restart_20261120_231422_docker_restart.txt",
+      "bytes": 32,
+      "sha256": "7f8fda8dfc0f84d41ed8ab1ee3f5c29a4a24055bd967066d941348ac8290f703"
+    },
+    {
+      "name": "post_restart_20261120_231422_first_odom.txt",
+      "bytes": 1036,
+      "sha256": "2f8efec4bec8b8c66f818346c94775dcd7af01628ad6be9ea25b0309f1e01317"
+    },
+    {
+      "name": "post_restart_20261120_231422_fishbot_config.txt",
+      "bytes": 78,
+      "sha256": "aa07a5bbd7a40a1173008f541b99a9a261f7e3821997eab1c260d2e7aed79198"
+    },
+    {
+      "name": "post_restart_20261120_231422_map_endpoints.txt",
+      "bytes": 2829,
+      "sha256": "d5259f69aa7be2d53d7d9309e5de68a1e180e602fb51a86e0c3a1d606ff798eb"
+    },
+    {
+      "name": "post_restart_20261120_231422_nodes.txt",
+      "bytes": 618,
+      "sha256": "12f0a2c06317689632fb4af31482ab634050a0e25f4d55d0ddee05bd8bd43754"
+    },
+    {
+      "name": "post_restart_20261120_231422_odom_endpoints.txt",
+      "bytes": 2281,
+      "sha256": "158669f353319f85cb1bb2b610a76c28e16636312d16ca4ebb5011e3da2dcccd"
+    },
+    {
+      "name": "post_restart_20261120_231422_passive.json",
+      "bytes": 2090,
+      "sha256": "5e89069ae37fa258bb4853068a43d7d65925ae7258223e3c5ba60852baaacb0d"
+    },
+    {
+      "name": "post_restart_20261120_231422_reconnect_result.txt",
+      "bytes": 45,
+      "sha256": "9e92e77b331780b7afa12a499b7e1428e6a1f9b0d2ef4af1bd288538dba27624"
+    },
+    {
+      "name": "post_restart_20261120_231422_restart_since.txt",
+      "bytes": 26,
+      "sha256": "349b9d7623cb4e5c3680d2940321d8310088798200c1debef2f500ad6b9f3739"
+    },
+    {
+      "name": "post_restart_20261120_231422_slam_lifecycle.txt",
+      "bytes": 11,
+      "sha256": "aae66ee43dceec89dcf5da07c3424f8da3d36e24c9c80852877208f85382efb1"
+    },
+    {
+      "name": "post_restart_20261120_231422_udp_bidirectional.json",
+      "bytes": 548,
+      "sha256": "299047575b7e9dd024c90d07fb27937ea072ff5f0337ae6376c0f675f3a0c9c4"
+    },
+    {
+      "name": "post_restart_20261120_231422_udp_bidirectional_error.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post_restart_20261120_231422_udp_sources.json",
+      "bytes": 359,
+      "sha256": "00f05f9666ee023a5c6a3977e91f4675593346dcc73a65e4aabd556382765a90"
+    },
+    {
+      "name": "post_restart_20261120_231422_udp_sources_error.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pre_restart_20261120_231422_cmd_vel_endpoints.txt",
+      "bytes": 1317,
+      "sha256": "5439dd138f158a8d516cf21a9be7060640271354124cf05a0616e696fd75dde1"
+    },
+    {
+      "name": "pre_restart_20261120_231422_cmd_vel_value.txt",
+      "bytes": 75,
+      "sha256": "e81678f868097b3d5092117d00ccaefdd14521eb0df935bbf5e51634a7cd5a8e"
+    },
+    {
+      "name": "pre_restart_20261120_231422_container.txt",
+      "bytes": 176,
+      "sha256": "5f6d34cabdb87934637191b30bf5b87d1e91a75dc9f37d3e89843060a2c13edc"
+    },
+    {
+      "name": "pre_restart_20261120_231422_exploration.txt",
+      "bytes": 323,
+      "sha256": "35850694d232a1002051f4a1cbdeec83524d6576b12f3ff162193a20eaa1e785"
+    },
+    {
+      "name": "pre_restart_20261120_231422_fishbot_config.txt",
+      "bytes": 78,
+      "sha256": "8d6e83be89d092d7e9959f7d31a63fcf9a04063a9729305ba8e7439ef8155e56"
+    },
+    {
+      "name": "pre_restart_20261120_231422_gate.txt",
+      "bytes": 183,
+      "sha256": "56288cc11b61d6774bb2a6f8aa26227a022442ef528c701a62908924f9b7e2ed"
+    },
+    {
+      "name": "pre_restart_20261120_231422_map_files.txt",
+      "bytes": 215,
+      "sha256": "6a925f975248bff04c6d1f4f72d27073330158227aac56982c89f1d84cec1988"
+    },
+    {
+      "name": "pre_restart_20261120_231422_nodes.txt",
+      "bytes": 760,
+      "sha256": "890fa345fba460fb1c942cb399e0eb84940c18595efec3b8075c76c0226359ec"
+    },
+    {
+      "name": "pre_restart_20261120_231422_odom_endpoints.txt",
+      "bytes": 2671,
+      "sha256": "68ad9de2973b4677723182073820319ae0148acd358c2061600ab99fb41c5de6"
+    },
+    {
+      "name": "pre_restart_20261120_231422_passive.json",
+      "bytes": 2092,
+      "sha256": "6849cb055b6f7f1721a44f587ffa89d5083af02a39b13d47d01fa55b3dc7ca6f"
+    },
+    {
+      "name": "pre_restart_20261120_231422_processes.txt",
+      "bytes": 308,
+      "sha256": "1806e58174a1a43158a655a9df5e2b7c710c2c93277be6ee3618fc310b786d68"
+    },
+    {
+      "name": "pre_restart_20261120_231422_save_map.txt",
+      "bytes": 1404,
+      "sha256": "f6241adb885c452f1d546f18b7ec38019fd3fc47a00bee3c2018f551bf170aca"
+    },
+    {
+      "name": "pre_restart_20261120_231422_slam_lifecycle.txt",
+      "bytes": 11,
+      "sha256": "aae66ee43dceec89dcf5da07c3424f8da3d36e24c9c80852877208f85382efb1"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2518,
+      "sha256": "06e0d2b4250e6fe890e09a1f7a72393a4e1e1fadd550df34f88643baa8cba7f7"
+    }
+  ]
+}

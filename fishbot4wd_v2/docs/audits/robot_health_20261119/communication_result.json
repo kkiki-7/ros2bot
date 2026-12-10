@@ -1,0 +1,265 @@
+{
+  "observed_at": "2026-11-19T13:48:45.422821+00:00",
+  "duration_s": 15.000379879999855,
+  "nodes": [
+    "/fishbot_laser_driver_node",
+    "/fishbot_motion_control",
+    "/fishbot_odom_tf_broadcaster",
+    "/robot_state_publisher"
+  ],
+  "topics": {
+    "/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/imu": [
+      "sensor_msgs/msg/Imu"
+    ],
+    "/joint_states": [
+      "sensor_msgs/msg/JointState"
+    ],
+    "/map": [
+      "nav_msgs/msg/OccupancyGrid"
+    ],
+    "/odom": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "/parameter_events": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "/robot_description": [
+      "std_msgs/msg/String"
+    ],
+    "/rosout": [
+      "rcl_interfaces/msg/Log"
+    ],
+    "/scan": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "/tf": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/tf_static": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/wheel_speeds": [
+      "std_msgs/msg/Float32MultiArray"
+    ]
+  },
+  "actions": {},
+  "streams": {
+    "/odom": {
+      "count": 292,
+      "hz": 19.871624947470732,
+      "max_receive_gap_s": 0.35795265000001564,
+      "last_receive_age_s": 0.00032354200016015966,
+      "publishers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "durability": "VOLATILE"
+        }
+      ],
+      "subscribers": [
+        {
+          "node": "fishbot_odom_tf_broadcaster",
+          "namespace": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "durability": "VOLATILE"
+        }
+      ],
+      "stamp_age_s": {
+        "min": -0.006904963,
+        "max": 0.200312477,
+        "last": -0.005261659
+      }
+    },
+    "/scan": {
+      "count": 144,
+      "hz": 11.113128681921745,
+      "max_receive_gap_s": 0.10139615699995375,
+      "last_receive_age_s": 0.07899368799985496,
+      "publishers": [
+        {
+          "node": "fishbot_laser_driver_node",
+          "namespace": "/",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "RELIABLE",
+          "durability": "VOLATILE"
+        }
+      ],
+      "subscribers": [],
+      "stamp_age_s": {
+        "min": 0.000258863,
+        "max": 0.264450852,
+        "last": 0.000691607
+      }
+    },
+    "/wheel_speeds": {
+      "count": 292,
+      "hz": 19.93280369117587,
+      "max_receive_gap_s": 0.2995852730000479,
+      "last_receive_age_s": 0.053019662999986394,
+      "publishers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "std_msgs/msg/Float32MultiArray",
+          "reliability": "BEST_EFFORT",
+          "durability": "VOLATILE"
+        }
+      ],
+      "subscribers": []
+    },
+    "/imu": {
+      "count": 292,
+      "hz": 19.933382438611478,
+      "max_receive_gap_s": 0.35655527699987033,
+      "last_receive_age_s": 0.04615828300006797,
+      "publishers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "sensor_msgs/msg/Imu",
+          "reliability": "BEST_EFFORT",
+          "durability": "VOLATILE"
+        }
+      ],
+      "subscribers": [],
+      "stamp_age_s": {
+        "min": -0.005573594,
+        "max": 0.251472393,
+        "last": 0.000508615
+      }
+    },
+    "/map": {
+      "count": 0,
+      "hz": 0,
+      "max_receive_gap_s": null,
+      "last_receive_age_s": null,
+      "publishers": [],
+      "subscribers": []
+    },
+    "/cmd_vel": {
+      "count": 0,
+      "hz": 0,
+      "max_receive_gap_s": null,
+      "last_receive_age_s": null,
+      "publishers": [],
+      "subscribers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "geometry_msgs/msg/Twist",
+          "reliability": "BEST_EFFORT",
+          "durability": "VOLATILE"
+        }
+      ]
+    }
+  },
+  "scan_timestamp_tf": {
+    "success": 141,
+    "failure": 0
+  },
+  "invalid_data": {},
+  "command_messages": 0,
+  "nonzero_command_messages": 0,
+  "max_abs_wheel_speed": 0.0,
+  "odom": {
+    "frame": "odom",
+    "child": "base_footprint",
+    "xy": [
+      0.0,
+      0.0
+    ],
+    "vx": 0.0,
+    "wz": 0.0
+  },
+  "scan": {
+    "frame": "laser_frame",
+    "points": 718,
+    "finite_points": 213,
+    "nearest_m": 0.5347499847412109,
+    "span_rad": 6.257005214691162,
+    "range_max": 8.0
+  },
+  "last_wheel_speeds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "imu": {
+    "frame": "imu",
+    "orientation": [
+      -0.001114347018301487,
+      0.002122692298144102,
+      0.1277904510498047,
+      0.9917982816696167
+    ],
+    "orientation_norm": 0.9999999892470932,
+    "acceleration": [
+      0.005226440727710724,
+      -0.017057128250598907,
+      1.0089809894561768
+    ],
+    "angular_velocity": [
+      -0.4942004680633545,
+      0.23044109344482422,
+      0.23169481754302979
+    ],
+    "hardware_sensor_validated": false
+  },
+  "lifecycle": {
+    "map_server": "UNAVAILABLE",
+    "amcl": "UNAVAILABLE",
+    "slam_toolbox": "UNAVAILABLE",
+    "planner_server": "UNAVAILABLE",
+    "controller_server": "UNAVAILABLE",
+    "bt_navigator": "UNAVAILABLE"
+  },
+  "transforms": {
+    "odom->base_footprint": {
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "age_s": 0.049917647
+    },
+    "base_footprint->base_link": {
+      "xyz": [
+        0.0,
+        0.0,
+        0.075
+      ],
+      "age_s": null
+    },
+    "base_link->laser_frame": {
+      "xyz": [
+        -0.09,
+        0.0,
+        0.06999999999999999
+      ],
+      "age_s": null
+    },
+    "base_footprint->laser_frame": {
+      "xyz": [
+        -0.09,
+        0.0,
+        0.145
+      ],
+      "age_s": null
+    },
+    "map->odom": {
+      "error": "\"map\" passed to lookupTransform argument target_frame does not exist. "
+    },
+    "map->base_footprint": {
+      "error": "\"map\" passed to lookupTransform argument target_frame does not exist. "
+    }
+  },
+  "communication_passed": true,
+  "navigation_running": false
+}

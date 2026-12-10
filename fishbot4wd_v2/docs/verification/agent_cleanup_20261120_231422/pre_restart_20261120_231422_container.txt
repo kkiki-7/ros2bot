@@ -1,0 +1,1 @@
+Name=/micro_ros ID=ed89f7e4ddf0024cd14bd31b0160f482c4f7be67ccdfe207716a5c480bed5756 Image=microros/micro-ros-agent:jazzy Running=true Network=host Cmd=["udp4","--port","8888"]

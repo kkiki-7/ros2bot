@@ -1,0 +1,261 @@
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "started", "enabled": true, "candidate_count": 0}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 8, "goal": {"x": -0.3442595188143234, "y": -0.14189831221572358, "ya...'
+---
+data: '{"state": "goal_timeout_cancelling", "enabled": true, "candidate_count": 8}'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 8, "result_status": 5}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 6, "goal": {"x": 0.25574049012637334, "y": -0.0557518616558923, "yaw...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 6, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 4, "goal": {"x": 0.005740486401083045, "y": -0.4057518668712987, "ya...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 4, "result_status": 6}'
+---
+data: '{"state": "no_reachable_frontiers", "enabled": false, "candidate_count": 0}'
+---
+data: '{"state": "stopped_by_user", "enabled": false, "candidate_count": 0}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "stopped_by_user", "enabled": false, "candidate_count": 0}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+!rclpy.ok()

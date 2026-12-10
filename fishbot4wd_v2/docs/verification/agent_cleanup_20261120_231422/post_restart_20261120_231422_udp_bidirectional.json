@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "method": "passive AF_PACKET ETH_P_ALL in existing host-network Agent container; only UDP 8888 headers counted",
+  "interface": "ens33",
+  "duration_s": 10.006,
+  "flows": [
+    {
+      "source_ip": "192.168.1.126",
+      "source_port": 8888,
+      "destination_ip": "192.168.1.130",
+      "destination_port": 8888,
+      "packets": 204
+    },
+    {
+      "source_ip": "192.168.1.130",
+      "source_port": 8888,
+      "destination_ip": "192.168.1.126",
+      "destination_port": 8888,
+      "packets": 603
+    }
+  ]
+}

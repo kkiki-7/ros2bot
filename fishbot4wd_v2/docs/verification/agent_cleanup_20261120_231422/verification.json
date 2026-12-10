@@ -1,0 +1,89 @@
+{
+  "run_id": "20261120_231422",
+  "result": "PASS",
+  "checks": {
+    "single_motion_node": true,
+    "single_cmd_vel_subscriber": true,
+    "single_odom_publisher": true,
+    "single_config_service": true,
+    "only_one_live_odom_gid": true,
+    "scan_received": true,
+    "odom_received": true,
+    "gate_disabled": true,
+    "explorer_disabled": true,
+    "sampled_cmd_vel_all_zero": true,
+    "gate_health_clear": true,
+    "slam_active": true,
+    "map_data_preserved": true,
+    "map_odom_transform_preserved": true,
+    "udp_only_130": true,
+    "udp_130_bidirectional": true,
+    "docker_restart_exit_zero": true
+  },
+  "before_counts": {
+    "motion_nodes": 2,
+    "cmd_vel_subscribers": 2,
+    "odom_publishers": 2,
+    "config_services": 2
+  },
+  "after_counts": {
+    "motion_nodes": 1,
+    "cmd_vel_subscribers": 1,
+    "odom_publishers": 1,
+    "config_services": 1
+  },
+  "before_sensor_rates_hz": {
+    "scan": 11.361,
+    "odom": 19.909
+  },
+  "after_sensor_rates_hz": {
+    "scan": 11.33,
+    "odom": 19.986
+  },
+  "map_before": {
+    "frame": "map",
+    "width": 284,
+    "height": 331,
+    "resolution": 0.05000000074505806,
+    "known_cells": 24078,
+    "data_sha256": "a4da76799a247b5825ec4997d62392344cb093e9afe1aa8e3a47ef1fc1e290c7"
+  },
+  "map_after": {
+    "frame": "map",
+    "width": 284,
+    "height": 331,
+    "resolution": 0.05000000074505806,
+    "known_cells": 24078,
+    "data_sha256": "a4da76799a247b5825ec4997d62392344cb093e9afe1aa8e3a47ef1fc1e290c7"
+  },
+  "udp_after": {
+    "status": "completed",
+    "method": "passive AF_PACKET ETH_P_ALL in existing host-network Agent container; only UDP 8888 headers counted",
+    "interface": "ens33",
+    "duration_s": 10.006,
+    "flows": [
+      {
+        "source_ip": "192.168.1.126",
+        "source_port": 8888,
+        "destination_ip": "192.168.1.130",
+        "destination_port": 8888,
+        "packets": 204
+      },
+      {
+        "source_ip": "192.168.1.130",
+        "source_port": 8888,
+        "destination_ip": "192.168.1.126",
+        "destination_port": 8888,
+        "packets": 603
+      }
+    ]
+  },
+  "live_odom_gids_before": {
+    "01.0f.41.fa.0c.00.84.70.02.00.0f.00.00.00.01.03": 229
+  },
+  "live_odom_gids_after": {
+    "01.0f.41.fa.0b.00.bc.52.00.00.00.00.00.00.01.03": 187
+  },
+  "limits": "One controlled Agent restart; no motion service invoked; no SLAM restart; grid map backup is not a serialized SLAM pose graph. The exact old client-key/GID/IP mapping was not proven.",
+  "missing_optional_evidence": []
+}

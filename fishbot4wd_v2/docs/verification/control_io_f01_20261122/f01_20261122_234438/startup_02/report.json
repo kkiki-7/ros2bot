@@ -1,0 +1,33 @@
+{
+  "started": "2026-11-22T23:53:01.202248+08:00",
+  "scope": "native startup; fake tasks/motor/transport; no hardware",
+  "case": "all",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+    "/home/kiki/fishbot4wd_v2/src/main.cpp": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+    "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "/tmp/fishbot_startup_xvlie9fy",
+    "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp",
+    "-o",
+    "/tmp/fishbot_startup_xvlie9fy/test_startup"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 8,
+  "failed_groups": 0,
+  "ended": "2026-11-22T23:53:02.115213+08:00",
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+JSON 顶层 keys: ['cmd_vel_publishers', 'cmd_vel_samples', 'command_count', 'disable_response', 'elapsed_s', 'ended_early', 'exploration', 'exploration_samples', 'gate', 'gate_samples', 'last_command', 'launch_run_limits', 'lifecycle', 'map', 'map_samples', 'max_run_seconds', 'maximum_odom_displacement_m', 'nonzero_command_count', 'observer_elapsed_s', 'observer_requested_seconds', 'odom_count', 'odom_samples', 'raw_cmd_vel_samples', 'run_start_unix_s', 'run_started', 'run_started_monotonic', 'scan_count', 'schema_version', 'speed_limit_samples', 'start_requested', 'start_response', 'status_errors', 'stop_initiated_s', 'stop_response', 'termination_reason']
+gate 列表首元素 keys: ['enabled', 'health_reason', 'max_angular_speed', 'max_linear_speed', 'stop_reason', 'vx', 'wz']
+gate_samples 首元素 keys: ['enabled', 'health_reason', 'max_angular_speed', 'max_linear_speed', 'phase', 'stop_reason', 't_s', 'vx', 'wz']
+cmd_vel_samples 首元素 keys: ['angular_z', 'linear_x', 'phase', 't_s']
+停车次数按连续 gate 原因段计数；gate 约 1 Hz，短于采样间隔的停车可能漏记
+{
+  "maximum_odom_displacement_m": 0.37365576021640834,
+  "nonzero_command_count": 1398.0,
+  "elapsed_s": 78.19488151899986,
+  "max_run_seconds": 300.0,
+  "timeout_stop_count": 0,
+  "abnormal_stop_count": 5,
+  "abnormal_stop_reasons": {
+    "command_stale": 4,
+    "scan_stale": 1
+  },
+  "gate_reason_switch_count": 0,
+  "cmd_zero_segment_count": 4,
+  "stable_cmd_vel_median": 0.0,
+  "stable_cmd_vel_min": 0.0,
+  "stable_cmd_vel_max": 0.11477575319995593,
+  "stable_sample_count": 696,
+  "stable_sample_sufficient": true,
+  "stable_sample_note": "稳定样本数达到30；可按目标速度判据判读",
+  "speed_limit_message_count": 0,
+  "known_area_delta_m2": 6.107500182017686,
+  "run_maximum_odom_displacement_m": 0.37365576021640834
+}

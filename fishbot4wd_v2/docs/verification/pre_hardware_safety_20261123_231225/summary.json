@@ -1,0 +1,52 @@
+{
+  "run_id": "pre_hardware_safety_20261123_231225",
+  "started_at": "2026-11-23T23:12:25+08:00",
+  "completed_at": "2026-11-23T23:18:31+08:00",
+  "timezone": "Asia/Shanghai",
+  "project_root": "E:/ROS2开发/fishbot4wd_v2",
+  "parent_run": "final_offline_20261123_224152",
+  "parent_source_baseline": {
+    "file_count": 145,
+    "files_changed": 0,
+    "files_missing": 0,
+    "manifest_sha256": "b8dc7425bb23084eabfd930c889e72291732fea241275faa040467d8908319dc"
+  },
+  "motor_inhibit": {
+    "independent_path_proven": false,
+    "mcu_motor_output_mapping": "four MCPWM two-wire outputs",
+    "enable_or_standby_pin_found": false,
+    "external_estop_or_relay_found": false,
+    "status": "BLOCKED_MISSING_HARDWARE_DOCUMENTATION"
+  },
+  "pcnt": {
+    "target_from_board_file": "esp32s3",
+    "exact_chip_revision": null,
+    "api": "legacy driver/pcnt.h",
+    "limits": {"high": 100, "low": -100},
+    "filter": 1000,
+    "isr_installed_by_current_adapter": false,
+    "coherent": false,
+    "trusted": false,
+    "exactly_once_proven": false,
+    "status": "BLOCKED_REVISION_AND_BENCH_EVIDENCE"
+  },
+  "encoder_bench": {"status": "DESIGN_ONLY_NOT_RUN"},
+  "build_environment": {
+    "platformio_core": "6.2.0_AVAILABLE",
+    "espressif32_packages_cached": false,
+    "git_dependencies_fixed_in_platformio_ini": false,
+    "github_transport": "PREVIOUSLY_RESET_OR_TIMED_OUT",
+    "full_build": "BLOCKED_NOT_RUN"
+  },
+  "stage": {
+    "current": "PRE-HARDWARE-SAFETY",
+    "hardware_safety_ready": false,
+    "power_on_allowed": false,
+    "next_stage": "HARDWARE-SAFETY-READY"
+  },
+  "production_changes": false,
+  "hardware_actions": false,
+  "ros_or_agent_started": false,
+  "motion": false,
+  "overall_status": "PRE_HARDWARE_SAFETY_BLOCKED"
+}

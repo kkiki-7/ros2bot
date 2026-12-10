@@ -1,0 +1,14 @@
+[WARN] [1795356667.094540416] [rcl.logging_rosout]: Publisher already registered for node name: 'fishbot_motion_control'. If this is due to multiple nodes with the same name then all logs for the logger named 'fishbot_motion_control' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+{
+  "passed": true,
+  "domain": 91,
+  "fake_sensors": true,
+  "real_hardware_tested": false,
+  "rejected": [
+    "nonzero command",
+    "duplicate node",
+    "duplicate odom publisher",
+    "two ROS config servers",
+    "two publishers of same TF edge"
+  ]
+}

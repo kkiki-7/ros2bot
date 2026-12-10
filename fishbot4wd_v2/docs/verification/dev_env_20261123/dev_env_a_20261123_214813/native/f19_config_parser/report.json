@@ -1,0 +1,35 @@
+{
+  "started": "2026-11-23T21:58:41.724990+08:00",
+  "scope": "native parser only; no UART/NVS/hardware",
+  "case": "all",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\include\\fishbot_config.h": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_config_parser\\test_config_parser.cpp": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_parser_iohkmgdi",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_config_parser\\test_config_parser.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_parser_iohkmgdi\\test_parser"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 10,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:42.913732+08:00",
+  "status": "PASS",
+  "sanitizers_applied": false,
+  "sanitizer_adapter": "run_native_without_sanitizers.py",
+  "stripped_sanitizer_flags": [
+    "-fsanitize=address,undefined"
+  ]
+}

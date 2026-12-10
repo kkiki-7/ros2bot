@@ -1,0 +1,7 @@
+{
+  "scope": "existing geometry, frontier, mocked action, framing and loopback TCP port 0 tests; no motor commands; ROS_DOMAIN_ID=91",
+  "command": "source ROS, fishbot_ws, ydlidar_ws; PYTHONDONTWRITEBYTECODE=1 ROS_DOMAIN_ID=91 python3 -m pytest -q -p no:cacheprovider (five selected existing files)",
+  "environment_note": "Initial collection omitted ydlidar_ws overlay; corrected overlays. Final recorded run uses isolated ROS domain 91.",
+  "exit_code": 0,
+  "output": "...............                                                          [100%]\n15 passed in 1.81s"
+}

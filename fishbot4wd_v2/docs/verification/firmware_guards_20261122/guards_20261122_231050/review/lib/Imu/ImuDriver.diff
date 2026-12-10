@@ -1,0 +1,30 @@
+--- before/lib/Imu/ImuDriver.cpp
++++ after/lib/Imu/ImuDriver.cpp
+@@ -84,13 +84,16 @@
+  */
+ void ImuDriver::getImuDriverData(imu_t &imu)
+ {
+-    imu.angular_velocity.x = mpu_->getGyroX();
+-    imu.angular_velocity.y = mpu_->getGyroY();
+-    imu.angular_velocity.z = mpu_->getGyroZ();
++    // The installed MPU6050_light implementation exposes deg/s and g (also
++    // for its LSM6DS3 branch). sensor_msgs/Imu requires rad/s and m/s^2.
++    constexpr float standard_gravity = 9.80665f;
++    imu.angular_velocity.x = mpu_->getGyroX() / RAD_2_DEG;
++    imu.angular_velocity.y = mpu_->getGyroY() / RAD_2_DEG;
++    imu.angular_velocity.z = mpu_->getGyroZ() / RAD_2_DEG;
+ 
+-    imu.linear_acceleration.x = mpu_->getAccX();
+-    imu.linear_acceleration.y = mpu_->getAccY();
+-    imu.linear_acceleration.z = mpu_->getAccZ();
++    imu.linear_acceleration.x = mpu_->getAccX() * standard_gravity;
++    imu.linear_acceleration.y = mpu_->getAccY() * standard_gravity;
++    imu.linear_acceleration.z = mpu_->getAccZ() * standard_gravity;
+ 
+     imu.orientation_euler.x = (mpu_->getAngleX()/RAD_2_DEG);
+     imu.orientation_euler.y = (mpu_->getAngleY()/RAD_2_DEG);
+@@ -98,4 +101,4 @@
+ 
+     Euler2Quaternion(imu.orientation_euler.x, imu.orientation_euler.y, imu.orientation_euler.z,
+                      imu.orientation);
+-}+}

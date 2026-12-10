@@ -1,0 +1,21 @@
+Resolving fishbot_motion_control_four_driver_v2 dependencies...
+Platform espressif32 @ 6.8.1 (required: espressif32 @ 6.8.1)
+├── framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b (required: platformio/framework-arduinoespressif32 @ ~3.20017.0)
+├── tool-esptoolpy @ 1.40501.0 (required: platformio/tool-esptoolpy @ ~1.40501.0)
+├── tool-mkfatfs @ 2.0.1 (required: platformio/tool-mkfatfs @ ~2.0.0)
+├── tool-mklittlefs @ 1.203.210628 (required: platformio/tool-mklittlefs @ ~1.203.0)
+├── tool-mkspiffs @ 2.230.0 (required: platformio/tool-mkspiffs @ ~2.230.0)
+├── toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-riscv32-esp @ 8.4.0+2021r2-patch5)
+└── toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5)
+
+Libraries
+├── Adafruit SSD1306 @ 2.5.17 (required: adafruit/Adafruit SSD1306 @ ^2.5.7)
+│   └── Adafruit GFX Library @ 1.13.0 (required: Adafruit GFX Library)
+│   │   └── Adafruit BusIO @ 1.17.4 (required: Adafruit BusIO)
+├── ESP32-TWAI-CAN @ 1.1.0+sha.01251a4 (required: git+https://github.com/handmade0octopus/ESP32-TWAI-CAN.git)
+├── Esp32McpwmMotor @ 0.1.0+sha.145c06d (required: git+https://github.com/fishros/Esp32McpwmMotor.git)
+├── Esp32PcntEncoder @ 0.1.0+sha.7cce8d0 (required: git+https://github.com/fishros/Esp32PcntEncoder.git)
+├── MPU6050_light @ 1.2.1+sha.d3e10a2 (required: git+https://github.com/fishros/MPU6050_light.git)
+├── OneButton @ 2.6.2 (required: mathertel/OneButton @ ^2.0.3)
+├── Time @ 1.6.1 (required: paulstoffregen/Time @ ^1.6.1)
+└── micro_ros_platformio @ 0.0.1+sha.cfee17f (required: git+https://github.com/micro-ROS/micro_ros_platformio.git)

@@ -1,0 +1,8 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-22-22-00-09-927760-kiki-VMware-Virtual-Platform-8325
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Context must be initialized a GuardCondition can be created
+Exception ignored while calling deallocator <function Executor.__del__ at 0x7483103d68d0>:
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 347, in __del__
+    if self._sigint_gc is not None:
+AttributeError: 'SingleThreadedExecutor' object has no attribute '_sigint_gc'

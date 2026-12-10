@@ -1,0 +1,35 @@
+{
+  "void callback_config_service_(const void *req, void *res)": {
+    "matches_earlier_tested_body": true,
+    "sha256": "9bf2f9116ffdfffdda24d60ae51ac5bfa0fbc75c725b22f21b8c2838264beb6c"
+  },
+  "static void deal_command(char key[32], char value[32])": {
+    "matches_earlier_tested_body": true,
+    "sha256": "f6046941798c17c95d20a61e7d131dac71967ac3fa3259d765cf564d5fa152fb"
+  },
+  "bool setup_fishbot_transport()": {
+    "matches_earlier_tested_body": true,
+    "sha256": "74ef0270ed468609a4b31e7976aa46dbcf1e021544bd348ee4f8214fdc66a0fb"
+  },
+  "void stop_fishbot_motion()": {
+    "matches_earlier_tested_body": true,
+    "sha256": "c49c9b27cc487164696ee84ecb64cb613dfbfcf3d6a334a11af3f79061845dfa"
+  },
+  "// CONFIG_MESSAGE_BUFFERS_BEGIN": {
+    "matches_earlier_tested_body": true,
+    "sha256": "403ac3816831311a4c9b68e5f851cc441f4a0db1ba1d3c899c2cb364bee64c28"
+  },
+  "// PID_CONFIGURATION_HANDOFF_BEGIN": {
+    "matches_earlier_tested_body": true,
+    "sha256": "0f58169b869013404f7f7dadf38142d9efa4cbd0f6f1f029223dfec24aae1e65"
+  },
+  "src/fishbot_config.cpp": {
+    "exact_tested_source_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+  },
+  "src/main.cpp": {
+    "exact_tested_source_sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560"
+  },
+  "lib/Imu/ImuDriver.cpp": {
+    "exact_tested_source_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16"
+  }
+}

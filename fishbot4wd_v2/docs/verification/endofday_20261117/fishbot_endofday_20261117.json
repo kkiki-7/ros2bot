@@ -1,0 +1,132 @@
+{
+  "start_requested": false,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.12,
+      "max_angular_speed": 0.3,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001248934114497,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001248934114497,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 16,
+      "next_goal": {
+        "x": 2.8880018550519653,
+        "y": -1.2030256424817507,
+        "yaw": -0.6001248934114497,
+        "path_distance": 0.5500000081956387,
+        "frontier_cells": 104,
+        "score": 0.6571067999188983
+      }
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 147,
+  "nonzero_command_count": 0,
+  "scan_count": 55,
+  "odom_count": 105,
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "map": {
+    "width": 304,
+    "height": 269,
+    "known_cells": 24899,
+    "occupied_cells": 2843
+  },
+  "maximum_odom_displacement_m": 0.0,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

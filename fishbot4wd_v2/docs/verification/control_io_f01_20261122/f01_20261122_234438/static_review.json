@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-22T23:56:49.260922+08:00",
+  "ast_pass": [
+    "tools/verify_control_io_isolation.py",
+    "tools/verify_control_boundary.py",
+    "tools/verify_sensor_snapshot.py",
+    "tools/verify_firmware_startup.py",
+    "tools/verify_config_service.py",
+    "tools/verify_kinematics_boundaries.py"
+  ],
+  "unchanged_evidence": [
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "previous_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+    },
+    {
+      "path": "lib/Imu/ImuDriver.cpp",
+      "sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "previous_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+      "previous_sha256": null
+    },
+    {
+      "path": "include/fishbot_config.h",
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "previous_sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4"
+    },
+    {
+      "path": "include/fishbot.h",
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+      "previous_sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf"
+    },
+    {
+      "path": "platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "previous_sha256": null
+    }
+  ]
+}

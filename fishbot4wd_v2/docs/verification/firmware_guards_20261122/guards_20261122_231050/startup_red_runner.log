@@ -1,0 +1,32 @@
+{
+  "started": "2026-11-22T23:19:45.396413+08:00",
+  "scope": "native startup; fake tasks/motor/transport; no hardware",
+  "case": "transport_return_failure",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "3d7bb946ae40b15419f741130c3fe1834c4f3a51d151a95db9653c6881c0cb76",
+    "/home/kiki/fishbot4wd_v2/src/main.cpp": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560",
+    "docs/verification/firmware_guards_20261122/guards_20261122_231050/before/src/fishbot.cpp": "632483d6ed945a58bed9449a4a2645b7656e51d1f400e788470433dec2deb8a1",
+    "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "/tmp/fishbot_startup_e8ltjzxu",
+    "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp",
+    "-o",
+    "/tmp/fishbot_startup_e8ltjzxu/test_startup"
+  ],
+  "compile_returncode": 1,
+  "returncode": 1,
+  "ended": "2026-11-22T23:19:46.334361+08:00",
+  "status": "FAIL"
+}

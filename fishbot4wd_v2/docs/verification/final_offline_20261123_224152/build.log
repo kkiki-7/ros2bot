@@ -1,0 +1,19 @@
+STATUS: BLOCKED_NOT_RUN
+RUN_ID: final_offline_20261123_224152
+
+Executed non-build probe:
+  DEV-ENV-A isolated Python 3.12.7 venv, PlatformIO Core 6.2.0:
+  python -m platformio project config
+Result: PASS; configuration parsed as env:fishbot_motion_control_four_driver_v2,
+platform espressif32@6.8.1, board fishbot_motion_control_four_driver_v2,
+framework arduino.
+
+Full firmware build command was NOT executed. The current PlatformIO Home has no
+Espressif32 platform, Arduino framework, ESP-IDF, or Xtensa/RISC-V tool packages.
+Five GitHub lib_deps are branch URLs rather than pinned revisions. The existing
+DEV-ENV-A network evidence records GitHub Git reset/timeouts and codeload timeout.
+Downloading the approximately 593,433,805-byte ESP32 tool package set before
+those source dependencies can be retrieved and fixed would not produce a
+reproducible build, so no download or build was started.
+
+No ELF, MAP, BIN, RAM/Flash report, or new firmware SHA256 exists.

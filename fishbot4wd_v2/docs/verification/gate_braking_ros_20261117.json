@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "linear_limit": 0.07,
+  "angular_limit": 0.25,
+  "checks": [
+    "default_disabled",
+    "fresh_command_and_speed_limit",
+    "angular_speed_limit_both_directions",
+    "obstacle_during_angular_braking",
+    "obstacle_during_linear_braking",
+    "command_timeout",
+    "front_obstacle",
+    "odom_timeout",
+    "old_odom_timestamp",
+    "scan_timeout",
+    "tf_timeout",
+    "reverse_refused",
+    "explicit_disable",
+    "independent_time_limit"
+  ]
+}

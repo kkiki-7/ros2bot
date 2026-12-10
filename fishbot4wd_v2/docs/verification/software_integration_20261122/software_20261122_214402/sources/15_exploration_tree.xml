@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Replan and follow only; no blind backup, spin, or costmap clearing. -->
+<root BTCPP_format="4" main_tree_to_execute="Explore">
+  <BehaviorTree ID="Explore">
+    <PipelineSequence name="ReplanAndFollow">
+      <RateController hz="1.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  goal_checker_id="general_goal_checker"
+                  progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

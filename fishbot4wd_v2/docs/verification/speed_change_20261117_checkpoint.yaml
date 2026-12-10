@@ -1,0 +1,7 @@
+image: speed_change_20261117_checkpoint.pgm
+mode: trinary
+resolution: 0.050
+origin: [-7.016, -8.868, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

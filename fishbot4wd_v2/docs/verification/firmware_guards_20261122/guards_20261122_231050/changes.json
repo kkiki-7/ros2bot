@@ -1,0 +1,97 @@
+[
+  {
+    "path": "src/fishbot.cpp",
+    "before_sha256": "632483d6ed945a58bed9449a4a2645b7656e51d1f400e788470433dec2deb8a1",
+    "after_sha256": "770886d9c46e1b614cf28f6a6af4b5c692701d077e23585e167ff29bbdc1bcbe"
+  },
+  {
+    "path": "src/fishbot_config.cpp",
+    "before_sha256": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336",
+    "after_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+  },
+  {
+    "path": "src/main.cpp",
+    "before_sha256": "9d929a803190bf362283e2e35fbd620994068193d858407ad9d86f38cd82a13c",
+    "after_sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560"
+  },
+  {
+    "path": "include/fishbot_config.h",
+    "before_sha256": "39ee9971755223e44f7e332b4f45cbbd42e58b65366466929025e9ba33f634c3",
+    "after_sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4"
+  },
+  {
+    "path": "include/fishbot.h",
+    "before_sha256": "4c085bb64e995fcd5a0185823ae1859b449fee4ca2d6b195114abd3de2453a47",
+    "after_sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf"
+  },
+  {
+    "path": "lib/Imu/ImuDriver.cpp",
+    "before_sha256": "99d1217c998bcfea1910cdabeb7af57e0a762f572bd786fa5a16027963e4853b",
+    "after_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16"
+  },
+  {
+    "path": "tools/verify_config_service.py",
+    "before_sha256": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c",
+    "after_sha256": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80"
+  },
+  {
+    "path": "tools/verify_config_parser.py",
+    "before_sha256": null,
+    "after_sha256": "a2969cbf9e258f0b786d10ded5402d3582498305801210454c42ba07bd44cc97"
+  },
+  {
+    "path": "tools/verify_firmware_startup.py",
+    "before_sha256": null,
+    "after_sha256": "a9298293fcd79065e823555ec699fb7f7bac541cd28ba67aba80f0fd84ec1379"
+  },
+  {
+    "path": "tools/verify_sensor_snapshot.py",
+    "before_sha256": null,
+    "after_sha256": "6ee4fb066d51a62931b9a5a820017c6b0df845f7a8c765a1d35b375a46794ae6"
+  },
+  {
+    "path": "tools/verify_imu_units.py",
+    "before_sha256": null,
+    "after_sha256": "1672959ab48ebf74088f065f401b68fe7f30504cceed2df6a1c0170d799a7a36"
+  },
+  {
+    "path": "tools/verify_control_boundary.py",
+    "before_sha256": null,
+    "after_sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d"
+  },
+  {
+    "path": "test/native_config_service/test_config_service.cpp",
+    "before_sha256": "cbee7be611105df6032ee1e0e4eaac96a20635bd57c7219dacb770f1723ead49",
+    "after_sha256": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443"
+  },
+  {
+    "path": "test/native_config_parser/test_config_parser.cpp",
+    "before_sha256": null,
+    "after_sha256": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+  },
+  {
+    "path": "test/native_startup/test_startup.cpp",
+    "before_sha256": null,
+    "after_sha256": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda"
+  },
+  {
+    "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+    "before_sha256": null,
+    "after_sha256": "5f53946af210e3aae048732e70e4fb17dd8b56028490b7b04663385fc2338dc2"
+  },
+  {
+    "path": "test/native_imu/test_imu.cpp",
+    "before_sha256": null,
+    "after_sha256": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68"
+  },
+  {
+    "path": "test/native_control/test_control.cpp",
+    "before_sha256": null,
+    "after_sha256": "361a37d452cb619f2b343fa566b092395ffcb805306ec4a2b6df5f7c712074b3"
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "before_sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e",
+    "after_sha256": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435"
+  }
+]

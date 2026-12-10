@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "domain": 91,
+  "fake_nav2": true,
+  "production_commands_sent": false,
+  "checks": [
+    "default_disabled",
+    "obstacle_hold_before_cancel",
+    "no_new_goal_or_motion_before_terminal_result",
+    "blacklist_reselect_and_unchanged_budget",
+    "guarded_turn_output_without_reverse",
+    "explicit_stop_not_auto_restarted",
+    "budget_expires_during_hold",
+    "suspected_stall_latches_without_reverse_or_auto_release"
+  ]
+}

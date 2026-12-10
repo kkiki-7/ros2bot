@@ -1,0 +1,310 @@
+{
+  "start_requested": true,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "command_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.02,
+      "wz": 0.10044815920118709,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.02,
+      "wz": 0.11750028343227906,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": 0.03562332305261709,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.04725490259627502,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.04725490259627502,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.08693743899678036,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.04617719786513287,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.1489588631873873,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "scan_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": "scan_stale"
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "scan_stale",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": "scan_stale"
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": true,
+      "stop_reason": "",
+      "vx": 0.0,
+      "wz": -0.02666666666666667,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 3,
+      "next_goal": {
+        "x": 0.1517754896721316,
+        "y": 0.0896028556751789,
+        "yaw": -0.922163868233109,
+        "path_distance": 0.2500000037252903,
+        "frontier_cells": 193,
+        "score": -0.06715727958540574
+      }
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 3,
+      "next_goal": {
+        "x": 0.1517754896721316,
+        "y": 0.0896028556751789,
+        "yaw": -0.922163868233109,
+        "path_distance": 0.2500000037252903,
+        "frontier_cells": 193,
+        "score": -0.06715727958540574
+      }
+    },
+    {
+      "state": "started",
+      "enabled": true,
+      "candidate_count": 3
+    },
+    {
+      "state": "navigating",
+      "enabled": true,
+      "candidate_count": 3,
+      "goal": {
+        "x": 0.1517754896721316,
+        "y": 0.0896028556751789,
+        "yaw": -0.922163868233109,
+        "path_distance": 0.2500000037252903,
+        "frontier_cells": 193,
+        "score": -0.06715727958540574
+      }
+    },
+    {
+      "state": "time_budget_finished",
+      "enabled": false,
+      "candidate_count": 2
+    },
+    {
+      "state": "goal_finished",
+      "enabled": false,
+      "candidate_count": 2,
+      "result_status": 5
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "stopped_by_user",
+      "enabled": false,
+      "candidate_count": 0
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 577,
+  "nonzero_command_count": 345,
+  "scan_count": 301,
+  "odom_count": 562,
+  "map": {
+    "width": 65,
+    "height": 167,
+    "known_cells": 559,
+    "occupied_cells": 66
+  },
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "start_response": {
+    "success": true,
+    "message": "start requested; check /autonomy/exploration_status"
+  },
+  "stop_response": {
+    "success": true,
+    "message": "stopping exploration and motion"
+  },
+  "disable_response": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "maximum_odom_displacement_m": 0.05117553476217587,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

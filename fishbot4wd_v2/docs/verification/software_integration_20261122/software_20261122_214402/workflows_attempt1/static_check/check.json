@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-22T13:53:24.416759+00:00",
+  "finished_utc": "2026-11-22T13:53:24.772028+00:00",
+  "duration_s": 0.33316984999964916,
+  "mode": "mapping",
+  "domain": "91",
+  "evidence": "isolated",
+  "motion_authorized": false,
+  "motion_ready": false,
+  "physical_inhibit_confirmed": true,
+  "battery": null,
+  "battery_reason": "not measured",
+  "checks": {
+    "/scan": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/odom": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/imu": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/wheel_speeds": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/cmd_vel": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/autonomy/cmd_vel_raw": {
+      "status": "NOT_TESTED",
+      "reason": "no goal sent; raw command silence is not a measured zero",
+      "data": null
+    },
+    "/autonomy/gate_status": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/autonomy/exploration_status": {
+      "status": "BLOCKED",
+      "reason": "no messages; values not measured",
+      "data": {
+        "count": 0,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": null,
+        "gap_violations": null,
+        "min_age_s": null,
+        "max_age_s": null,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": null
+      }
+    },
+    "/map": {
+      "status": "BLOCKED",
+      "reason": "insufficient samples",
+      "data": {
+        "count": 1,
+        "hz": null,
+        "max_gap_s": null,
+        "trailing_silence_s": 0.010813455999596044,
+        "gap_violations": null,
+        "min_age_s": 1.287939211,
+        "max_age_s": 1.287939211,
+        "invalid_count": 0,
+        "nonzero_count": 0,
+        "stamp_regressions": 0,
+        "last": {
+          "frame": "map",
+          "width": 80,
+          "height": 80,
+          "resolution": 0.05000000074505806,
+          "known_cells": 3617
+        }
+      }
+    },
+    "physical_inhibit": {
+      "status": "PASS",
+      "reason": "operator confirmation",
+      "data": null
+    },
+    "observer": {
+      "status": "FAIL",
+      "reason": "AttributeError(\"'dict' object has no attribute 'publisher_gid'\")",
+      "data": null
+    },
+    "scan_stamp_tf": {
+      "status": "BLOCKED",
+      "reason": "scan-time odom TF after 0.4 s observation delay",
+      "data": {
+        "ok": 0,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tf_owner:odom->base_footprint": {
+      "status": "BLOCKED",
+      "reason": "one publisher GID per TF edge",
+      "data": []
+    },
+    "tf_owner:base_footprint->base_link": {
+      "status": "BLOCKED",
+      "reason": "one publisher GID per TF edge",
+      "data": []
+    },
+    "tf_owner:base_link->laser_frame": {
+      "status": "BLOCKED",
+      "reason": "one publisher GID per TF edge",
+      "data": []
+    },
+    "tf_owner:map->odom": {
+      "status": "BLOCKED",
+      "reason": "one publisher GID per TF edge",
+      "data": []
+    },
+    "tf_parent_conflicts": {
+      "status": "PASS",
+      "reason": "one parent per child frame",
+      "data": {}
+    },
+    "tf_age:odom->base_footprint": {
+      "status": "BLOCKED",
+      "reason": "gate chain freshness; direct AMCL edge uses measured future tolerance",
+      "data": {
+        "min_age_s": null,
+        "max_age_s": null,
+        "lookup_failures": {
+          "count": 1,
+          "last_error": "\"base_footprint\" passed to lookupTransform argument source_frame does not exist. "
+        }
+      }
+    },
+    "tf_age:map->odom": {
+      "status": "PASS",
+      "reason": "gate chain freshness; direct AMCL edge uses measured future tolerance",
+      "data": {
+        "min_age_s": -0.007138631,
+        "max_age_s": -0.007138631,
+        "lookup_failures": null
+      }
+    },
+    "tf_age:map->base_footprint": {
+      "status": "BLOCKED",
+      "reason": "gate chain freshness; direct AMCL edge uses measured future tolerance",
+      "data": {
+        "min_age_s": null,
+        "max_age_s": null,
+        "lookup_failures": {
+          "count": 1,
+          "last_error": "\"base_footprint\" passed to lookupTransform argument source_frame does not exist. "
+        }
+      }
+    },
+    "lifecycle:slam_toolbox": {
+      "status": "BLOCKED",
+      "reason": "active required",
+      "data": null
+    },
+    "lifecycle:controller_server": {
+      "status": "BLOCKED",
+      "reason": "active required",
+      "data": null
+    },
+    "lifecycle:planner_server": {
+      "status": "BLOCKED",
+      "reason": "active required",
+      "data": null
+    },
+    "lifecycle:bt_navigator": {
+      "status": "BLOCKED",
+      "reason": "active required",
+      "data": null
+    },
+    "agent": {
+      "status": "PASS",
+      "reason": "existing micro_ros container status; not restarted",
+      "data": {
+        "command": [
+          "docker",
+          "inspect",
+          "micro_ros",
+          "--format",
+          "{{json .State}}"
+        ],
+        "returncode": 0,
+        "stdout": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":2315,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-11-22T12:37:29.221949984Z\",\"FinishedAt\":\"2026-11-22T12:36:51.804361432Z\"}\n",
+        "stderr": ""
+      }
+    }
+  },
+  "status": "FAIL",
+  "lifecycle": {},
+  "parameters": {},
+  "initial_graph": null,
+  "final_graph": null,
+  "system": {
+    "agent": {
+      "command": [
+        "docker",
+        "inspect",
+        "micro_ros",
+        "--format",
+        "{{json .State}}"
+      ],
+      "returncode": 0,
+      "stdout": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":2315,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-11-22T12:37:29.221949984Z\",\"FinishedAt\":\"2026-11-22T12:36:51.804361432Z\"}\n",
+      "stderr": ""
+    },
+    "processes": {
+      "command": [
+        "ps",
+        "-eo",
+        "pid,ppid,lstart,etime,pcpu,pmem,args"
+      ],
+      "returncode": 0,
+      "stdout": "    PID    PPID                  STARTED     ELAPSED %CPU %MEM COMMAND\n      1       0 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.1 /usr/lib/systemd/systemd --switched-root --system --deserialize=56 auto automatic-ubiquity noprompt\n      2       0 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kthreadd]\n      3       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [pool_workqueue_release]\n      4       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-rcu_gp]\n      5       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-sync_wq]\n      6       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-kvfree_rcu_reclaim]\n      7       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-slub_flushwq]\n      8       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-netns]\n     10       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/0:0H-kblockd]\n     12       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/u512:0-ipv6_addrconf]\n     13       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-mm_percpu_wq]\n     14       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [ksoftirqd/0]\n     15       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [rcu_preempt]\n     16       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [rcu_exp_par_gp_kthread_worker/1]\n     17       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [rcu_exp_gp_kthread_worker]\n     18       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [migration/0]\n     19       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kprobe-optimizer]\n     20       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [idle_inject/0]\n     21       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [cpuhp/0]\n     22       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [cpuhp/1]\n     23       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [idle_inject/1]\n     24       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [migration/1]\n     25       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [ksoftirqd/1]\n     30       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kdevtmpfs]\n     31       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-inet_frag_wq]\n     32       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [rcu_tasks_kthread]\n     33       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [rcu_tasks_rude_kthread]\n     34       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kauditd]\n     35       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [khungtaskd]\n     36       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [oom_reaper]\n     39       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-writeback]\n     40       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kcompactd0]\n     41       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [ksmd]\n     42       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [khugepaged]\n     43       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-kblockd]\n     44       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-blkcg_punt_bio]\n     45       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [kworker/R-kintegrityd]\n     46       2 \u65e5 11\u6708 22 20:37:09 2026  01:16:14  0.0  0.0 [irq/9-acpi]\n     48       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-tpm_dev_wq]\n     49       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-ata_sff]\n     50       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-md_bitmap]\n     51       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-md_llbitmap_io]\n     52       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-md_llbitmap_unplug]\n     53       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-edac-poller]\n     54       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-devfreq_wq]\n     55       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [watchdogd]\n     56       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-quota_events_unbound]\n     58       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kswapd0]\n     60       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [ecryptfs-kthread]\n     61       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-kthrotld]\n     62       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/24-pciehp]\n     63       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/25-pciehp]\n     64       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/26-pciehp]\n     65       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/27-pciehp]\n     66       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/28-pciehp]\n     67       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/29-pciehp]\n     68       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/30-pciehp]\n     69       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/31-pciehp]\n     70       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/32-pciehp]\n     71       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/33-pciehp]\n     72       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/34-pciehp]\n     73       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/35-pciehp]\n     74       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/36-pciehp]\n     75       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/37-pciehp]\n     76       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/38-pciehp]\n     77       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/39-pciehp]\n     78       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/40-pciehp]\n     79       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/41-pciehp]\n     80       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/42-pciehp]\n     81       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/43-pciehp]\n     82       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/44-pciehp]\n     83       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/45-pciehp]\n     84       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/46-pciehp]\n     85       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/47-pciehp]\n     86       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/48-pciehp]\n     87       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/49-pciehp]\n     88       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/50-pciehp]\n     89       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/51-pciehp]\n     90       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/52-pciehp]\n     91       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/53-pciehp]\n     92       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/54-pciehp]\n     93       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [irq/55-pciehp]\n     94       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-acpi_thermal_pm]\n     96       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [scsi_eh_0]\n     97       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-scsi_tmf_0]\n     98       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [scsi_eh_1]\n     99       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-scsi_tmf_1]\n    104       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-mld]\n    105       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-ipv6_addrconf]\n    106       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/u512:1-ipv6_addrconf]\n    107       2 \u65e5 11\u6708 22 20:37:10 2026  01:16:13  0.0  0.0 [kworker/R-kstrp]\n    109       2 \u65e5 11\u6708 22 20:37:11 2026  01:16:13  0.0  0.0 [kworker/u515:0-hci0]\n    124       2 \u65e5 11\u6708 22 20:37:11 2026  01:16:12  0.0  0.0 [kworker/R-charger_manager]\n    212       2 \u65e5 11\u6708 22 20:37:11 2026  01:16:12  0.0  0.0 [irq/16-vmwgfx]\n    214       2 \u65e5 11\u6708 22 20:37:11 2026  01:16:12  0.0  0.0 [kworker/R-ttm]\n    304       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-mpt_poll_0]\n    305       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-mpt/0]\n    306       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_2]\n    307       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_2]\n    308       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_3]\n    309       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_3]\n    310       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_4]\n    311       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_4]\n    312       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_5]\n    313       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_5]\n    314       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_6]\n    315       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_6]\n    316       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_7]\n    317       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_7]\n    318       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_8]\n    319       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_8]\n    320       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_9]\n    321       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_9]\n    322       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_10]\n    323       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_10]\n    324       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_11]\n    325       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_11]\n    326       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_12]\n    327       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_12]\n    328       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_13]\n    329       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_13]\n    330       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_14]\n    331       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_14]\n    332       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_15]\n    333       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_15]\n    334       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_16]\n    335       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_16]\n    336       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_17]\n    337       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_17]\n    338       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_18]\n    339       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_18]\n    340       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_19]\n    341       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_19]\n    342       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_20]\n    343       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_20]\n    344       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_21]\n    345       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_21]\n    346       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_22]\n    347       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_22]\n    348       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_23]\n    349       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_23]\n    350       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_24]\n    351       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_24]\n    352       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_25]\n    353       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_25]\n    354       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_26]\n    355       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_26]\n    356       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_27]\n    357       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_27]\n    358       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_28]\n    359       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_28]\n    360       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_29]\n    361       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_29]\n    362       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_30]\n    363       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_30]\n    364       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_31]\n    365       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_31]\n    366       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [scsi_eh_32]\n    367       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/R-scsi_tmf_32]\n    390       2 \u65e5 11\u6708 22 20:37:13 2026  01:16:10  0.0  0.0 [kworker/u514:29-events_power_efficient]\n    415       2 \u65e5 11\u6708 22 20:37:14 2026  01:16:10  0.0  0.0 [kworker/0:1H-kblockd]\n    432       2 \u65e5 11\u6708 22 20:37:14 2026  01:16:09  0.0  0.0 [jbd2/sda2-8]\n    433       2 \u65e5 11\u6708 22 20:37:14 2026  01:16:09  0.0  0.0 [kworker/R-ext4-rsv-conversion]\n    449       2 \u65e5 11\u6708 22 20:37:14 2026  01:16:09  0.0  0.0 [irq/57-vmw_vmci]\n    450       2 \u65e5 11\u6708 22 20:37:14 2026  01:16:09  0.0  0.0 [irq/58-vmw_vmci]\n    487       2 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.0 [psimon]\n    493       1 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.3 /usr/lib/systemd/systemd-journald\n    531       1 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.0 vmware-vmblock-fuse /run/vmblock-fuse -o rw,subtype=vmware-vmblock,default_permissions,allow_other,dev,suid\n    539       1 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.0 /usr/lib/systemd/systemd-oomd\n    543       1 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.1 /usr/lib/systemd/systemd-resolved\n    544       1 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.1 /usr/lib/systemd/systemd-udevd\n    551       2 \u65e5 11\u6708 22 20:37:15 2026  01:16:08  0.0  0.0 [psimon]\n    869       1 \u65e5 11\u6708 22 20:37:17 2026  01:16:06  0.0  0.0 /usr/bin/VGAuthService\n    872       1 \u65e5 11\u6708 22 20:37:17 2026  01:16:06  0.1  0.0 /usr/bin/vmtoolsd\n   1143       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.0 avahi-daemon: running [kiki-VMware-Virtual-Platform.local]\n   1144       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.0 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1\n   1148       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.0 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only\n   1155       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.1 /usr/libexec/gnome-remote-desktop-daemon --system\n   1159       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.0 /usr/bin/lttng-sessiond\n   1160       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.2 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers\n   1162       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.0 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice\n   1166       1 \u65e5 11\u6708 22 20:37:18 2026  01:16:05  0.0  0.3 /snap/snapd/current/usr/lib/snapd/snapd\n   1167       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:05  0.0  0.0 /usr/libexec/accounts-daemon\n   1170       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:05  0.0  0.0 /usr/sbin/cron -f -P\n   1174       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:05  0.0  0.0 /usr/libexec/switcheroo-control\n   1182       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:05  0.0  0.0 /usr/lib/systemd/systemd-logind\n   1184       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:05  0.0  0.1 /usr/libexec/udisks2/udisksd\n   1217    1143 \u65e5 11\u6708 22 20:37:19 2026  01:16:04  0.0  0.0 avahi-daemon: chroot helper\n   1224    1159 \u65e5 11\u6708 22 20:37:19 2026  01:16:04  0.0  0.0 /usr/bin/lttng-sessiond\n   1267       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:04  0.0  0.0 /usr/sbin/rsyslogd -n -iNONE\n   1276    1144 \u65e5 11\u6708 22 20:37:19 2026  01:16:04  0.0  0.0 /usr/sbin/chronyd -n -F 1\n   1282       1 \u65e5 11\u6708 22 20:37:19 2026  01:16:04  0.0  0.1 /usr/sbin/NetworkManager --no-daemon\n   1283    1276 \u65e5 11\u6708 22 20:37:20 2026  01:16:04  0.0  0.0 /usr/sbin/chronyd -n -F 1\n   1294       1 \u65e5 11\u6708 22 20:37:20 2026  01:16:04  0.0  0.0 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev\n   1364       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 /usr/sbin/ModemManager\n   1381       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 /usr/sbin/cupsd -l\n   1384       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.2 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal\n   1396       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.3 /usr/bin/containerd\n   1403       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf\n   1425       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\n   1426    1425 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 nginx: worker process\n   1427    1425 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.0 nginx: worker process\n   1430       1 \u65e5 11\u6708 22 20:37:21 2026  01:16:02  0.0  0.1 /usr/sbin/cups-browsed\n   1432       1 \u65e5 11\u6708 22 20:37:22 2026  01:16:02  0.0  0.0 /usr/sbin/gdm3\n   1457       1 \u65e5 11\u6708 22 20:37:22 2026  01:16:01  0.0  0.6 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock\n   1723       1 \u65e5 11\u6708 22 20:37:23 2026  01:16:00  0.0  0.0 /usr/libexec/rtkit-daemon\n   1933       2 \u65e5 11\u6708 22 20:37:25 2026  01:15:58  0.0  0.0 [kworker/u515:1-hci0]\n   2242       1 \u65e5 11\u6708 22 20:37:28 2026  01:15:55  0.0  0.0 /usr/libexec/bluetooth/bluetoothd\n   2259       1 \u65e5 11\u6708 22 20:37:28 2026  01:15:55  0.0  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id ed89f7e4ddf0024cd14bd31b0160f482c4f7be67ccdfe207716a5c480bed5756 -address /run/containerd/containerd.sock\n   2315    2259 \u65e5 11\u6708 22 20:37:29 2026  01:15:55  0.0  0.2 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888\n   2368       1 \u65e5 11\u6708 22 20:37:29 2026  01:15:54  0.0  0.1 /usr/libexec/colord\n   2394       1 \u65e5 11\u6708 22 20:37:29 2026  01:15:54  0.0  0.0 /usr/libexec/power-profiles-daemon\n   2434       1 \u65e5 11\u6708 22 20:37:31 2026  01:15:52  0.0  0.0 /usr/libexec/upowerd\n   2598    2315 \u65e5 11\u6708 22 20:37:32 2026  01:15:51  0.0  0.1 /uros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888\n   2767    1381 \u65e5 11\u6708 22 20:37:33 2026  01:15:50  0.0  0.0 /usr/lib/cups/notifier/dbus dbus://\n   2870    1432 \u65e5 11\u6708 22 20:37:34 2026  01:15:49  0.0  0.0 gdm-session-worker [pam/gdm-password]\n   2930       1 \u65e5 11\u6708 22 20:37:36 2026  01:15:47  0.0  0.1 /usr/lib/systemd/systemd --user\n   2941    2930 \u65e5 11\u6708 22 20:37:36 2026  01:15:47  0.0  0.0 (sd-pam)\n   2960    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only\n   2961    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/pipewire\n   2964    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /snap/snapd-desktop-integration/391/usr/bin/user-session-helper /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration\n   2966    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring\n   2967    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/mpris-proxy\n   2968    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.1 /usr/bin/wireplumber\n   2969    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/pipewire -c filter-chain.conf\n   2975    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:47  0.0  0.0 /usr/bin/pipewire-pulse\n   3032    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:46  0.0  0.0 /usr/libexec/xdg-document-portal\n   3038    2930 \u65e5 11\u6708 22 20:37:37 2026  01:15:46  0.0  0.0 /usr/libexec/xdg-permission-store\n   3053    3032 \u65e5 11\u6708 22 20:37:37 2026  01:15:46  0.0  0.0 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc\n   3058    2870 \u65e5 11\u6708 22 20:37:37 2026  01:15:46  0.0  0.0 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session --session=ubuntu\n   3088    3058 \u65e5 11\u6708 22 20:37:37 2026  01:15:46  0.0  0.0 /usr/libexec/gnome-session-init-worker ubuntu\n   3212    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr\n   3213    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.5 /usr/libexec/gnome-remote-desktop-daemon\n   3214    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/libexec/gnome-session-ctl --monitor\n   3215    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/bin/ssh-agent -D\n   3224    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/libexec/gvfsd\n   3237    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f\n   3240    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:46  0.0  0.0 /usr/libexec/gnome-session-service --session=ubuntu\n   3261    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:45  0.6  1.7 /usr/bin/gnome-shell --mode=ubuntu\n   3328    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:45  0.0  0.0 /usr/libexec/at-spi-bus-launcher\n   3336    3328 \u65e5 11\u6708 22 20:37:38 2026  01:15:45  0.0  0.0 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus\n   3338    2930 \u65e5 11\u6708 22 20:37:38 2026  01:15:45  0.0  0.0 /usr/libexec/at-spi2-registryd --use-gnome-session\n   3390    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.1 /usr/libexec/gnome-shell-calendar-server\n   3392    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/dconf-service\n   3399    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.3 /usr/libexec/evolution-source-registry\n   3412    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications\n   3416    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/bin/ibus-daemon --panel disable\n   3418    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-a11y-settings\n   3419    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-color\n   3420    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-datetime\n   3425    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-housekeeping\n   3426    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-keyboard\n   3427    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.1 /usr/libexec/gsd-media-keys\n   3428    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-power\n   3429    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.1 /usr/libexec/gsd-print-notifications\n   3430    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-rfkill\n   3434    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-screensaver-proxy\n   3436    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-sharing\n   3445    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-smartcard\n   3446    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-sound\n   3454    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-disk-utility-notify\n   3463    2930 \u65e5 11\u6708 22 20:37:39 2026  01:15:44  0.0  0.2 /usr/bin/update-notifier\n   3481    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-usb-protection\n   3483    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:44  0.0  0.0 /usr/libexec/gsd-wwan\n   3499    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:44  0.0  0.5 /usr/libexec/evolution-data-server/evolution-alarm-notify\n   3516    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:44  0.1  0.2 /usr/bin/vmtoolsd -n vmusr --blockFd 3 --uinputFd 4\n   3589    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver\n   3661    3416 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.0 /usr/libexec/ibus-dconf\n   3662    3416 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.2 /usr/libexec/ibus-extension-gtk3\n   3670    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.0 /usr/libexec/ibus-portal\n   3672    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.2 /usr/libexec/localsearch-3\n   3674    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.1 /usr/libexec/xdg-desktop-portal\n   3684    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.0 /usr/libexec/gsd-printer\n   3725    2930 \u65e5 11\u6708 22 20:37:40 2026  01:15:43  0.0  0.3 /usr/libexec/xdg-desktop-portal-gnome\n   3753    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:43  0.0  0.0 /usr/libexec/gvfs-udisks2-volume-monitor\n   3756    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:43  0.0  0.2 /usr/libexec/goa-daemon\n   3768    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.0 /usr/libexec/goa-identity-service\n   3772    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.1 /usr/libexec/evolution-calendar-factory\n   3777    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.0 /usr/libexec/gvfs-goa-volume-monitor\n   3788    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.0 /usr/libexec/gvfs-gphoto2-volume-monitor\n   3793    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.0 /usr/libexec/gvfs-afc-volume-monitor\n   3803    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.0 /usr/libexec/gvfs-mtp-volume-monitor\n   3806    2930 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.2 /usr/libexec/evolution-addressbook-factory\n   3816    3261 \u65e5 11\u6708 22 20:37:41 2026  01:15:42  0.0  0.6 /usr/bin/Xwayland :0 -rootless -noreset -accessx -core -auth /run/user/1000/.mutter-Xwaylandauth.P2WDZ3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients -enable-ei-portal\n   3832    3416 \u65e5 11\u6708 22 20:37:42 2026  01:15:42  0.0  0.0 /usr/libexec/ibus-engine-simple\n   3904       2 \u65e5 11\u6708 22 20:37:43 2026  01:15:40  0.0  0.0 [kworker/u516:6-ttm]\n   3992    2930 \u65e5 11\u6708 22 20:37:44 2026  01:15:39  0.0  0.0 /usr/libexec/gvfsd-metadata\n   4056    2930 \u65e5 11\u6708 22 20:37:45 2026  01:15:38  0.0  0.0 /usr/libexec/gsd-xsettings\n   4080    3224 \u65e5 11\u6708 22 20:37:45 2026  01:15:38  0.0  0.0 /usr/libexec/gvfsd-trash --spawner :1.21 /org/gtk/gvfs/exec_spaw/0\n   4116    2930 \u65e5 11\u6708 22 20:37:45 2026  01:15:38  0.0  0.4 /usr/libexec/ibus-x11\n   4161    3261 \u65e5 11\u6708 22 20:37:46 2026  01:15:37  0.0  0.7 /usr/libexec/mutter-x11-frames\n   4241    2930 \u65e5 11\u6708 22 20:37:48 2026  01:15:35  0.0  0.2 /usr/libexec/xdg-desktop-portal-gtk\n   4252    2964 \u65e5 11\u6708 22 20:37:49 2026  01:15:35  0.0  0.2 /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration\n   4445       1 \u65e5 11\u6708 22 20:40:49 2026  01:12:34  0.0  0.0 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups\n   4690       2 \u65e5 11\u6708 22 20:43:01 2026  01:10:22  0.0  0.0 [kworker/1:2H-kblockd]\n   4776       2 \u65e5 11\u6708 22 20:50:28 2026  01:02:55  0.0  0.0 [kworker/u516:0-ttm]\n   4906       2 \u65e5 11\u6708 22 20:50:30 2026  01:02:53  0.0  0.0 [kworker/u517:3-ttm]\n   4913       2 \u65e5 11\u6708 22 20:50:30 2026  01:02:53  0.0  0.0 [kworker/u517:10-ttm]\n   5460       2 \u65e5 11\u6708 22 20:57:32 2026     55:51  0.0  0.0 [kworker/u513:1-events_power_efficient]\n   5539       1 \u65e5 11\u6708 22 21:00:48 2026     52:35  0.1  0.3 /usr/libexec/fwupd/fwupd\n   5567       2 \u65e5 11\u6708 22 21:15:21 2026     38:02  0.0  0.0 [kworker/u513:2-events_freezable_pwr_efficient]\n   5928       2 \u65e5 11\u6708 22 21:30:00 2026     23:23  0.0  0.0 [kworker/0:3-events]\n   6003       2 \u65e5 11\u6708 22 21:34:11 2026     19:13  0.0  0.0 [kworker/u514:1-events_freezable_pwr_efficient]\n   6005       2 \u65e5 11\u6708 22 21:35:34 2026     17:49  0.0  0.0 [kworker/u513:0-flush-8:0]\n   6006       2 \u65e5 11\u6708 22 21:36:13 2026     17:10  0.0  0.0 [kworker/1:2-events]\n   6065       2 \u65e5 11\u6708 22 21:41:41 2026     11:43  0.0  0.0 [kworker/1:1-events]\n   6223       2 \u65e5 11\u6708 22 21:42:58 2026     10:25  0.0  0.0 [kworker/0:2-events]\n   6302       2 \u65e5 11\u6708 22 21:43:13 2026     10:10  0.0  0.0 [kworker/u514:2-events_freezable_pwr_efficient]\n   6423       2 \u65e5 11\u6708 22 21:46:52 2026     06:32  0.0  0.0 [kworker/1:3-events]\n   6633       2 \u65e5 11\u6708 22 21:48:03 2026     05:21  0.0  0.0 [kworker/1:1H]\n   6634       2 \u65e5 11\u6708 22 21:48:39 2026     04:44  0.0  0.0 [kworker/0:0-mpt_poll_0]\n   6696       2 \u65e5 11\u6708 22 21:50:57 2026     02:26  0.0  0.0 [kworker/u514:0-events_unbound]\n   6864       2 \u65e5 11\u6708 22 21:52:38 2026     00:45  0.0  0.0 [kworker/u513:3-flush-8:0]\n   6907       2 \u65e5 11\u6708 22 21:52:56 2026     00:27  0.0  0.0 [kworker/1:0]\n   7069    3672 \u65e5 11\u6708 22 21:53:17 2026     00:06  0.2  0.2 /usr/libexec/localsearch-extractor-3 --socket-fd 3\n   7074    4445 \u65e5 11\u6708 22 21:53:17 2026     00:06  0.1  0.0 sshd-session: kiki [priv]\n   7109    7074 \u65e5 11\u6708 22 21:53:17 2026     00:06  0.0  0.0 sshd-session: kiki@notty\n   7110    7109 \u65e5 11\u6708 22 21:53:17 2026     00:06  0.0  0.0 bash -c tr -d '\\r' | bash -s\n   7112    7110 \u65e5 11\u6708 22 21:53:17 2026     00:06  0.1  0.0 bash -s\n   7128    7112 \u65e5 11\u6708 22 21:53:18 2026     00:06 36.2  0.7 /usr/bin/python3 -B /home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_attempt1\n   7129    7112 \u65e5 11\u6708 22 21:53:18 2026     00:06  0.0  0.0 tee /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_attempt1.log\n   7149    7128 \u65e5 11\u6708 22 21:53:19 2026     00:04 23.9  0.5 /usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch fishbot_bringup mapping.launch.py publish_description:=false\n   7168    7149 \u65e5 11\u6708 22 21:53:20 2026     00:03 14.0  0.4 /opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_7z7lv_1a --params-file /tmp/launch_params_u662sp22\n   7190    7128 \u65e5 11\u6708 22 21:53:22 2026     00:01 90.1  0.6 /usr/bin/python3 /home/kiki/fishbot4wd_v2/tools/verify_static_chain.py --seconds 5 --physical-inhibit-confirmed --output-dir /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_attempt1/static_check\n   7218    7190 \u65e5 11\u6708 22 21:53:24 2026     00:00  0.0  0.0 ps -eo pid,ppid,lstart,etime,pcpu,pmem,args\n",
+      "stderr": ""
+    }
+  },
+  "untested": [
+    "physical obstacle clearance",
+    "real contact detection",
+    "recovery action branches",
+    "IMU units/axes/covariance",
+    "firmware identity",
+    "motion safety",
+    "map quality"
+  ]
+}

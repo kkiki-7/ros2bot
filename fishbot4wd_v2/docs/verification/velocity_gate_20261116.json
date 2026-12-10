@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "default_disabled",
+    "fresh_command_and_speed_limit",
+    "command_timeout",
+    "front_obstacle",
+    "odom_timeout",
+    "old_odom_timestamp",
+    "scan_timeout",
+    "tf_timeout",
+    "reverse_refused",
+    "explicit_disable",
+    "independent_time_limit"
+  ]
+}

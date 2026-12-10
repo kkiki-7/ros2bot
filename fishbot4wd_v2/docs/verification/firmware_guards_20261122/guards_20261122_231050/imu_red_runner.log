@@ -1,0 +1,34 @@
+{
+  "started": "2026-11-22T23:25:18.064640+08:00",
+  "scope": "actual driver with fake getters; SI conversion only; no chip/axis/covariance proof",
+  "sources": {
+    "docs/verification/firmware_guards_20261122/guards_20261122_231050/before/lib/Imu/ImuDriver.cpp": "99d1217c998bcfea1910cdabeb7af57e0a762f572bd786fa5a16027963e4853b",
+    "/home/kiki/fishbot4wd_v2/lib/Imu/ImuDriver.h": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+    "/home/kiki/fishbot4wd_v2/test/native_imu/test_imu.cpp": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68",
+    "/home/kiki/fishbot4wd_v2/.pio/libdeps/fishbot_motion_control_four_driver_v2/MPU6050_light/src/MPU6050_light.h": "e24ae216d0a14940ac23a115c30edcd77e3850f745005bab67865324ce68ce35"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/tmp/fishbot_imu_1rmlpkyz",
+    "-I",
+    "/home/kiki/fishbot4wd_v2/lib/Imu",
+    "docs/verification/firmware_guards_20261122/guards_20261122_231050/before/lib/Imu/ImuDriver.cpp",
+    "/home/kiki/fishbot4wd_v2/test/native_imu/test_imu.cpp",
+    "-o",
+    "/tmp/fishbot_imu_1rmlpkyz/test_imu"
+  ],
+  "compile_returncode": 0,
+  "returncode": 1,
+  "passed_groups": 2,
+  "failed_groups": 2,
+  "ended": "2026-11-22T23:25:18.866977+08:00",
+  "status": "FAIL"
+}

@@ -1,0 +1,17 @@
+[INFO] [1795187776.379274270] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795187776.385721907] [map_saver]: Creating
+[INFO] [1795187776.385747481] [map_saver]: Configuring
+[INFO] [1795187776.461570740] [map_saver]: Saving map from 'map' topic to '/home/kiki/fishbot_maps/before_agent_restart_20261120_231422' file
+[WARN] [1795187776.461637733] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1795187776.461648445] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [1795187777.299007068] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [1795187777.301004097] [map_io]: Received a 284 X 331 map @ 0.05 m/pix
+[INFO] [1795187777.365316850] [map_io]: Writing map occupancy data to /home/kiki/fishbot_maps/before_agent_restart_20261120_231422.pgm
+[INFO] [1795187777.367868538] [map_io]: Writing map metadata to /home/kiki/fishbot_maps/before_agent_restart_20261120_231422.yaml
+[INFO] [1795187777.369403138] [map_io]: Map saved
+[INFO] [1795187777.369424703] [map_saver]: Map saved successfully
+[INFO] [1795187777.377302665] [map_saver]: Destroying
+[WARN] [1795187777.377371322] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor

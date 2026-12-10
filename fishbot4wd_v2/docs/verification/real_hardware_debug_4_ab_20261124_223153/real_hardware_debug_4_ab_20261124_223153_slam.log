@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-24-22-34-40-656516-kiki-VMware-Virtual-Platform-12662
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [12711]
+[async_slam_toolbox_node-1] [INFO] [1795530882.910608128] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795530883.028750892] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795530883.126314290] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795530883.126668586] [slam_toolbox]: CeresSolver: Using HuberLoss loss function.
+[async_slam_toolbox_node-1] [INFO] [1795530883.126685949] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795530883.316848937] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : laser_frame]
+[async_slam_toolbox_node-1] [INFO] [1795531193.871582060] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531193.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795531196.423020887] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531196.121 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795531224.101411551] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531223.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795531226.642086476] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531226.341 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795531229.034890460] [rclcpp]: signal_handler(signum=15)
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar : laser_frame
+[async_slam_toolbox_node-1] [WARN] [1795531229.089656279] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 12711]

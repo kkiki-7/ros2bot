@@ -1,0 +1,36 @@
+{
+  "started": "2026-11-23T21:58:45.480907+08:00",
+  "scope": "actual snapshot functions/types; std::mutex instead of portMUX; fake sensors",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot.cpp": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.h": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Imu\\ImuDriver.h": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_sensor_snapshot\\test_snapshot.cpp": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_snapshot_4e8npy1d",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_sensor_snapshot\\test_snapshot.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_snapshot_4e8npy1d\\test_snapshot"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 9,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:47.032877+08:00",
+  "status": "PASS",
+  "sanitizers_applied": false,
+  "sanitizer_adapter": "run_native_without_sanitizers.py",
+  "stripped_sanitizer_flags": [
+    "-fsanitize=address,undefined"
+  ]
+}

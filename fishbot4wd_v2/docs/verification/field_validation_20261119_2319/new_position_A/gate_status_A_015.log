@@ -1,0 +1,610 @@
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.04696110226689295, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.06784313852588336, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.21015704839992397, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.1048259889000292, "wz": -0.22440906600022573, "max_linear_speed": 0.15, "max_angula...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.10000871459997143, "wz": -0.14947630125209496, "max_linear_speed": 0.15, "max_angul...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.1267880015850339, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.12960784445206325, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.12960784445206325, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.23326911097031067, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.06022809809992396, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.02496734182385147, "wz": -0.15862745483716328, "max_linear_speed": 0.15, "max_angul...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.06784313852588336, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.0480715905258209, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.08843137259284656, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.15091405643691058, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.2300238415999047, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.08529426119994239, "wz": 0.14174497974726333, "max_linear_speed": 0.15, "max_angula...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.10039328139991989, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.17078432003657024, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.1702061445190581, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.231143474970692, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.2309870233704957, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.04003089269999691, "wz": -0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.14514313259996925, "wz": -0.1683706464948242, "max_linear_speed": 0.15, "max_angula...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.07010892769994821, "wz": 0.0255894603371659, "max_linear_speed": 0.15, "max_angular...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.10901961038510005, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.08978556499280482, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.12740502371891732, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.16731873499595776, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.015078906000053394, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.11521310699999958, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.10394190762657546, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.14459147440254047, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.06419727940001396, "wz": 0.23418716457020006, "max_linear_speed": 0.15, "max_angula...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.12960784445206325, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.08843137259284656, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.20742255643674679, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.06012750929994583, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.024980657132265095, "wz": 0.16948687920012162, "max_linear_speed": 0.15, "max_angul...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.06784313852588336, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.16898063958472148, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.21226544783751403, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.04725490259627502, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.23254902223745982, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.23030698720031068, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason"...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.06534194720006781, "wz": 0.25, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.1140205898822833, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.1298579772002995, "max_linear_speed": 0.15, "max_angular_speed": 0.25, ...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": -0.02262888230847983, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": 0.059260557991957695, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": -0.11531160233119991, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.15, "wz": -0.03779213761576962, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.04850217100010923, "wz": 0.07623261389693213, "max_linear_speed": 0.15, "max_angula...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.00989042220007832, "wz": 0.022443318869249863, "max_linear_speed": 0.15, "max_angul...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.020443200299996533, "wz": 0.022443318869249863, "max_linear_speed": 0.15, "max_angu...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.020614189000116315, "wz": 0.022443318869249863, "max_linear_speed": 0.15, "max_angu...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.006714052600000287, "wz": 0.022443318869249863, "max_linear_speed": 0.15, "max_angu...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.015015851200041654, "wz": 0.021854187712448937, "max_linear_speed": 0.15, "max_angu...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.02001251469991985, "wz": 0.021874534370154686, "max_linear_speed": 0.15, "max_angul...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.006251399200118613, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.020047584800340704, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02002104280036292, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.018014159200538418, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.021241457999713022, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason":...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.019899281600373797, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.018784326400054854, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.019999347200064223, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason":...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02051117439987138, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02013037520009675, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.020182867599942256, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health_reason":...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "command_stale", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "he...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.017207280400180026, "max_linear_speed": 0.15, "max_angular_speed": 0.25...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "", "vx": 0.0, "wz": -0.02666666666666667, "max_linear_speed": 0.15, "max_angular_speed": 0.25,...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": true, "stop_reason": "obstacle_in_turn_envelope", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---
+data: '{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "health...'
+---

@@ -1,0 +1,26 @@
+[
+  {
+    "component": "laser_node",
+    "installed": "/home/kiki/ydlidar_ws/install/ydlidar/lib/python3.14/site-packages/ydlidar/ydlidar_node.py",
+    "source": "/home/kiki/ydlidar_ws/src/ydlidar_ros2/ydlidar/ydlidar_node.py",
+    "source_sha256": "b00ee9961629d1027c0b83ecf113f0ea792799949764132cab10d4218b902334",
+    "installed_sha256": "b00ee9961629d1027c0b83ecf113f0ea792799949764132cab10d4218b902334",
+    "same": true
+  },
+  {
+    "component": "laser_framer",
+    "installed": "/home/kiki/ydlidar_ws/install/ydlidar/lib/python3.14/site-packages/ydlidar/x2k_stream.py",
+    "source": "/home/kiki/ydlidar_ws/src/ydlidar_ros2/ydlidar/x2k_stream.py",
+    "source_sha256": "0deb01df164680df4864f5276126b34098201687de9ac980b7cf59a344dd5146",
+    "installed_sha256": "0deb01df164680df4864f5276126b34098201687de9ac980b7cf59a344dd5146",
+    "same": true
+  },
+  {
+    "component": "odom_tf",
+    "installed": "/home/kiki/fishbot_ws/install/fishbot_description/lib/fishbot_description/odom_tf_broadcaster.py",
+    "source": "/home/kiki/fishbot_ws/src/fishbot_description/fishbot_description/odom_tf_broadcaster.py",
+    "source_sha256": "b3633383c7f0fc2dd61d6a4976a44c1896d1662a569d79a2c6afbaf0e4d149b4",
+    "installed_sha256": "b3633383c7f0fc2dd61d6a4976a44c1896d1662a569d79a2c6afbaf0e4d149b4",
+    "same": true
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "run_id": "f01_20261122_234438",
+  "started": "2026-11-22T23:44:38.5614106+08:00",
+  "ended": "2026-11-23T00:06:12.471782+08:00",
+  "timezone": "Asia/Shanghai",
+  "overall_status": "PARTIAL",
+  "application_isolation": "PASS",
+  "hardware_status": "BLOCKED_HARDWARE",
+  "board_control_period_us": null,
+  "board_wcet_us": null,
+  "stack_high_water_mark": null,
+  "ros_endpoints": null,
+  "cmd_vel": null,
+  "cpu": null,
+  "battery": null,
+  "maps": null,
+  "reason_unmeasured": "Offline only; no vehicle power, upload, serial or ROS sampling",
+  "tests": {
+    "io_04": {
+      "status": "PASS",
+      "groups": 11
+    },
+    "control_02": {
+      "status": "PASS",
+      "groups": 10
+    },
+    "config_02": {
+      "status": "PASS",
+      "groups": 26
+    },
+    "sensor_03": {
+      "status": "PASS",
+      "groups": 8
+    },
+    "startup_02": {
+      "status": "PASS",
+      "groups": 8
+    },
+    "kinematics_boundaries_02": {
+      "status": "PASS",
+      "groups": 4
+    }
+  },
+  "total_final_native_groups": 67,
+  "static_check_count": 6,
+  "firmware_build": {
+    "status": "PASS",
+    "duration_s": 13.37,
+    "ram_bytes": 114184,
+    "flash_bytes": 899629,
+    "bin_sha256": "48c8d29bfa80b9dd6cec52008c3369592b298243192a414ba1bb773347da35dd",
+    "warning_error_lines": []
+  },
+  "sources": {
+    "src/fishbot.cpp": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+    "src/main.cpp": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+    "include/fishbot.h": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+    "tools/verify_control_boundary.py": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+    "test/native_control/test_control.cpp": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+    "tools/verify_sensor_snapshot.py": "b0eb4fc2fbfb1f00bdf5aa1e1eb0dfc9077e332898df5a545ae2fc9b86b6f74d",
+    "test/native_sensor_snapshot/test_snapshot.cpp": "90757a57148b3e9f207e2255014d4aec7b3127f562185cc92b455616474a6e34",
+    "tools/verify_firmware_startup.py": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+    "test/native_startup/test_startup.cpp": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+    "test/native_config_service/test_config_service.cpp": "87f2b6a53a087c487540a2be2d584d2bf4909fc32506d701d63c1146e0a718cf",
+    "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+    "tools/verify_control_io_isolation.py": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+    "tools/verify_kinematics_boundaries.py": "5464fa427615ae19555fa8da26935fe07ba0549b03e6d7caf2cfb78a367d3458",
+    "test/native_control_io/test_io.cpp": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+    "test/native_kinematics/test_kinematics.cpp": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+    "test/native_kinematics/Arduino.h": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+    "lib/Kinematics/Kinematics.cpp": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+    "lib/Kinematics/Kinematics.h": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+    "lib/Imu/ImuDriver.cpp": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+    "lib/Imu/ImuDriver.h": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+    "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "src/fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "platformio.ini": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+  },
+  "safety": {
+    "power_on": false,
+    "flashed": false,
+    "serial_opened": false,
+    "agent_restarted": false,
+    "robot_ros_nodes_started": false,
+    "real_ros_service_calls": false,
+    "motion_commands": false
+  },
+  "manifest_excludes": [
+    "manifest.json",
+    "consistency.json"
+  ]
+}

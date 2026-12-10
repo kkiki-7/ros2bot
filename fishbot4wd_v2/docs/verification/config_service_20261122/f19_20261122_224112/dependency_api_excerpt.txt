@@ -1,0 +1,22 @@
+/home/kiki/.platformio/packages/framework-arduinoespressif32/libraries/Preferences/src/Preferences.cpp
+size_t Preferences::putString(const char *key, const char *value) {
+  if (!_started || !key || !value || _readOnly) {
+    return 0;
+  }
+  esp_err_t err = nvs_set_str(_handle, key, value);
+  if (err) {
+    log_e("nvs_set_str fail: %s %s", key, nvs_error(err));
+    return 0;
+  }
+  err = nvs_commit(_handle);
+  if (err) {
+    log_e("nvs_commit fail: %s %s", key, nvs_error(err));
+    return 0;
+  }
+  return strlen(value);
+}
+
+size_t Preferences::putString(const char *key, const String value) {
+  return putString(key, value.c_str());
+}
+

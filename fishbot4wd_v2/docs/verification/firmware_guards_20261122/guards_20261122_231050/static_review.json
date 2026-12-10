@@ -1,0 +1,30 @@
+{
+  "python_ast": [
+    {
+      "path": "tools/verify_config_service.py",
+      "ast": "PASS"
+    },
+    {
+      "path": "tools/verify_config_parser.py",
+      "ast": "PASS"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "ast": "PASS"
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "ast": "PASS"
+    },
+    {
+      "path": "tools/verify_imu_units.py",
+      "ast": "PASS"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "ast": "PASS"
+    }
+  ],
+  "scope": "native boundary patches only; manual production diff review completed",
+  "motion_ready": false
+}

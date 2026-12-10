@@ -1,0 +1,72 @@
+{
+  "run_id": "dev_env_a_20261123_214813",
+  "date": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "project": "E:/ROS2开发/fishbot4wd_v2",
+  "parent_candidate_firmware_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+  "parent_candidate_sha_is_current_f03b_build": false,
+  "status": {
+    "windows_native_cpp": "PASS_UNINSTRUMENTED",
+    "f03b_tests": "59_OF_59_PASS_UNINSTRUMENTED",
+    "related_regression_groups": "94_OF_94_PASS_UNINSTRUMENTED",
+    "production_lock_probe": "PASS",
+    "asan_ubsan": "UNAVAILABLE_NO_RUNTIME",
+    "platformio_core": "PASS_6.2.0_ISOLATED_VENV_VERIFIED_AFTER_INSTALLER_HANG",
+    "platformio_project_config_parse": "PASS",
+    "esp32s3_firmware_build": "BLOCKED_GITHUB_DEPENDENCIES",
+    "hardware_validation": "NOT_PERFORMED"
+  },
+  "test_groups": {
+    "f03b_fault_management": 59,
+    "f01_f03_control_boundary": 11,
+    "f01_control_io_isolation": 11,
+    "f02_f03_startup": 8,
+    "f07_f19_config_service": 26,
+    "f09_f12_kinematics": 10,
+    "f12_sensor_snapshot": 9,
+    "f14_udp_transport": 9,
+    "f19_config_parser": 10,
+    "total": 153
+  },
+  "tests_not_run": [
+    "ASan/UBSan-instrumented variants: toolchain runtimes unavailable.",
+    "tools/verify_pcnt_original_failures.py: requires sanitizer-backed red-proof execution; no sanitizer result was substituted.",
+    "ESP32-S3 firmware build: GitHub dependency transport unavailable; PlatformIO platform packages were not downloaded."
+  ],
+  "environment": {
+    "windows": "11 10.0.26200 x64",
+    "python": "3.12.7",
+    "platformio_core": "6.2.0",
+    "native_gcc": "13.1.0 x86_64-w64-mingw32",
+    "esp_platform_required": "espressif32@6.8.1",
+    "arduino_core_historical": "2.0.17",
+    "esp_idf_historical": "4.4.7",
+    "esp32_target": "ESP32-S3"
+  },
+  "dependencies_modified": false,
+  "production_code_modified": false,
+  "test_runner_modified": [
+    "tools/verify_control_io_isolation.py"
+  ],
+  "firmware_sha256": null,
+  "elf_sha256": null,
+  "map_sha256": null,
+  "ram_flash_usage": null,
+  "blockers": [
+    "GCC distribution lacks libasan and libubsan; all tests were run without sanitizer instrumentation.",
+    "GitHub git transport and codeload endpoints reset or time out; exact historical Git dependencies could not be installed.",
+    "The Espressif32 platform, Arduino package, ESP-IDF SDK, and Xtensa toolchain were not downloaded; the full firmware build was not run.",
+    "The project directory has no .git metadata; source identity is recorded with file hashes."
+  ],
+  "physical_or_runtime_actions": {
+    "vehicle_powered": false,
+    "firmware_flashed": false,
+    "serial_connected": false,
+    "ros_business_started": false,
+    "agent_started_or_restarted": false,
+    "docker_started": false,
+    "motion_service_called": false,
+    "motion_command_sent": false,
+    "robot_motion": false
+  }
+}

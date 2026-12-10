@@ -1,0 +1,120 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-17-00-06-54-381452-kiki-VMware-Virtual-Platform-17743
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [17818]
+[INFO] [planner_server-2]: process started with pid [17819]
+[INFO] [bt_navigator-3]: process started with pid [17820]
+[INFO] [lifecycle_manager-4]: process started with pid [17821]
+[INFO] [velocity_gate-5]: process started with pid [17822]
+[INFO] [frontier_explorer-6]: process started with pid [17823]
+[planner_server-2] [INFO] [1794845215.532535869] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1794845215.558063443] [planner_server]: Creating
+[bt_navigator-3] [INFO] [1794845215.579111279] [bt_navigator]: 
+[bt_navigator-3] 	bt_navigator lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-3] [INFO] [1794845215.598160127] [bt_navigator]: Creating
+[controller_server-1] [INFO] [1794845215.763149704] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1794845215.898647891] [controller_server]: Creating controller server
+[planner_server-2] [INFO] [1794845215.939165699] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1794845215.939612203] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-4] [INFO] [1794845215.992105617] [lifecycle_manager_autonomy]: Creating
+[lifecycle_manager-4] [INFO] [1794845216.018039880] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-4] [INFO] [1794845216.054937230] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-4] [INFO] [1794845216.171430359] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[controller_server-1] [INFO] [1794845216.181667993] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1794845216.215773614] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-4] [INFO] [1794845216.630920550] [lifecycle_manager_autonomy]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1794845216.630969311] [lifecycle_manager_autonomy]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1794845216.676748289] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1794845216.676796707] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1794845217.054683684] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1794845217.141524446] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1794845217.206174690] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1794845217.206213527] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1794845217.207069585] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1794845217.915561952] [controller_server]: Controller frequency set to 15.0000Hz
+[controller_server-1] [INFO] [1794845217.935975540] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1794845217.936068310] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1794845217.936091147] [controller_server]: getting controller plugins..
+[controller_server-1] [INFO] [1794845217.936135039] [controller_server]: getting path handler plugins..
+[controller_server-1] [INFO] [1794845217.937024642] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1794845217.937051158] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1794845217.937543325] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1794845217.937561992] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1794845217.983905500] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-1] [INFO] [1794845217.998377742] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-1] [INFO] [1794845218.008932336] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [WARN] [1794845218.009208693] [controller_server]: Parameter 'FollowPath.desired_linear_vel' is deprecated. Use 'FollowPath.max_linear_vel' instead.
+[controller_server-1] [INFO] [1794845218.113402546] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-4] [INFO] [1794845218.802016076] [lifecycle_manager_autonomy]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1794845218.810812908] [planner_server]: Configuring
+[planner_server-2] [INFO] [1794845218.810862614] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1794845218.932677305] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1794845218.986638942] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-2] [INFO] [1794845218.991941120] [global_costmap.global_costmap]: Subscribing to updates
+[planner_server-2] [INFO] [1794845219.039495278] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1794845219.039538666] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1794845219.048822114] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1794845219.100624006] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1794845219.100661633] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1794845219.106221481] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1794845219.963470955] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 304 X 269 at 0.050000 m/pix
+[planner_server-2] [WARN] [1794845219.964164058] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-5, -8) | Resolution: 0
+[planner_server-2] [INFO] [1794845219.977741444] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-2] [INFO] [1794845219.977784211] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1794845219.982213095] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-4] [INFO] [1794845220.799371665] [lifecycle_manager_autonomy]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1794845220.814182281] [bt_navigator]: Configuring
+[bt_navigator-3] [INFO] [1794845220.907279797] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-3] [WARN] [1794845221.011834286] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-3] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-3] [INFO] [1794845221.456105641] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-3] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1794845222.310071727] [lifecycle_manager_autonomy]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1794845222.310323624] [controller_server]: Activating
+[controller_server-1] [INFO] [1794845222.310380076] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1794845222.310392339] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1794845222.310518037] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1794845222.475070369] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1794845222.476485079] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1794845222.776514485] [lifecycle_manager_autonomy]: Server controller_server connected with bond.
+[lifecycle_manager-4] [INFO] [1794845222.776570172] [lifecycle_manager_autonomy]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1794845222.777775800] [planner_server]: Activating
+[planner_server-2] [INFO] [1794845222.777824536] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1794845222.777836854] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1794845222.777957648] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1794845223.288271617] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1794845223.320820233] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1794845223.599022326] [lifecycle_manager_autonomy]: Server planner_server connected with bond.
+[lifecycle_manager-4] [INFO] [1794845223.599070754] [lifecycle_manager_autonomy]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1794845223.600017545] [bt_navigator]: Activating
+[bt_navigator-3] [INFO] [1794845223.779170874] [bt_navigator]: Created BT from ID: Explore
+[bt_navigator-3] [INFO] [1794845223.797172769] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1794845224.126083186] [lifecycle_manager_autonomy]: Server bt_navigator connected with bond.
+[lifecycle_manager-4] [INFO] [1794845224.126133031] [lifecycle_manager_autonomy]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1794845224.126155212] [lifecycle_manager_autonomy]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-2] [INFO] [1794845225.095020472] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845224.785 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1794845269.737777066] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845269.428 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1794845269.743102211] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845269.428 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[frontier_explorer-6] [WARN] [1794845273.994721055] [fishbot_frontier_explorer]: Stopping exploration: map transform unavailable: Lookup would require extrapolation into the past.  Requested time 1794845262.144134 but the earliest data is at time 1794845264.662000, when looking up transform from frame [base_footprint] to frame [map]
+[frontier_explorer-6] /opt/ros/lyrical/lib/python3.14/site-packages/rclpy/service.py:83: RuntimeWarning: failed to send response (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
+[frontier_explorer-6]   self.__service.service_send_response(response, header.request_id)
+[controller_server-1] [INFO] [1794845369.327069489] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845369.017 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1794845413.354496159] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845413.045 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1794845413.395608705] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845413.045 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1794845427.863825022] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1794845427.549 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

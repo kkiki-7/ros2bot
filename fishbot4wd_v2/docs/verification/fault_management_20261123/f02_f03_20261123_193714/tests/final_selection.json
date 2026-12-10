@@ -1,0 +1,60 @@
+{
+  "selected": [
+    {
+      "suite": "faults_06",
+      "passed": 49,
+      "failed": 0,
+      "path": "tests/faults_06/report.json",
+      "sha256": "2969b1545a207222d9bcee9144dca1b71f66a7fc9397786522a2cc794b9a8682"
+    },
+    {
+      "suite": "control_03",
+      "passed": 11,
+      "failed": 0,
+      "path": "tests/control_03/report.json",
+      "sha256": "961eecd71640ecc0f351cb6966d7b5975206cc3124408e2fa05ba872511682f9"
+    },
+    {
+      "suite": "f01_04",
+      "passed": 11,
+      "failed": 0,
+      "path": "tests/f01_04/report.json",
+      "sha256": "15a131e702049f3d1b64f49bc7c66101f810f4dfaca5e957d4589b6e3584c9e2"
+    },
+    {
+      "suite": "sensor_02",
+      "passed": 9,
+      "failed": 0,
+      "path": "tests/sensor_02/report.json",
+      "sha256": "f55f5ba3a41e520c18d99331de352fd9e5a02973adfd47ecb3ff6a0b437a8da9"
+    },
+    {
+      "suite": "config_02",
+      "passed": 26,
+      "failed": 0,
+      "path": "tests/config_02/report.json",
+      "sha256": "a795a196c34f328f8249f462720d03e66b9f2d780f6609b9403fcf142bf7bfdc"
+    },
+    {
+      "suite": "startup_02",
+      "passed": 8,
+      "failed": 0,
+      "path": "tests/startup_02/report.json",
+      "sha256": "fe396e9f3a516c8427c653b224607455056baa210742dd22e71a9dfa416891b2"
+    },
+    {
+      "suite": "kinematics_01",
+      "passed": 10,
+      "failed": 0,
+      "path": "tests/kinematics_01/report.json",
+      "sha256": "a4ccc92e4fdd65b46a63cc4f9d486564d4fd2d1b95d0d7ca87017e3de684c191"
+    }
+  ],
+  "total_unique_groups": 124,
+  "newly_added_groups": 51,
+  "affected_regression_groups": 73,
+  "static_checks": 6,
+  "classification": "49 new faults + 1 new control + 1 new snapshot; 4 kinematics boundaries already existed in F01",
+  "original_pcnt_red": "pcnt_red_corrected_masks/report.json",
+  "hardware": "BLOCKED_HARDWARE"
+}

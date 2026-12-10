@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "peak_odom_speed_mps": 0.07139299809932709,
+  "final_median_speed_mps": 0.0,
+  "odom_displacement_m": 0.037747953162909804,
+  "no_command_observation_s": 1.8
+}

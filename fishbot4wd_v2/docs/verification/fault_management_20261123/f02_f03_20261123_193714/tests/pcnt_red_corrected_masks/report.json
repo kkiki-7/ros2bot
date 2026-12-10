@@ -1,0 +1,34 @@
+{
+  "started": "2026-11-23T19:55:08.231914+08:00",
+  "scope": "Inherited actual getTicks/ISR with deterministic injected read/ISR interleavings; red evidence only.",
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=undefined",
+    "/tmp/fishbot_pcnt_red_ntvusca1/red.cpp",
+    "-o",
+    "/tmp/fishbot_pcnt_red_ntvusca1/red"
+  ],
+  "compile_returncode": 0,
+  "cases": {
+    "ignored_read_error": {
+      "returncode": 1,
+      "expected_failure_observed": true
+    },
+    "torn_count": {
+      "returncode": 1,
+      "expected_failure_observed": true
+    },
+    "signed_accumulator_overflow": {
+      "returncode": 1,
+      "expected_failure_observed": true
+    }
+  },
+  "red_evidence_complete": true,
+  "ended": "2026-11-23T19:55:08.857370+08:00"
+}

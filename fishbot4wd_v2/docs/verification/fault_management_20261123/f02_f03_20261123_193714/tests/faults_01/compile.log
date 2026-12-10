@@ -1,0 +1,13 @@
+/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp: In member function ‘void Kinematics::update_motor_ticks(uint64_t, int32_t, int32_t, int32_t, int32_t)’:
+/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp:133:19: error: unused variable ‘index’ [-Werror=unused-variable]
+  133 |     static int8_t index;           // 循环变量
+      |                   ^~~~~
+cc1plus: all warnings being treated as errors
+/home/kiki/fishbot4wd_v2/test/native_faults/test_faults.cpp: In function ‘void reset()’:
+/home/kiki/fishbot4wd_v2/test/native_faults/test_faults.cpp:89:5: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
+   89 |     for (auto &v : raw_counts) v = 0; for (auto &v : raw_events) v = 0; for (auto &v : duty_attempts) v = 0;
+      |     ^~~
+/home/kiki/fishbot4wd_v2/test/native_faults/test_faults.cpp:89:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   89 |     for (auto &v : raw_counts) v = 0; for (auto &v : raw_events) v = 0; for (auto &v : duty_attempts) v = 0;
+      |                                       ^~~
+cc1plus: all warnings being treated as errors

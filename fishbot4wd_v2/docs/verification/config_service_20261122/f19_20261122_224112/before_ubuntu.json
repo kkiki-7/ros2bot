@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-22T22:41:50.507102+08:00",
+  "files": [
+    {
+      "path": "src/fishbot.cpp",
+      "sha256": "e404cd76383279a37c4ba688112254ec91627f075eaa4bc562b8576ee17f2dd1",
+      "bytes": 39562
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "sha256": "166fccad15f960f35927b93a47587cbc5282d78285c1c39d6ac81ade75d3a40e",
+      "bytes": 11559
+    },
+    {
+      "path": "include/fishbot_config.h",
+      "sha256": "39ee9971755223e44f7e332b4f45cbbd42e58b65366466929025e9ba33f634c3",
+      "bytes": 5890
+    },
+    {
+      "path": "platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "bytes": 1036
+    }
+  ]
+}

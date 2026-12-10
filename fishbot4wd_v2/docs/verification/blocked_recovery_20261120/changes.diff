@@ -1,0 +1,1320 @@
+--- a/extra_packages/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py
++++ b/extra_packages/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py
+@@ -2,12 +2,14 @@
+ import json
+ import math
+ import time
++from concurrent.futures import ThreadPoolExecutor
+ 
+ import rclpy
+ from action_msgs.msg import GoalStatus
+ from geometry_msgs.msg import PoseStamped
+ from nav_msgs.msg import OccupancyGrid
+ from nav2_msgs.action import NavigateToPose
++from rcl_interfaces.msg import ParameterDescriptor
+ from rclpy.action import ActionClient
+ from rclpy.node import Node
+ from rclpy.qos import DurabilityPolicy, QoSProfile
+@@ -16,6 +18,7 @@
+ from tf2_ros import Buffer, TransformListener, TransformException
+ 
+ from .frontiers import find_frontiers
++from .recovery import ObstaclePersistence, prefer_other_direction
+ 
+ 
+ class FrontierExplorer(Node):
+@@ -23,6 +26,13 @@
+         super().__init__("fishbot_frontier_explorer")
+         self.declare_parameter("max_run_seconds", 20.0)
+         self.declare_parameter("goal_timeout_seconds", 45.0)
++        fixed = ParameterDescriptor(read_only=True)
++        self.declare_parameter("obstacle_retry_seconds", 3.0, fixed)
++        self.declare_parameter("max_recovery_attempts", 3, fixed)
++        self.obstacle_retry_seconds = self.get_parameter("obstacle_retry_seconds").value
++        self.max_recovery_attempts = self.get_parameter("max_recovery_attempts").value
++        if not (1.0 <= self.obstacle_retry_seconds <= 10.0 and 0 <= self.max_recovery_attempts <= 5):
++            raise ValueError("retry delay must be 1..10 s; recovery attempts must be 0..5 per run")
+         self.enabled = False
+         self.grid = None
+         self.map_time = 0
+@@ -36,26 +46,66 @@
+         self.blacklist = []
+         self.current_goal = None
+         self.candidates = []
++        self.frontier_worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="frontier-search")
++        self.selection_future = None
++        self.selection_started = 0.0
++        self.obstacle = ObstaclePersistence()
++        self.gate_status = None
++        self.gate_status_time = 0.0
++        self.awaiting_gate_enabled = False
++        self.recovery_stage = ""
++        self.recovery_started = 0.0
++        self.recovery_held_at = 0.0
++        self.recovery_attempts = 0
++        self.recovery_reason = ""
++        self.recovery_generation = 0
+         self.buffer = Buffer()
+         self.listener = TransformListener(self.buffer, self)
+         self.action = ActionClient(self, NavigateToPose, "/navigate_to_pose")
+         self.gate = self.create_client(SetBool, "/autonomy/enable_motion")
++        self.hold = self.create_client(SetBool, "/autonomy/hold_motion")
+         self.status_pub = self.create_publisher(String, "/autonomy/exploration_status", 10)
+         self.create_subscription(OccupancyGrid, "/map", self.on_map,
+                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+         self.create_service(SetBool, "/autonomy/explore", self.on_enable)
+-        self.create_timer(2.0, self.tick)
++        self.create_subscription(String, "/autonomy/gate_status", self.on_gate_status, 10)
++        self.create_timer(0.5, self.tick)
+ 
+     def on_map(self, message):
+         self.grid = message
+         self.map_time = time.monotonic()
+ 
++    def on_gate_status(self, message):
++        try:
++            status = json.loads(message.data)
++            if (not isinstance(status, dict) or type(status.get("enabled")) is not bool
++                    or not isinstance(status.get("stop_reason"), str)
++                    or not isinstance(status.get("health_reason"), str)):
++                raise ValueError("invalid gate status")
++        except (TypeError, ValueError):
++            self.obstacle.reset()
++            return
++        self.gate_status = status
++        self.gate_status_time = time.monotonic()
++        self.obstacle.update(self.gate_status_time, status)
++        if self.enabled and not self.awaiting_gate_enabled and status.get("fault_reason"):
++            self.stop(status["fault_reason"])
++
+     def report(self, state, **kwargs):
+         self.status_pub.publish(String(data=json.dumps({"state": state, "enabled": self.enabled,
+-                                                       "candidate_count": len(self.candidates), **kwargs})))
++                                                       "candidate_count": len(self.candidates),
++                                                       "recovery_stage": self.recovery_stage,
++                                                       "recovery_attempts": self.recovery_attempts,
++                                                       "recovery_reason": self.recovery_reason, **kwargs})))
+ 
+     def stop(self, reason):
+         self.enabled = self.start_pending = False
++        self.recovery_stage = ""
++        self.recovery_generation += 1
++        self.obstacle.reset()
++        if self.selection_future is not None:
++            self.selection_future.cancel()
++            self.selection_future = None
+         if self.goal_handle is not None:
+             self.goal_handle.cancel_goal_async()
+         if self.gate.service_is_ready():
+@@ -73,9 +123,16 @@
+         if self.grid is None or time.monotonic()-self.map_time > 5:
+             response.success, response.message = False, "no fresh map"
+             return response
+-        if not self.action.server_is_ready() or not self.gate.service_is_ready():
+-            response.success, response.message = False, "navigation or motion gate unavailable"
+-            return response
++        if (not self.action.server_is_ready() or not self.gate.service_is_ready()
++                or not self.hold.service_is_ready()):
++            response.success, response.message = False, "navigation, motion gate or recovery hold unavailable"
++            return response
++        if self.gate_status is None or time.monotonic()-self.gate_status_time > 2.5:
++            response.success, response.message = False, "no fresh motion gate status"
++            return response
++        self.recovery_attempts = 0
++        self.recovery_stage = self.recovery_reason = ""
++        self.obstacle.reset()
+         self.start_pending = True
+         future = self.gate.call_async(SetBool.Request(data=True))
+         future.add_done_callback(self.gate_enabled)
+@@ -88,6 +145,7 @@
+             if self.start_pending and result.success:
+                 self.enabled = True
+                 self.started = time.monotonic()
++                self.awaiting_gate_enabled = True
+                 self.report("started")
+             else:
+                 self.stop("motion_gate_refused_start")
+@@ -101,6 +159,63 @@
+         tf = self.buffer.lookup_transform("map", "base_footprint", rclpy.time.Time())
+         return tf.transform.translation.x, tf.transform.translation.y
+ 
++    def begin_recovery(self, reason):
++        if not self.enabled or self.recovery_stage:
++            return
++        if self.recovery_attempts >= self.max_recovery_attempts:
++            self.stop("recovery_attempts_exhausted")
++            return
++        if not self.hold.service_is_ready():
++            self.stop("recovery_hold_unavailable")
++            return
++        self.recovery_attempts += 1
++        self.recovery_generation += 1
++        generation = self.recovery_generation
++        self.recovery_reason = reason
++        self.recovery_stage = "holding"
++        self.recovery_started = time.monotonic()
++        self.obstacle.reset()
++        self.hold.call_async(SetBool.Request(data=True)).add_done_callback(
++            lambda future: self.recovery_held(future, generation))
++        self.report("recovery_holding")
++
++    def recovery_held(self, future, generation):
++        if (not self.enabled or self.recovery_stage != "holding"
++                or generation != self.recovery_generation):
++            return
++        try:
++            if not future.result().success:
++                self.stop("recovery_hold_refused")
++                return
++        except Exception as exc:
++            self.get_logger().error(str(exc))
++            self.stop("recovery_hold_error")
++            return
++        self.recovery_held_at = time.monotonic()
++        if self.goal_handle is None:
++            self.recovery_stage = "selecting"
++        else:
++            self.recovery_stage = "cancelling"
++            self.cancel_pending = True
++            self.cancel_started = time.monotonic()
++            self.goal_handle.cancel_goal_async()
++            self.report("recovery_cancelling")
++
++    def recovery_released(self, future, generation):
++        if (not self.enabled or self.recovery_stage != "releasing"
++                or generation != self.recovery_generation):
++            return
++        try:
++            if not future.result().success:
++                self.stop("recovery_release_refused")
++                return
++        except Exception as exc:
++            self.get_logger().error(str(exc))
++            self.stop("recovery_release_error")
++            return
++        self.recovery_stage = ""
++        self.send_current_goal()
++
+     def tick(self):
+         if self.enabled and time.monotonic()-self.started > self.get_parameter("max_run_seconds").value:
+             self.stop("time_budget_finished")
+@@ -111,6 +226,20 @@
+             return
+         if not self.enabled:
+             self.report("ready_disabled", next_goal=self.candidates[0] if self.candidates else None)
++            return
++        if self.gate_status is None or time.monotonic()-self.gate_status_time > 2.5:
++            self.stop("gate_status_stale")
++            return
++        if self.awaiting_gate_enabled:
++            if self.gate_status["enabled"] and self.gate_status_time >= self.started:
++                self.awaiting_gate_enabled = False
++            elif time.monotonic()-self.started < 2.5:
++                return  # Wait for the first status after the enable acknowledgement.
++        if self.gate_status.get("fault_reason"):
++            self.stop(self.gate_status["fault_reason"])
++            return
++        if not self.gate_status["enabled"]:
++            self.stop("motion_gate_disabled")
+             return
+         try:
+             position = self.pose()
+@@ -118,33 +247,77 @@
+             self.get_logger().warning(f"Stopping exploration: map transform unavailable: {exc}")
+             self.stop("map_tf_missing")
+             return
++        if self.recovery_stage in ("holding", "releasing"):
++            if time.monotonic()-self.recovery_started > 3.0:
++                self.stop("recovery_service_timeout")
++            return
++        if self.recovery_stage == "cancelling":
++            if time.monotonic()-self.cancel_started > 5.0:
++                self.stop("goal_cancel_timeout")
++            return
++        if self.recovery_stage == "selecting" and time.monotonic()-self.recovery_held_at < .6:
++            return  # Allow fresh zero-velocity odometry to confirm the stop.
+         # Frontier selection is needed only between goals. Recomputing it while
+         # Nav2 drives blocks this node's TF/action callbacks on larger maps.
+         if self.enabled and (self.goal_handle is not None or self.pending):
++            if (self.goal_handle is not None and
++                    self.obstacle.ready(time.monotonic(), self.obstacle_retry_seconds)):
++                self.begin_recovery("obstacle_persistent")
++                return
+             if time.monotonic()-self.goal_started > self.get_parameter("goal_timeout_seconds").value:
+                 if self.goal_handle is None:
+                     self.stop("goal_response_timeout")
+                 elif not self.cancel_pending:
+                     # Wait for the cancelled action's result before choosing
+                     # another goal. The overall run timer keeps counting.
+-                    self.cancel_pending = True
+-                    self.cancel_started = time.monotonic()
+-                    self.goal_handle.cancel_goal_async()
+-                    self.report("goal_timeout_cancelling")
++                    self.begin_recovery("goal_timeout")
+                 elif time.monotonic()-self.cancel_started > 5.0:
+                     self.stop("goal_cancel_timeout")
+             return
+-        grid = self.grid
+-        q = grid.info.origin.orientation
+-        yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
+-        self.candidates = find_frontiers(grid.data, grid.info.width, grid.info.height,
+-                                        grid.info.resolution,
+-                                        (grid.info.origin.position.x, grid.info.origin.position.y, yaw),
+-                                        position, self.blacklist)
++        if self.selection_future is not None:
++            if not self.selection_future.done():
++                if time.monotonic()-self.selection_started > 10.0:
++                    self.stop("frontier_search_timeout")
++                return
++            try:
++                self.candidates = self.selection_future.result()
++            except Exception as exc:
++                self.selection_future = None
++                self.get_logger().error(f"Frontier search failed: {exc}")
++                self.stop("frontier_search_error")
++                return
++            self.selection_future = None
++        else:
++            grid = self.grid
++            q = grid.info.origin.orientation
++            yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
++            self.selection_started = time.monotonic()
++            self.selection_future = self.frontier_worker.submit(
++                find_frontiers, grid.data, grid.info.width, grid.info.height,
++                grid.info.resolution,
++                (grid.info.origin.position.x, grid.info.origin.position.y, yaw),
++                position, tuple(self.blacklist))
++            self.report("selecting_frontiers")
++            return
+         if not self.candidates:
+             self.stop("no_reachable_frontiers")
+             return
++        if self.recovery_stage == "selecting":
++            self.candidates = prefer_other_direction(self.candidates, position, self.current_goal)
++            self.current_goal = self.candidates[0]
++            self.recovery_stage = "releasing"
++            self.recovery_started = time.monotonic()
++            generation = self.recovery_generation
++            self.hold.call_async(SetBool.Request(data=False)).add_done_callback(
++                lambda future: self.recovery_released(future, generation))
++            self.report("recovery_reselected", goal=self.current_goal)
++            return
+         self.current_goal = self.candidates[0]
++
++        self.send_current_goal()
++
++    def send_current_goal(self):
++        self.obstacle.reset()
+         target = PoseStamped()
+         target.header.frame_id = "map"
+         target.header.stamp = self.get_clock().now().to_msg()
+@@ -168,6 +341,7 @@
+         if not handle.accepted:
+             self.blacklist.append((self.current_goal["x"],self.current_goal["y"]))
+             self.report("goal_rejected")
++            self.begin_recovery("goal_rejected")
+             return
+         self.goal_handle = handle
+         handle.get_result_async().add_done_callback(self.goal_finished)
+@@ -183,9 +357,14 @@
+             self.stop("goal_result_error")
+             self.get_logger().error(str(exc))
+             return
+-        if self.enabled and status != GoalStatus.STATUS_SUCCEEDED:
++        if self.enabled and (status != GoalStatus.STATUS_SUCCEEDED or self.recovery_stage):
+             self.blacklist.append((self.current_goal["x"],self.current_goal["y"]))
+         self.report("goal_finished", result_status=status)
++        if self.enabled:
++            if self.recovery_stage == "cancelling":
++                self.recovery_stage = "selecting"
++            elif not self.recovery_stage and status != GoalStatus.STATUS_SUCCEEDED:
++                self.begin_recovery("navigation_failed")
+ 
+ 
+ def main():
+@@ -197,6 +376,7 @@
+         pass
+     finally:
+         node.stop("node_shutdown")
++        node.frontier_worker.shutdown(wait=False)
+         deadline = time.monotonic()+0.5
+         while time.monotonic()<deadline and rclpy.ok():
+             rclpy.spin_once(node, timeout_sec=0.05)
+--- a/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py
++++ b/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py
+@@ -15,6 +15,7 @@
+ from tf2_ros import Buffer, TransformListener, TransformException
+ 
+ from .safety import obstacle_reason, scan_points
++from .recovery import MotionWatchdog
+ 
+ 
+ class VelocityGate(Node):
+@@ -29,6 +30,13 @@
+         if not (0 < self.max_linear_speed <= 0.25 and 0 < self.max_angular_speed <= 0.30):
+             raise ValueError("supported limits: 0 < linear <= 0.25 m/s, 0 < angular <= 0.30 rad/s")
+         self.enabled = False
++        self.paused = False
++        self.hold_started = 0.0
++        self.still_since = None
++        self.fault_reason = ""
++        self.command_after_ns = 0
++        self.odom_pose = None
++        self.watchdog = MotionWatchdog()
+         self.enabled_at = 0.0
+         self.scan = None
+         self.command = Twist()
+@@ -45,9 +53,12 @@
+         self.create_subscription(LaserScan, "/scan", self.on_scan, qos_profile_sensor_data)
+         self.create_subscription(Odometry, "/odom", self.on_odom, qos_profile_sensor_data)
+         self.create_service(SetBool, "/autonomy/enable_motion", self.on_enable)
++        self.create_service(SetBool, "/autonomy/hold_motion", self.on_hold)
+         self.create_timer(0.05, self.tick)
+ 
+     def on_command(self, message):
++        if self.paused or rclpy.time.Time.from_msg(message.header.stamp).nanoseconds <= self.command_after_ns:
++            return
+         age = (self.get_clock().now().nanoseconds -
+                rclpy.time.Time.from_msg(message.header.stamp).nanoseconds) / 1e9
+         cmd = message.twist
+@@ -65,6 +76,17 @@
+     def on_odom(self, message):
+         self.odom_time = time.monotonic()
+         self.odom_stamp = message.header.stamp
++        p, q = message.pose.pose.position, message.pose.pose.orientation
++        vx, wz = message.twist.twist.linear.x, message.twist.twist.angular.z
++        values = (p.x, p.y, q.x, q.y, q.z, q.w, vx, wz)
++        self.odom_pose = ((p.x, p.y, math.atan2(2*(q.w*q.z+q.x*q.y),
++                                             1-2*(q.y*q.y+q.z*q.z)))
++                          if all(math.isfinite(v) for v in values) else None)
++        if self.paused and self.odom_pose is not None and abs(vx) < .01 and abs(wz) < .03:
++            if self.still_since is None:
++                self.still_since = self.odom_time
++        else:
++            self.still_since = None
+ 
+     def health_reason(self):
+         now = time.monotonic()
+@@ -74,6 +96,8 @@
+             return "odom_stale"
+         if self.odom_stamp is None:
+             return "odom_stale"
++        if self.odom_pose is None:
++            return "odom_invalid"
+         odom_age = (self.get_clock().now().nanoseconds -
+                     rclpy.time.Time.from_msg(self.odom_stamp).nanoseconds) / 1e9
+         if not (-0.1 <= odom_age < 0.5):
+@@ -95,10 +119,15 @@
+     def on_enable(self, request, response):
+         if not request.data:
+             self.enabled = False
++            self.paused = False
++            self.watchdog.reset()
+             self.command_time = 0
+-            self.vx = self.wz = 0
++            self.vx = self.wz = 0.0
+             self.publisher.publish(Twist())
+             response.success, response.message = True, "motion disabled"
++            return response
++        if self.enabled:
++            response.success, response.message = False, "already enabled; run budget is not restarted"
+             return response
+         reason = self.health_reason()
+         others = [info.node_name for info in self.get_publishers_info_by_topic("/cmd_vel")
+@@ -106,6 +135,11 @@
+         if others:
+             reason = f"other cmd_vel publishers: {others}"
+         self.enabled = not reason
++        self.paused = False
++        self.watchdog.reset()
++        if self.enabled:
++            self.fault_reason = ""
++        self.command_after_ns = self.get_clock().now().nanoseconds
+         self.enabled_at = time.monotonic()
+         self.command_time = 0  # require a fresh command after enabling
+         response.success = self.enabled
+@@ -113,13 +147,43 @@
+                                       f"and {self.max_angular_speed} rad/s")
+         return response
+ 
++    def on_hold(self, request, response):
++        # A recovery pause does not disable/re-enable or restart the run timer.
++        reason = ""
++        if not request.data:
++            reason = (self.fault_reason or ("motion disabled" if not self.enabled else "")
++                      or self.health_reason())
++            if time.monotonic()-self.enabled_at >= self.get_parameter("max_run_seconds").value:
++                reason = "time_budget_finished"
++            if not reason and self.paused and (
++                    time.monotonic()-self.hold_started < .5 or self.still_since is None
++                    or time.monotonic()-self.still_since < .3):
++                reason = "motion_not_settled"
++        if reason:
++            response.success, response.message = False, reason
++            return response
++        self.paused = request.data
++        if self.paused:
++            self.hold_started = time.monotonic()
++            self.still_since = None
++        self.command_time = 0
++        self.command_after_ns = self.get_clock().now().nanoseconds
++        self.vx = self.wz = 0.0
++        self.watchdog.reset()
++        self.publisher.publish(Twist())
++        response.success = True
++        response.message = "motion held" if self.paused else "hold released; fresh command required"
++        return response
++
+     def tick(self):
+         now = time.monotonic()
+         dt = min(now-self.last_tick, 0.1)
+         self.last_tick = now
+         if self.enabled and now-self.enabled_at >= self.get_parameter("max_run_seconds").value:
+             self.enabled = False
+-        reason = "disabled" if not self.enabled else self.health_reason()
++        reason = self.fault_reason or ("disabled" if not self.enabled else self.health_reason())
++        if not reason and self.paused:
++            reason = "recovery_hold"
+         if not reason and now - self.command_time > 0.25:
+             reason = "command_stale"
+         vx, wz = 0.0, 0.0
+@@ -143,9 +207,16 @@
+         if not reason:
+             self.vx += max(-0.10*dt, min(0.10*dt, vx-self.vx))
+             self.wz += max(-0.4*dt, min(0.4*dt, wz-self.wz))
+-            output.linear.x, output.angular.z = self.vx, self.wz
++            reason = self.watchdog.update(now, self.odom_pose, self.vx, self.wz)
++            if reason:
++                self.fault_reason = reason
++                self.enabled = False
++                self.vx = self.wz = 0.0
++            else:
++                output.linear.x, output.angular.z = self.vx, self.wz
+         else:
+             self.vx = self.wz = 0.0
++            self.watchdog.reset()
+         self.publisher.publish(output)
+         if now - self.last_status >= 1:
+             self.status.publish(String(data=json.dumps({"enabled": self.enabled,
+@@ -153,6 +224,7 @@
+                                 "wz": output.angular.z,
+                                 "max_linear_speed": self.max_linear_speed,
+                                 "max_angular_speed": self.max_angular_speed,
++                                "paused": self.paused, "fault_reason": self.fault_reason,
+                                 "health_reason": self.health_reason()})))
+             self.last_status = now
+ 
+--- /dev/null
++++ b/extra_packages/fishbot_autonomy/fishbot_autonomy/recovery.py
+@@ -0,0 +1,86 @@
++"""Bounded obstacle retry and encoder-based stall suspicion; no collision claim."""
++import math
++
++
++OBSTACLE_REASONS = frozenset(("obstacle_in_front_envelope", "obstacle_in_turn_envelope"))
++
++
++class ObstaclePersistence:
++    def __init__(self):
++        self.reset()
++
++    def reset(self):
++        self.since = None
++        self.last = None
++
++    def update(self, now, status):
++        blocked = (status.get("enabled") is True and not status.get("health_reason")
++                   and status.get("stop_reason") in OBSTACLE_REASONS)
++        if not blocked:
++            self.reset()
++        else:
++            if self.last is None or now - self.last > 1.8:
++                self.since = now
++            self.last = now
++
++    def ready(self, now, seconds):
++        return (self.since is not None and now - self.last <= 1.8
++                and now - self.since >= seconds)
++
++
++def prefer_other_direction(candidates, position, previous):
++    """Prefer another bearing, but leave reachability to the existing planner."""
++    if not previous:
++        return candidates
++    old = math.atan2(previous["y"] - position[1], previous["x"] - position[0])
++
++    def different(goal):
++        heading = math.atan2(goal["y"] - position[1], goal["x"] - position[0])
++        return abs(math.atan2(math.sin(heading-old), math.cos(heading-old))) >= math.pi/4
++
++    return sorted(candidates, key=lambda goal: not different(goal))
++
++
++class MotionWatchdog:
++    """Latch suspicion only when commanded travel has no encoder pose progress.
++
++    Encoder slip can report motion during real contact. This does not detect
++    all contacts and never authorizes reverse travel or clears a fault.
++    """
++    def __init__(self):
++        self.reset()
++
++    def reset(self):
++        self.started = self.last = None
++        self.origin = None
++        self.distance_commanded = self.angle_commanded = 0.0
++        self.distance_observed = self.angle_observed = 0.0
++
++    def update(self, now, pose, vx, wz):
++        if pose is None or not all(math.isfinite(v) for v in (*pose, vx, wz)):
++            self.reset()
++            return ""
++        if abs(vx) < 0.03 and abs(wz) < 0.08:
++            self.reset()
++            return ""
++        if self.started is None:
++            self.started = self.last = now
++            self.origin = pose
++            return ""
++        dt = now - self.last
++        if not 0 < dt <= 0.25:
++            self.reset()
++            return ""
++        self.last = now
++        self.distance_commanded += abs(vx)*dt
++        self.angle_commanded += abs(wz)*dt
++        self.distance_observed = max(self.distance_observed,
++                                     math.hypot(pose[0]-self.origin[0], pose[1]-self.origin[1]))
++        delta = pose[2]-self.origin[2]
++        self.angle_observed = max(self.angle_observed, abs(math.atan2(math.sin(delta), math.cos(delta))))
++        if now-self.started < 4.0:
++            return ""
++        stalled = ((self.distance_commanded >= 0.08 and self.distance_observed < 0.015)
++                   or (self.angle_commanded >= 0.25 and self.angle_observed < 0.035))
++        self.reset()
++        return "motion_stall_suspected" if stalled else ""
+--- a/extra_packages/fishbot_autonomy/test/test_frontier_timeout.py
++++ b/extra_packages/fishbot_autonomy/test/test_frontier_timeout.py
+@@ -4,6 +4,7 @@
+ from tf2_ros import TransformException
+ 
+ from fishbot_autonomy.frontier_explorer import FrontierExplorer
++from fishbot_autonomy.recovery import ObstaclePersistence
+ 
+ 
+ def explorer_fixture():
+@@ -16,33 +17,41 @@
+                 width=1, height=1, resolution=.05), data=[0]),
+         map_time=100., goal_started=0., goal_handle=handle, pending=False,
+         cancel_pending=False, cancel_started=0., blacklist=[], candidates=[],
++        gate_status={'enabled': True, 'health_reason': '', 'stop_reason': ''}, gate_status_time=100.,
++        awaiting_gate_enabled=False, obstacle=ObstaclePersistence(), obstacle_retry_seconds=3.,
++        recovery_stage='', recovery_attempts=0, max_recovery_attempts=3, recovery_reason='',
++        selection_future=None, selection_started=0., frontier_worker=Mock(),
++        hold=Mock(), begin_recovery=Mock(),
+         current_goal={'x': 1., 'y': 0.}, pose=lambda: (0., 0.),
+         get_parameter=lambda name: SimpleNamespace(value=1200. if name == 'max_run_seconds' else 45.),
+         stop=Mock(), report=Mock())
+     return node, handle
+ 
+ 
+-def test_goal_timeout_waits_for_cancel_result():
++def test_goal_timeout_requests_a_hold_before_cancel():
+     node, handle = explorer_fixture()
+     with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=100.), \
+             patch('fishbot_autonomy.frontier_explorer.find_frontiers', return_value=[{'x': 2.}]):
+         FrontierExplorer.tick(node)
+-        FrontierExplorer.tick(node)
+-    handle.cancel_goal_async.assert_called_once()
++    node.begin_recovery.assert_called_once_with('goal_timeout')
++    handle.cancel_goal_async.assert_not_called()
+     node.stop.assert_not_called()
+-    assert node.enabled and node.goal_handle is handle and node.cancel_pending
+-    node.report.assert_called_once_with('goal_timeout_cancelling')
++    assert node.enabled and node.goal_handle is handle
++    node.recovery_stage = 'cancelling'
++    node.cancel_pending = True
+     future = Mock()
+     future.result.return_value.status = 5  # cancelled
+     FrontierExplorer.goal_finished(node, future)
+     assert node.enabled and node.goal_handle is None and not node.cancel_pending
+     assert node.blacklist == [(1., 0.)]
++    assert node.recovery_stage == 'selecting'
+ 
+ 
+ def test_unconfirmed_cancel_stops_the_run():
+     node, _ = explorer_fixture()
+     node.cancel_pending = True
+     node.cancel_started = 90.
++    node.recovery_stage = 'cancelling'
+     with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=100.), \
+             patch('fishbot_autonomy.frontier_explorer.find_frontiers', return_value=[]):
+         FrontierExplorer.tick(node)
+@@ -77,3 +86,41 @@
+         FrontierExplorer.tick(node)
+     node.stop.assert_called_once_with('map_tf_missing')
+     find.assert_not_called()
++
++
++def test_start_waits_for_new_gate_status_instead_of_using_old_disabled_fault():
++    node, handle = explorer_fixture()
++    node.awaiting_gate_enabled = True
++    node.started = 99.
++    node.gate_status = {'enabled': False, 'fault_reason': 'motion_stall_suspected'}
++    node.gate_status_time = 99.
++    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=100.):
++        FrontierExplorer.tick(node)
++    node.stop.assert_not_called()
++    handle.cancel_goal_async.assert_not_called()
++
++
++def test_slow_frontier_search_runs_off_executor_and_returns_candidate():
++    node, _ = explorer_fixture()
++    node.goal_handle = None
++    node.current_goal = None
++    future = Mock()
++    future.done.return_value = False
++    node.frontier_worker.submit.return_value = future
++    node.send_current_goal = Mock()
++    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=100.):
++        FrontierExplorer.tick(node)
++    node.frontier_worker.submit.assert_called_once()
++    node.report.assert_called_once_with('selecting_frontiers')
++    node.stop.assert_not_called()
++    node.gate_status_time = 100.
++    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=102.):
++        FrontierExplorer.tick(node)
++    node.stop.assert_not_called()
++    node.send_current_goal.assert_not_called()
++    future.done.return_value = True
++    future.result.return_value = [{'x': 2., 'y': 0., 'yaw': 0.}]
++    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=102.5):
++        FrontierExplorer.tick(node)
++    assert node.current_goal['x'] == 2.
++    node.send_current_goal.assert_called_once()
+--- /dev/null
++++ b/extra_packages/fishbot_autonomy/test/test_recovery.py
+@@ -0,0 +1,77 @@
++import math
++
++from fishbot_autonomy.recovery import MotionWatchdog, ObstaclePersistence, prefer_other_direction
++
++
++def obstacle(reason="obstacle_in_front_envelope", **overrides):
++    return dict(enabled=True, health_reason="", stop_reason=reason, **overrides)
++
++
++def test_continuous_obstacle_requires_fresh_healthy_samples():
++    monitor = ObstaclePersistence()
++    for t in range(4):
++        monitor.update(float(t), obstacle())
++    assert monitor.ready(3.1, 3.0)
++    assert not monitor.ready(5.0, 3.0)
++    monitor.update(5.0, obstacle())
++    assert not monitor.ready(5.0, 3.0)
++    monitor.update(6.0, obstacle("command_stale"))
++    assert not monitor.ready(9.0, 3.0)
++
++
++def test_scan_fault_or_disabled_is_never_an_obstacle_retry():
++    for change in ({"enabled": False}, {"health_reason": "scan_stale"},
++                   {"stop_reason": "motion_stall_suspected"}):
++        monitor = ObstaclePersistence()
++        for t in range(5):
++            status = obstacle()
++            status.update(change)
++            monitor.update(float(t), status)
++        assert not monitor.ready(4., 3.)
++
++
++def test_prefers_opposite_bearing_over_nearby_blocked_direction():
++    candidates = [{"x": 2., "y": .1}, {"x": -1., "y": 0.}, {"x": 0., "y": 1.}]
++    ordered = prefer_other_direction(candidates, (0., 0.), {"x": 1., "y": 0.})
++    assert ordered[0] == candidates[1]
++    assert ordered[-1] == candidates[0]
++    assert candidates[0]["x"] == 2.  # Does not mutate the original ranking.
++
++
++def run_watchdog(pose, vx=.15, wz=0.):
++    watchdog = MotionWatchdog()
++    result = ""
++    for i in range(85):
++        t = i*.05
++        result = watchdog.update(t, pose(t), vx, wz) or result
++    return result
++
++
++def test_fixed_encoders_with_linear_command_latch_suspicion():
++    assert run_watchdog(lambda t: (0., 0., 0.)) == "motion_stall_suspected"
++
++
++def test_fixed_yaw_with_turn_command_latches_suspicion():
++    assert run_watchdog(lambda t: (0., 0., 0.), vx=0., wz=.25) == "motion_stall_suspected"
++
++
++def test_actual_encoder_motion_and_yaw_wrap_do_not_trip():
++    assert run_watchdog(lambda t: (.15*t, 0., 0.)) == ""
++    assert run_watchdog(lambda t: (0., 0., math.atan2(math.sin(3.+.25*t),
++                                                    math.cos(3.+.25*t))), vx=0., wz=.25) == ""
++
++
++def test_slow_or_stopped_commands_do_not_claim_contact():
++    assert run_watchdog(lambda t: (0., 0., 0.), vx=0., wz=0.) == ""
++    assert run_watchdog(lambda t: (0., 0., 0.), vx=.02, wz=0.) == ""
++    # Slip reports encoder movement even during physical contact: not detectable.
++    assert run_watchdog(lambda t: (.15*t, 0., 0.)) == ""
++
++
++def test_telemetry_gap_and_invalid_pose_reset_stall_window():
++    watchdog = MotionWatchdog()
++    for i in range(60):
++        assert not watchdog.update(i*.05, (0., 0., 0.), .15, 0.)
++    assert not watchdog.update(5., (0., 0., 0.), .15, 0.)
++    assert not watchdog.update(5.05, (math.nan, 0., 0.), .15, 0.)
++    assert not watchdog.update(5.10, (0., 0., 0.), .15, 0.)
+--- /dev/null
++++ b/extra_packages/fishbot_autonomy/test/test_explorer_recovery.py
+@@ -0,0 +1,122 @@
++"""Recovery must hold, await the terminal action result, then release once."""
++from types import MethodType, SimpleNamespace
++from unittest.mock import Mock, patch
++
++from fishbot_autonomy.frontier_explorer import FrontierExplorer
++from fishbot_autonomy.recovery import ObstaclePersistence
++
++
++def fixture():
++    node = SimpleNamespace(
++        enabled=True, recovery_stage='', recovery_generation=0,
++        recovery_attempts=0, max_recovery_attempts=3, recovery_started=0.,
++        recovery_reason='', obstacle=ObstaclePersistence(), hold=Mock(),
++        goal_handle=Mock(), cancel_pending=False, cancel_started=0.,
++        pending=False, current_goal={'x': 1., 'y': 0., 'yaw': 0.},
++        blacklist=[], report=Mock(), stop=Mock(), send_current_goal=Mock(),
++        get_logger=Mock(),
++    )
++    node.recovery_held = MethodType(FrontierExplorer.recovery_held, node)
++    node.recovery_released = MethodType(FrontierExplorer.recovery_released, node)
++    node.begin_recovery = MethodType(FrontierExplorer.begin_recovery, node)
++    return node
++
++
++def response(success=True):
++    future = Mock()
++    future.result.return_value.success = success
++    return future
++
++
++def test_pause_ack_precedes_cancel_and_terminal_result_precedes_reselect():
++    node = fixture()
++    handle = node.goal_handle
++    node.begin_recovery('obstacle_persistent')
++    assert node.recovery_attempts == 1 and node.recovery_stage == 'holding'
++    assert node.hold.call_async.call_args.args[0].data is True
++    handle.cancel_goal_async.assert_not_called()
++    callback = node.hold.call_async.return_value.add_done_callback.call_args.args[0]
++    callback(response())
++    assert node.recovery_stage == 'cancelling' and node.cancel_pending
++    handle.cancel_goal_async.assert_called_once()
++    node.send_current_goal.assert_not_called()
++    result = Mock()
++    result.result.return_value.status = 5
++    FrontierExplorer.goal_finished(node, result)
++    assert node.recovery_stage == 'selecting' and node.goal_handle is None
++    assert node.blacklist == [(1., 0.)]
++    node.send_current_goal.assert_not_called()
++
++
++def test_no_new_goal_until_release_ack_and_failures_stop():
++    node = fixture()
++    node.recovery_stage = 'releasing'
++    node.recovery_released(response(False), 0)
++    node.stop.assert_called_once_with('recovery_release_refused')
++    node.send_current_goal.assert_not_called()
++    node.stop.reset_mock()
++    node.recovery_released(response(), 0)
++    node.send_current_goal.assert_called_once()
++
++
++def test_retry_budget_and_unavailable_hold_never_send_motion():
++    node = fixture()
++    node.recovery_attempts = 3
++    node.begin_recovery('obstacle_persistent')
++    node.stop.assert_called_once_with('recovery_attempts_exhausted')
++    node.hold.call_async.assert_not_called()
++    node = fixture()
++    node.hold.service_is_ready.return_value = False
++    node.begin_recovery('navigation_failed')
++    node.stop.assert_called_once_with('recovery_hold_unavailable')
++    node.hold.call_async.assert_not_called()
++
++
++def test_late_callbacks_after_user_stop_do_not_cancel_or_restart():
++    node = fixture()
++    node.begin_recovery('goal_timeout')
++    callback = node.hold.call_async.return_value.add_done_callback.call_args.args[0]
++    node.enabled = False
++    callback(response())
++    node.goal_handle.cancel_goal_async.assert_not_called()
++    node.recovery_stage = 'releasing'
++    node.recovery_released(response(), node.recovery_generation)
++    node.send_current_goal.assert_not_called()
++
++
++def test_old_generation_callbacks_cannot_advance_new_recovery():
++    node = fixture()
++    node.recovery_stage = 'holding'
++    node.recovery_generation = 2
++    node.recovery_held(response(), 1)
++    node.goal_handle.cancel_goal_async.assert_not_called()
++    node.recovery_stage = 'releasing'
++    node.recovery_released(response(), 1)
++    node.send_current_goal.assert_not_called()
++
++
++def test_hold_refusal_and_transport_exception_stop():
++    node = fixture()
++    node.recovery_stage = 'holding'
++    node.recovery_held(response(False), 0)
++    node.stop.assert_called_once_with('recovery_hold_refused')
++    node = fixture()
++    node.recovery_stage = 'holding'
++    failed = Mock()
++    failed.result.side_effect = RuntimeError('lost service')
++    node.recovery_held(failed, 0)
++    node.stop.assert_called_once_with('recovery_hold_error')
++
++
++def test_terminal_abort_during_hold_waits_for_ack_before_selecting():
++    node = fixture()
++    node.begin_recovery('obstacle_persistent')
++    callback = node.hold.call_async.return_value.add_done_callback.call_args.args[0]
++    handle = node.goal_handle
++    result = Mock()
++    result.result.return_value.status = 6
++    FrontierExplorer.goal_finished(node, result)
++    assert node.recovery_stage == 'holding'
++    callback(response())
++    assert node.recovery_stage == 'selecting'
++    handle.cancel_goal_async.assert_not_called()
+--- /dev/null
++++ b/extra_packages/fishbot_autonomy/test/test_gate_recovery.py
+@@ -0,0 +1,144 @@
++"""ROS node tests are restricted to the isolated test domain."""
++import math
++import os
++import time
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++import pytest
++import rclpy
++from geometry_msgs.msg import TwistStamped
++from nav_msgs.msg import Odometry
++from sensor_msgs.msg import LaserScan
++from std_srvs.srv import SetBool
++
++from fishbot_autonomy.velocity_gate import VelocityGate
++
++
++@pytest.fixture
++def gate():
++    if os.environ.get("ROS_DOMAIN_ID") != "91":
++        pytest.skip("gate node tests require isolated ROS_DOMAIN_ID=91")
++    rclpy.init()
++    node = VelocityGate()
++    scan = LaserScan()
++    scan.header.stamp = node.get_clock().now().to_msg()
++    scan.header.frame_id = 'laser_frame'
++    scan.angle_min, scan.angle_increment = -math.pi, math.pi/180
++    scan.range_min, scan.range_max = .08, 8.
++    scan.ranges = [1.]*360
++    node.on_scan(scan)
++    odom = Odometry()
++    odom.header.stamp = node.get_clock().now().to_msg()
++    odom.pose.pose.orientation.w = 1.
++    node.on_odom(odom)
++    node.publisher = Mock()
++    node.health_reason = Mock(return_value='')
++    node.get_publishers_info_by_topic = Mock(return_value=[])
++    tf = SimpleNamespace(transform=SimpleNamespace(
++        translation=SimpleNamespace(x=-.09, y=0.),
++        rotation=SimpleNamespace(x=0., y=0., z=0., w=1.)))
++    node.buffer.lookup_transform = Mock(return_value=tf)
++    try:
++        yield node
++    finally:
++        node.destroy_node()
++        rclpy.shutdown()
++
++
++def service(method, value):
++    return method(SetBool.Request(data=value), SetBool.Response())
++
++
++def command(gate, stamp=None):
++    message = TwistStamped()
++    message.header.stamp = stamp or gate.get_clock().now().to_msg()
++    message.twist.linear.x = .15
++    gate.on_command(message)
++    return message
++
++
++def settled_release(gate):
++    for offset in (0., .4):
++        odom = Odometry()
++        odom.header.stamp = gate.get_clock().now().to_msg()
++        odom.pose.pose.orientation.w = 1.
++        with patch('fishbot_autonomy.velocity_gate.time.monotonic', return_value=gate.hold_started+offset):
++            gate.on_odom(odom)
++    with patch('fishbot_autonomy.velocity_gate.time.monotonic', return_value=gate.hold_started+.6):
++        return service(gate.on_hold, False)
++
++
++def test_hold_drops_commands_and_release_requires_a_new_stamp(gate):
++    assert service(gate.on_enable, True).success
++    started = gate.enabled_at
++    command(gate)
++    assert service(gate.on_hold, True).success
++    assert gate.paused and gate.enabled_at == started
++    old = command(gate)
++    assert gate.command_time == 0
++    gate.tick()
++    assert gate.publisher.publish.call_args.args[0].linear.x == 0
++    assert settled_release(gate).success
++    assert gate.command_time == 0 and gate.enabled_at == started
++    command(gate, old.header.stamp)
++    assert gate.command_time == 0
++    command(gate)
++    assert gate.command_time > 0
++
++
++def test_duplicate_enable_cannot_extend_budget(gate):
++    assert service(gate.on_enable, True).success
++    started = gate.enabled_at
++    assert not service(gate.on_enable, True).success
++    assert gate.enabled_at == started
++
++
++def test_time_budget_expires_while_paused_and_cannot_release(gate):
++    assert service(gate.on_enable, True).success
++    assert service(gate.on_hold, True).success
++    with patch('fishbot_autonomy.velocity_gate.time.monotonic', return_value=gate.enabled_at+21.):
++        gate.tick()
++        result = service(gate.on_hold, False)
++    assert not gate.enabled and not result.success
++    assert gate.publisher.publish.call_args.args[0].linear.x == 0
++
++
++def test_hold_release_refuses_unhealthy_or_disabled_motion(gate):
++    assert not service(gate.on_hold, False).success
++    assert service(gate.on_enable, True).success
++    assert service(gate.on_hold, True).success
++    gate.health_reason.return_value = 'scan_stale'
++    assert not service(gate.on_hold, False).success
++    assert gate.paused
++
++
++def test_hold_needs_post_hold_still_odometry_before_release(gate):
++    assert service(gate.on_enable, True).success
++    assert service(gate.on_hold, True).success
++    assert service(gate.on_hold, False).message == 'motion_not_settled'
++    odom = Odometry()
++    odom.header.stamp = gate.get_clock().now().to_msg()
++    odom.pose.pose.orientation.w = 1.
++    odom.twist.twist.linear.x = .1
++    with patch('fishbot_autonomy.velocity_gate.time.monotonic', return_value=gate.hold_started+1.):
++        gate.on_odom(odom)
++        assert service(gate.on_hold, False).message == 'motion_not_settled'
++    assert settled_release(gate).success
++
++
++def test_stall_latches_zero_until_an_explicit_new_enable(gate):
++    assert service(gate.on_enable, True).success
++    base = time.monotonic()
++    for i in range(111):
++        with patch('fishbot_autonomy.velocity_gate.time.monotonic', return_value=base+i*.05):
++            command(gate)
++            gate.tick()
++    assert gate.fault_reason == 'motion_stall_suspected' and not gate.enabled
++    output = gate.publisher.publish.call_args.args[0]
++    assert output.linear.x == 0 and output.angular.z == 0
++    assert not service(gate.on_hold, False).success
++    assert service(gate.on_enable, False).success
++    assert gate.fault_reason == 'motion_stall_suspected'
++    assert service(gate.on_enable, True).success
++    assert gate.fault_reason == '' and gate.command_time == 0
+--- a/tools/verify_velocity_gate.py
++++ b/tools/verify_velocity_gate.py
+@@ -47,12 +47,21 @@
+ static.sendTransform(mount)
+ state = dict(scan=True, odom=True, tf=True, command=True, obstacle=False, vx=.5,
+              wz=0., old_odom=False, obstacle_index=180, obstacle_range=.25)
++sim_pose = [0., 0., 0.]
++sim_last = time.monotonic()
+ 
+ 
+ def run(seconds):
++    global sim_last
+     outputs.clear()
+     deadline = time.monotonic() + seconds
+     while time.monotonic() < deadline:
++        now = time.monotonic()
++        dt = min(now-sim_last, .1)
++        sim_last = now
++        sim_pose[0] += gate.vx*math.cos(sim_pose[2])*dt
++        sim_pose[1] += gate.vx*math.sin(sim_pose[2])*dt
++        sim_pose[2] += gate.wz*dt
+         stamp = fixture.get_clock().now().to_msg()
+         if state["scan"]:
+             scan = LaserScan()
+@@ -66,11 +75,17 @@
+         if state["odom"]:
+             odom = Odometry()
+             odom.header.stamp = stamp if not state["old_odom"] else rclpy.time.Time().to_msg()
++            odom.pose.pose.position.x, odom.pose.pose.position.y = sim_pose[:2]
++            odom.pose.pose.orientation.z = math.sin(sim_pose[2]/2)
++            odom.pose.pose.orientation.w = math.cos(sim_pose[2]/2)
++            odom.twist.twist.linear.x, odom.twist.twist.angular.z = float(gate.vx), float(gate.wz)
+             odom_pub.publish(odom)
+         if state["tf"]:
+             tf = TransformStamped()
+             tf.header.stamp, tf.header.frame_id, tf.child_frame_id = stamp, "map", "base_footprint"
+-            tf.transform.rotation.w = 1.
++            tf.transform.translation.x, tf.transform.translation.y = sim_pose[:2]
++            tf.transform.rotation.z = math.sin(sim_pose[2]/2)
++            tf.transform.rotation.w = math.cos(sim_pose[2]/2)
+             broadcaster.sendTransform(tf)
+         if state["command"]:
+             cmd = TwistStamped()
+--- /dev/null
++++ b/tools/verify_exploration_recovery.py
+@@ -0,0 +1,228 @@
++"""Transport test with a fake Nav2 action server; NEVER runs in robot domain."""
++import json
++import math
++import os
++import time
++from unittest.mock import patch
++
++if (os.environ.get("ROS_DOMAIN_ID") != "91" or
++        os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST"):
++    raise SystemExit("Requires loopback-only ROS_DOMAIN_ID=91; no robot-domain testing")
++
++import rclpy
++from geometry_msgs.msg import TransformStamped, Twist, TwistStamped
++from nav_msgs.msg import OccupancyGrid, Odometry
++from nav2_msgs.action import NavigateToPose
++from rclpy.action import ActionServer, CancelResponse
++from rclpy.executors import SingleThreadedExecutor
++from rclpy.node import Node
++from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
++from rclpy.task import Future
++from sensor_msgs.msg import LaserScan
++from std_msgs.msg import String
++from std_srvs.srv import SetBool
++from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
++
++from fishbot_autonomy.frontier_explorer import FrontierExplorer
++from fishbot_autonomy.velocity_gate import VelocityGate
++
++
++def main():
++    rclpy.init(args=["--ros-args", "-p", "max_run_seconds:=60.0"])
++    executor = SingleThreadedExecutor()
++    gate, explorer = VelocityGate(), FrontierExplorer()
++    fixture = Node("recovery_transport_fixture")
++    for node in (gate, explorer, fixture):
++        executor.add_node(node)
++    scan_pub = fixture.create_publisher(LaserScan, "/scan", qos_profile_sensor_data)
++    odom_pub = fixture.create_publisher(Odometry, "/odom", qos_profile_sensor_data)
++    map_pub = fixture.create_publisher(OccupancyGrid, "/map", QoSProfile(
++        depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
++    cmd_pub = fixture.create_publisher(TwistStamped, "/autonomy/cmd_vel_raw", 1)
++    outputs, statuses, executions, cancellations, checks = [], [], [], [], []
++    fixture.create_subscription(Twist, "/cmd_vel", lambda msg: outputs.append(
++        (time.monotonic(), msg.linear.x, msg.angular.z)), 10)
++    fixture.create_subscription(String, "/autonomy/exploration_status",
++                                lambda msg: statuses.append(json.loads(msg.data)), 10)
++    tf_pub = TransformBroadcaster(fixture)
++    static = StaticTransformBroadcaster(fixture)
++    mount = TransformStamped()
++    mount.header.frame_id, mount.child_frame_id = "base_footprint", "laser_frame"
++    mount.transform.translation.x, mount.transform.rotation.w = -.09, 1.
++    static.sendTransform(mount)
++    state = dict(obstacle=False, freeze_odom=False, force_command=None)
++    pose = [0., 0., 0.]
++    last = time.monotonic()
++
++    async def execute(handle):
++        result_ready = Future(executor=executor)
++        record = dict(handle=handle, ready=result_ready, done=False)
++        executions.append(record)
++        outcome = await result_ready
++        record['done'] = True
++        if outcome == 'cancel':
++            handle.canceled()
++        elif outcome == 'success':
++            handle.succeed()
++        else:
++            handle.abort()
++        return NavigateToPose.Result()
++
++    def cancel(handle):
++        cancellations.append(handle)
++        return CancelResponse.ACCEPT
++
++    server = ActionServer(fixture, NavigateToPose, "/navigate_to_pose",
++                          execute_callback=execute, cancel_callback=cancel)
++    explore = fixture.create_client(SetBool, "/autonomy/explore")
++    motion = fixture.create_client(SetBool, "/autonomy/enable_motion")
++    hold = fixture.create_client(SetBool, "/autonomy/hold_motion")
++
++    def sensors():
++        nonlocal last
++        now = time.monotonic()
++        dt, last = min(now-last, .1), now
++        if not state['freeze_odom']:
++            pose[0] += gate.vx*math.cos(pose[2])*dt
++            pose[1] += gate.vx*math.sin(pose[2])*dt
++            pose[2] += gate.wz*dt
++        stamp = fixture.get_clock().now().to_msg()
++        scan = LaserScan()
++        scan.header.stamp, scan.header.frame_id = stamp, "laser_frame"
++        scan.angle_min, scan.angle_increment = -math.pi, math.pi/180
++        scan.range_min, scan.range_max = .08, 8.
++        scan.ranges = [1.]*360
++        if state['obstacle']:
++            scan.ranges[180] = .37  # x=.28: blocks forward, outside the turn circle.
++        scan_pub.publish(scan)
++        odom = Odometry()
++        odom.header.stamp = stamp
++        odom.pose.pose.position.x, odom.pose.pose.position.y = pose[:2]
++        odom.pose.pose.orientation.z = math.sin(pose[2]/2)
++        odom.pose.pose.orientation.w = math.cos(pose[2]/2)
++        odom.twist.twist.linear.x = 0. if state['freeze_odom'] else float(gate.vx)
++        odom.twist.twist.angular.z = 0. if state['freeze_odom'] else float(gate.wz)
++        odom_pub.publish(odom)
++        tf = TransformStamped()
++        tf.header.stamp, tf.header.frame_id, tf.child_frame_id = stamp, 'map', 'base_footprint'
++        tf.transform.translation.x, tf.transform.translation.y = pose[:2]
++        tf.transform.rotation = odom.pose.pose.orientation
++        tf_pub.sendTransform(tf)
++        grid = OccupancyGrid()
++        grid.header.stamp, grid.header.frame_id = stamp, 'map'
++        grid.info.width, grid.info.height, grid.info.resolution = 4, 4, .5
++        grid.info.origin.orientation.w = 1.
++        grid.data = [0]*16
++        map_pub.publish(grid)
++        active = executions and not executions[-1]['done']
++        vx, wz = (state['force_command'] if state['force_command'] is not None else
++                  ((.12, 0.) if len(executions) == 1 and active else
++                   ((0., .20) if active else (0., 0.))))
++        command = TwistStamped()
++        command.header.stamp = stamp
++        command.twist.linear.x, command.twist.angular.z = vx, wz
++        cmd_pub.publish(command)
++
++    timer = fixture.create_timer(.04, sensors)
++
++    def pump(seconds):
++        until = time.monotonic()+seconds
++        while time.monotonic() < until:
++            executor.spin_once(timeout_sec=.01)
++
++    def wait_for(predicate, seconds, description):
++        until = time.monotonic()+seconds
++        while time.monotonic() < until:
++            executor.spin_once(timeout_sec=.01)
++            if predicate():
++                return
++        raise AssertionError(description)
++
++    def call(client, value):
++        wait_for(client.service_is_ready, 3., 'service discovery failed')
++        future = client.call_async(SetBool.Request(data=value))
++        wait_for(future.done, 3., 'service response timed out')
++        return future.result()
++
++    def candidates(*args):
++        blacklist = args[-1]
++        if not hasattr(candidates, 'first_call_finished'):
++            time.sleep(3.0)  # Exercise gate-status callbacks during map work.
++            candidates.first_call_finished = True
++        goals = [dict(x=1., y=0., yaw=0., score=0.),
++                 dict(x=0., y=1.5, yaw=math.pi/2, score=1.)]
++        return [g for g in goals if all(math.hypot(g['x']-x, g['y']-y) >= .35
++                                       for x, y in blacklist)]
++
++    try:
++        with patch('fishbot_autonomy.frontier_explorer.find_frontiers', side_effect=candidates):
++            pump(1.5)
++            assert not gate.enabled and all(vx == wz == 0 for _, vx, wz in outputs)
++            checks.append('default_disabled')
++            assert call(explore, True).success
++            wait_for(lambda: len(executions) == 1, 8., 'first action not sent')
++            started_at = gate.enabled_at
++            state['obstacle'] = True
++            wait_for(lambda: bool(cancellations), 7., 'persistent obstacle did not cancel')
++            assert gate.paused and explorer.recovery_stage == 'cancelling'
++            checks.append('obstacle_hold_before_cancel')
++            hold_start = time.monotonic()
++            pump(.6)
++            assert len(executions) == 1
++            assert all(vx == wz == 0 for t, vx, wz in outputs if t >= hold_start)
++            checks.append('no_new_goal_or_motion_before_terminal_result')
++            executions[0]['ready'].set_result('cancel')
++            wait_for(lambda: len(executions) == 2, 5., 'alternative goal not sent')
++            assert (1., 0.) in explorer.blacklist
++            target = executions[1]['handle'].request.pose.pose.position
++            assert abs(target.x) < 1e-6 and target.y == 1.5
++            assert gate.enabled_at == started_at and not gate.paused
++            checks.append('blacklist_reselect_and_unchanged_budget')
++            pump(.8)
++            assert any(abs(wz) > .01 for _, _, wz in outputs[-10:])
++            assert all(vx >= 0 for _, vx, _ in outputs)
++            checks.append('guarded_turn_output_without_reverse')
++            assert call(explore, False).success
++            pump(.3)
++            assert not gate.enabled and not explorer.enabled
++            assert all(vx == wz == 0 for _, vx, wz in outputs[-3:])
++            executions[1]['ready'].set_result('cancel')
++            pump(.3)
++            checks.append('explicit_stop_not_auto_restarted')
++
++            state['obstacle'] = False
++            gate.set_parameters([rclpy.parameter.Parameter('max_run_seconds', value=.5)])
++            assert call(motion, True).success
++            assert call(hold, True).success
++            pump(.7)
++            assert not gate.enabled and not call(hold, False).success
++            checks.append('budget_expires_during_hold')
++
++            gate.set_parameters([rclpy.parameter.Parameter('max_run_seconds', value=30.)])
++            state.update(freeze_odom=True, force_command=(.12, 0.))
++            assert call(motion, True).success
++            wait_for(lambda: bool(gate.fault_reason), 6., 'fixed encoder pose did not latch')
++            assert gate.fault_reason == 'motion_stall_suspected' and not gate.enabled
++            pump(.3)
++            assert not call(hold, False).success
++            assert all(vx == wz == 0 for _, vx, wz in outputs[-3:])
++            checks.append('suspected_stall_latches_without_reverse_or_auto_release')
++        print(json.dumps(dict(passed=True, domain=91, fake_nav2=True,
++                              production_commands_sent=False, checks=checks), indent=2))
++    finally:
++        call(explore, False)
++        call(motion, False)
++        for record in executions:
++            if not record['ready'].done():
++                record['ready'].set_result('cancel')
++        pump(.1)
++        timer.cancel()
++        server.destroy()
++        executor.shutdown()
++        for node in (gate, explorer, fixture):
++            node.destroy_node()
++        rclpy.shutdown()
++
++
++if __name__ == '__main__':
++    main()

@@ -1,0 +1,39 @@
+{
+  "started": "2026-11-23T21:58:38.311625+08:00",
+  "scope": "native startup; fake tasks/motor/transport; no hardware",
+  "case": "all",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot.cpp": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\main.cpp": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_startup\\test_startup.cpp": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_startup_j90yhznf",
+    "-I",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\include",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_startup\\test_startup.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_startup_j90yhznf\\test_startup"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 8,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:39.591197+08:00",
+  "status": "PASS",
+  "sanitizers_applied": false,
+  "sanitizer_adapter": "run_native_without_sanitizers.py",
+  "stripped_sanitizer_flags": [
+    "-fsanitize=address,undefined"
+  ]
+}

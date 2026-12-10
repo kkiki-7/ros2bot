@@ -1,0 +1,39 @@
+{
+  "run_id": "software_20261122_214402",
+  "recorded_utc": "2026-11-22T14:19:57.618752+00:00",
+  "user_timezone": "Asia/Shanghai",
+  "existing_evidence_inherited": [
+    "21 recovery pure Python",
+    "8 legacy workspace tests",
+    "8 original fake Nav2 recovery transport checks"
+  ],
+  "new_unit_tests": {
+    "static_evidence": 8,
+    "checkpoint_artifacts": 4
+  },
+  "new_workflow_checks": 8,
+  "new_fault_injection_checks": 5,
+  "mapping_mode_guard_checks": 2,
+  "native_kinematics_cases": 6,
+  "firmware_build": "PASS; NOT FLASHED",
+  "stationary_real_sensor_chain": "BLOCKED: no hardware data",
+  "vehicle_recovery_acceptance": "NOT_TESTED",
+  "actual_motion": false,
+  "gate_enabled": false,
+  "explorer_enabled": false,
+  "hardware_powered_by_agent": false,
+  "battery": null,
+  "board_firmware_identity": null,
+  "real_scan_hz": null,
+  "real_odom_hz": null,
+  "unmeasured_reason": "hardware was kept off; fixture messages are synthetic and not vehicle measurements",
+  "domains": {
+    "production": 0,
+    "test": 91,
+    "test_discovery": "LOCALHOST"
+  },
+  "agent_restarted": false,
+  "firmware_binary_sha256": "062574f21bbb43f8d1ef1bfe46766d8abad05ce6f103c8d6fd1d45b685ff5241",
+  "finished_utc": "2026-11-22T14:29:00.752718+00:00",
+  "record_smoke": "PASS: BLOCKED/no data with RECORD.md, null fields and manifest"
+}

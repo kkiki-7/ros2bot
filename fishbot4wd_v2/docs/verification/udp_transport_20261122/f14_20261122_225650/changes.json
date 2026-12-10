@@ -1,0 +1,22 @@
+[
+  {
+    "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+    "before_sha256": "b70f82aee0eb2d96b94eefa2185bb7df266aa2eedc2b16977a3eec92fdd3aa0c",
+    "after_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+  },
+  {
+    "path": "tools/verify_udp_transport.py",
+    "before_sha256": null,
+    "after_sha256": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+  },
+  {
+    "path": "test/native_udp_transport/test_udp_transport.cpp",
+    "before_sha256": null,
+    "after_sha256": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9"
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "before_sha256": "e6e0ae5330cdb931ea97f2419cedb72f345245827e981bf2f7d23b01e5edcca0",
+    "after_sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "tools/verify_config_service.py",
+    "sha256": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80",
+    "size": 5843,
+    "source": "Windows supplemental before affected regression adaptation"
+  },
+  {
+    "path": "tools/verify_sensor_snapshot.py",
+    "sha256": "b0eb4fc2fbfb1f00bdf5aa1e1eb0dfc9077e332898df5a545ae2fc9b86b6f74d",
+    "size": 3754,
+    "source": "Windows supplemental before affected regression adaptation"
+  },
+  {
+    "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+    "sha256": "90757a57148b3e9f207e2255014d4aec7b3127f562185cc92b455616474a6e34",
+    "size": 5711,
+    "source": "Windows supplemental before affected regression adaptation"
+  }
+]

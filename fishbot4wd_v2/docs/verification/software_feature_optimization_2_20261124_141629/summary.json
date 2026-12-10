@@ -1,0 +1,37 @@
+{
+  "run_id": "software_feature_optimization_2_20261124_141629",
+  "status": "PARTIAL_DEPLOYMENT_BLOCKED",
+  "project_root": "E:/ROS2开发/fishbot4wd_v2",
+  "changes": [
+    "shared map validation for save/checkpoint/localization",
+    "PGM/PNG structural validation",
+    "1.5 second exploration graph discovery guard",
+    "fishbot_bringup Python package installation"
+  ],
+  "tests": {
+    "ubuntu_temp_map_unittest": {"status": "PASS", "passed": 12, "total": 12},
+    "ubuntu_temp_guard_mock": {"status": "PASS", "passed": 2, "total": 2},
+    "ubuntu_temp_joint_colcon_build": "PASS",
+    "ubuntu_temp_exploration_show_args": "PASS",
+    "windows_guard_mock": {"status": "PASS", "passed": 2, "total": 2},
+    "windows_map_unittest": {"status": "SKIPPED", "total": 12, "reason": "PyYAML unavailable"},
+    "ros_runtime_launch": "NOT_RUN",
+    "firmware": "BLOCKED"
+  },
+  "completion_scope": {"done": 4, "blocked_deployment": 1, "planned": 3, "inherited_p0_blocker_group": 1, "total": 10, "rate": 0.4},
+  "deployment": {
+    "ubuntu_vm_ip": "192.168.1.126",
+    "source_install_parity": "BLOCKED_DEPLOYMENT",
+    "existing_install_modified": false,
+    "temporary_install_sha_matched": true
+  },
+  "safety": {
+    "gate_default_disabled": true,
+    "explorer_default_disabled": true,
+    "allow_reversing": false,
+    "pcnt_trusted": false,
+    "pcnt_coherent": false,
+    "motion_commands_sent": false,
+    "agent_restarted": false
+  }
+}

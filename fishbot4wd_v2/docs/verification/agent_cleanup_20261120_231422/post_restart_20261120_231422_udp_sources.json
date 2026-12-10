@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "method": "passive AF_PACKET in existing host-network Agent container; UDP 8888 headers only",
+  "interface": "ens33",
+  "duration_s": 10.01,
+  "flows": [
+    {
+      "source_ip": "192.168.1.130",
+      "source_port": 8888,
+      "destination_ip": "192.168.1.126",
+      "destination_port": 8888,
+      "packets": 605
+    }
+  ]
+}

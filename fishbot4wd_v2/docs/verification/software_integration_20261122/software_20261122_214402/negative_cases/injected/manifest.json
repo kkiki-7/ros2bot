@@ -1,0 +1,13 @@
+{
+  "run_id": "injected",
+  "sources": [
+    "/home/kiki/fishbot4wd_v2/tools/verify_static_chain.py"
+  ],
+  "missing_configs": [],
+  "files": {
+    "check.json": "7f037f743c924338b5536074633779630276c54d555d7eba0d1611c0ffd35e44",
+    "messages.jsonl": "c3c6b785e5a879e55acf42656757537631bf27b4601bd42feeec087e3df2bb78",
+    "events.jsonl": "eb48b199efeca59d0b57e535e24f51e9a34a7706988d1acccdf53659a96814cf",
+    "configs/0_verify_static_chain.py": "004759d11fa390f0b6e1def840562a79de0ab99debf7cc680eae9dd6ce955ec8"
+  }
+}

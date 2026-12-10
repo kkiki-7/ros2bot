@@ -1,0 +1,670 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-19-23-39-38-733748-kiki-VMware-Virtual-Platform-11249
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [11274]
+[INFO] [planner_server-2]: process started with pid [11275]
+[INFO] [bt_navigator-3]: process started with pid [11276]
+[INFO] [lifecycle_manager-4]: process started with pid [11277]
+[INFO] [velocity_gate-5]: process started with pid [11278]
+[INFO] [frontier_explorer-6]: process started with pid [11279]
+[lifecycle_manager-4] [INFO] [1795102779.697592329] [lifecycle_manager_autonomy]: Creating
+[controller_server-1] [INFO] [1795102779.706734578] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1795102779.708512138] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-4] [INFO] [1795102779.709278209] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-1] [INFO] [1795102779.790832620] [controller_server]: Creating controller server
+[bt_navigator-3] [INFO] [1795102780.127943181] [bt_navigator]: 
+[bt_navigator-3] 	bt_navigator lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-3] [INFO] [1795102780.135770187] [bt_navigator]: Creating
+[controller_server-1] [INFO] [1795102780.196937905] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1795102780.197424775] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-2] [INFO] [1795102781.028572427] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795102781.045052250] [planner_server]: Creating
+[lifecycle_manager-4] [INFO] [1795102781.087891265] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[lifecycle_manager-4] [INFO] [1795102781.514490193] [lifecycle_manager_autonomy]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1795102781.514551741] [lifecycle_manager_autonomy]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1795102781.520381041] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1795102781.520419219] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1795102781.574125450] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795102781.687489735] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1795102781.712088156] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795102781.739286568] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-1] [INFO] [1795102781.849012702] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795102781.849143892] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1795102781.849300480] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1795102782.936705094] [controller_server]: Controller frequency set to 15.0000Hz
+[controller_server-1] [INFO] [1795102782.936747372] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1795102782.936785004] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1795102782.936816593] [controller_server]: getting controller plugins..
+[controller_server-1] [INFO] [1795102782.936850125] [controller_server]: getting path handler plugins..
+[controller_server-1] [INFO] [1795102782.945181451] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1795102782.945237357] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1795102782.965672443] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1795102782.965725542] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1795102782.966629463] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-1] [INFO] [1795102782.966657657] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-1] [INFO] [1795102782.967777265] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [WARN] [1795102782.967955566] [controller_server]: Parameter 'FollowPath.desired_linear_vel' is deprecated. Use 'FollowPath.max_linear_vel' instead.
+[controller_server-1] [INFO] [1795102783.072579646] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-4] [INFO] [1795102783.449008913] [lifecycle_manager_autonomy]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1795102783.470074645] [planner_server]: Configuring
+[planner_server-2] [INFO] [1795102783.470131751] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1795102783.627601750] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1795102783.710929610] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-2] [INFO] [1795102783.765084772] [global_costmap.global_costmap]: Subscribing to updates
+[planner_server-2] [INFO] [1795102783.853510000] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1795102783.853550920] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795102783.872030550] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1795102783.949922724] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795102783.950061920] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1795102783.963114890] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1795102784.543210312] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-2] [INFO] [1795102784.556683954] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1795102784.557019730] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-2] [INFO] [1795102784.546001826] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 122 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795102784.564154970] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -5) | Resolution: 0
+[lifecycle_manager-4] [INFO] [1795102784.986622933] [lifecycle_manager_autonomy]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1795102785.000572051] [bt_navigator]: Configuring
+[bt_navigator-3] [INFO] [1795102785.300652356] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-3] [WARN] [1795102785.448655095] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-3] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-3] [INFO] [1795102785.948593974] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-3] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1795102786.631780118] [lifecycle_manager_autonomy]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1795102786.632305850] [controller_server]: Activating
+[controller_server-1] [INFO] [1795102786.632348852] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1795102786.632360253] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1795102786.632502073] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1795102786.803993680] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795102786.806666319] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795102787.127397863] [lifecycle_manager_autonomy]: Server controller_server connected with bond.
+[lifecycle_manager-4] [INFO] [1795102787.127441372] [lifecycle_manager_autonomy]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1795102787.130400755] [planner_server]: Activating
+[planner_server-2] [INFO] [1795102787.130449647] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1795102787.130460724] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1795102787.130570659] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1795102787.644625013] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1795102787.681659659] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795102787.988654773] [lifecycle_manager_autonomy]: Server planner_server connected with bond.
+[lifecycle_manager-4] [INFO] [1795102787.988717470] [lifecycle_manager_autonomy]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1795102787.990024103] [bt_navigator]: Activating
+[bt_navigator-3] [INFO] [1795102789.014220263] [bt_navigator]: Created BT from ID: Explore
+[bt_navigator-3] [INFO] [1795102789.077608390] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795102789.457491632] [lifecycle_manager_autonomy]: Server bt_navigator connected with bond.
+[lifecycle_manager-4] [INFO] [1795102789.457560499] [lifecycle_manager_autonomy]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1795102789.457588463] [lifecycle_manager_autonomy]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-1] [INFO] [1795102870.878349683] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795102870.465 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-3] [INFO] [1795102909.994844824] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.06, -0.39)
+[planner_server-2] [INFO] [1795102910.002672685] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102910.044158909] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795102911.072699046] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102911.181153687] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102912.185157372] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102912.247002620] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795102913.249090248] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 16.3697 Hz.
+[planner_server-2] [INFO] [1795102913.253602530] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102913.318392887] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102914.306505615] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102914.382758935] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795102915.271233852] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 11.4001 Hz.
+[planner_server-2] [INFO] [1795102915.334703984] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102915.405768792] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102916.371416572] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102916.473891498] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102917.424050919] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102917.472107563] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102918.446012322] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102918.473363224] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102919.465131936] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102919.472086846] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102920.483809213] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102920.538997872] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102921.512049142] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102921.606214883] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102922.545387804] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102922.604958733] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102923.142149867] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 186 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795102923.142293650] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -6) | Resolution: 0
+[planner_server-2] [INFO] [1795102923.584375944] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102923.671974548] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102924.642830104] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102924.739230177] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102925.713639996] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102925.759830837] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102926.729948883] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102927.167065494] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2878 Hz Waited 0.412733s for costmap update.
+[controller_server-1] [INFO] [1795102927.207446550] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102928.204108924] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102928.271498443] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102929.223754265] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102929.273286259] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102930.243400645] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102930.338533681] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102931.286603940] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102931.338573779] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102932.306417055] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102932.339575943] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102933.343839586] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102933.404880185] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102934.386248974] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102934.471827542] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795102934.699130674] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 11.1664 Hz.
+[planner_server-2] [INFO] [1795102935.428634660] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102935.499618501] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102936.460614775] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102936.499459484] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102937.475174130] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102937.566785096] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102938.543094563] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102938.565965732] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102939.138988923] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 270 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795102939.139037742] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -6) | Resolution: 0
+[planner_server-2] [INFO] [1795102939.567945196] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102939.633279910] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102940.575416186] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102940.633818042] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102941.617308381] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102941.699759672] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102942.647887854] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102942.703176665] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102943.696693634] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102943.767351754] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102944.741435669] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102945.145199083] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.4767 Hz Waited 0.401890s for costmap update.
+[controller_server-1] [INFO] [1795102945.232955548] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102946.205887941] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102946.299870121] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102947.264897885] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102947.366840911] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102948.300485651] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102948.366154957] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102949.314964567] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102949.366185429] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102950.337353300] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102950.433101289] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102951.375964965] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102951.432770312] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795102951.899492562] [controller_server]: Reached the goal!
+[bt_navigator-3] [INFO] [1795102951.944251508] [bt_navigator]: Goal succeeded
+[bt_navigator-3] [INFO] [1795102954.784617305] [bt_navigator]: Begin navigating from current location (0.16, -0.37) to (0.16, -0.75)
+[planner_server-2] [INFO] [1795102954.794638616] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102955.145945110] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8474 Hz Waited 0.350343s for costmap update.
+[controller_server-1] [INFO] [1795102955.149705640] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795102956.150926054] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102956.217504837] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795102956.817537727] [controller_server]: Reached the goal!
+[bt_navigator-3] [INFO] [1795102956.849135716] [bt_navigator]: Goal succeeded
+[planner_server-2] [INFO] [1795102957.138620388] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 289 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795102957.139726404] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -7) | Resolution: 0
+[bt_navigator-3] [INFO] [1795102958.812299282] [bt_navigator]: Begin navigating from current location (0.21, -0.68) to (-0.24, -0.72)
+[planner_server-2] [INFO] [1795102958.824919992] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102959.148521158] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 3.0903 Hz Waited 0.321950s for costmap update.
+[controller_server-1] [INFO] [1795102959.188189828] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795102960.215501761] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102960.258806358] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102961.227838922] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102961.322634055] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102962.272113053] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102962.323618288] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102963.288379834] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102963.389288962] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102964.352408421] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102964.395527928] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102965.377330813] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102965.455165576] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102966.397942896] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102966.455129305] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102967.460736900] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102967.524660513] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102968.516835037] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102968.599072282] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102969.572497172] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102969.655827442] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102970.618641386] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102970.678963528] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102971.679871284] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102971.725346797] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102972.696594462] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102973.148531781] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2127 Hz Waited 0.450791s for costmap update.
+[controller_server-1] [INFO] [1795102973.188391930] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102974.196161689] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102974.255757905] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102975.239965553] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102975.321805608] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102976.299012851] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102976.389258657] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102977.336795063] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102977.388876959] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102978.397552311] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102978.455987936] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102979.419282025] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102979.455328761] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102980.472867531] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102980.522117513] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102981.518022743] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102981.588490988] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102982.540320386] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102982.590145822] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102983.580971033] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102983.655118553] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102984.617007917] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102984.724069189] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102985.665033778] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102985.727945355] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102986.682287113] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102987.145902278] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1570 Hz Waited 0.460270s for costmap update.
+[controller_server-1] [INFO] [1795102987.256085581] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102988.192154832] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102988.255922162] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102989.206548086] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102989.255322956] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795102989.256011208] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1795102989.322077225] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1795102989.404494371] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1795102989.457564507] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1795102989.522071934] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR] [1795102989.522549400] [controller_server]: Controller patience exceeded
+[controller_server-1] [WARN] [1795102989.523348430] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:104, error_msg:'Controller patience exceeded'.
+[bt_navigator-3] [WARN] [1795102989.546222109] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle. error_code:0, error_msg:''.
+[bt_navigator-3] [ERROR] [1795102989.546807092] [bt_navigator]: Goal failed error_code:0 error_msg:''
+[bt_navigator-3] [INFO] [1795102991.522724139] [bt_navigator]: Begin navigating from current location (-0.26, -0.44) to (-0.19, 0.63)
+[planner_server-2] [INFO] [1795102991.524411122] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102991.572690341] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795102992.592036851] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102992.639817585] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102993.651444091] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102993.781115181] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102994.749820598] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795102995.146715804] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.5196 Hz Waited 0.393522s for costmap update.
+[controller_server-1] [INFO] [1795102995.241794709] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102996.210525921] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102996.307044506] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102997.268979000] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102997.307444256] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102998.288622897] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102998.373519995] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795102999.349739241] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795102999.439609397] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103000.412157105] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103000.439666229] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103001.430318393] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103001.508017541] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103002.490544257] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103002.572974021] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103003.529582295] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103003.572951505] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103004.587793998] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103004.640697235] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103005.658128993] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103005.708543904] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103006.709885324] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103007.157882951] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2322 Hz Waited 0.440581s for costmap update.
+[controller_server-1] [INFO] [1795103007.239882966] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103008.191938095] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103008.240657448] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103009.230395757] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103009.307731336] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103010.268443276] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103010.373272226] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103011.138383698] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 311 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103011.138442567] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795103011.328607852] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103011.373299955] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103012.367408271] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103012.377015824] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103013.399117771] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103013.439663956] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103014.409231469] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103014.506209954] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103015.142906121] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 317 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103015.143326700] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795103015.454838194] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103015.506329885] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103016.489609722] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103016.573516965] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103017.138804503] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 324 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103017.138860537] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795103017.530123143] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103017.573208417] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103018.568037951] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103018.639863188] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103019.592777676] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103019.641604555] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103020.647004205] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103020.706777959] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103021.712340962] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103021.773295506] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103022.768998565] [planner_server]: Computing path to goal.
+[planner_server-2] [INFO] [1795103023.138058842] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 328 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103023.138106321] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [WARN] [1795103023.143245419] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6721 Hz Waited 0.371747s for costmap update.
+[controller_server-1] [INFO] [1795103023.173796741] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103024.167347877] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103024.240843208] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103025.189503729] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103025.241760237] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103026.248208640] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103026.306410846] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103027.290807351] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103027.375822817] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103028.328359304] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103028.372866813] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103029.368930255] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103029.440192274] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103030.392872107] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103030.440235469] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103031.450737525] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103031.511831970] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103032.499258345] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103032.574418222] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103033.557574396] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103033.573508554] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103034.590587132] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103034.640512271] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795103035.441691495] [controller_server]: Reached the goal!
+[bt_navigator-3] [INFO] [1795103035.472502516] [bt_navigator]: Goal succeeded
+[bt_navigator-3] [INFO] [1795103037.909220207] [bt_navigator]: Begin navigating from current location (-0.08, 0.58) to (-1.34, 1.09)
+[planner_server-2] [INFO] [1795103037.916153902] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103037.971738805] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795103038.974370617] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103039.239520974] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103040.174837108] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103040.240117636] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103041.194431946] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103041.240697037] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103042.234752071] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103042.312398777] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103043.274437410] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103043.373593903] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103044.315359544] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103044.373557480] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103045.373961837] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103045.440380866] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103046.399837038] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103046.440182471] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103047.466776403] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103047.572949253] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103048.542335814] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103048.639917462] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103049.580199229] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103049.643637422] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103050.600029379] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103050.707922047] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103051.138639934] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 278 X 330 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103051.138906556] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795103051.663302311] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103051.709458250] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103052.731682161] [planner_server]: Computing path to goal.
+[planner_server-2] [INFO] [1795103053.138145803] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 280 X 330 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103053.138196081] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [WARN] [1795103053.180630430] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2272 Hz Waited 0.411292s for costmap update.
+[controller_server-1] [INFO] [1795103053.239893013] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103054.202608419] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103054.306595821] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103055.139094434] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 282 X 331 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795103055.145722984] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795103055.264235657] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103055.319633896] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795103055.383693038] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 15.6094 Hz.
+[controller_server-1] [WARN] [1795103056.025363407] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 10.7201 Hz.
+[planner_server-2] [INFO] [1795103056.284322871] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103056.359158199] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103057.322365272] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103057.360099682] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103058.375458242] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103058.425607955] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103059.394368813] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103059.492469478] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103060.453909146] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103060.558840419] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103061.514268543] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103061.627126825] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103062.573846304] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103062.625576953] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103063.616536077] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103063.692980319] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103064.662548866] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103064.759006525] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103065.710026931] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103065.759777938] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103066.734381924] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103067.150109025] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.4054 Hz Waited 0.410475s for costmap update.
+[controller_server-1] [INFO] [1795103067.225484780] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103068.185427406] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103068.293411436] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103069.254919387] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103069.293162965] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103070.314652690] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103070.427008069] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103071.377954902] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103071.427824890] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103072.418970522] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103072.492442828] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103073.458308677] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103073.561261761] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103074.520553614] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103074.628281648] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103075.576326428] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103075.630852914] [controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1795103076.228555335] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1795103076.233653730] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[bt_navigator-3] [WARN] [1795103076.268695250] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle. error_code:0, error_msg:''.
+[bt_navigator-3] [ERROR] [1795103076.269388216] [bt_navigator]: Goal failed error_code:0 error_msg:''
+[bt_navigator-3] [INFO] [1795103080.518030916] [bt_navigator]: Begin navigating from current location (-1.13, 1.01) to (0.46, 1.14)
+[planner_server-2] [INFO] [1795103080.531415300] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103080.582138370] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795103081.600689369] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103081.720269396] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103082.690183253] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103083.152840655] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1614 Hz Waited 0.454544s for costmap update.
+[controller_server-1] [INFO] [1795103083.250555006] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103084.190861066] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103084.249456403] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103085.246991312] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103085.316489536] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103086.286149218] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103086.316346074] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103087.320948959] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103087.383475652] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103088.345704928] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103088.450820249] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103089.391552685] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103089.450853055] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103090.448536105] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103090.517007891] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103091.470332901] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103091.582721716] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103092.540791302] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103092.649198487] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103093.608018261] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103093.649180550] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103094.658488120] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103094.722460121] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103095.690050381] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103095.782915203] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103096.744003186] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103097.146001916] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.4876 Hz Waited 0.400237s for costmap update.
+[controller_server-1] [INFO] [1795103097.250105228] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103098.199641590] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103098.249039379] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795103099.189194613] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 14.6168 Hz.
+[planner_server-2] [INFO] [1795103099.248209921] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103099.323407129] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103100.283199061] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103100.390291113] [controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1795103100.590339375] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1795103100.591887537] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[bt_navigator-3] [WARN] [1795103100.623171173] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle. error_code:0, error_msg:''.
+[bt_navigator-3] [ERROR] [1795103100.628009496] [bt_navigator]: Goal failed error_code:0 error_msg:''
+[bt_navigator-3] [INFO] [1795103103.976187556] [bt_navigator]: Begin navigating from current location (-1.13, 1.01) to (0.56, 1.89)
+[planner_server-2] [INFO] [1795103103.982216100] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103104.025700184] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795103105.038943032] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103105.230514143] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103106.184766259] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103106.299785788] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103107.238311833] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103107.297358400] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103108.298597102] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103108.364108014] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103109.323418133] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103109.365273882] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103110.394495811] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103110.497434234] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103111.457792445] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103111.566276258] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103112.525850648] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103112.632786662] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103113.598507001] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103113.697556780] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103114.641624324] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103114.697422176] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795103114.844171936] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 23.7603 Hz.
+[planner_server-2] [INFO] [1795103115.669687399] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103115.712839613] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103116.716448553] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103117.150731130] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3027 Hz Waited 0.422246s for costmap update.
+[controller_server-1] [INFO] [1795103117.246063346] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103118.207894893] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103118.312528990] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103119.267993473] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103119.316559277] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795103119.525862391] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 12.5914 Hz.
+[planner_server-2] [INFO] [1795103120.321674097] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103120.393405286] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103121.359205622] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103121.460806292] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103122.404662203] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103122.460844704] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103123.456719606] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103123.529556665] [controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1795103124.065593101] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1795103124.065698497] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[bt_navigator-3] [WARN] [1795103124.095287810] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle. error_code:0, error_msg:''.
+[bt_navigator-3] [ERROR] [1795103124.099373596] [bt_navigator]: Goal failed error_code:0 error_msg:''
+[bt_navigator-3] [INFO] [1795103128.000862404] [bt_navigator]: Begin navigating from current location (-1.13, 1.01) to (0.56, 1.49)
+[planner_server-2] [INFO] [1795103128.008806684] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103128.050259837] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795103129.051385190] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103129.183968039] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103130.179090970] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103130.250694066] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103131.216100324] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103131.317762800] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103132.278745065] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103132.317440485] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103133.300424202] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103133.384980052] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103134.353417620] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103134.451140466] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103135.393941509] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103135.450546495] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103136.461972914] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103136.518165803] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103137.520846366] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103137.584972460] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103138.593854921] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103138.653805613] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103139.644882590] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103139.717283886] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103140.693834733] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103141.151213414] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1864 Hz Waited 0.454741s for costmap update.
+[controller_server-1] [INFO] [1795103141.251030199] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103142.188591530] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103142.250569078] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103143.215465931] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103143.317366030] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103144.254935804] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103144.384272626] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103145.331835819] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103145.383931343] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103146.394222499] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103146.451132830] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103147.462110868] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103147.517280592] [controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1795103148.050931035] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1795103148.052221670] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[bt_navigator-3] [WARN] [1795103148.084444706] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle. error_code:0, error_msg:''.
+[bt_navigator-3] [ERROR] [1795103148.084605900] [bt_navigator]: Goal failed error_code:0 error_msg:''
+[bt_navigator-3] [INFO] [1795103152.244407731] [bt_navigator]: Begin navigating from current location (-1.13, 1.01) to (0.91, 2.39)
+[planner_server-2] [INFO] [1795103152.249150180] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103152.303485621] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795103153.307386868] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103153.370365870] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103154.371587271] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103154.438309754] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103155.403705145] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103155.510727856] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103156.442954975] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103156.504119773] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103157.513036834] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103157.570818444] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103158.569817583] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103158.637275974] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103159.624054098] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103159.706230396] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103160.647780669] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103160.703749166] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103161.682264772] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795103161.773945748] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795103162.732691233] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795103163.192669662] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1740 Hz Waited 0.417268s for costmap update.
+[controller_server-1] [INFO] [1795103163.238481651] [controller_server]: Passing new path to controller.
+[bt_navigator-3] [ERROR] [1795103163.701332553] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-3] [INFO] [1795103163.702563015] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1795103163.730526118] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1795103163.730597972] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[velocity_gate-5] /opt/ros/lyrical/lib/python3.14/site-packages/rclpy/service.py:83: RuntimeWarning: failed to send response (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
+[velocity_gate-5]   self.__service.service_send_response(response, header.request_id)
+[bt_navigator-3] [INFO] [1795103163.743004312] [bt_navigator]: Goal canceled
+[planner_server-2] [INFO] [1795103305.279039056] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795103304.975 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795103305.278679380] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795103304.975 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [ERROR] [1795103315.439465523] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103305.734618, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103315.939210031] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103306.185417, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103316.442556410] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103306.635773, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103316.938502565] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103307.184950, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103317.439400457] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103307.736050, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103317.941746053] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103308.238616, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103318.438820817] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103308.689537, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103318.938198087] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103309.186002, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103319.438821490] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103309.735560, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103319.939429915] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103310.185050, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103320.439216670] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103310.685236, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 
+[planner_server-2] [ERROR] [1795103320.939643567] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1795103305.005943 but the earliest data is at time 1795103311.235375, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-2] 

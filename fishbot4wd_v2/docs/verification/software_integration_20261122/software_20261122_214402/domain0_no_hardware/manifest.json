@@ -1,0 +1,17 @@
+{
+  "run_id": "domain0_no_hardware",
+  "sources": [
+    "/home/kiki/fishbot4wd_v2/tools/verify_static_chain.py",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/config/navigation.yaml",
+    "/home/kiki/fishbot_ws/src/fishbot_bringup/config/slam.yaml"
+  ],
+  "missing_configs": [],
+  "files": {
+    "check.json": "bf6155f5e7da6fecbd020f5929f654b431d1e2db2bab1c10449fd43aee25ac2e",
+    "messages.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events.jsonl": "88401179e2375c18dfc4ab9c1d475e70f5bd2ace3b8af8e42d901f81cf1fde18",
+    "configs/0_verify_static_chain.py": "004759d11fa390f0b6e1def840562a79de0ab99debf7cc680eae9dd6ce955ec8",
+    "configs/2_slam.yaml": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f",
+    "configs/1_navigation.yaml": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d"
+  }
+}

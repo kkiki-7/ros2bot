@@ -1,0 +1,4 @@
+/home/kiki/fishbot4wd_v2/test/native_sensor_snapshot/test_snapshot.cpp: In function ‘bool coherent(const SensorSnapshot&)’:
+/home/kiki/fishbot4wd_v2/test/native_sensor_snapshot/test_snapshot.cpp:44:45: error: ‘const struct SensorSnapshot’ has no member named ‘linear_x_speed’
+   44 |         s.odom.quaternion.w == n + .5f && s.linear_x_speed == n + .75f;
+      |                                             ^~~~~~~~~~~~~~

@@ -1,0 +1,7 @@
+image: room_clean_20261208_200706.pgm
+mode: trinary
+resolution: 0.050
+origin: [-2.475, -3.436, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

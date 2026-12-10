@@ -1,0 +1,44 @@
+{
+  "run_id": "f03_b_20261123_205640",
+  "source_of_truth": "E:/ROS2开发/fishbot4wd_v2",
+  "windows_workspace_checked": true,
+  "ubuntu_workspace_checked": false,
+  "ubuntu_workspace_path": "/home/kiki/fishbot4wd_v2/",
+  "workspace_consistency": "NOT_CHECKED_REMOTE_UNAVAILABLE",
+  "parent_candidate": {
+    "firmware_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+    "src_fishbot_cpp_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+    "include_control_faults_h_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5"
+  },
+  "current_workspace_sources": {
+    "include/control_faults.h": "6ee52cb6fc7aa86c8979d142100b1bd91324cf410417aafc2bf49c2922c547764",
+    "src/fishbot.cpp": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935"
+  },
+  "production_build_configuration": {
+    "platformio_rearm_test_macros_found": false,
+    "test_authority_guard_present": true,
+    "firmware_build_executed": false,
+    "candidate_elf_or_map_produced": false,
+    "new_firmware_sha256": null
+  },
+  "toolchain_availability": {
+    "gpp": false,
+    "clang_cpp": false,
+    "msvc_cl": false,
+    "visual_studio_cpp_component": false,
+    "platformio_cli": false,
+    "platformio_local_packages": false,
+    "wsl_executable": true,
+    "wsl_distribution_available": false
+  },
+  "checks": {
+    "python_runner_ast_parse": "PASS",
+    "archive_json_parse": "PASS",
+    "archive_sha256_validation": "PASS",
+    "native_tests": "NOT_RUN_NO_CPP_TOOLCHAIN",
+    "sanitizers": "NOT_RUN_NO_CPP_TOOLCHAIN",
+    "firmware_build": "NOT_RUN_NO_PLATFORMIO_TOOLCHAIN"
+  },
+  "git_metadata_available": false,
+  "hardware_or_runtime_actions": false
+}

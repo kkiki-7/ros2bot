@@ -1,0 +1,2 @@
+-rw-rw-r-- 1 kiki kiki 94019 Nov 20 22:54 /home/kiki/fishbot_maps/before_agent_cleanup_20261120_225453.pgm
+-rw-rw-r-- 1 kiki kiki   158 Nov 20 22:54 /home/kiki/fishbot_maps/before_agent_cleanup_20261120_225453.yaml

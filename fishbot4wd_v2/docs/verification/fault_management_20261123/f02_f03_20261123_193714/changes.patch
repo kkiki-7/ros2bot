@@ -1,0 +1,762 @@
+--- before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md
++++ after/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md
+@@ -1,7 +1,19 @@
+ # FishBot 4WD 软硬件架构与优化进度
+ 
+-更新日期：2026-11-22（Asia/Shanghai）  
++更新日期：2026-11-23（Asia/Shanghai）  
+ 状态口径：区分已实现、已部署、隔离测试、静止实测和运动实车验收；任何一类证据都不替代其他类别。
++
++## F02/F03-A 与 F10 前置审查（2026-11-23，当前最新候选）
++
++记录：[f02_f03_20261123_193714](verification/fault_management_20261123/f02_f03_20261123_193714/RECORD.md)；[完整结论](verification/fault_management_20261123/f02_f03_20261123_193714/SUMMARY.md)。**这是保持锁定的工程候选，尚不具备生产运动能力，也未部署到板端。** 当前可信累计编码器后端、经批准的采样时间策略、可靠人工授权入口均缺失；不得通过改信任布尔值或填入猜测阈值使其放行。
++
++F10 已用真实依赖函数及故障注入复现：旧 PCNT 读取丢弃错误、硬件读值与 ISR 累计撕裂、ISR 有符号累计溢出。采用项目内诊断适配器返回原始计数及错误，但明确 `coherent=false/trusted=false`，不再让未经证明的累计值进入 PID。尚未修复为可靠累计测量后端；PCNT 回绕、多次越限及中断时延仍需后续设计和硬件证据。
++
++F02 已增加四轮批次完整性、每轮错误掩码、时序有效性、有限值及驱动返回值传播；首次有效批次仅重建基线，错误批次不进入运动学/PID。MCPWM 仍同步顺序调用，失败后尝试全轮写零并锁存；不能保证四轮硬件原子输出，也不等于断开动力。F03 已实现六态、严重故障锁存、epoch 废弃旧命令、PID 复位和只读故障快照；普通命令、配置和重连不能解锁。内部双阶段授权只在测试中注入证据，生产没有授权调用者，也没有新增网络解锁接口。
++
++最终 124 组原生检查通过：51 组新增、73 组受影响回归；另有 6 项静态条件通过。三组旧 PCNT 缺陷复现作为独立红色证据，不计入通过数量。ASan/UBSan，控制/算术增加 float-cast-overflow。完整构建通过（20.57 秒；RAM 114568/327680；Flash 900461/2097152；最终构建日志无 warning），固件 SHA256：`886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143`。文件一致性及逐项哈希见专项 `consistency.json`。
++
++**F02、F03、F10 整体均为 PARTIAL，真实板端均为 BLOCKED_HARDWARE；F01 仍为 PARTIAL。** 保留 F01 任务、try-lock、epoch、PID 快照、同步 PWM 及慢 I/O 隔离架构，没有改引脚、校准、PID 公式、任务优先级/栈/核心或 SDK 版本。SDK 锁/日志、Flash/cache 及控制任务失活后的独立停车仍未解决。用户要求整车断电：本轮未烧录、未连接串口、未上电、未启停 Agent/ROS 业务栈、未发送运动指令。下一步优先完成可信 PCNT 后端的证据与实现边界、采样策略依据和独立人工授权设计；不进入恢复实车、A/B 或长时建图。
+ 
+ ## F01 控制/I/O隔离候选版本更新（2026-11-22起，最新批次）
+ 
+@@ -217,16 +229,16 @@
+ 
+ | 编号 | 工程项 | 当前状态 | 尚需完成 |
+ |---|---|---|---|
+-| F01 | 控制任务阻塞 | `[PARTIAL；离线PASS，未烧录]` | 慢I/O移出、单次try-lock、epoch废弃旧命令和绝对tick调度已验证；SDK内部锁/日志、Flash/cache、真实周期、独立健康停车与严重故障锁存仍未闭环 |
+-| F02 | 编码器异常/堵转/超速/硬限幅 | `[部分完成；未烧录]` | 新增逆解/目标/测量/PID非有限值拦截、先全轮校验后输出、PWM百分比接口硬限幅；轮级堵转/超速、锁存、物理限值与台架仍待闭环 |
+-| F03 | 严重故障后重新授权 | `[部分完成]` | 区分短暂归零与严重锁定，清除旧命令、取消旧目标并明确人工重新授权条件 |
++| F01 | 控制任务阻塞 | `[PARTIAL；离线PASS，未烧录]` | 应用层隔离、try-lock、epoch和调度保留；新增内部严重锁存，但SDK锁/日志、Flash/cache、真实周期及独立健康停车未闭环 |
++| F02 | 编码器异常/堵转/超速/硬限幅 | `[PARTIAL；板端BLOCKED_HARDWARE]` | 四轮完整性/错误传播、有效性及驱动失败归零锁存已实现；可信累计PCNT、物理dt/超速/堵转阈值和台架未闭环；当前生产候选不放行运动 |
++| F03 | 严重故障后重新授权 | `[PARTIAL；板端BLOCKED_HARDWARE]` | 内部六态、epoch、PID复位及双阶段授权测试通过；普通命令/配置/重连不能解锁；可靠真实授权入口尚未实现 |
+ | F04 | 单平面雷达盲区 | `[未完成]` | 近地感知或明确清障使用边界；不能用虚假 TF/障碍高度代替观测 |
+ | F05 | Agent 启动与会话残留 | `[部分完成]` | 安全复用与一次端点清理完成；旧会话残留根因、重连累积和 Hard Liveliness 配置/效果待查 |
+ | F06 | 初始化失败处理 | `[部分完成；未烧录]` | 修复传输固定成功、检查setup/任务创建返回值、启动故障软件锁定、配置字符串改固定缓冲；各硬件API返回值与真实驱动状态仍待完整验收 |
+ | F07 | 四轮在线配置一致性 | `[部分完成]` | ROS/串口保存成功后提交快照、控制周期四轮统一应用已有原生测试与构建证据；未烧录，参数语义/物理范围、应用读回与板端时序仍待闭环 |
+ | F08 | 静态地图定位导航 | `[部分完成]` | 新静态模式、初始位姿、规划、内部速度受 Gate 阻断及取消流程隔离通过；真实定位与运动未验收 |
+ | F09 | 轮速精度与异常 dt | `[部分完成；未烧录]` | 浮点轮速与除法、零 dt 已修补；6 类原生验证和固件构建通过。过长/异常 dt、板端部署及实际精度未闭环 |
+-| F10 | PCNT 累计快照 | `[未闭环；属审计风险]` | 核对依赖版本、溢出和中断/硬件计数原子快照；未声称已在本轮复现 |
++| F10 | PCNT 累计快照 | `[PARTIAL；板端BLOCKED_HARDWARE]` | 真实依赖错误忽略、撕裂快照、ISR有符号溢出已离线复现；诊断后端拒绝将不可信计数用于控制，可靠累计及真实脉冲证据仍缺失 |
+ | F11 | PID 时间基准与抗饱和 | `[部分完成]` | reset 起步修复已有；I/D 的 dt、饱和退出及四轮低速一致性仍待测 |
+ | F12 | 里程计积分与跨核快照 | `[部分完成；未烧录]` | 微秒积分局部修补及位姿/四轮/IMU完整跨核快照已有原生证据；PCNT、异常dt、积分模型及外部实际测量仍未闭环 |
+ | F13 | scan/odom/TF 时间语义 | `[部分完成；候选固件未烧录]` | odom/IMU使用控制任务快照采集时刻，重复读取不重打新戳；时间同步、真实采样/接收延迟、TF重打戳和动态扫描匹配未验收 |
+--- before/include/fishbot.h
++++ after/include/fishbot.h
+@@ -12,8 +12,7 @@
+ #define __FISHBOT_H__
+ /* ESP32 */
+ #include <WiFi.h>
+-#include <Esp32PcntEncoder.h>
+-#include <Esp32McpwmMotor.h>
++#include "checked_control_io.h"
+ #include <PidController.h>
+ #include <Kinematics.h>
+ // #include <BluetoothSerial.h>
+@@ -74,6 +73,9 @@
+ 
+ void loop_fishbot_control();
+ void stop_fishbot_motion(); // 控制任务专用；仅在电机初始化成功后调用
++void notify_control_deadline(); // Cross-task notifications contain no motor I/O.
++void notify_control_startup_failure();
++void process_control_safety_events(); // setup/loop task only
+ void loop_fishbot_transport();
+ 
+ bool microros_setup_transport_udp_client_();
+--- before/lib/Kinematics/Kinematics.cpp
++++ after/lib/Kinematics/Kinematics.cpp
+@@ -113,6 +113,16 @@
+  *
+  * 调用频率：主循环约 100Hz（delay(10)）
+  */
++void Kinematics::rebase_motor_ticks(uint32_t current_time, const int32_t ticks[4])
++{
++    for (size_t i = 0; i < 4; ++i)
++    {
++        motor_param_[i].last_encoder_tick = ticks[i];
++        motor_param_[i].last_update_time = current_time;
++        motor_param_[i].motor_speed = 0; // Internal baseline, not a published measured zero.
++    }
++}
++
+ void Kinematics::update_motor_ticks(uint64_t current_time, int32_t motor_tick1, int32_t motor_tick2, int32_t motor_tick3, int32_t motor_tick4)
+ {
+     uint32_t dt = current_time - motor_param_[0].last_update_time;  // 距上次的时间差（微秒）
+@@ -120,7 +130,6 @@
+     if (dt == 0) return;
+     static int32_t dticks[4];      // 本次时间内的脉冲增量
+     static int32_t motor_ticks[4]; // 当前四个编码器的累计脉冲
+-    static int8_t index;           // 循环变量
+ 
+     motor_ticks[0] = motor_tick1;  // 轮 1 累计脉冲
+     motor_ticks[1] = motor_tick2;  // 轮 2 累计脉冲
+@@ -129,7 +138,13 @@
+ 
+     for (int index = 0; index < 4; index++)   // 四个轮子分别计算
+     {
+-        dticks[index] = motor_ticks[index] - motor_param_[index].last_encoder_tick;  // 脉冲增量
++        // Defined modular arithmetic, then explicit sign conversion; no
++        // implementation-defined int64->int32 narrowing at signed rollover.
++        const uint32_t delta = static_cast<uint32_t>(motor_ticks[index]) -
++            static_cast<uint32_t>(motor_param_[index].last_encoder_tick);
++        const int64_t signed_delta = delta <= INT32_MAX ? static_cast<int64_t>(delta) :
++            static_cast<int64_t>(delta) - (int64_t{1} << 32);
++        dticks[index] = static_cast<int32_t>(signed_delta);
+         // Cast before division and retain the fraction through the PID/odom path.
+         motor_param_[index].motor_speed = static_cast<float>(dticks[index]) *
+             static_cast<float>(motor_param_[index].speed_factor) / static_cast<float>(dt);
+--- before/lib/Kinematics/Kinematics.h
++++ after/lib/Kinematics/Kinematics.h
+@@ -116,6 +116,7 @@
+     void kinematic_forward(float wheel1_speed, float wheel2_speed, float wheel3_speed, float wheel4_speed, 
+                                     float &linear_x_speed,float &linear_y_speed, float &angular_speed);
+     void update_motor_ticks(uint64_t current_time, int32_t motor_tick1, int32_t motor_tick2, int32_t motor_tick3, int32_t motor_tick4);
++    void rebase_motor_ticks(uint32_t current_time, const int32_t ticks[4]);
+ 
+     odom_t &odom();
+     float motor_speed(uint8_t id);
+--- before/src/fishbot.cpp
++++ after/src/fishbot.cpp
+@@ -100,8 +100,8 @@
+ /*========================FishBot控制相关====================*/
+ // Stream *microros_serial;         // Serial 模式下microros使用的串口指针
+ PidController pid_controller[4]; // PID 控制器数组，用于控制机器人的左右两个电机。
+-Esp32PcntEncoder encoders[4];    // ESP32 PCNT 编码器数组，用于读取机器人的左右两个电机的旋转角度。
+-Esp32McpwmMotor motor;           // ESP32 MCPWM 电机对象，用于控制机器人的左右两个电机
++DiagnosticPcnt encoders[4];     // Raw diagnostics are explicitly NOT trusted accumulated ticks.
++CheckedMotor motor;            // Same synchronous MCPWM operations, now with checked results.
+ Kinematics kinematics;           // 计算机器人的运动学模型
+ FishBotConfig config;            // 存储机器人的各种配置信息，例如电机功率、PID 参数等
+ FishBotDisplay display;          // 用于显示机器人的状态信息，例如电池电量、运动状态等
+@@ -110,6 +110,80 @@
+ MPU6050 mpu(Wire);               // 初始化MPU6050对象
+ ImuDriver imu(mpu);              // 初始化Imu对象
+ imu_t imu_data;                  // IMU 数据对象
++
++// FAULT_MANAGEMENT_BEGIN
++using fishbot_safety::Reason;
++using fishbot_safety::Phase;
++static fishbot_safety::FaultManager control_faults;
++static std::atomic<bool> motion_allowed{false};
++static std::atomic<uint32_t> pending_control_faults{0};
++static portMUX_TYPE fault_status_mux = portMUX_INITIALIZER_UNLOCKED;
++static fishbot_safety::FaultStatus fault_status_snapshot{};
++static uint32_t fault_status_captured_ms = 0;
++// No certified timing contract or trusted counter backend exists in this
++// candidate. There is NO config/serial/ROS setter for these prerequisites.
++static fishbot_safety::TimingPolicy encoder_timing_policy{};
++static bool have_encoder_baseline = false;
++static uint32_t last_encoder_sample_us = 0;
++
++static void publish_fault_snapshot()
++{
++    motion_allowed.store(control_faults.accepts_command(), std::memory_order_release);
++    if (!portTRY_ENTER_CRITICAL(&fault_status_mux, portMUX_TRY_LOCK)) return;
++    fault_status_snapshot = control_faults.status();
++    fault_status_captured_ms = millis();
++    portEXIT_CRITICAL(&fault_status_mux);
++}
++
++static void record_control_fault(Reason reason, uint8_t wheels)
++{
++    control_faults.report(reason, wheels, millis());
++    if (fishbot_safety::serious(reason))
++    {
++        motion_allowed.store(false, std::memory_order_release);
++        invalidate_motion_command();
++    }
++    publish_fault_snapshot();
++}
++
++void notify_control_deadline()
++{
++    pending_control_faults.fetch_or(fishbot_safety::reason_bit(Reason::DEADLINE), std::memory_order_release);
++}
++
++void notify_control_startup_failure()
++{
++    pending_control_faults.fetch_or(fishbot_safety::reason_bit(Reason::INIT), std::memory_order_release);
++}
++
++void process_control_safety_events()
++{
++    const uint32_t events = pending_control_faults.exchange(0, std::memory_order_acq_rel);
++    for (size_t i = 0; i < fishbot_safety::reason_count; ++i)
++        if (events & (uint32_t{1} << i)) record_control_fault(static_cast<Reason>(i), 0x0f);
++    publish_fault_snapshot();
++}
++
++static void print_control_fault_status()
++{
++    fishbot_safety::FaultStatus snapshot{}; uint32_t captured = 0;
++    if (!portTRY_ENTER_CRITICAL(&fault_status_mux, portMUX_TRY_LOCK))
++    {
++        Serial.println("$fault=unavailable"); return;
++    }
++    snapshot = fault_status_snapshot; captured = fault_status_captured_ms;
++    portEXIT_CRITICAL(&fault_status_mux);
++    Serial.printf("$fault=phase:%u,reasons:%lu,generation:%lu,observations:%lu,first_ms:%lu,last_ms:%lu,age_ms:%lu\n",
++        static_cast<unsigned>(snapshot.phase), static_cast<unsigned long>(snapshot.reasons),
++        static_cast<unsigned long>(snapshot.generation), static_cast<unsigned long>(snapshot.observations),
++        static_cast<unsigned long>(snapshot.first_ms), static_cast<unsigned long>(snapshot.last_ms),
++        static_cast<unsigned long>(millis() - captured));
++    for (size_t i = 0; i < fishbot_safety::reason_count; ++i)
++        if (snapshot.counts[i]) Serial.printf("$fault_source=%u,wheels:%u,count:%lu,first_ms:%lu\n",
++            static_cast<unsigned>(i), static_cast<unsigned>(snapshot.wheel_masks[i]),
++            static_cast<unsigned long>(snapshot.counts[i]), static_cast<unsigned long>(snapshot.first_reason_ms[i]));
++}
++// FAULT_MANAGEMENT_END
+ 
+ // SENSOR_SNAPSHOT_BEGIN
+ // Control owns kinematics; transport owns Wire/IMU/display after setup.
+@@ -125,6 +199,7 @@
+     bool outputs_zero;
+     bool imu_valid;
+     bool valid;
++    uint32_t fault_epoch;
+ } sensor_snapshot{};
+ 
+ static void update_sensor_snapshot(bool outputs_zero)
+@@ -136,6 +211,7 @@
+     next.captured_ms = millis();
+     next.outputs_zero = outputs_zero;
+     next.valid = true;
++    next.fault_epoch = motion_command_epoch.load(std::memory_order_acquire);
+     if (!portTRY_ENTER_CRITICAL(&sensor_snapshot_mux, portMUX_TRY_LOCK))
+         return; // Drop telemetry, never wait before the next PWM cycle.
+     sensor_snapshot = next;
+@@ -151,7 +227,8 @@
+     const uint32_t age_ms = millis() - snapshot.captured_ms;
+     // Reuse the existing 500ms software freshness budget; this is telemetry
+     // suppression, not a new physical sensor safety limit.
+-    if (!snapshot.valid || age_ms > CMD_VEL_TIMEOUT_MS || !rmw_uros_epoch_synchronized())
++    if (!snapshot.valid || snapshot.fault_epoch != motion_command_epoch.load(std::memory_order_acquire) ||
++        age_ms > CMD_VEL_TIMEOUT_MS || !rmw_uros_epoch_synchronized())
+         return false;
+     snapshot.stamp_ms = rmw_uros_epoch_millis() - age_ms;
+     // IMU is sampled by this transport reader, with its own acquisition stamp.
+@@ -171,7 +248,8 @@
+         for (float value : values)
+             snapshot.imu_valid = snapshot.imu_valid && std::isfinite(value);
+     }
+-    return static_cast<uint32_t>(millis() - snapshot.captured_ms) <= CMD_VEL_TIMEOUT_MS;
++    return snapshot.fault_epoch == motion_command_epoch.load(std::memory_order_acquire) &&
++        static_cast<uint32_t>(millis() - snapshot.captured_ms) <= CMD_VEL_TIMEOUT_MS;
+ }
+ // SENSOR_SNAPSHOT_END
+ 
+@@ -321,14 +399,19 @@
+     // 初始化IMU
+     imu.begin(12, 13);  // IMU 的 I2C：SDA=GPIO12, SCL=GPIO13（与 OLED 共用）
+     // 2.设置IO 电机&编码器
+-    motor.attachMotor(0, 5, 4);  // 轮1：IN1=GPIO5  IN2=GPIO4
+-    motor.attachMotor(1, 15, 16);  // 轮2：IN1=GPIO15 IN2=GPIO16
+-    motor.attachMotor(2, 3, 8);  // 轮3：IN1=GPIO3  IN2=GPIO8
+-    motor.attachMotor(3, 46, 9);  // 轮4：IN1=GPIO46 IN2=GPIO9
+-    encoders[0].init(0, 6, 7);  // 编码器1：PCNT单元0, A=GPIO6, B=GPIO7
+-    encoders[1].init(1, 18, 17);  // 编码器2：A=GPIO18, B=GPIO17
+-    encoders[2].init(2, 20, 19);  // 编码器3：A=GPIO20, B=GPIO19
+-    encoders[3].init(3, 11, 10);  // 编码器4：A=GPIO11, B=GPIO10
++    const uint8_t motor_pins[4][2] = {{5, 4}, {15, 16}, {3, 8}, {46, 9}};
++    const uint8_t encoder_pins[4][2] = {{6, 7}, {18, 17}, {20, 19}, {11, 10}};
++    uint8_t failed = 0;
++    for (size_t i = 0; i < 4; ++i)
++        if (!motor.attachMotor(i, motor_pins[i][0], motor_pins[i][1])) failed |= uint8_t{1} << i;
++    for (size_t i = 0; i < 4; ++i)
++        if (!encoders[i].init(i, encoder_pins[i][0], encoder_pins[i][1])) failed |= uint8_t{1} << i;
++    if (failed)
++    {
++        record_control_fault(Reason::INIT, failed);
++        stop_fishbot_motion();
++        return false;
++    }
+     // 3.设置PID
+     for (int i = 0; i < 4; i++)
+     {
+@@ -367,6 +450,10 @@
+             // 调用 "config.config_str()" 函数来获取当前配置，并通过串口输出到终端
+             // "config.config_str()" 函数的作用是将当前配置转化为一个字符串类型，以便于输出或存储
+             Serial.print(config.config_str());
++        }
++        else if (strcmp(value, "read_fault") == 0)
++        {
++            print_control_fault_status(); // Read-only, cannot rearm or clear anything.
+         }
+         return;
+     }
+@@ -549,22 +636,69 @@
+ {
+     // Called by the control task only, after motor setup has returned success.
+     invalidate_motion_command();
++    uint8_t failed = 0;
+     for (size_t i = 0; i < 4; ++i)
+     {
+         pid_controller[i].reset();
+         pid_controller[i].update_target(0.0f);
+-        motor.updateMotorSpeed(i, 0);
+-    }
+-}
+-
+-void loop_fishbot_control()
+-{
++        if (!motor.updateMotorSpeed(i, 0)) failed |= uint8_t{1} << i;
++    }
++    if (failed) record_control_fault(Reason::DRIVER_WRITE, failed);
++    publish_fault_snapshot(); // A zero write is never described as power isolation.
++}
++
++// A complete batch is the seam for offline fault injection; the real entry
++// below always obtains its batch from the diagnostic-only PCNT adapter.
++static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
++{
++    process_control_safety_events();
+     apply_pending_pid_configuration();
+     static float out_motor_speed[4];
+     static uint8_t index = 0;
++    const auto validation = fishbot_safety::validate_batch(batch, last_encoder_sample_us,
++        have_encoder_baseline, micros(), encoder_timing_policy);
++    if (!validation.valid())
++    {
++        for (size_t i = 0; i < fishbot_safety::reason_count; ++i)
++            if (validation.reasons & (uint32_t{1} << i))
++                record_control_fault(static_cast<Reason>(i), validation.wheel_masks[i]);
++        have_encoder_baseline = false;
++        stop_fishbot_motion();
++        return; // No partial group may reach Kinematics or any PID.
++    }
++    if (!have_encoder_baseline)
++    {
++        const int32_t ticks[4] = {batch.wheel[0].ticks, batch.wheel[1].ticks, batch.wheel[2].ticks, batch.wheel[3].ticks};
++        kinematics.rebase_motor_ticks(batch.finished_us, ticks);
++        last_encoder_sample_us = batch.finished_us; have_encoder_baseline = true;
++        stop_fishbot_motion(); return; // Establish a baseline, never treat missing speed as zero speed.
++    }
++    last_encoder_sample_us = batch.finished_us;
++    kinematics.update_motor_ticks(batch.finished_us, batch.wheel[0].ticks, batch.wheel[1].ticks,
++                                  batch.wheel[2].ticks, batch.wheel[3].ticks);
++    const odom_t &computed_odom = kinematics.odom();
++    const float odom_values[] = {computed_odom.x, computed_odom.y, computed_odom.yaw,
++        computed_odom.linear_x_speed, computed_odom.linear_y_speed, computed_odom.angular_speed,
++        computed_odom.quaternion.w, computed_odom.quaternion.x, computed_odom.quaternion.y, computed_odom.quaternion.z};
++    for (float value : odom_values)
++        if (!std::isfinite(value))
++        {
++            record_control_fault(Reason::NONFINITE_ODOM, 0x0f);
++            stop_fishbot_motion(); return;
++        }
++    for (size_t i = 0; i < 4; ++i)
++        if (!std::isfinite(kinematics.motor_speed(i)))
++        {
++            record_control_fault(Reason::NONFINITE_WHEEL, uint8_t{1} << i);
++            stop_fishbot_motion(); return;
++        }
++    if (control_faults.locked()) { stop_fishbot_motion(); return; }
++    control_faults.healthy_cycle();
++    publish_fault_snapshot();
+     MotionCommand command;
+     if (!portTRY_ENTER_CRITICAL(&motion_command_mux, portMUX_TRY_LOCK))
+     {
++        record_control_fault(Reason::COMMAND_BUSY, 0x0f);
+         stop_fishbot_motion();
+         return;
+     }
+@@ -572,11 +706,17 @@
+     portEXIT_CRITICAL(&motion_command_mux);
+     const bool command_fresh = command.valid && command.epoch == motion_command_epoch.load(std::memory_order_acquire) &&
+         static_cast<uint32_t>(millis() - command.received_ms) <= CMD_VEL_TIMEOUT_MS;
++    if (!command_fresh)
++    {
++        record_control_fault(Reason::COMMAND_STALE, 0x0f);
++        stop_fishbot_motion(); return;
++    }
+     for (int i = 0; i < 4; ++i)
+     {
+         const float target = command_fresh ? command.wheel[i] : 0.0f;
+         if (!std::isfinite(target))
+         {
++            record_control_fault(Reason::NONFINITE_TARGET, uint8_t{1} << i);
+             stop_fishbot_motion();
+             return;
+         }
+@@ -584,7 +724,6 @@
+             pid_controller[i].reset();
+         pid_controller[i].update_target(target);
+     }
+-    kinematics.update_motor_ticks(micros(), encoders[0].getTicks(), encoders[1].getTicks(), encoders[2].getTicks(), encoders[3].getTicks());  // 读四个编码器 → 算轮速 → 更新里程计（内部按 dt 计算）
+     for (index = 0; index < 4; index++)
+     {
+         // 目标速度为0时停止控制，解决 #https://fishros.org.cn/forum/topic/1372 问题
+@@ -597,6 +736,7 @@
+             const float measured = kinematics.motor_speed(index);
+             if (!std::isfinite(measured))
+             {
++                record_control_fault(Reason::NONFINITE_WHEEL, uint8_t{1} << index);
+                 stop_fishbot_motion();
+                 return;
+             }
+@@ -605,6 +745,7 @@
+         }
+         if (!std::isfinite(out_motor_speed[index]))
+         {
++            record_control_fault(Reason::NONFINITE_OUTPUT, uint8_t{1} << index);
+             stop_fishbot_motion();
+             return;
+         }
+@@ -613,17 +754,31 @@
+         if (out_motor_speed[index] < -100.0f) out_motor_speed[index] = -100.0f;
+     }
+     // Validate all four before writing any nonzero output for this cycle.
+-    if (command_fresh && command.epoch != motion_command_epoch.load(std::memory_order_acquire))
++    if (!control_faults.permits_output() || pending_control_faults.load(std::memory_order_acquire) != 0 ||
++        command.epoch != motion_command_epoch.load(std::memory_order_acquire))
+     {
+         stop_fishbot_motion();
+         return;
+     }
+     for (index = 0; index < 4; ++index)
+     {
+-        motor.updateMotorSpeed(index, out_motor_speed[index]);  // 把 PWM 下发给电机驱动，负值表示反转
++        if (!motor.updateMotorSpeed(index, out_motor_speed[index]))
++        {
++            record_control_fault(Reason::DRIVER_WRITE, uint8_t{1} << index);
++            stop_fishbot_motion(); return; // Best effort zero EVERY wheel, including failed one.
++        }
+     }
+     update_sensor_snapshot(out_motor_speed[0] == 0 && out_motor_speed[1] == 0 &&
+                            out_motor_speed[2] == 0 && out_motor_speed[3] == 0);
++}
++
++void loop_fishbot_control()
++{
++    fishbot_safety::EncoderBatch batch{};
++    batch.started_us = micros();
++    for (size_t i = 0; i < 4; ++i) batch.wheel[i] = encoders[i].read();
++    batch.finished_us = micros();
++    run_control_cycle(batch);
+ }
+ 
+ // SLOW_IO_BEGIN
+@@ -923,10 +1078,12 @@
+ void callback_twist_subscription_(const void *msgin)
+ {
+     const uint32_t epoch = motion_command_epoch.load(std::memory_order_acquire);
++    if (!motion_allowed.load(std::memory_order_acquire)) return;
+     const geometry_msgs__msg__Twist *msg = (const geometry_msgs__msg__Twist *)msgin;
+     if (msg == nullptr || !std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
+         !std::isfinite(msg->angular.z))
+     {
++        pending_control_faults.fetch_or(fishbot_safety::reason_bit(Reason::INVALID_COMMAND), std::memory_order_release);
+         invalidate_motion_command();
+         return;
+     }
+--- before/src/main.cpp
++++ after/src/main.cpp
+@@ -26,7 +26,10 @@
+   {
+     ++control_deadline_misses;
+     if (control_ready)
++    {
++      notify_control_deadline();
+       stop_fishbot_motion(); // Reject the previous command, do not replay missed cycles.
++    }
+     last_wake = now;
+   }
+   vTaskDelayUntil(&last_wake, period);
+@@ -42,6 +45,7 @@
+   if (!setup_fishbot_transport())
+   {
+     startup_fault.store(true, std::memory_order_release);
++    notify_control_startup_failure();
+     Serial.println("transport setup failed; control locked until restart");
+     vTaskDelete(nullptr);
+     return;
+@@ -74,6 +78,7 @@
+       0) != pdPASS)                  // 绑定到 CPU 核心 0
+   {
+     startup_fault.store(true, std::memory_order_release);
++    notify_control_startup_failure();
+     stop_fishbot_motion();
+     Serial.println("transport task creation failed; control locked until restart");
+   }
+@@ -89,6 +94,7 @@
+     return;
+   if (startup_fault.load(std::memory_order_acquire))
+   {
++    process_control_safety_events();
+     stop_fishbot_motion();
+     return;
+   }
+--- before/test/native_control/test_control.cpp
++++ after/test/native_control/test_control.cpp
+@@ -1,4 +1,5 @@
+ #include <cmath>
++#include "control_faults.h"
+ #include <atomic>
+ #include <cstdint>
+ #include <iostream>
+@@ -18,7 +19,9 @@
+ static uint32_t millis() { return now_ms; }
+ static uint32_t micros() { return now_ms * 1000; }
+ static int64_t rmw_uros_epoch_millis() { return now_ms; }
++static struct SerialStub { void println(const char *) {} void printf(const char *, ...) {} } Serial;
+ #include "command.inc"
++#include "fault.inc"
+ #ifndef F01_HANDOFF_TESTS
+ static void apply_pending_pid_configuration() {}
+ #endif
+@@ -36,13 +39,21 @@
+ } pid_controller[4];
+ static struct Motor {
+     std::vector<int> values;
+-    void updateMotorSpeed(size_t, int16_t value) { values.push_back(value); }
++    bool updateMotorSpeed(size_t, int16_t value) { values.push_back(value); return true; }
+ } motor;
+-static struct Encoder { int32_t getTicks() { return 0; } } encoders[4];
++static struct Encoder {
++    fishbot_safety::EncoderReading read() {
++        fishbot_safety::EncoderReading s; s.present = s.coherent = s.trusted = true; s.captured_us = micros(); return s;
++    }
++} encoders[4];
++struct odom_t { float x=0,y=0,yaw=0,linear_x_speed=0,linear_y_speed=0,angular_speed=0;
++    struct { float x=0,y=0,z=0,w=1; } quaternion; };
+ static struct Kinematics {
+     float measured[4] = {};
+     bool inverse_overflow = false;
+     void update_motor_ticks(uint64_t, int32_t, int32_t, int32_t, int32_t) {}
++    odom_t odom() { return {}; }
++    void rebase_motor_ticks(uint32_t, const int32_t *) {}
+     float motor_speed(size_t i) { return measured[i]; }
+     void kinematic_inverse(float x, float, float, float &a, float &b, float &c, float &d) {
+         a = b = c = d = inverse_overflow ? std::numeric_limits<float>::infinity() : x;
+@@ -64,6 +75,14 @@
+     (void)&analogReadMilliVolts; (void)&rmw_uros_epoch_millis; // Kept for optional pre-isolation fixtures.
+     now_ms = 100; motion_command = {}; motion_command_epoch.store(0); motor.values.clear(); kinematics = Kinematics();
+     for (auto &pid : pid_controller) pid = Pid();
++    (void)&print_control_fault_status;
++    control_faults = fishbot_safety::FaultManager(); pending_control_faults = 0; fault_status_snapshot = {};
++    fishbot_safety::RearmEvidence e; e.authority = fishbot_safety::Authority::VERIFIED_LOCAL;
++    e.generation = control_faults.status().generation;
++    e.cause_cleared = e.encoders_valid = e.timing_approved = e.driver_initialized = e.zero_writes_succeeded = e.no_old_command = e.pid_reset = true;
++    CHECK(control_faults.begin_rearm(e, now_ms)); CHECK(control_faults.commit_rearm(e, now_ms)); publish_fault_snapshot();
++    encoder_timing_policy.approved = true; encoder_timing_policy.min_dt_us = 1; encoder_timing_policy.max_dt_us = 1000000; encoder_timing_policy.max_skew_us = 0;
++    have_encoder_baseline = true; last_encoder_sample_us = micros() - 10000;
+ }
+ static void fresh_command() {
+     motion_command.valid = true; motion_command.received_ms = now_ms; motion_command.epoch = motion_command_epoch.load();
+@@ -106,12 +125,18 @@
+     fresh_command(); loop_fishbot_control(); CHECK(motor.values.size() == 4);
+     for (int value : motor.values) CHECK(value == 10);
+ }
++static void zero_target_nonfinite_wheel() {
++    fresh_command(); for (auto &target : motion_command.wheel) target = 0;
++    kinematics.measured[2] = std::numeric_limits<float>::infinity();
++    loop_fishbot_control(); zeros(); CHECK(control_faults.locked());
++}
+ int main(int argc, char **argv) {
+     const std::string selected = argc > 1 ? argv[1] : "all";
+     struct Case { const char *name; void (*run)(); };
+     const Case cases[] = {{"null_twist", null_twist}, {"finite_inverse", finite_inverse}, {"inverse_overflow", inverse_overflow},
+         {"double_to_float_overflow", double_to_float_overflow}, {"timeout_zero", timeout_zero}, {"nan_target", nan_target},
+-        {"nonfinite_measurement", nonfinite_measurement}, {"nonfinite_pid", nonfinite_pid}, {"percent_clamp", percent_clamp}, {"normal_outputs", normal_outputs}};
++        {"nonfinite_measurement", nonfinite_measurement}, {"nonfinite_pid", nonfinite_pid}, {"percent_clamp", percent_clamp}, {"normal_outputs", normal_outputs},
++        {"zero_target_nonfinite_wheel", zero_target_nonfinite_wheel}};
+     unsigned ran = 0, failed = 0;
+     for (const auto &test : cases) {
+         if (selected != "all" && selected != test.name) continue;
+--- before/test/native_control_io/test_io.cpp
++++ after/test/native_control_io/test_io.cpp
+@@ -69,13 +69,14 @@
+     fresh_command(); motion_command.epoch = old_epoch;
+     loop_fishbot_control(); zeros();
+     geometry_msgs__msg__Twist msg; msg.linear.x = .1; callback_twist_subscription_(&msg);
++    now_ms += 10; // A new control sample, rather than duplicate acquisition time.
+     motor.values.clear(); loop_fishbot_control(); CHECK(motor.values[0] != 0);
+ }
+ static void command_timeout_wrap_and_repeated_commands() {
+     now_ms = UINT32_MAX - 200; fresh_command(); now_ms = 300; loop_fishbot_control(); zeros();
+     motor.values.clear(); geometry_msgs__msg__Twist msg; msg.linear.x = .1;
+     for (unsigned i = 0; i < 5000; ++i) callback_twist_subscription_(&msg);
+-    CHECK(motion_command.received_ms == 300); loop_fishbot_control(); CHECK(motor.values[0] != 0);
++    CHECK(motion_command.received_ms == 300); now_ms += 10; loop_fishbot_control(); CHECK(motor.values[0] != 0);
+ }
+ static void slow_communication(const char *label) {
+     std::atomic<bool> busy{false}, done{false};
+--- before/test/native_kinematics/test_kinematics.cpp
++++ after/test/native_kinematics/test_kinematics.cpp
+@@ -76,5 +76,8 @@
+     auto independent = make();
+     independent.update_motor_ticks(10000, 1, 2, 3, 4);
+     for (int i=0; i<4; ++i) close(independent.motor_speed(i), (i+1)*10.313f, "four independent wheel values");
+-    std::puts("PASS: 6 native kinematics arithmetic cases (not a firmware/vehicle acceptance)");
++    const char *legacy_cases[] = {"fraction", "sub_ms", "reverse", "zero_dt", "micros_wrap", "four_wheels"};
++    for (const char *name : legacy_cases)
++        std::printf("PASS legacy_%s\n", name);
++    boundary_cases();
+ }
+--- before/test/native_sensor_snapshot/test_snapshot.cpp
++++ after/test/native_sensor_snapshot/test_snapshot.cpp
+@@ -39,6 +39,7 @@
+         s.linear_acceleration.z = 4; s.orientation.w = 1;
+     }
+ } imu;
++static std::atomic<uint32_t> motion_command_epoch{0};
+ #include "snapshot.inc"
+ static bool coherent(const SensorSnapshot &s) {
+     const float n = s.odom.x;
+@@ -105,15 +106,21 @@
+     CHECK(rejected && fast && sensor_snapshot.odom.x == 7);
+     update_sensor_snapshot(false); CHECK(read_sensor_snapshot(s) && s.odom.x == 9);
+ }
++static void fault_invalidates_old_telemetry() {
++    update_sensor_snapshot(false); ++motion_command_epoch;
++    SensorSnapshot s; CHECK(!read_sensor_snapshot(s));
++    update_sensor_snapshot(true); CHECK(read_sensor_snapshot(s) && s.outputs_zero);
++}
+ int main() {
+     struct Case { const char *name; void (*run)(); };
+     const Case cases[] = {{"initial_invalid", initial_invalid}, {"independent_copy", independent_copy},
+         {"disabled_imu", disabled_imu}, {"stale_or_unsynchronized", stale_or_unsynchronized},
+         {"imu_delay_and_nonfinite", imu_delay_and_nonfinite}, {"monotonic_wrap", monotonic_wrap},
+-        {"concurrent_reads_20000", concurrent_reads}, {"abnormal_holder_drops_telemetry", abnormal_holder_drops_telemetry}};
++        {"concurrent_reads_20000", concurrent_reads}, {"abnormal_holder_drops_telemetry", abnormal_holder_drops_telemetry},
++        {"fault_invalidates_old_telemetry", fault_invalidates_old_telemetry}};
+     unsigned failed = 0;
+     for (const auto &test : cases) {
+-        sensor_snapshot = {}; now_ms = 100; synchronized = true; imu = ImuSubstitute();
++        sensor_snapshot = {}; now_ms = 100; synchronized = true; imu = ImuSubstitute(); motion_command_epoch = 0;
+         try { test.run(); std::cout << "PASS " << test.name << '\n'; }
+         catch (const std::exception &e) { ++failed; std::cout << "FAIL " << test.name << ": " << e.what() << '\n'; }
+     }
+--- before/test/native_startup/test_startup.cpp
++++ after/test/native_startup/test_startup.cpp
+@@ -4,6 +4,13 @@
+ #include <stdexcept>
+ #include <string>
+ #include <thread>
++#include "control_faults.h"
++using fishbot_safety::Reason;
++static void record_control_fault(Reason, uint8_t) {}
++static void publish_fault_snapshot() {}
++static void notify_control_deadline() {}
++static void notify_control_startup_failure() {}
++static void process_control_safety_events() {}
+ #define CHECK(c) do { if (!(c)) throw std::runtime_error(#c); } while (0)
+ using TickType_t = uint32_t;
+ static TickType_t fake_tick = 0;
+@@ -45,7 +52,7 @@
+ static struct MotorSubstitute {
+     unsigned writes = 0;
+     int last[4] = {1, 1, 1, 1};
+-    void updateMotorSpeed(size_t index, int value) { ++writes; last[index] = value; }
++    bool updateMotorSpeed(size_t index, int value) { ++writes; last[index] = value; return true; }
+ } motor;
+ static void invalidate_motion_command() { command_valid = false; }
+ #include "stop.inc"
+--- before/tools/verify_config_service.py
++++ after/tools/verify_config_service.py
+@@ -64,7 +64,7 @@
+         handoff = ""
+         if begin in source_text:
+             handoff = "#define FISHBOT_PID_HANDOFF 1\n" + source_text.split(begin, 1)[1].split(end, 1)[0]
+-            control = function_source(source, "void loop_fishbot_control()")
++            control = function_source(source, "static void run_control_cycle(" if "static void run_control_cycle(" in source_text else "void loop_fishbot_control()")
+             assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[")
+             assert "pid_controller[" not in function_source(source, "static void deal_command(char key[32], char value[32])")
+             assert "pid_controller[" not in function_source(source, "void callback_config_service_(const void *req, void *res)")
+--- before/tools/verify_control_boundary.py
++++ after/tools/verify_control_boundary.py
+@@ -31,12 +31,13 @@
+         start = text.index("static constexpr uint32_t CMD_VEL_TIMEOUT_MS")
+         end = text.index("// 初始化失败", start)
+         (scratch / "command.inc").write_text(text[start:end])
+-        signatures = ["void stop_fishbot_motion()", "void loop_fishbot_control()"]
++        (scratch / "fault.inc").write_text(text.split("// FAULT_MANAGEMENT_BEGIN", 1)[1].split("// FAULT_MANAGEMENT_END", 1)[0])
++        signatures = ["void stop_fishbot_motion()", "static void run_control_cycle(", "void loop_fishbot_control()"]
+         functions = [function_source(source, s) for s in signatures]
+         functions.append(function_source(twist_source, "void callback_twist_subscription_(const void *msgin)"))
+         (scratch / "control.inc").write_text("\n".join(functions))
+         command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-variable", "-g",
+-                   "-fsanitize=address,undefined,float-cast-overflow", "-fno-omit-frame-pointer", "-I", str(scratch),
++                   "-fsanitize=address,undefined,float-cast-overflow", "-fno-omit-frame-pointer", "-I", str(scratch), "-I", str(root / "include"),
+                    str(harness), "-o", str(scratch / "test_control")]
+         build = subprocess.run(command, capture_output=True, text=True)
+         report.update(compile_command=command, compile_returncode=build.returncode)
+--- before/tools/verify_control_io_isolation.py
++++ after/tools/verify_control_io_isolation.py
+@@ -20,7 +20,7 @@
+     root = Path(__file__).resolve().parents[1]
+     source = args.source or root / 'src/fishbot.cpp'
+     text = source.read_text(encoding='utf-8')
+-    control = function_source(source, 'void loop_fishbot_control()')
++    control = function_source(source, 'static void run_control_cycle(') + function_source(source, 'void loop_fishbot_control()')
+     snapshot = function_source(source, 'static void update_sensor_snapshot(')
+     stop = function_source(source, 'static void invalidate_motion_command()')
+     pid = function_source(source, 'static void apply_pending_pid_configuration()')
+@@ -49,13 +49,14 @@
+         with tempfile.TemporaryDirectory(prefix='fishbot_f01_') as tmp:
+             scratch = Path(tmp)
+             start = text.index('static constexpr uint32_t CMD_VEL_TIMEOUT_MS')
++            (scratch / 'fault.inc').write_text(text.split('// FAULT_MANAGEMENT_BEGIN', 1)[1].split('// FAULT_MANAGEMENT_END', 1)[0])
+             (scratch / 'command.inc').write_text(text[start:text.index('// 初始化失败', start)])
+             (scratch / 'handoff.inc').write_text(text.split('// PID_CONFIGURATION_HANDOFF_BEGIN', 1)[1].split('// PID_CONFIGURATION_HANDOFF_END', 1)[0])
+             (scratch / 'control.inc').write_text('\n'.join(function_source(source, s) for s in (
+-                'void stop_fishbot_motion()', 'void loop_fishbot_control()', 'void callback_twist_subscription_(const void *msgin)')))
++                'void stop_fishbot_motion()', 'static void run_control_cycle(', 'void loop_fishbot_control()', 'void callback_twist_subscription_(const void *msgin)')))
+             command = ['g++', '-std=c++11', '-Wall', '-Wextra', '-Werror', '-Wno-unused-variable',
+                        '-g', '-fsanitize=address,undefined,float-cast-overflow', '-fno-omit-frame-pointer',
+-                       '-pthread', '-I', str(scratch), str(root / 'test/native_control_io/test_io.cpp'), '-o', str(scratch / 'io')]
++                       '-pthread', '-I', str(scratch), '-I', str(root / 'include'), str(root / 'test/native_control_io/test_io.cpp'), '-o', str(scratch / 'io')]
+             build = subprocess.run(command, capture_output=True, text=True, timeout=60)
+             (args.output_dir / 'build.log').write_text(build.stdout + build.stderr)
+             report.update(compile_command=command, returncode=build.returncode)
+--- before/tools/verify_firmware_startup.py
++++ after/tools/verify_firmware_startup.py
+@@ -33,7 +33,7 @@
+         (scratch / "transport.inc").write_text(function_source(transport_source, "bool setup_fishbot_transport()"))
+         (scratch / "stop.inc").write_text(function_source(source, "void stop_fishbot_motion()"))
+         command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-g",
+-                   "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), str(harness), "-o", str(scratch / "test_startup")]
++                   "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "include"), str(harness), "-o", str(scratch / "test_startup")]
+         if args.transport_source:
+             command.insert(1, "-Wno-unused-but-set-variable")  # Existing pre-patch ignored setup_success.
+         build = subprocess.run(command, capture_output=True, text=True)
+--- before/tools/verify_kinematics_boundaries.py
++++ after/tools/verify_kinematics_boundaries.py
+@@ -12,6 +12,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--output-dir', type=Path, required=True)
++    parser.add_argument('--all-cases', action='store_true', help='Include the six affected arithmetic regressions')
+     args = parser.parse_args()
+     root = Path(__file__).resolve().parents[1]
+     paths = [root / p for p in ('lib/Kinematics/Kinematics.cpp', 'lib/Kinematics/Kinematics.h',
+@@ -20,7 +21,7 @@
+     report = {'started': datetime.datetime.now().astimezone().isoformat(),
+               'scope': 'Actual Kinematics.cpp with fake Arduino. Only new cases, not wheel accuracy or anomaly protection.',
+               'sources': {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+-              'portability_limit': 'Signed count rollover currently relies on implementation-defined int64->int32 narrowing. GCC test is not a portable-language proof.',
++              'portability_limit': 'Modular delta now converts through explicit int64 range; PCNT trust/physical pulse bounds still unproved.',
+               'hardware_status': 'BLOCKED_HARDWARE'}
+     with tempfile.TemporaryDirectory(prefix='fishbot_f09_') as tmp:
+         binary = str(Path(tmp) / 'kinematics')
+@@ -32,7 +33,7 @@
+         (args.output_dir / 'build.log').write_text(build.stdout + build.stderr)
+         report.update(compile_command=command, returncode=build.returncode)
+         if build.returncode == 0:
+-            run = subprocess.run([binary, '--boundaries-only'], capture_output=True, text=True, timeout=20)
++            run = subprocess.run([binary] + ([] if args.all_cases else ['--boundaries-only']), capture_output=True, text=True, timeout=20)
+             (args.output_dir / 'tests.log').write_text(run.stdout + run.stderr)
+             report.update(returncode=run.returncode, passed_groups=run.stdout.count('PASS '), failed_groups=run.stdout.count('FAIL '))
+     report.update(ended=datetime.datetime.now().astimezone().isoformat(), status='PASS' if report['returncode'] == 0 else 'FAIL')
+--- before/tools/verify_sensor_snapshot.py
++++ after/tools/verify_sensor_snapshot.py
+@@ -37,7 +37,7 @@
+         assert "read_sensor_snapshot(snapshot)" in callback
+         assert "stamp = snapshot.stamp_ms" in callback and "rmw_uros_epoch_millis()" not in callback
+         assert "kinematics." not in callback and "imu.getImuDriverData" not in callback and "imu.isEnable" not in callback
+-        control = function_source(source, "void loop_fishbot_control()")
++        control = function_source(source, "static void run_control_cycle(")
+         assert "imu." not in control and "update_sensor_snapshot(" in control
+         assert "snapshot.imu_stamp_ms" in callback
+         command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g", "-fsanitize=address,undefined",

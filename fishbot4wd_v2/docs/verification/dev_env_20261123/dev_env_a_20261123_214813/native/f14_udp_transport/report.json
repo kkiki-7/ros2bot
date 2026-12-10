@@ -1,0 +1,39 @@
+{
+  "started": "2026-11-23T21:58:44.360949+08:00",
+  "scope": "actual callback bodies with fake UDP/clock; native only",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\MicroRosRwm\\micro_ros_transport_wifi_udp.cpp": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_udp_transport\\test_udp_transport.cpp": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\verify_config_service.py": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\verify_udp_transport.py": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+  },
+  "case": "all",
+  "hardware_test": null,
+  "flashed": false,
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_udp_l4s02lmt",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_udp_transport\\test_udp_transport.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_udp_l4s02lmt\\test_udp"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 9,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:45.250440+08:00",
+  "status": "PASS",
+  "sanitizers_applied": false,
+  "sanitizer_adapter": "run_native_without_sanitizers.py",
+  "stripped_sanitizer_flags": [
+    "-fsanitize=address,undefined"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "production_paths": [
+    "src/fishbot.cpp",
+    "src/main.cpp",
+    "include/fishbot.h",
+    "lib/Kinematics/Kinematics.cpp",
+    "lib/Kinematics/Kinematics.h",
+    "src/checked_control_io.cpp",
+    "include/checked_control_io.h",
+    "include/control_faults.h"
+  ],
+  "files": [
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "kind": "modified",
+      "before_sha256": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+      "after_sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d"
+    },
+    {
+      "path": "include/checked_control_io.h",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4"
+    },
+    {
+      "path": "include/control_faults.h",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5"
+    },
+    {
+      "path": "include/fishbot.h",
+      "kind": "modified",
+      "before_sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+      "after_sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "kind": "modified",
+      "before_sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+      "after_sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "kind": "modified",
+      "before_sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+      "after_sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2"
+    },
+    {
+      "path": "src/checked_control_io.cpp",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1"
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "kind": "modified",
+      "before_sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+      "after_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211"
+    },
+    {
+      "path": "src/main.cpp",
+      "kind": "modified",
+      "before_sha256": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+      "after_sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "kind": "modified",
+      "before_sha256": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+      "after_sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113"
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "kind": "modified",
+      "before_sha256": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+      "after_sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727"
+    },
+    {
+      "path": "test/native_faults/stubs/Arduino.h",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/mcpwm.h",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/pcnt.h",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7"
+    },
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3"
+    },
+    {
+      "path": "test/native_kinematics/test_kinematics.cpp",
+      "kind": "modified",
+      "before_sha256": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+      "after_sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1"
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "kind": "modified",
+      "before_sha256": "90757a57148b3e9f207e2255014d4aec7b3127f562185cc92b455616474a6e34",
+      "after_sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "kind": "modified",
+      "before_sha256": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+      "after_sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f"
+    },
+    {
+      "path": "tools/verify_config_service.py",
+      "kind": "modified",
+      "before_sha256": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80",
+      "after_sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "kind": "modified",
+      "before_sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+      "after_sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb"
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "kind": "modified",
+      "before_sha256": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+      "after_sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c"
+    },
+    {
+      "path": "tools/verify_fault_management.py",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "kind": "modified",
+      "before_sha256": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+      "after_sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0"
+    },
+    {
+      "path": "tools/verify_kinematics_boundaries.py",
+      "kind": "modified",
+      "before_sha256": "5464fa427615ae19555fa8da26935fe07ba0549b03e6d7caf2cfb78a367d3458",
+      "after_sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7"
+    },
+    {
+      "path": "tools/verify_pcnt_original_failures.py",
+      "kind": "new",
+      "before_sha256": null,
+      "after_sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72"
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "kind": "modified",
+      "before_sha256": "b0eb4fc2fbfb1f00bdf5aa1e1eb0dfc9077e332898df5a545ae2fc9b86b6f74d",
+      "after_sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a"
+    }
+  ],
+  "supplemental_backups": "Some local before/ test backups were made before their edits and copied to Ubuntu later; ubuntu_before/ only contains initial 15-file baseline."
+}

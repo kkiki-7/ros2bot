@@ -1,0 +1,64 @@
+{
+  "run_id": "full_system_optimization_20261123_232833",
+  "started": "2026-11-23T23:30:14.6015592+08:00",
+  "timezone": "Asia/Shanghai",
+  "project_root": "E:\\ROS2开发\\fishbot4wd_v2",
+  "git_repository_present": false,
+  "files": [
+    {
+      "path": "tools/mapping_checkpoint.py",
+      "sha256": "6deede2eaeec47535d4cec41b06e6149f187bcada97d81d9ce0697b974aea1ba",
+      "size": 7573
+    },
+    {
+      "path": "tools/save_mapping.sh",
+      "sha256": "d115a128c9cfa7c6431cdf7afea93d230a8e07e8fc700900dd9583b3c98efe99",
+      "size": 571
+    },
+    {
+      "path": "tools/start_mapping.sh",
+      "sha256": "d03d166c17f9863e71268f934b8503b87553d31af51ed1666710310848b42ab2",
+      "size": 339
+    },
+    {
+      "path": "tools/start_description.sh",
+      "sha256": "370248e52f8e08b40e44992d7cba68a045dc607bd016c300ce96f6a3e881251b",
+      "size": 242
+    },
+    {
+      "path": "tools/start_autonomy.sh",
+      "sha256": "557babd6fe63bad932f4d709973e38c2d4a309bc6b4feb24fc0731c0c7940536",
+      "size": 324
+    },
+    {
+      "path": "tools/start_laser.sh",
+      "sha256": "29b28e6a3b7ac672efae7c4fc25536eae07055bf1fe803ff9b7cd78a3520f073",
+      "size": 1129
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/launch/exploration.launch.py",
+      "sha256": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033",
+      "size": 3058
+    },
+    {
+      "path": "tools/test_mapping_checkpoint.py",
+      "sha256": "47c191e14615ded46617d91fa1d93917c68c2348a49851b1f6b21938a347f5a6",
+      "size": 1786
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_speed_chain.py",
+      "sha256": "02fb1bda969a2a4eeb7da7409752c83af178dfcdc3eae0e6b73937830d120a0f",
+      "size": 4209
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py",
+      "sha256": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+      "size": 11043
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/config/navigation.yaml",
+      "sha256": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d",
+      "size": 5785
+    }
+  ]
+}

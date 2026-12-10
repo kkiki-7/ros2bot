@@ -1,0 +1,33 @@
+{
+  "started": "2026-11-23T19:59:13.886455+08:00",
+  "case": "all",
+  "scope": "actual control and Twist callbacks with fake hardware; no protection/timing proof",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+    "/home/kiki/fishbot4wd_v2/test/native_control/test_control.cpp": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-variable",
+    "-g",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/tmp/fishbot_control_5os7r2e6",
+    "-I",
+    "/home/kiki/fishbot4wd_v2/include",
+    "/home/kiki/fishbot4wd_v2/test/native_control/test_control.cpp",
+    "-o",
+    "/tmp/fishbot_control_5os7r2e6/test_control"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 11,
+  "failed_groups": 0,
+  "ended": "2026-11-23T19:59:14.965855+08:00",
+  "status": "PASS"
+}

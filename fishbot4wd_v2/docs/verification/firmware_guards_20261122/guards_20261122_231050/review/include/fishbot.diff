@@ -1,0 +1,15 @@
+--- before/include/fishbot.h
++++ after/include/fishbot.h
+@@ -73,6 +73,7 @@
+ bool destory_fishbot_transport();
+ 
+ void loop_fishbot_control();
++void stop_fishbot_motion(); // 控制任务专用；仅在电机初始化成功后调用
+ void loop_fishbot_transport();
+ 
+ bool microros_setup_transport_udp_client_();
+@@ -82,4 +83,4 @@
+ void callback_twist_subscription_(const void *msgin);
+ void callback_config_service_(const void *req, void *res);
+ 
+-#endif // __FISHBOT_H__+#endif // __FISHBOT_H__

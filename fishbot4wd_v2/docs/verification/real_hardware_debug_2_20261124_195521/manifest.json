@@ -1,0 +1,36 @@
+{
+  "run_id": "real_hardware_debug_2_20261124_195521",
+  "status": "PARTIAL",
+  "timezone": "Asia/Shanghai",
+  "project": "E:/ROS2开发/fishbot4wd_v2",
+  "ubuntu": {
+    "ip": "192.168.1.126",
+    "workspace": "/home/kiki/ydlidar_ws",
+    "ros_domain_id": 0,
+    "radar_board_peer": "192.168.1.123",
+    "tcp_listen": "0.0.0.0:8889"
+  },
+  "operations": {
+    "read_only_audit": "PASS",
+    "laser_driver_started": "PASS",
+    "scan_validation": "PASS",
+    "tf_validation": "PASS",
+    "slam": "NOT_RUN",
+    "nav2": "NOT_RUN",
+    "motion_commands": "NOT_RUN",
+    "firmware_flash": "NOT_RUN"
+  },
+  "evidence": {
+    "scan_hz_observed": 11.1,
+    "scan_count_15s": 167,
+    "scan_points": 707,
+    "scan_frame": "laser_frame",
+    "odom_count_15s": 300,
+    "tf_publishers": 2,
+    "scan_stamp_transformable": true,
+    "verify_tf_exit_code": 0,
+    "tf_transforms": ["odom->base_footprint", "base_footprint->base_link", "base_link->laser_frame", "base_footprint->laser_frame", "odom->laser_frame"]
+  },
+  "files_modified": [],
+  "runtime_process": "/home/kiki/fishbot4wd_v2/tools/start_laser.sh"
+}

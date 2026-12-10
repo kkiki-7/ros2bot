@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "evidence.py": "2af8cccff416865256ce422547a1a8c3b7fb6f68bc2ce5c4da84c977e7334c95",
+    "launcher.py": "d9d2fe5002be9de8571d2dbe85482a062dd0767f6ab7a5e18aae985316a7c87d",
+    "fishbot-agent-evidence": "1cc89eaab49aa6cd57a28b2aabbd53f28d6d109512b1de91f3012ef1827aa3e4",
+    "start_agent.sh": "06f4f0141be8cadbda6727d0139e2a15eb0609e055b141ae0f66bf0eb48a53a8",
+    "install_guard.py": "d3ba29cfeebf3581226566d25f2f45692424e3c685770c1b90b8419dfba34576",
+    "fishbot-agent-evidence.sudoers": "262774dcaee4b7753dd3ef3684f03403d9cb601d98bf8b48ee49f28904a034f3"
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\map_to_cloud.py",
+    "before_sha256": "b324d667d06ba53b180f559933129167114687d6b95e3fd8e95a512e505538e6",
+    "after_sha256": "aead4a89640326f1db3f78f334ce89da2e3ad714e2c0b9b04482da8a2bef840c",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\tools__map_to_cloud.py",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_bringup\\package.xml",
+    "before_sha256": "2c3e6af65912f75f603e8cf49e1de09ee915543dcc826e9713e8d1308d01ce28",
+    "after_sha256": "7624220d98cbbb4efa78a38e9ae7d1a4b11f852535b4c539a625562b5dd90705",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\extra_packages__fishbot_bringup__package.xml",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_bringup\\config\\mapping.rviz",
+    "before_sha256": "44fd94f6de3dac623a10fbd17947582cb191b23d795947104553d478acf1fe39",
+    "after_sha256": "26992503070b5731f8304e7fc9e26c4853103dfddeb26adf3a58106717061222",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\mapping.rviz",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_bringup\\launch\\mapping.launch.py",
+    "before_sha256": "8a1dd0dcf06c4e573e6f9793fd67cc4d294c6cc8df468d5c7e0ffab9edf2562d",
+    "after_sha256": "ceb995f7ff64edad5a6c5b88558213846b860bf099ed6bf88d253d92d382810b",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\mapping.launch.py",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.cpp",
+    "before_sha256": "fbcec27f80e7b384e74c5cb63e4cfec8b15318b8f2540f157c41aba49b8fa7bb",
+    "after_sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\lib__Kinematics__Kinematics.cpp",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.h",
+    "before_sha256": "ca3f8e6e4d43a66d7238a1fb8d13dad619236750fef4fea7fcfc5c4c22370b45",
+    "after_sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\lib__Kinematics__Kinematics.h",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "before_sha256": "c0784a95d401a98530bc605ecc4dcb30e6597fdcc872123d4597afac066177c0",
+    "after_sha256": "fee07088965b7a25b15fdc55113b6eaeb86b4baa9e85ac001534a1028d2ae60b",
+    "backup": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\docs\\verification\\software_integration_20261122\\software_20261122_214402\\before\\ARCHITECTURE_STATUS.md",
+    "new_file": false
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\verify_static_chain.py",
+    "before_sha256": null,
+    "after_sha256": "0fae5ac34793f41a5cccf7c34c7b1425d92b310bd2f7f04fb9ce4493b2a46d02",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\test_static_chain.py",
+    "before_sha256": null,
+    "after_sha256": "967e2fc2155871e5fa38849f218faa014ff31f1ad14742c35596442065b8403a",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\mapping_checkpoint.py",
+    "before_sha256": null,
+    "after_sha256": "6deede2eaeec47535d4cec41b06e6149f187bcada97d81d9ce0697b974aea1ba",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\test_mapping_checkpoint.py",
+    "before_sha256": null,
+    "after_sha256": "47c191e14615ded46617d91fa1d93917c68c2348a49851b1f6b21938a347f5a6",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\tools\\verify_software_workflows.py",
+    "before_sha256": null,
+    "after_sha256": "074abbc335260a7b52aa937d692906435754c01efbacc493aeda370f601900ca",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_bringup\\launch\\localization.launch.py",
+    "before_sha256": null,
+    "after_sha256": "4acfde66cbdc3659cafc0a39024db9d02a0d2258f44c18f2ebbc0958d781ec77",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_bringup\\config\\localization.yaml",
+    "before_sha256": null,
+    "after_sha256": "ca627bca0db28602e273a1dd66aee4f715d22edcaecb93d0fd5d75fa9e105770",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics\\Arduino.h",
+    "before_sha256": null,
+    "after_sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+    "backup": null,
+    "new_file": true
+  },
+  {
+    "path": "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics\\test_kinematics.cpp",
+    "before_sha256": null,
+    "after_sha256": "44bd42cbb56169baede19254e7292b402d335d8f9c7e834e88bf7678389330b1",
+    "backup": null,
+    "new_file": true
+  }
+]

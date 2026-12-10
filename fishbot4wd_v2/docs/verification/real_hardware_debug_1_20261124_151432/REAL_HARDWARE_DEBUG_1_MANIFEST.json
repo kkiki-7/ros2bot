@@ -1,0 +1,87 @@
+{
+  "run_id": "real_hardware_debug_1_20261124_151432",
+  "status": "BLOCKED",
+  "started_at": "2026-11-24T15:07:23+08:00",
+  "report_generated_at": "2026-11-24T15:14:32+08:00",
+  "project": "E:/ROS2开发/fishbot4wd_v2",
+  "ubuntu": {
+    "host": "192.168.1.126",
+    "hostname": "kiki-VMware-Virtual-Platform",
+    "workspace": "/home/kiki/fishbot_ws",
+    "ros_distro": "lyrical",
+    "ros_domain_id": 0,
+    "agent": "micro_ros",
+    "agent_image": "microros/micro-ros-agent:jazzy"
+  },
+  "inputs": {
+    "requested_2a_files": "MISSING",
+    "actual_previous_report": "docs/verification/software_feature_optimization_2_20261124_141629"
+  },
+  "operations": {
+    "ubuntu_backup": "PASS",
+    "host_ros_deployment": "PASS",
+    "host_ros_build": "PASS",
+    "platformio_config_parse": "PASS",
+    "firmware_build": "BLOCKED",
+    "firmware_flash": "NOT_RUN",
+    "business_ros_start": "NOT_RUN",
+    "motion": "NOT_RUN"
+  },
+  "hardware_evidence": {
+    "windows_target_usb_serial": "MISSING",
+    "ubuntu_ttyUSB_or_ttyACM": "PRESENT:/dev/ttyUSB0",
+    "microros_client": "PRESENT:/fishbot_motion_control",
+    "scan": "MISSING",
+    "odom": "PRESENT:about 20Hz",
+    "tf": "MISSING"
+  },
+  "backup": {
+    "directory": "/tmp/real_hardware_debug_1_backup_20261124_1510",
+    "source_archive_sha256": "2369d1f22f00b4f2d82aedba0b1e73298e0b7774554f7523a535d075ea5d0af9",
+    "install_archive_sha256": "92d831b595885ea212071708943d33055118ff75cb84db8fce895cca5f66db8"
+  },
+  "safety": {
+    "vehicle_power_on": false,
+    "firmware_flash": false,
+    "motion_commands": false,
+    "cmd_vel_published": false,
+    "gate_or_explorer_started": false,
+    "slam_or_nav2_started": false
+  },
+  "follow_up": {
+    "observed_at": "2026-11-24T19:27:04+08:00",
+    "usb_serial": "1a86:7523 QinHeng CH340",
+    "serial_device": "/dev/ttyUSB0",
+    "microros_node": "/fishbot_motion_control",
+    "odom_hz": "about 19.97",
+    "odom_twist_linear_x": 0.0,
+    "odom_twist_angular_z": 0.0,
+    "wheel_speeds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cmd_vel_publishers": 0,
+    "scan": "MISSING",
+    "imu": "PRESENT_STATIC_BIAS_UNANALYZED",
+    "tf": "MISSING",
+    "observed_at_recheck": "2026-11-24T19:38:39+08:00",
+    "motion_commands": false,
+    "vm_reboot_recheck": {
+      "observed_at": "2026-11-24T19:46:16+08:00",
+      "ubuntu_ip": "192.168.1.126",
+      "usb_serial": "1a86:7523 QinHeng CH340",
+      "serial_device": "/dev/ttyUSB0",
+      "agent": "RUNNING_AUTO_RECOVERED",
+      "agent_client_source": "192.168.1.124",
+      "microros_node": "/fishbot_motion_control",
+      "odom_sample": {"linear_x": 0.0, "angular_z": 0.0},
+      "wheel_speeds": [0.0, 0.0, 0.0, 0.0],
+      "cmd_vel_publishers": 0,
+      "scan": "MISSING",
+      "tf": "MISSING",
+      "motion_commands": false
+    }
+  }
+}

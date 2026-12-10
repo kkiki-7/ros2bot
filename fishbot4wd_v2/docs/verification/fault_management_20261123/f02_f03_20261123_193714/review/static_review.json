@@ -1,0 +1,113 @@
+{
+  "regions": {
+    "pid_configuration_handoff": {
+      "unchanged": true,
+      "before_sha256": "21e83080b6653e513148014dfbba2ffb1ca38f1a08fe9ac954bfbf726a24e23e",
+      "after_sha256": "21e83080b6653e513148014dfbba2ffb1ca38f1a08fe9ac954bfbf726a24e23e"
+    },
+    "slow_io": {
+      "unchanged": true,
+      "before_sha256": "3b1443830abd176a04d326010a64e18b2d1ab8d097b83777704c87166dcded82",
+      "after_sha256": "3b1443830abd176a04d326010a64e18b2d1ab8d097b83777704c87166dcded82"
+    }
+  },
+  "pins": {
+    "motor": {
+      "before": [
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          1,
+          15,
+          16
+        ],
+        [
+          2,
+          3,
+          8
+        ],
+        [
+          3,
+          46,
+          9
+        ]
+      ],
+      "after": [
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          1,
+          15,
+          16
+        ],
+        [
+          2,
+          3,
+          8
+        ],
+        [
+          3,
+          46,
+          9
+        ]
+      ],
+      "unchanged": true
+    },
+    "encoder": {
+      "before": [
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          1,
+          18,
+          17
+        ],
+        [
+          2,
+          20,
+          19
+        ],
+        [
+          3,
+          11,
+          10
+        ]
+      ],
+      "after": [
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          1,
+          18,
+          17
+        ],
+        [
+          2,
+          20,
+          19
+        ],
+        [
+          3,
+          11,
+          10
+        ]
+      ],
+      "unchanged": true
+    }
+  },
+  "production_rearm_callers": [],
+  "no_threshold_setter": true,
+  "note": "Manual review plus source hashes; native static checks cover six application conditions. No WCET or physical guarantee."
+}

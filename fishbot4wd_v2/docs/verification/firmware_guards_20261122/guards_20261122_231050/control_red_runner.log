@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/kiki/fishbot4wd_v2/tools/verify_control_boundary.py", line 53, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_control_boundary.py", line 33, in main
+    (scratch / "control.inc").write_text("\n".join(function_source(source, s) for s in signatures))
+                                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_control_boundary.py", line 33, in <genexpr>
+    (scratch / "control.inc").write_text("\n".join(function_source(source, s) for s in signatures))
+                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_config_service.py", line 14, in function_source
+    start = text.index(signature)
+ValueError: substring not found

@@ -1,0 +1,154 @@
+--- before/src/fishbot_config.cpp
++++ after/src/fishbot_config.cpp
+@@ -9,6 +9,11 @@
+  *
+  */
+ #include "fishbot_config.h"
++#include <cerrno>
++#include <cctype>
++#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+ void FishBotConfig::init(String namespace_)
+ {
+@@ -65,8 +70,42 @@
+ 
+ bool FishBotConfig::config(String key, String value)
+ {
++    if (!valid_config_value(key, value))
++        return false;
+     fishlog_debug("config", "save config key=%s (%u bytes)", key.c_str(), static_cast<unsigned int>(value.length()));
+     return preferences.putString(key.c_str(), value.c_str());
++}
++
++bool FishBotConfig::valid_config_value(String key, String value)
++{
++    if (key.length() == 0 || key.length() > 15 || value.length() == 0)
++        return false;
++    if (!key.startsWith("pid_"))
++        return true;
++    const bool output_limit = std::strcmp(key.c_str(), "pid_outlimit") == 0;
++    if (!output_limit && std::strcmp(key.c_str(), "pid_kp") != 0 &&
++        std::strcmp(key.c_str(), "pid_ki") != 0 && std::strcmp(key.c_str(), "pid_kd") != 0)
++        return false;
++    const char *start = value.c_str();
++    char *end = nullptr;
++    errno = 0;
++    if (output_limit)
++    {
++        // The existing getter is integer-valued, and MCPWM takes percent duty.
++        // This is the software interface range, not a measured motion limit.
++        const long duty = std::strtol(start, &end, 10);
++        if (end == start || errno == ERANGE || duty < 0 || duty > 100)
++            return false;
++    }
++    else
++    {
++        const float gain = std::strtof(start, &end);
++        if (end == start || errno == ERANGE || !std::isfinite(gain))
++            return false;
++    }
++    while (std::isspace(static_cast<unsigned char>(*end)))
++        ++end;
++    return *end == '\0';
+ }
+ 
+ String FishBotConfig::config_str()
+@@ -298,28 +337,38 @@
+  */
+ int8_t FishBotConfig::split_str(const char *line, char result[][32])
+ {
+-    if (line[0] != '$')
++    if (result == nullptr)
+         return CONFIG_PARSE_ERROR;
+-    uint16_t index = 0;
+-    uint16_t count = 0;
+-    uint16_t temp_index = 0;
+-    for (index = 1; line[index] != '\0'; index++)
+-    {
++    result[0][0] = result[1][0] = '\0';
++    if (line == nullptr || line[0] != '$')
++        return CONFIG_PARSE_ERROR;
++    char fields[2][32] = {};
++    size_t lengths[2] = {};
++    size_t field = 0;
++    for (size_t index = 1; index < 512; ++index)
++    {
++        if (line[index] == '\0')
++        {
++            if (field != 1 || lengths[0] == 0)
++                return CONFIG_PARSE_ERROR;
++            std::memcpy(result[0], fields[0], lengths[0] + 1);
++            std::memcpy(result[1], fields[1], lengths[1] + 1);
++            return CONFIG_PARSE_OK;
++        }
+         if (line[index] == '=')
+         {
+-            result[count++][temp_index++] = '\0';
+-            temp_index = 0;
++            if (field != 0)
++                return CONFIG_PARSE_ERROR;
++            field = 1;
+             continue;
+         }
+-        result[count][temp_index++] = line[index];
+-    }
+-    result[count][temp_index++] = '\0';
+-
+-    if (count != 1)
+-    {
+-        return CONFIG_PARSE_ERROR;
+-    }
+-    return CONFIG_PARSE_OK;
++        if (lengths[field] >= sizeof(fields[field]) - 1 ||
++            static_cast<unsigned char>(line[index]) < 32 ||
++            static_cast<unsigned char>(line[index]) >= 127)
++            return CONFIG_PARSE_ERROR;
++        fields[field][lengths[field]++] = line[index];
++    }
++    return CONFIG_PARSE_ERROR;
+ }
+ 
+ /**
+@@ -331,18 +380,34 @@
+  */
+ int8_t FishBotConfig::loop_config_uart(int c, char result[][32])
+ {
++    if (result == nullptr)
++        return CONFIG_PARSE_ERROR;
+     static char line[512];
+-    static int index = 0;
++    static size_t index = 0;
++    static bool discard = false;
+     if (c == '\n')
+     {
++        if (discard)
++        {
++            discard = false;
++            index = 0;
++            result[0][0] = result[1][0] = '\0';
++            return CONFIG_PARSE_ERROR;
++        }
++        if (index > 0 && line[index - 1] == '\r')
++            --index;
+         line[index] = '\0';
+         index = 0;
+         return split_str(line, result);
+     }
+-    else if (c > 0 && c < 127)
+-    {
+-        line[index] = c;
+-        ++index;
+-    }
++    if (c < 0 || discard)
++        return CONFIG_PARSE_NODATA;
++    if (index >= sizeof(line) - 1 || (c != '\r' && (c < 32 || c >= 127)))
++    {
++        // Drop the whole malformed/overflowing line, never a dangerous suffix.
++        discard = true;
++        return CONFIG_PARSE_NODATA;
++    }
++    line[index++] = static_cast<char>(c);
+     return CONFIG_PARSE_NODATA;
+ }

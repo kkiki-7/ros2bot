@@ -1,0 +1,4266 @@
+{
+  "start_requested": false,
+  "gate": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": ""
+    }
+  ],
+  "exploration": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    }
+  ],
+  "lifecycle": {
+    "controller_server": "active",
+    "planner_server": "active",
+    "bt_navigator": "active"
+  },
+  "command_count": 278,
+  "nonzero_command_count": 0,
+  "scan_count": 177,
+  "odom_count": 266,
+  "schema_version": 2,
+  "cmd_vel_samples": [
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    }
+  ],
+  "raw_cmd_vel_samples": [],
+  "gate_samples": [
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.25,
+      "health_reason": "",
+      "t_s": null,
+      "phase": "preflight"
+    }
+  ],
+  "exploration_samples": [
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null,
+      "t_s": null,
+      "phase": "preflight"
+    }
+  ],
+  "speed_limit_samples": [],
+  "map_samples": [
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "width": 278,
+      "height": 122,
+      "known_cells": 1847,
+      "occupied_cells": 204,
+      "resolution": 0.05000000074505806,
+      "t_s": null,
+      "phase": "preflight"
+    }
+  ],
+  "odom_samples": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "t_s": null,
+      "phase": "preflight"
+    }
+  ],
+  "status_errors": [],
+  "max_run_seconds": null,
+  "observer_requested_seconds": 12.0,
+  "map": {
+    "width": 278,
+    "height": 122,
+    "known_cells": 1847,
+    "occupied_cells": 204,
+    "resolution": 0.05000000074505806
+  },
+  "last_command": [
+    0.0,
+    0.0
+  ],
+  "termination_reason": "observer_duration_finished",
+  "maximum_odom_displacement_m": 0.0,
+  "observer_elapsed_s": 16.34464265600036,
+  "cmd_vel_publishers": [
+    "fishbot_velocity_gate"
+  ]
+}

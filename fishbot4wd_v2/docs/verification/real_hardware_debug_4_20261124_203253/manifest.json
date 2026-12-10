@@ -1,0 +1,44 @@
+{
+  "run_id": "real_hardware_debug_4_20261124_203253",
+  "status": "PARTIAL",
+  "operations": {
+    "slam_start": "PASS",
+    "slam_active": "PASS",
+    "map_publish_initial": "PASS",
+    "scan_tf_external_probe": "PASS",
+    "message_filter": "PARTIAL_QUEUE_FULL_DIAGNOSTIC",
+    "map_to_odom": "PARTIAL_OBSERVED",
+    "motion": "NOT_RUN",
+    "nav2": "NOT_RUN",
+    "explorer": "NOT_RUN"
+  },
+  "evidence": {
+    "scan_count_probe": 89,
+    "map_size": [256, 182],
+    "known_cells": 1541,
+    "free_cells": 1370,
+    "occupied_cells": 171,
+    "message_filter_drop_log_count": 172,
+    "tf_cache_old_timestamp_log_count": 4,
+    "runtime_parameters": {
+      "scan_queue_size": 1,
+      "minimum_time_interval": 0.1,
+      "transform_timeout": 0.3,
+      "throttle_scans": 1,
+      "use_sim_time": false
+    },
+    "scan_rate_hz_observed": 11.2,
+    "scan_interarrival_seconds_observed": [0.066, 0.114],
+    "cmd_vel_publishers": 0,
+    "slam_lifecycle": "active [3]"
+  },
+  "files_modified": [
+    "docs/verification/real_hardware_debug_4_20261124_203253/summary.md",
+    "docs/verification/real_hardware_debug_4_20261124_203253/slam_audit.md",
+    "docs/verification/real_hardware_debug_4_20261124_203253/known_issues.md",
+    "docs/verification/real_hardware_debug_4_20261124_203253/test_results.md",
+    "docs/verification/real_hardware_debug_4_20261124_203253/next_steps.md",
+    "docs/verification/real_hardware_debug_4_20261124_203253/manifest.json",
+    "docs/verification/real_hardware_debug_4_20261124_203253/artifact_hashes.txt"
+  ]
+}

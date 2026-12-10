@@ -1,0 +1,32 @@
+{
+  "started": "2026-11-23T19:55:06.016177+08:00",
+  "scope": "actual snapshot functions/types; std::mutex instead of portMUX; fake sensors",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.h": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+    "/home/kiki/fishbot4wd_v2/lib/Imu/ImuDriver.h": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+    "/home/kiki/fishbot4wd_v2/test/native_sensor_snapshot/test_snapshot.cpp": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "/tmp/fishbot_snapshot_zm8yavcc",
+    "/home/kiki/fishbot4wd_v2/test/native_sensor_snapshot/test_snapshot.cpp",
+    "-o",
+    "/tmp/fishbot_snapshot_zm8yavcc/test_snapshot"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 9,
+  "failed_groups": 0,
+  "ended": "2026-11-23T19:55:08.154115+08:00",
+  "status": "PASS"
+}

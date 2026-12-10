@@ -1,0 +1,756 @@
+{
+  "run_id": "final_offline_20261123_224152",
+  "started": "2026-11-23T22:42:57.627+08:00",
+  "timezone": "Asia/Shanghai",
+  "windows_project_path": "E:\\ROS2开发\\fishbot4wd_v2",
+  "git_commit": null,
+  "git_repository_present": false,
+  "git_worktree_status": "NOT_AVAILABLE_NO_GIT_METADATA",
+  "source_file_count": 145,
+  "source_manifest_sha256": "b8dc7425bb23084eabfd930c889e72291732fea241275faa040467d8908319dc",
+  "source_files": [
+    {
+      "path": "boards/boot_app0.bin",
+      "size_bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "boards/fishbot_motion_control_four_driver_v2.json",
+      "size_bytes": 1108,
+      "sha256": "7437d5ca1cc70930caaadfaa4e90faaba92828c5e980f2f21dc77c8c0e1bea4f"
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "size_bytes": 43650,
+      "sha256": "ae5d90c9f539c53c628688d8584e3e017e4468f79745975f8a378b0eecda5744"
+    },
+    {
+      "path": "docs/verification/dev_env_20261123/dev_env_a_20261123_214813/summary.json",
+      "size_bytes": 2866,
+      "sha256": "b78b4a240317b78906ddcf452d28b02823a5d6518c261eddd9573041eec08791"
+    },
+    {
+      "path": "docs/verification/fault_management_20261123/f03_b_20261123_205640/summary.json",
+      "size_bytes": 2905,
+      "sha256": "6268b9365305337d2c76599f5fd3dc9a6f81a8c882fa1b611e1a76eb3706aab5"
+    },
+    {
+      "path": "docs/verification/fault_management_20261123/f10_a1_20261123_202127/summary.json",
+      "size_bytes": 3369,
+      "sha256": "bf6c6842ef72cb3b081a9975d381e1bcccbaec10f918dc7efe0e42c040b38e21"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/CMakeLists.txt",
+      "size_bytes": 367,
+      "sha256": "4c518adbed5beedd0bb7ed931f1d151af8b51a527da8ca4975ab49ac90117b2d"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/config/exploration_tree.xml",
+      "size_bytes": 621,
+      "sha256": "61b047bdd3e0066a31fa5b003c09b67c658da73b80ad369c9a1bc09025a6ecf0"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/config/navigation.yaml",
+      "size_bytes": 5785,
+      "sha256": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__init__.py",
+      "size_bytes": 42,
+      "sha256": "5b3d88f1588c37afcf74df6a0fec28175e091be6ef395895872b110dfb325249"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/__init__.cpython-38.pyc",
+      "size_bytes": 229,
+      "sha256": "b291344cf15f57b9951913d38e68860eb8cf966d837145619a093569011cd1cc"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/frontier_explorer.cpython-38.pyc",
+      "size_bytes": 11504,
+      "sha256": "6988024f9e8b092d0f5fb5e4de619e474bb31ee2b10681699cd82864e016440c"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/frontiers.cpython-38.pyc",
+      "size_bytes": 3871,
+      "sha256": "a218870ecdebd5b055c62e20b06698890bf27d5c7a412382f61eda766aa340a1"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/recovery.cpython-38.pyc",
+      "size_bytes": 3827,
+      "sha256": "600450492734725dd1bb6a990a10a24e211e9846d73cb1138234737d22ec133c"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/safety.cpython-38.pyc",
+      "size_bytes": 1800,
+      "sha256": "bd61c9c048ac455ebee329d3315c7a3a0bb28ffb690008aa87ee6c8ec5d5b413"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/__pycache__/velocity_gate.cpython-38.pyc",
+      "size_bytes": 8224,
+      "sha256": "8950da1fb604d1317b534d7a02bd4f7c12712b7ec269ce80c1c471424231d6d5"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py",
+      "size_bytes": 17217,
+      "sha256": "c2e8649bca9e3734ab8a4d74f009c9eeb1afb3d1a4b595840b31ff89a49e04b1"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/frontiers.py",
+      "size_bytes": 4632,
+      "sha256": "8682a73c59a1395507210b1fe80c2485f574060a02501faaf490a9883c29ca4e"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/recovery.py",
+      "size_bytes": 4351,
+      "sha256": "2c7da49c1110dda62a8ecf1eef9dddfa474b43fe9d0a0e87f525c928a948715b"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/safety.py",
+      "size_bytes": 1394,
+      "sha256": "0948374f7add934409561e39dda03690a0b8b425672e33ee615701af238a718e"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py",
+      "size_bytes": 11043,
+      "sha256": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/launch/exploration.launch.py",
+      "size_bytes": 3058,
+      "sha256": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/package.xml",
+      "size_bytes": 1179,
+      "sha256": "c8242bcfeea06213d6aefc827f6d58613ab2eec5a69fbe862bf83aff66f7d892"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/scripts/frontier_explorer",
+      "size_bytes": 78,
+      "sha256": "d9afc3652624f2399c9062a0c73f890251fcdf049af16e24ddee2150edc903c1"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/scripts/velocity_gate",
+      "size_bytes": 74,
+      "sha256": "c5ef4154eb5018f6dd7f5678d8fa5eb9eb50acf45aaf9e44eda8242d2a391733"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/__pycache__/test_safety.cpython-38.pyc",
+      "size_bytes": 3088,
+      "sha256": "cc5472d0d382cf64c4c2fdf2abe88e0268012b8e00f925210f1785563d0fef76"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_explorer_recovery.py",
+      "size_bytes": 4813,
+      "sha256": "0eef11d480c42f7757a56a7f96d96b13d76a58c5a4759070aa3edd7ccfde1fb6"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_frontier_timeout.py",
+      "size_bytes": 5752,
+      "sha256": "4131e619e5b26861a58d0abb8bc8653fd98574c58d845b3d689ae8634e4ad718"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_frontiers.py",
+      "size_bytes": 1454,
+      "sha256": "f6f3976cabbe1dd2cc70133991fb354f38f6c0c8d05e9616dda124d87e9e3f55"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_gate_recovery.py",
+      "size_bytes": 5299,
+      "sha256": "f7f9f30c7236c12befd743fc7424152a44d5b22fbe93aa37d7d3bc8de4923d0e"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_recovery.py",
+      "size_bytes": 7236,
+      "sha256": "b9937bc84d768b424c08a32354314f4e558b5ba617f2313254285549d196ac86"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_safety.py",
+      "size_bytes": 2467,
+      "sha256": "ebed9017f7f049cd003b2ad60ba80bbb383027a730bbe79bd7ca3c7a3aca6d16"
+    },
+    {
+      "path": "extra_packages/fishbot_autonomy/test/test_speed_chain.py",
+      "size_bytes": 4209,
+      "sha256": "02fb1bda969a2a4eeb7da7409752c83af178dfcdc3eae0e6b73937830d120a0f"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/CMakeLists.txt",
+      "size_bytes": 180,
+      "sha256": "ca4c84716fffdc0be886771c79c10aa8d6f5b7b8b173963a2c084630f938fc72"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/config/localization.yaml",
+      "size_bytes": 691,
+      "sha256": "ca627bca0db28602e273a1dd66aee4f715d22edcaecb93d0fd5d75fa9e105770"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/config/mapping.rviz",
+      "size_bytes": 3108,
+      "sha256": "26992503070b5731f8304e7fc9e26c4853103dfddeb26adf3a58106717061222"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/config/slam.yaml",
+      "size_bytes": 1901,
+      "sha256": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/launch/localization.launch.py",
+      "size_bytes": 4645,
+      "sha256": "4acfde66cbdc3659cafc0a39024db9d02a0d2258f44c18f2ebbc0958d781ec77"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/launch/mapping.launch.py",
+      "size_bytes": 3112,
+      "sha256": "ceb995f7ff64edad5a6c5b88558213846b860bf099ed6bf88d253d92d382810b"
+    },
+    {
+      "path": "extra_packages/fishbot_bringup/package.xml",
+      "size_bytes": 969,
+      "sha256": "7624220d98cbbb4efa78a38e9ae7d1a4b11f852535b4c539a625562b5dd90705"
+    },
+    {
+      "path": "extra_packages/fishbot_description/CMakeLists.txt",
+      "size_bytes": 386,
+      "sha256": "165098d4548619a75eb758c2a3d694c29fbb1e7c432fc7687a18476496d0d11c"
+    },
+    {
+      "path": "extra_packages/fishbot_description/config/README.md",
+      "size_bytes": 1059,
+      "sha256": "50ec7c2676ce91684b6906a65695bd1001839c411b03e46173392bed4087df57"
+    },
+    {
+      "path": "extra_packages/fishbot_description/fishbot_description/__pycache__/odom_tf_broadcaster.cpython-38.pyc",
+      "size_bytes": 1764,
+      "sha256": "4e21b8f4cd6b38df0f848ac7c7bbca699b4c51ac9dcec77aa2a8fee6269941bd"
+    },
+    {
+      "path": "extra_packages/fishbot_description/fishbot_description/odom_tf_broadcaster.py",
+      "size_bytes": 1723,
+      "sha256": "b3633383c7f0fc2dd61d6a4976a44c1896d1662a569d79a2c6afbaf0e4d149b4"
+    },
+    {
+      "path": "extra_packages/fishbot_description/launch/description.launch.py",
+      "size_bytes": 2349,
+      "sha256": "5605879e1e5c41bb7735613c4aff36cb5074d122abfe79c50b2122663ef8bb8a"
+    },
+    {
+      "path": "extra_packages/fishbot_description/package.xml",
+      "size_bytes": 713,
+      "sha256": "3fe937ab9619cd386ea6c644c3bc9c1c5a21b35d70c9659a0d5e107121e1706e"
+    },
+    {
+      "path": "extra_packages/fishbot_description/urdf/fishbot.urdf",
+      "size_bytes": 2652,
+      "sha256": "136bf189848a2bedb875d80a9b44fbad54a860ad06c5c8f6290b0a7a8b404f6f"
+    },
+    {
+      "path": "include/checked_control_io.h",
+      "size_bytes": 773,
+      "sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4"
+    },
+    {
+      "path": "include/control_faults.h",
+      "size_bytes": 10514,
+      "sha256": "6ee52cb6fc7aa86c8979d142100b1bd91324cf410417afc2bf49c2922c547764"
+    },
+    {
+      "path": "include/fishbot_config.h",
+      "size_bytes": 6026,
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4"
+    },
+    {
+      "path": "include/fishbot.h",
+      "size_bytes": 3293,
+      "sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43"
+    },
+    {
+      "path": "include/fishlog.h",
+      "size_bytes": 2500,
+      "sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c"
+    },
+    {
+      "path": "include/README",
+      "size_bytes": 1386,
+      "sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4"
+    },
+    {
+      "path": "lib/Displays/fishbot_display.cpp",
+      "size_bytes": 5910,
+      "sha256": "c25d75a72a7bc9bc86c60290a74d26b0d050b7293c1c44d179bb628fa292606b"
+    },
+    {
+      "path": "lib/Displays/fishbot_display.h",
+      "size_bytes": 2226,
+      "sha256": "8d553cf22977898437aa8ba402746fc4d4036d1086819d4de177ca19eb17e844"
+    },
+    {
+      "path": "lib/FishbotUtils/fishbot_utils.cpp",
+      "size_bytes": 297,
+      "sha256": "be02dd760892ec1eb01726a4f26f926a103f1b983067c1bd3532afdf6987ae6c"
+    },
+    {
+      "path": "lib/FishbotUtils/fishbot_utils.h",
+      "size_bytes": 190,
+      "sha256": "ae06a7d852496591d7c4f65861fad52bb6ca0f2b6f1e2c6aac7eea97b2efdbcc"
+    },
+    {
+      "path": "lib/Imu/ImuDriver.cpp",
+      "size_bytes": 2569,
+      "sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16"
+    },
+    {
+      "path": "lib/Imu/ImuDriver.h",
+      "size_bytes": 1562,
+      "sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "size_bytes": 14760,
+      "sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "size_bytes": 5832,
+      "sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.cpp",
+      "size_bytes": 1012,
+      "sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.h",
+      "size_bytes": 709,
+      "sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "size_bytes": 2363,
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.h",
+      "size_bytes": 2731,
+      "sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef"
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "size_bytes": 3733,
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229"
+    },
+    {
+      "path": "lib/PidController/PidController.h",
+      "size_bytes": 668,
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790"
+    },
+    {
+      "path": "lib/README",
+      "size_bytes": 1037,
+      "sha256": "5ccf01dc5777aa95fb4489f4bcbac3ab8d0372151d2c194c8bfc464e180c807f"
+    },
+    {
+      "path": "partition.csv",
+      "size_bytes": 398,
+      "sha256": "920960d335e14b6de802aca01d89781f87a0965e96bdd338235ce8865e62a220"
+    },
+    {
+      "path": "platformio.ini",
+      "size_bytes": 1036,
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+    },
+    {
+      "path": "src/checked_control_io.cpp",
+      "size_bytes": 4022,
+      "sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1"
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "size_bytes": 14065,
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "size_bytes": 56471,
+      "sha256": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935"
+    },
+    {
+      "path": "src/main.cpp",
+      "size_bytes": 3580,
+      "sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187"
+    },
+    {
+      "path": "test/native_config_parser/test_config_parser.cpp",
+      "size_bytes": 5094,
+      "sha256": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+    },
+    {
+      "path": "test/native_config_service/test_config_service.cpp",
+      "size_bytes": 17771,
+      "sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd"
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "size_bytes": 6666,
+      "sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "size_bytes": 8307,
+      "sha256": "07aae44d665138715f76e3aaf5f002b27c3622fe5fdac84f36edfb4a930ac7b1"
+    },
+    {
+      "path": "test/native_faults/stubs/Arduino.h",
+      "size_bytes": 623,
+      "sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/mcpwm.h",
+      "size_bytes": 810,
+      "sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198"
+    },
+    {
+      "path": "test/native_faults/stubs/driver/pcnt.h",
+      "size_bytes": 1092,
+      "sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7"
+    },
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "size_bytes": 27798,
+      "sha256": "e0e8b09b6f9e76b188090f3ca2d7fe72d03d64e6aade86af3ea8a21113316171"
+    },
+    {
+      "path": "test/native_faults/test_rearm_production_lock.cpp",
+      "size_bytes": 1043,
+      "sha256": "0dc5cc8e7db665634205df0fb2c6cd1ba43776d83676f3798eee891e74cc15cd"
+    },
+    {
+      "path": "test/native_imu/test_imu.cpp",
+      "size_bytes": 2019,
+      "sha256": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68"
+    },
+    {
+      "path": "test/native_kinematics/Arduino.h",
+      "size_bytes": 220,
+      "sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93"
+    },
+    {
+      "path": "test/native_kinematics/test_kinematics.cpp",
+      "size_bytes": 3740,
+      "sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1"
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "size_bytes": 6124,
+      "sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "size_bytes": 6607,
+      "sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f"
+    },
+    {
+      "path": "test/native_udp_transport/test_udp_transport.cpp",
+      "size_bytes": 4735,
+      "sha256": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9"
+    },
+    {
+      "path": "test/README",
+      "size_bytes": 518,
+      "sha256": "aba0a4b9df0b0d2e17eb6b17c327aa764f9d2d4f6fb7620a6e2436689a333962"
+    },
+    {
+      "path": "tools/__pycache__/verify_config_service.cpython-38.pyc",
+      "size_bytes": 4626,
+      "sha256": "a520098bc160d60f1bd87c8d20d09dacf24153f30cda58303bcfca6e0f108a9a"
+    },
+    {
+      "path": "tools/__pycache__/verify_velocity_gate.cpython-38.pyc",
+      "size_bytes": 5917,
+      "sha256": "df959921df7fdcfc94df44cdefb4332bf31325d123de60524962f23fad7056c5"
+    },
+    {
+      "path": "tools/agent_guard/CHECKSUMS.sha256",
+      "size_bytes": 923,
+      "sha256": "c6f69a8179acba5070d4465b7f590673f576814f4d60a74f5bfb4a252ab40f78"
+    },
+    {
+      "path": "tools/agent_guard/evidence.py",
+      "size_bytes": 30485,
+      "sha256": "2af8cccff416865256ce422547a1a8c3b7fb6f68bc2ce5c4da84c977e7334c95"
+    },
+    {
+      "path": "tools/agent_guard/fishbot-agent-evidence",
+      "size_bytes": 303,
+      "sha256": "1cc89eaab49aa6cd57a28b2aabbd53f28d6d109512b1de91f3012ef1827aa3e4"
+    },
+    {
+      "path": "tools/agent_guard/fishbot-agent-evidence.sudoers",
+      "size_bytes": 68,
+      "sha256": "262774dcaee4b7753dd3ef3684f03403d9cb601d98bf8b48ee49f28904a034f3"
+    },
+    {
+      "path": "tools/agent_guard/install_guard.py",
+      "size_bytes": 12786,
+      "sha256": "d3ba29cfeebf3581226566d25f2f45692424e3c685770c1b90b8419dfba34576"
+    },
+    {
+      "path": "tools/agent_guard/launcher.py",
+      "size_bytes": 8514,
+      "sha256": "d9d2fe5002be9de8571d2dbe85482a062dd0767f6ab7a5e18aae985316a7c87d"
+    },
+    {
+      "path": "tools/agent_guard/MANIFEST.json",
+      "size_bytes": 604,
+      "sha256": "9ae4d631947d275ca1ca8a30091361bebac41eea48d7023acdeab81a28d1d8f3"
+    },
+    {
+      "path": "tools/agent_guard/README.md",
+      "size_bytes": 5652,
+      "sha256": "db460ec907674d4dd04610ee14eab577275db215fe7afd95432583aa160b34ca"
+    },
+    {
+      "path": "tools/agent_guard/start_agent.sh",
+      "size_bytes": 172,
+      "sha256": "06f4f0141be8cadbda6727d0139e2a15eb0609e055b141ae0f66bf0eb48a53a8"
+    },
+    {
+      "path": "tools/agent_guard/tests/test_guard.py",
+      "size_bytes": 44738,
+      "sha256": "9456e211de8978ba236a07560baf4bae05b49800889547b20335e5b47a53a598"
+    },
+    {
+      "path": "tools/agent_guard/tests/test_install.py",
+      "size_bytes": 16381,
+      "sha256": "adbf760fbeaada3fcabacf5b235542d26d6a34adf2913925e6e85e72afd2e872"
+    },
+    {
+      "path": "tools/agent_guard/verify_deployment.py",
+      "size_bytes": 3027,
+      "sha256": "07fcf73b4e049ac82bb9506e37a1467d7be681dbf454ebe6742ba6ce8a83736a"
+    },
+    {
+      "path": "tools/analyze_autonomy_run.py",
+      "size_bytes": 10361,
+      "sha256": "d3eda2ee7df5a9c2c623a881f438e3fedd631cc6ad5d89db6c830358cfc1583b"
+    },
+    {
+      "path": "tools/capture_motion_serial.py",
+      "size_bytes": 1061,
+      "sha256": "825af8f3e00e6a40750fd19b389c488f45168dfb0cd9681d249958e0cd7f1a1a"
+    },
+    {
+      "path": "tools/diagnose_motor_motion.py",
+      "size_bytes": 3069,
+      "sha256": "25d2f3ff03d9517566fadc0496f37ab3b2e1bb43ad2855c3624528444f1a59ec"
+    },
+    {
+      "path": "tools/inspect_exploration_space.py",
+      "size_bytes": 1814,
+      "sha256": "812c427b5105f28db91b989cdd49d78a7d585de246a4c24f845f40f9bff3f74d"
+    },
+    {
+      "path": "tools/map_to_cloud.py",
+      "size_bytes": 2573,
+      "sha256": "aead4a89640326f1db3f78f334ce89da2e3ad714e2c0b9b04482da8a2bef840c"
+    },
+    {
+      "path": "tools/mapping_checkpoint.py",
+      "size_bytes": 7573,
+      "sha256": "6deede2eaeec47535d4cec41b06e6149f187bcada97d81d9ce0697b974aea1ba"
+    },
+    {
+      "path": "tools/mapping_teleop.py",
+      "size_bytes": 2138,
+      "sha256": "bd0155fa460b5168f6f9216c0ca882ba31f80c61d29e2bbdebbd767dea41736d"
+    },
+    {
+      "path": "tools/observe_autonomy.py",
+      "size_bytes": 12966,
+      "sha256": "3f715bdde19fb3db3acb2d8b9bf80222cbe3175e51da5fe2853e997cc597d58d"
+    },
+    {
+      "path": "tools/open_mapping_rviz.sh",
+      "size_bytes": 867,
+      "sha256": "541100ab7443ba85aa4921ec1ef13e0e91f0e59e9fa7cca1ae93cd9e3cd3eeb5"
+    },
+    {
+      "path": "tools/restart_motion_board.py",
+      "size_bytes": 335,
+      "sha256": "04a23348b3435fb4fff10f9b2a2737399adc0c8f20f26965f7d3c2d15b1a5a63"
+    },
+    {
+      "path": "tools/run_distance_calibration.py",
+      "size_bytes": 2823,
+      "sha256": "07419ba5b90ad3eab05c6380c70ce25d4c43419ed84f9754461f9da582c0dcae"
+    },
+    {
+      "path": "tools/run_reconnect_check.sh",
+      "size_bytes": 506,
+      "sha256": "8dbbf470366e38f20c5e8d8de651212e857f709b4e1bc7b6fc6e5ac032b7faf7"
+    },
+    {
+      "path": "tools/save_mapping.sh",
+      "size_bytes": 571,
+      "sha256": "d115a128c9cfa7c6431cdf7afea93d230a8e07e8fc700900dd9583b3c98efe99"
+    },
+    {
+      "path": "tools/scan_direction_probe.py",
+      "size_bytes": 2213,
+      "sha256": "886783e910fc21e6049473ad23d88f506bbded8c6b8f4434fc57383701ace2b1"
+    },
+    {
+      "path": "tools/start_autonomy.sh",
+      "size_bytes": 324,
+      "sha256": "557babd6fe63bad932f4d709973e38c2d4a309bc6b4feb24fc0731c0c7940536"
+    },
+    {
+      "path": "tools/start_description.sh",
+      "size_bytes": 242,
+      "sha256": "370248e52f8e08b40e44992d7cba68a045dc607bd016c300ce96f6a3e881251b"
+    },
+    {
+      "path": "tools/start_laser.sh",
+      "size_bytes": 1129,
+      "sha256": "29b28e6a3b7ac672efae7c4fc25536eae07055bf1fe803ff9b7cd78a3520f073"
+    },
+    {
+      "path": "tools/start_mapping.sh",
+      "size_bytes": 339,
+      "sha256": "d03d166c17f9863e71268f934b8503b87553d31af51ed1666710310848b42ab2"
+    },
+    {
+      "path": "tools/test_autonomy_analysis.py",
+      "size_bytes": 10156,
+      "sha256": "4bf98ae4007fe885b38bca53a72ce865d99732dc8d73f6e6c29e43d3b022bb61"
+    },
+    {
+      "path": "tools/test_mapping_checkpoint.py",
+      "size_bytes": 1786,
+      "sha256": "47c191e14615ded46617d91fa1d93917c68c2348a49851b1f6b21938a347f5a6"
+    },
+    {
+      "path": "tools/test_pid_restart.cpp",
+      "size_bytes": 532,
+      "sha256": "33aab16dfddbae34937322ce343b8466e34aa42bf4b3a6fed5953cbebcbe0f1a"
+    },
+    {
+      "path": "tools/test_static_chain.py",
+      "size_bytes": 2311,
+      "sha256": "967e2fc2155871e5fa38849f218faa014ff31f1ad14742c35596442065b8403a"
+    },
+    {
+      "path": "tools/verify_config_parser.py",
+      "size_bytes": 2942,
+      "sha256": "a2969cbf9e258f0b786d10ded5402d3582498305801210454c42ba07bd44cc97"
+    },
+    {
+      "path": "tools/verify_config_service.py",
+      "size_bytes": 6034,
+      "sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "size_bytes": 3526,
+      "sha256": "c8445fcdf54588045b24f7c3de61571268233a290bdd270664be456f6795a70d"
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "size_bytes": 5096,
+      "sha256": "a1580474f3b7b9f004918108f26187b840ba656b6bd1db579a3a0e6532ca2015"
+    },
+    {
+      "path": "tools/verify_exploration_recovery.py",
+      "size_bytes": 10432,
+      "sha256": "d54ff0fd215f301d6c9722531e29a868b5023b95b6a3189f7e2b9280421daa2a"
+    },
+    {
+      "path": "tools/verify_fault_management.py",
+      "size_bytes": 5113,
+      "sha256": "223e9adb2d6b2bd5dd40311b0d48d4db813212cbeadb0c2a2ecb2423e2b4af1a"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "size_bytes": 3381,
+      "sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0"
+    },
+    {
+      "path": "tools/verify_imu_units.py",
+      "size_bytes": 3382,
+      "sha256": "1672959ab48ebf74088f065f401b68fe7f30504cceed2df6a1c0170d799a7a36"
+    },
+    {
+      "path": "tools/verify_kinematics_boundaries.py",
+      "size_bytes": 2758,
+      "sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7"
+    },
+    {
+      "path": "tools/verify_mapping.py",
+      "size_bytes": 4105,
+      "sha256": "52a99a8e8280b5eb140ab2c7d397b00b043378c121adb7aa5d9639503e4cf32b"
+    },
+    {
+      "path": "tools/verify_motion_watchdog.py",
+      "size_bytes": 2695,
+      "sha256": "e0d37a0088ba2b0cf7bcecdfa02b01bbb1a71c11ce047782ab0b4e2cd9e11170"
+    },
+    {
+      "path": "tools/verify_odom_reconnect.py",
+      "size_bytes": 3773,
+      "sha256": "ed58f96e06dddf3a56d8e03370fce383d35bc3e3634007d502e8b6b1a9e751d8"
+    },
+    {
+      "path": "tools/verify_pcnt_original_failures.py",
+      "size_bytes": 3704,
+      "sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72"
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "size_bytes": 3757,
+      "sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a"
+    },
+    {
+      "path": "tools/verify_software_workflows.py",
+      "size_bytes": 22437,
+      "sha256": "074abbc335260a7b52aa937d692906435754c01efbacc493aeda370f601900ca"
+    },
+    {
+      "path": "tools/verify_static_chain.py",
+      "size_bytes": 27721,
+      "sha256": "0fae5ac34793f41a5cccf7c34c7b1425d92b310bd2f7f04fb9ce4493b2a46d02"
+    },
+    {
+      "path": "tools/verify_tf.py",
+      "size_bytes": 2827,
+      "sha256": "35209a7197b21236d9aa35bbc03f2d75f6b51a47af9d278d4e5139375354a22b"
+    },
+    {
+      "path": "tools/verify_udp_transport.py",
+      "size_bytes": 3072,
+      "sha256": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+    },
+    {
+      "path": "tools/verify_velocity_gate.py",
+      "size_bytes": 7308,
+      "sha256": "26f4123a9c6cc1726c769964cdb40be86f78c04ef0d4f7dc4228d77963c63bf8"
+    }
+  ],
+  "referenced_ros_paths": [
+    {
+      "path": "/home/kiki/fishbot4wd_v2",
+      "exists": false
+    },
+    {
+      "path": "/home/kiki/fishbot_ws/src",
+      "exists": false
+    },
+    {
+      "path": "/home/kiki/fishbot_ws/install",
+      "exists": false
+    },
+    {
+      "path": "/home/kiki/ydlidar_ws",
+      "exists": false
+    }
+  ]
+}

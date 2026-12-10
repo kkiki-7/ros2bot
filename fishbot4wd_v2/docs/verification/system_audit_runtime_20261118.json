@@ -1,0 +1,275 @@
+{
+  "collected_at_utc": "2026-11-18T09:26:55.803537+00:00",
+  "scope": "passive subscriptions and parameter reads only; no motion or configuration services",
+  "duration_s": 12.040830284997355,
+  "parameters": {
+    "/controller_server": {
+      "controller_frequency": 15.0,
+      "FollowPath.plugin": "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController",
+      "FollowPath.desired_linear_vel": 0.15,
+      "FollowPath.max_angular_vel": 0.3,
+      "general_goal_checker.yaw_goal_tolerance": 0.35,
+      "enable_stamped_cmd_vel": true
+    },
+    "/fishbot_velocity_gate": {
+      "max_run_seconds": 1200.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.3
+    },
+    "/slam_toolbox": {
+      "mode": "mapping",
+      "restamp_tf": true,
+      "scan_topic": "/scan",
+      "base_frame": "base_footprint",
+      "resolution": 0.05,
+      "transform_timeout": 0.3
+    },
+    "/fishbot_laser_driver_node": {
+      "protocol": "net",
+      "laser_type": 2,
+      "frame_id": "laser_frame",
+      "socket_port": 8889,
+      "baudrate": 115200
+    }
+  },
+  "topics": {
+    "/cmd_vel": {
+      "count": 239,
+      "last": {
+        "vx": 0.0,
+        "wz": 0.0
+      },
+      "nonzero_count": 0,
+      "average_hz": 20.01881328539765,
+      "max_gap_s": 0.06320747300196672,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_velocity_gate",
+          "namespace": "/",
+          "type": "geometry_msgs/msg/Twist",
+          "reliability": "1",
+          "durability": "2",
+          "depth": 10
+        }
+      ]
+    },
+    "/map": {
+      "count": 6,
+      "frame_id": "map",
+      "last": {
+        "width": 294,
+        "height": 336,
+        "resolution": 0.05000000074505806,
+        "known": 34174
+      },
+      "average_hz": 0.5004472889771102,
+      "max_gap_s": 1.9996692599961534,
+      "max_stamp_age_s": 71719.133857907,
+      "publishers": [
+        {
+          "node": "slam_toolbox",
+          "namespace": "/",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "reliability": "1",
+          "durability": "1",
+          "depth": 1
+        }
+      ]
+    },
+    "/autonomy/gate_status": {
+      "count": 12,
+      "average_hz": 0.9651548727177583,
+      "max_gap_s": 1.0511993859981885,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_velocity_gate",
+          "namespace": "/",
+          "type": "std_msgs/msg/String",
+          "reliability": "1",
+          "durability": "2",
+          "depth": 10
+        }
+      ]
+    },
+    "/autonomy/exploration_status": {
+      "count": 6,
+      "average_hz": 0.5000628799567498,
+      "max_gap_s": 2.0034816790066543,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_frontier_explorer",
+          "namespace": "/",
+          "type": "std_msgs/msg/String",
+          "reliability": "1",
+          "durability": "2",
+          "depth": 10
+        }
+      ]
+    },
+    "/scan": {
+      "count": 0,
+      "average_hz": 0,
+      "max_gap_s": null,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_laser_driver_node",
+          "namespace": "/",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "1",
+          "durability": "2",
+          "depth": 10
+        }
+      ]
+    },
+    "/odom": {
+      "count": 0,
+      "average_hz": 0,
+      "max_gap_s": null,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "2",
+          "durability": "2",
+          "depth": 1
+        }
+      ]
+    },
+    "/wheel_speeds": {
+      "count": 0,
+      "average_hz": 0,
+      "max_gap_s": null,
+      "max_stamp_age_s": null,
+      "publishers": [
+        {
+          "node": "fishbot_motion_control",
+          "namespace": "/",
+          "type": "std_msgs/msg/Float32MultiArray",
+          "reliability": "2",
+          "durability": "2",
+          "depth": 1
+        }
+      ]
+    }
+  },
+  "statuses": {
+    "/autonomy/gate_status": {
+      "enabled": false,
+      "stop_reason": "disabled",
+      "vx": 0.0,
+      "wz": 0.0,
+      "max_linear_speed": 0.15,
+      "max_angular_speed": 0.3,
+      "health_reason": "scan_stale"
+    },
+    "/autonomy/exploration_status": {
+      "state": "ready_disabled",
+      "enabled": false,
+      "candidate_count": 0,
+      "next_goal": null
+    }
+  },
+  "tf_last_seen": {
+    "base_footprint -> base_link": {
+      "age_at_receipt_s": 77223.885334733,
+      "xyz": [
+        0.0,
+        0.0,
+        0.075
+      ]
+    },
+    "base_link -> laser_frame": {
+      "age_at_receipt_s": 77223.885366611,
+      "xyz": [
+        -0.09,
+        0.0,
+        0.06999999999999999
+      ]
+    },
+    "base_link -> front_left_wheel": {
+      "age_at_receipt_s": 77223.88537884,
+      "xyz": [
+        0.1,
+        0.085,
+        -0.045
+      ]
+    },
+    "base_link -> front_right_wheel": {
+      "age_at_receipt_s": 77223.885387397,
+      "xyz": [
+        0.1,
+        -0.085,
+        -0.045
+      ]
+    },
+    "base_link -> rear_left_wheel": {
+      "age_at_receipt_s": 77223.885395114,
+      "xyz": [
+        -0.1,
+        0.085,
+        -0.045
+      ]
+    },
+    "base_link -> rear_right_wheel": {
+      "age_at_receipt_s": 77223.885466583,
+      "xyz": [
+        -0.1,
+        -0.085,
+        -0.045
+      ]
+    },
+    "map -> odom": {
+      "age_at_receipt_s": -0.299329502,
+      "xyz": [
+        3.300277012516787,
+        0.2231145625656351,
+        0.0
+      ]
+    }
+  },
+  "nodes": [
+    "/robot_state_publisher",
+    "/fishbot_odom_tf_broadcaster",
+    "/fishbot_motion_control",
+    "/controller_server",
+    "/local_costmap/local_costmap",
+    "/transform_listener_impl_5842d3236b40",
+    "/planner_server",
+    "/global_costmap/global_costmap",
+    "/transform_listener_impl_561db46b96d0",
+    "/bt_navigator",
+    "/bt_navigator_navigate_to_pose_rclcpp_node",
+    "/lifecycle_manager_autonomy",
+    "/fishbot_velocity_gate",
+    "/fishbot_frontier_explorer",
+    "/slam_toolbox",
+    "/transform_listener_impl_64092f939290",
+    "/fishbot_map_cloud",
+    "/_ros2cli_40582",
+    "/fishbot_laser_driver_node",
+    "/_ros2cli_daemon_0_e3067b25dd174918a7cd11cff57d3a56",
+    "/launch_ros_31446",
+    "/fishbot_system_passive_audit"
+  ],
+  "software": {
+    "ros_distro": "lyrical",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "kernel": "7.0.0-43-generic"
+  },
+  "source_hashes": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "e404cd76383279a37c4ba688112254ec91627f075eaa4bc562b8576ee17f2dd1",
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp": "fbcec27f80e7b384e74c5cb63e4cfec8b15318b8f2540f157c41aba49b8fa7bb",
+    "/home/kiki/fishbot4wd_v2/lib/PidController/PidController.cpp": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_description/fishbot_description/odom_tf_broadcaster.py": "edbd4a5cdd199ddb80e09219b07bcb4f1e5b814d72e4946d01cc3fac9f27b841",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/config/navigation.yaml": "5fa0c5fb9fa66436114e34400edb2ab42765655e99198734cd3ce9f63f9ad5fb",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/velocity_gate.py": "bbda7a54a276ed9a03e866e0f86963cfefe17d7222bb7362fb885d82f2269735",
+    "/home/kiki/fishbot_ws/src/fishbot_description/fishbot_description/odom_tf_broadcaster.py": "b3633383c7f0fc2dd61d6a4976a44c1896d1662a569d79a2c6afbaf0e4d149b4",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/config/navigation.yaml": "bc18ec2fcdc174d989a6668a7a1f4bbb9f698385be01acb1c49578da28632255"
+  }
+}

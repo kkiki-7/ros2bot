@@ -1,0 +1,433 @@
+{
+  "collected_at_utc": "2026-11-18T09:35:36.106588+00:00",
+  "distro_support": {
+    "/home/kiki/fishbot4wd_v2/.pio/libdeps/fishbot_motion_control_four_driver_v2/micro_ros_platformio/microros_utils/repositories.py": [
+      "78:          'humble': [",
+      "79:             Repository(\"ament_cmake\", \"https://github.com/ament/ament_cmake\", \"humble\"),",
+      "80:             Repository(\"ament_lint\", \"https://github.com/ament/ament_lint\", \"humble\"),",
+      "81:             Repository(\"ament_package\", \"https://github.com/ament/ament_package\", \"humble\"),",
+      "82:             Repository(\"googletest\", \"https://github.com/ament/googletest\", \"humble\"),",
+      "83:             Repository(\"ament_cmake_ros\", \"https://github.com/ros2/ament_cmake_ros\", \"humble\"),",
+      "84:             Repository(\"ament_index\", \"https://github.com/ament/ament_index\", \"humble\")",
+      "94:         'jazzy': [",
+      "95:             Repository(\"ament_cmake\", \"https://github.com/ament/ament_cmake\", \"jazzy\"),",
+      "96:             Repository(\"ament_lint\", \"https://github.com/ament/ament_lint\", \"jazzy\"),",
+      "97:             Repository(\"ament_package\", \"https://github.com/ament/ament_package\", \"jazzy\"),",
+      "98:             Repository(\"googletest\", \"https://github.com/ament/googletest\", \"jazzy\"),",
+      "99:             Repository(\"ament_cmake_ros\", \"https://github.com/ros2/ament_cmake_ros\", \"jazzy\"),",
+      "100:             Repository(\"ament_index\", \"https://github.com/ament/ament_index\", \"jazzy\")",
+      "121:         'humble': [",
+      "122:             Repository(\"micro-CDR\", \"https://github.com/eProsima/micro-CDR\", \"humble\", \"ros2\"),",
+      "123:             Repository(\"Micro-XRCE-DDS-Client\", \"https://github.com/eProsima/Micro-XRCE-DDS-Client\", \"humble\", \"ros2\"),",
+      "124:             Repository(\"rcl\", \"https://github.com/micro-ROS/rcl\", \"humble\"),",
+      "125:             Repository(\"rclc\", \"https://github.com/ros2/rclc\", \"humble\"),",
+      "126:             Repository(\"micro_ros_utilities\", \"https://github.com/micro-ROS/micro_ros_utilities\", \"humble\"),",
+      "127:             Repository(\"rcutils\", \"https://github.com/micro-ROS/rcutils\", \"humble\"),",
+      "128:             Repository(\"micro_ros_msgs\", \"https://github.com/micro-ROS/micro_ros_msgs\", \"humble\"),",
+      "129:             Repository(\"rmw-microxrcedds\", \"https://github.com/micro-ROS/rmw-microxrcedds\", \"humble\"),",
+      "130:             Repository(\"rosidl_typesupport\", \"https://github.com/micro-ROS/rosidl_typesupport\", \"humble\"),",
+      "131:             Repository(\"rosidl_typesupport_microxrcedds\", \"https://github.com/micro-ROS/rosidl_typesupport_microxrcedds\", \"humble\"),",
+      "132:             Repository(\"rosidl\", \"https://github.com/ros2/rosidl\", \"humble\"),",
+      "133:             Repository(\"rmw\", \"https://github.com/ros2/rmw\", \"humble\"),",
+      "134:             Repository(\"rcl_interfaces\", \"https://github.com/ros2/rcl_interfaces\", \"humble\"),",
+      "135:             Repository(\"rosidl_defaults\", \"https://github.com/ros2/rosidl_defaults\", \"humble\"),",
+      "136:             Repository(\"unique_identifier_msgs\", \"https://github.com/ros2/unique_identifier_msgs\", \"humble\"),",
+      "137:             Repository(\"common_interfaces\", \"https://github.com/ros2/common_interfaces\", \"humble\"),",
+      "138:             Repository(\"test_interface_files\", \"https://github.com/ros2/test_interface_files\", \"humble\"),",
+      "139:             Repository(\"rmw_implementation\", \"https://github.com/ros2/rmw_implementation\", \"humble\"),",
+      "140:             Repository(\"rcl_logging\", \"https://github.com/ros2/rcl_logging\", \"humble\"),",
+      "141:             Repository(\"ros2_tracing\", \"https://github.com/ros2/ros2_tracing\", \"humble\"),",
+      "167:         'jazzy': [",
+      "168:             Repository(\"micro-CDR\", \"https://github.com/eProsima/micro-CDR\", \"jazzy\", \"ros2\"),",
+      "169:             Repository(\"Micro-XRCE-DDS-Client\", \"https://github.com/eProsima/Micro-XRCE-DDS-Client\", \"jazzy\", \"ros2\"),",
+      "170:             Repository(\"rcl\", \"https://github.com/micro-ROS/rcl\", \"jazzy\"),",
+      "171:             Repository(\"rclc\", \"https://github.com/ros2/rclc\", \"jazzy\"),",
+      "172:             Repository(\"micro_ros_utilities\", \"https://github.com/micro-ROS/micro_ros_utilities\", \"jazzy\"),",
+      "173:             Repository(\"rcutils\", \"https://github.com/micro-ROS/rcutils\", \"jazzy\"),",
+      "174:             Repository(\"micro_ros_msgs\", \"https://github.com/micro-ROS/micro_ros_msgs\", \"jazzy\"),",
+      "175:             Repository(\"rmw-microxrcedds\", \"https://github.com/micro-ROS/rmw-microxrcedds\", \"jazzy\"),",
+      "176:             Repository(\"rosidl_typesupport\", \"https://github.com/micro-ROS/rosidl_typesupport\", \"jazzy\"),",
+      "177:             Repository(\"rosidl_typesupport_microxrcedds\", \"https://github.com/micro-ROS/rosidl_typesupport_microxrcedds\", \"jazzy\"),",
+      "178:             Repository(\"rosidl\", \"https://github.com/ros2/rosidl\", \"jazzy\"),",
+      "179:             Repository(\"rosidl_dynamic_typesupport\", \"https://github.com/ros2/rosidl_dynamic_typesupport\", \"jazzy\"),",
+      "180:             Repository(\"rosidl_core\", \"https://github.com/ros2/rosidl_core\", \"jazzy\"),",
+      "181:             Repository(\"rmw\", \"https://github.com/ros2/rmw\", \"jazzy\"),",
+      "182:             Repository(\"rcl_interfaces\", \"https://github.com/ros2/rcl_interfaces\", \"jazzy\"),",
+      "183:             Repository(\"rosidl_defaults\", \"https://github.com/ros2/rosidl_defaults\", \"jazzy\"),",
+      "184:             Repository(\"unique_identifier_msgs\", \"https://github.com/ros2/unique_identifier_msgs\", \"jazzy\"),",
+      "185:             Repository(\"common_interfaces\", \"https://github.com/ros2/common_interfaces\", \"jazzy\"),",
+      "186:             Repository(\"test_interface_files\", \"https://github.com/ros2/test_interface_files\", \"jazzy\"),",
+      "187:             Repository(\"rmw_implementation\", \"https://github.com/ros2/rmw_implementation\", \"jazzy\"),",
+      "188:             Repository(\"rcl_logging\", \"https://github.com/ros2/rcl_logging\", \"jazzy\"),",
+      "189:             Repository(\"ros2_tracing\", \"https://github.com/ros2/ros2_tracing\", \"jazzy\"),",
+      "242:         'humble': ['rcl_logging_log4cxx', 'rcl_logging_spdlog', 'rcl_yaml_param_parser', 'rclc_examples'],",
+      "244:         'jazzy': ['test_tracetools', 'rcl_logging_spdlog', 'rcl_yaml_param_parser', 'rclc_examples', 'lttngpy'],"
+    ]
+  },
+  "wifi_udp_flush": {
+    "250": "int WiFiUDP::read(unsigned char* buffer, size_t len){",
+    "251": "  return read((char *)buffer, len);",
+    "252": "}",
+    "253": "",
+    "254": "int WiFiUDP::read(char* buffer, size_t len){",
+    "255": "  if(!rx_buffer) return 0;",
+    "256": "  int out = rx_buffer->read(buffer, len);",
+    "257": "  if(!rx_buffer->available()){",
+    "258": "    cbuf *b = rx_buffer;",
+    "259": "    rx_buffer = 0;",
+    "260": "    delete b;",
+    "261": "  }",
+    "262": "  return out;",
+    "263": "}",
+    "264": "",
+    "265": "int WiFiUDP::peek(){",
+    "266": "  if(!rx_buffer) return -1;",
+    "267": "  return rx_buffer->peek();",
+    "268": "}",
+    "269": "",
+    "270": "void WiFiUDP::flush(){",
+    "271": "  if(!rx_buffer) return;",
+    "272": "  cbuf *b = rx_buffer;",
+    "273": "  rx_buffer = 0;",
+    "274": "  delete b;",
+    "275": "}",
+    "276": "",
+    "277": "IPAddress WiFiUDP::remoteIP(){",
+    "278": "  return remote_ip;",
+    "279": "}"
+  },
+  "docker_image": "[\"microros/micro-ros-agent@sha256:76b7a4382ea1d34f65027449c518335dea5641154bcaa62bfe84b1691eb33c53\"]\n",
+  "endpoint_snapshot": {
+    "/cmd_vel": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "geometry_msgs/msg/Twist",
+          "reliability": "RELIABLE",
+          "depth": 10
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "fishbot_motion_control",
+          "ns": "/",
+          "type": "geometry_msgs/msg/Twist",
+          "reliability": "BEST_EFFORT",
+          "depth": 1
+        }
+      ]
+    },
+    "/autonomy/cmd_vel_raw": {
+      "new_samples": 0,
+      "publishers": [
+        {
+          "name": "controller_server",
+          "ns": "/",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "reliability": "RELIABLE",
+          "depth": 10
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "reliability": "RELIABLE",
+          "depth": 1
+        },
+        {
+          "name": "_ros2cli_40582",
+          "ns": "/",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "reliability": "RELIABLE",
+          "depth": 5
+        }
+      ]
+    },
+    "/odom": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "fishbot_motion_control",
+          "ns": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "depth": 1
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "fishbot_odom_tf_broadcaster",
+          "ns": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "depth": 5
+        },
+        {
+          "name": "controller_server",
+          "ns": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "depth": 10
+        },
+        {
+          "name": "bt_navigator",
+          "ns": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "depth": 10
+        },
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "nav_msgs/msg/Odometry",
+          "reliability": "BEST_EFFORT",
+          "depth": 5
+        }
+      ]
+    },
+    "/wheel_speeds": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "fishbot_motion_control",
+          "ns": "/",
+          "type": "std_msgs/msg/Float32MultiArray",
+          "reliability": "BEST_EFFORT",
+          "depth": 1
+        }
+      ],
+      "subscriptions": []
+    },
+    "/scan": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "fishbot_laser_driver_node",
+          "ns": "/",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "RELIABLE",
+          "depth": 10
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "local_costmap",
+          "ns": "/local_costmap",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "BEST_EFFORT",
+          "depth": 50
+        },
+        {
+          "name": "global_costmap",
+          "ns": "/global_costmap",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "BEST_EFFORT",
+          "depth": 50
+        },
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "BEST_EFFORT",
+          "depth": 5
+        },
+        {
+          "name": "slam_toolbox",
+          "ns": "/",
+          "type": "sensor_msgs/msg/LaserScan",
+          "reliability": "BEST_EFFORT",
+          "depth": 5
+        }
+      ]
+    },
+    "/imu": {
+      "new_samples": 0,
+      "publishers": [
+        {
+          "name": "fishbot_motion_control",
+          "ns": "/",
+          "type": "sensor_msgs/msg/Imu",
+          "reliability": "BEST_EFFORT",
+          "depth": 1
+        }
+      ],
+      "subscriptions": []
+    },
+    "/joint_states": {
+      "new_samples": 0,
+      "publishers": [],
+      "subscriptions": [
+        {
+          "name": "robot_state_publisher",
+          "ns": "/",
+          "type": "sensor_msgs/msg/JointState",
+          "reliability": "BEST_EFFORT",
+          "depth": 5
+        }
+      ]
+    },
+    "/tf": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "robot_state_publisher",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "fishbot_odom_tf_broadcaster",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "slam_toolbox",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "slam_toolbox",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "transform_listener_impl_5842d3236b40",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "transform_listener_impl_561db46b96d0",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "bt_navigator",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "fishbot_frontier_explorer",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "transform_listener_impl_64092f939290",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        }
+      ]
+    },
+    "/tf_static": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "robot_state_publisher",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 1
+        }
+      ],
+      "subscriptions": [
+        {
+          "name": "transform_listener_impl_5842d3236b40",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "transform_listener_impl_561db46b96d0",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "bt_navigator",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "fishbot_velocity_gate",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "fishbot_frontier_explorer",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        },
+        {
+          "name": "transform_listener_impl_64092f939290",
+          "ns": "/",
+          "type": "tf2_msgs/msg/TFMessage",
+          "reliability": "RELIABLE",
+          "depth": 100
+        }
+      ]
+    },
+    "/map_metadata": {
+      "new_samples": null,
+      "publishers": [
+        {
+          "name": "slam_toolbox",
+          "ns": "/",
+          "type": "nav_msgs/msg/MapMetaData",
+          "reliability": "RELIABLE",
+          "depth": 1
+        }
+      ],
+      "subscriptions": []
+    },
+    "/map_updates": {
+      "new_samples": null,
+      "publishers": [],
+      "subscriptions": [
+        {
+          "name": "global_costmap",
+          "ns": "/global_costmap",
+          "type": "map_msgs/msg/OccupancyGridUpdate",
+          "reliability": "RELIABLE",
+          "depth": 10
+        }
+      ]
+    }
+  }
+}

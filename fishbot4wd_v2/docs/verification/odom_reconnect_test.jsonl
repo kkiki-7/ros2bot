@@ -1,0 +1,7 @@
+{"baseline_first_odom_s": 9.578280252000695}
+{"outage_s": 0.0, "recovery_after_docker_s": 6.593389490000845, "odom_hz": 19.935834309258322, "frames": 239}
+{"outage_s": 0.0, "recovery_after_docker_s": 6.5479452469990065, "odom_hz": 20.00179146128842, "frames": 239}
+{"outage_s": 0.0, "recovery_after_docker_s": 8.58133464400089, "odom_hz": 20.004762922333363, "frames": 241}
+{"outage_s": 8.0, "recovery_after_docker_s": 3.4225745010007813, "odom_hz": 20.05008858371401, "frames": 239}
+{"outage_s": 20.0, "recovery_after_docker_s": 3.4426881979998143, "odom_hz": 20.000392523670385, "frames": 239}
+{"stable_seconds": 60.0, "odom_hz": 19.933333333333334, "max_gap_s": 0.4894680990000779, "five_second_hz": [20.2, 20.0, 20.0, 19.8, 20.2, 19.8, 20.2, 18.2, 21.0, 20.0, 19.8, 20.0], "wheel_hz": 19.916666666666668, "frames": [["odom", "base_footprint"]], "passed": true}

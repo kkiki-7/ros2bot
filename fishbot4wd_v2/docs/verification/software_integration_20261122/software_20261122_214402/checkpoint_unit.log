@@ -1,0 +1,9 @@
+test_complete_set (test_mapping_checkpoint.CheckpointArtifactsTests.test_complete_set) ... ok
+test_empty_graph_not_valid (test_mapping_checkpoint.CheckpointArtifactsTests.test_empty_graph_not_valid) ... ok
+test_image_cannot_point_outside_checkpoint (test_mapping_checkpoint.CheckpointArtifactsTests.test_image_cannot_point_outside_checkpoint) ... ok
+test_partial_graph_not_valid (test_mapping_checkpoint.CheckpointArtifactsTests.test_partial_graph_not_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

@@ -1,0 +1,96 @@
+{
+  "sample_duration_s": 12.015,
+  "topics": {
+    "scan": {
+      "count": 132,
+      "rate_hz": 11.361,
+      "max_gap_s": 0.3594
+    },
+    "odom": {
+      "count": 229,
+      "rate_hz": 19.909,
+      "max_gap_s": 0.3165
+    },
+    "map": {
+      "count": 7,
+      "rate_hz": 0.561,
+      "max_gap_s": 2.0249
+    },
+    "cmd_vel": {
+      "count": 231,
+      "rate_hz": 20.851,
+      "max_gap_s": 0.3484
+    },
+    "gate": {
+      "count": 11,
+      "rate_hz": 1.005,
+      "max_gap_s": 1.0521
+    },
+    "exploration": {
+      "count": 23,
+      "rate_hz": 2.135,
+      "max_gap_s": 0.5227
+    }
+  },
+  "odom_publishers": {
+    "01.0f.41.fa.0c.00.84.70.02.00.0f.00.00.00.01.03": 229
+  },
+  "nonzero_cmd_vel_count": 0,
+  "gate": {
+    "enabled": false,
+    "stop_reason": "disabled",
+    "vx": 0.0,
+    "wz": 0.0,
+    "max_linear_speed": 0.15,
+    "max_angular_speed": 0.25,
+    "paused": false,
+    "fault_reason": "",
+    "health_reason": ""
+  },
+  "exploration": {
+    "state": "ready_disabled",
+    "enabled": false,
+    "candidate_count": 15,
+    "recovery_stage": "",
+    "recovery_attempts": 0,
+    "recovery_reason": "",
+    "next_goal": {
+      "x": 0.41012537565079477,
+      "y": 1.086657087225376,
+      "yaw": -0.009199154941832217,
+      "path_distance": 1.600000023841858,
+      "frontier_cells": 8,
+      "score": 2.3855385493610353
+    }
+  },
+  "last_odom": {
+    "x": -0.08154245465993881,
+    "y": 0.030524296686053276,
+    "yaw": -0.7184033093517647,
+    "vx": 0.0,
+    "wz": 0.0
+  },
+  "map": {
+    "frame": "map",
+    "width": 284,
+    "height": 331,
+    "resolution": 0.05000000074505806,
+    "known_cells": 24078,
+    "data_sha256": "a4da76799a247b5825ec4997d62392344cb093e9afe1aa8e3a47ef1fc1e290c7"
+  },
+  "tf": {
+    "odom->base_footprint": {
+      "x": -0.08154245465993881,
+      "y": 0.030524296686053276,
+      "yaw": -0.7184033093517647,
+      "last_receive_s": 11.9757
+    },
+    "map->odom": {
+      "x": -0.8789124382324818,
+      "y": 0.6085825626083439,
+      "yaw": -0.6596099989752416,
+      "last_receive_s": 11.976
+    }
+  },
+  "parse_errors": []
+}

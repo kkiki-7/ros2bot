@@ -1,0 +1,415 @@
+{
+  "run_id": "dev_env_a_20261123_214813",
+  "hash_algorithm": "SHA256",
+  "manifest_self_excluded": true,
+  "generated_venv_excluded": "pio_venv/** (recorded by pinned requirements and pip freeze; platform packages not installed)",
+  "files": [
+    {
+      "path": "changes.json",
+      "size_bytes": 1371,
+      "sha256": "243e54efc0763de057c564b9110d7d75457525db12b9cefe53dbf4df39174919"
+    },
+    {
+      "path": "download_manifest.md",
+      "size_bytes": 3504,
+      "sha256": "2ea7df3daf1429ce75092e73ee81bf95d193babdb4684ff8756225e7d751301c"
+    },
+    {
+      "path": "environment_audit.md",
+      "size_bytes": 5426,
+      "sha256": "16e192a5cc620b38ba9bd5b4648829b2573072b30a8f99413bc465280e9b65b5"
+    },
+    {
+      "path": "f01_control_io_isolation.console.log",
+      "size_bytes": 1549,
+      "sha256": "4271bf36cec090c35daccb702a6eb6bdca20944cdf1aaa2ef07d3682be6cd730"
+    },
+    {
+      "path": "f01_f03_control_boundary.console.log",
+      "size_bytes": 1222,
+      "sha256": "0271f508b21302f7d2dcb6aea8bb495e24eec4a8687dd67a4ef4a1e950df8c61"
+    },
+    {
+      "path": "f02_f03_startup.console.log",
+      "size_bytes": 1252,
+      "sha256": "e74d01155f8128cc7bfcecd4f16923a8e32a3cb7b6b3e48a66d1a5c87ae672a9"
+    },
+    {
+      "path": "f07_f19_config_service.console.log",
+      "size_bytes": 1527,
+      "sha256": "774118663b8b9cda5e19833f0985bd841d7e7ff561ab0283beaeecd0d7895cbd"
+    },
+    {
+      "path": "f09_f12_kinematics.console.log",
+      "size_bytes": 1717,
+      "sha256": "e1f7499f6b181306022ab5cd9495f2aaef7ce92e131bf68905a5ddf252d5bded"
+    },
+    {
+      "path": "f12_sensor_snapshot.console.log",
+      "size_bytes": 1333,
+      "sha256": "beea957e83bd4b7f46d2e5acb81ceee2488259bf6bc9b97edfb3426025c34c6f"
+    },
+    {
+      "path": "f14_udp_transport.console.log",
+      "size_bytes": 1426,
+      "sha256": "d3ad07c21988f8d6103ad80dce3b3ab9c88e374ec3bf207bf2e3c3fec085bc4f"
+    },
+    {
+      "path": "f19_config_parser.console.log",
+      "size_bytes": 1167,
+      "sha256": "125216331b21d3b956920147dce6263987a17d337e74956bd8ca74975ac57235"
+    },
+    {
+      "path": "firmware_build.log",
+      "size_bytes": 664,
+      "sha256": "471094f5aa084e0b702bdef8f4119185ebc3ce583f9afc3008bc542331cc255c"
+    },
+    {
+      "path": "platformio_core_dryrun_report.json",
+      "size_bytes": 227240,
+      "sha256": "cafa40b08626ef1cdfee7c8d80e5c695938229fbf40bcd2dca775fad1e450f55"
+    },
+    {
+      "path": "platformio_core_install.log",
+      "size_bytes": 6091,
+      "sha256": "15f7e29b2d57a7ee054e6d266f032f90b62265674b5e1c1f743b8b92e3379400"
+    },
+    {
+      "path": "platformio_pip_freeze.txt",
+      "size_bytes": 381,
+      "sha256": "79102c2134e4cd3322b44d2032cb119211cff4202f839f561638c86138f083e5"
+    },
+    {
+      "path": "platformio_project_config.log",
+      "size_bytes": 677,
+      "sha256": "6cdc82c803afb99a62ade67b8aca34c40fc9d1d79a70076d92a59847ee8bed82"
+    },
+    {
+      "path": "platformio_telemetry_setting.log",
+      "size_bytes": 266,
+      "sha256": "b1881368ffbd42e8dc16e33e9f8c5df9b1429f32dcbae6abe688517201f6fc9a"
+    },
+    {
+      "path": "production_lock_probe.exe",
+      "size_bytes": 49504,
+      "sha256": "57b570b98da8aa06914e0fc76b72895e87a95697e95d473ed43448cd7303c679"
+    },
+    {
+      "path": "reproduction.md",
+      "size_bytes": 2242,
+      "sha256": "159686793d7614048c899dbeae474b15559645c086609b8248b0acafbfe7bc3f"
+    },
+    {
+      "path": "requirements-platformio.txt",
+      "size_bytes": 360,
+      "sha256": "c64fa25d0d42c2928e6c519d6fbf377b1e19f0650ea8b290920cc16fc61a183c"
+    },
+    {
+      "path": "rollback.md",
+      "size_bytes": 939,
+      "sha256": "247b9e0dafeddc3fa1f9febc0129cab05977db685867c48cb81ff3ce090d8461"
+    },
+    {
+      "path": "run_native_without_sanitizers.py",
+      "size_bytes": 2204,
+      "sha256": "8facef442e88ca4c44e1bc665f3a20460fc06abacc20186302d665f65056aa48"
+    },
+    {
+      "path": "sanitizer_probe.log",
+      "size_bytes": 235,
+      "sha256": "32a2ff3c86c30090d9a6964d7935766955bfaf127c86bb88c78f157fca193764"
+    },
+    {
+      "path": "source_network_probe.md",
+      "size_bytes": 756,
+      "sha256": "c145a259a75901bcce02de269c41a4a5eb7fe3ef0ec897d89f3c9db1a8ce9a25"
+    },
+    {
+      "path": "summary.json",
+      "size_bytes": 2866,
+      "sha256": "b78b4a240317b78906ddcf452d28b02823a5d6518c261eddd9573041eec08791"
+    },
+    {
+      "path": "tool_versions.log",
+      "size_bytes": 472,
+      "sha256": "2cc309e2679503a9776797c028ca49fcf718ba742c94512b15c7e13abe3ed9c4"
+    },
+    {
+      "path": "native/f01_control_io_isolation_fixed_harness/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f01_control_io_isolation_fixed_harness/report.json",
+      "size_bytes": 1645,
+      "sha256": "4f4ea1b3ecbc9423767ce18fbe4c2813e5ad628b20ddb7a29af879deac30fec3"
+    },
+    {
+      "path": "native/f01_control_io_isolation_fixed_harness/tests.log",
+      "size_bytes": 626,
+      "sha256": "148b94cd947e65507643e9a10af0442ae8817ba3fb1bcbd78c9709a34e7f453e"
+    },
+    {
+      "path": "native/f01_control_io_isolation_utf8_retry/build.log",
+      "size_bytes": 534,
+      "sha256": "7e87284f603a0098c6107b7503fbbd9579f1bccc5fdf199ce352361d7ea52344"
+    },
+    {
+      "path": "native/f01_control_io_isolation_utf8_retry/report.json",
+      "size_bytes": 1530,
+      "sha256": "9c59c926f84899fc53e01866d06ca18bbb5a83b40a107a29390b134d451a3a75"
+    },
+    {
+      "path": "native/f01_f03_control_boundary/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f01_f03_control_boundary/report.json",
+      "size_bytes": 1352,
+      "sha256": "6aac2a261238ec47e70d42330301c36b67236cd3fee4dcb72f3413e6134901eb"
+    },
+    {
+      "path": "native/f01_f03_control_boundary/tests.log",
+      "size_bytes": 251,
+      "sha256": "9ba952b56a13205757e95444f066f1209d1f3ed7e88d0279754545018bfd628a"
+    },
+    {
+      "path": "native/f02_f03_startup/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f02_f03_startup/report.json",
+      "size_bytes": 1382,
+      "sha256": "958337021e8dcbb110f3cff2a61dc5f1a15e095ad060040c824fb573a5af002d"
+    },
+    {
+      "path": "native/f02_f03_startup/tests.log",
+      "size_bytes": 219,
+      "sha256": "977e721c2a88d841b84b856982bd8cfb2f8e353b24b5b7f9b6440957d5dc0198"
+    },
+    {
+      "path": "native/f03b_fault_management/compile.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f03b_fault_management/production_lock_compile.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f03b_fault_management/production_lock_tests.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f03b_fault_management/report.json",
+      "size_bytes": 3840,
+      "sha256": "cb3b51176a63f42735026369d8bbcb58cf86d3420e611599a8ec843dbba16ad5"
+    },
+    {
+      "path": "native/f03b_fault_management/tests.log",
+      "size_bytes": 1692,
+      "sha256": "eef8ea56cea3f6bc02b62f38b70aa6c36e1bc92411f5e33dddacce3820ffb253"
+    },
+    {
+      "path": "native/f07_f19_config_service/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f07_f19_config_service/report.json",
+      "size_bytes": 1657,
+      "sha256": "34cbf087a196c7419a864b28852102cec56ef4a540260ff82dc3b4632fc56275"
+    },
+    {
+      "path": "native/f07_f19_config_service/tests.log",
+      "size_bytes": 652,
+      "sha256": "0ceb8763a6e9d6e55a051ca7b2018ae3367db8edd7f1fb4f056ff944688198f9"
+    },
+    {
+      "path": "native/f09_f12_kinematics/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f09_f12_kinematics/report.json",
+      "size_bytes": 1847,
+      "sha256": "a0d11eb950435fa7460ef55360ece23df4800fe54d9b549f21de10685b9c9c71"
+    },
+    {
+      "path": "native/f09_f12_kinematics/tests.log",
+      "size_bytes": 264,
+      "sha256": "ea323098aafdd487b9047667b73b514b1e11cb0603c4fadaeb159dd7fd58e621"
+    },
+    {
+      "path": "native/f12_sensor_snapshot/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f12_sensor_snapshot/report.json",
+      "size_bytes": 1463,
+      "sha256": "2d7b8a16e19a4ee9396861c69b9efb794a3a53607c7165a865fab00c34157b5f"
+    },
+    {
+      "path": "native/f12_sensor_snapshot/tests.log",
+      "size_bytes": 250,
+      "sha256": "9de9972abfd7f3c14b85e4e27c1b833b46efcdb01dfd17781ef1594ec63a61f6"
+    },
+    {
+      "path": "native/f14_udp_transport/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f14_udp_transport/report.json",
+      "size_bytes": 1556,
+      "sha256": "833eb011f6385b639ff164ad467658ce7356364ba46c3b2896e7f57cc98ac351"
+    },
+    {
+      "path": "native/f14_udp_transport/tests.log",
+      "size_bytes": 208,
+      "sha256": "4aeb3ad467f7176ab8bb69a7265661091c00a7767a4f88787c5c6a75604ec166"
+    },
+    {
+      "path": "native/f19_config_parser/build.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/f19_config_parser/report.json",
+      "size_bytes": 1297,
+      "sha256": "618b14fc420a9c2f3e995adea34b0308ddfa82182212101d89b19da9e5b84537"
+    },
+    {
+      "path": "native/f19_config_parser/tests.log",
+      "size_bytes": 168,
+      "sha256": "55aece34ba882d366fa1f05c443f4c355e197f3b6058fcf3ec99de3b3cb88a96"
+    },
+    {
+      "path": "platformio-home/appstate.json",
+      "size_bytes": 217,
+      "sha256": "5c1fed4934737483401ef9de171e71f3f2a3c46a6476096b3f0cc78d62fed645"
+    }
+  ],
+  "external_inputs": [
+    {
+      "path": "platformio.ini",
+      "size_bytes": 1036,
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "size_bytes": 56471,
+      "sha256": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935"
+    },
+    {
+      "path": "src/main.cpp",
+      "size_bytes": 3580,
+      "sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187"
+    },
+    {
+      "path": "src/checked_control_io.cpp",
+      "size_bytes": 4022,
+      "sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1"
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "size_bytes": 14065,
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+    },
+    {
+      "path": "include/checked_control_io.h",
+      "size_bytes": 773,
+      "sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4"
+    },
+    {
+      "path": "include/control_faults.h",
+      "size_bytes": 10514,
+      "sha256": "6ee52cb6fc7aa86c8979d142100b1bd91324cf410417afc2bf49c2922c547764"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "size_bytes": 14760,
+      "sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "size_bytes": 5832,
+      "sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2"
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "size_bytes": 3733,
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "size_bytes": 2363,
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "size_bytes": 8307,
+      "sha256": "07aae44d665138715f76e3aaf5f002b27c3622fe5fdac84f36edfb4a930ac7b1"
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "size_bytes": 6666,
+      "sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727"
+    },
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "size_bytes": 27798,
+      "sha256": "e0e8b09b6f9e76b188090f3ca2d7fe72d03d64e6aade86af3ea8a21113316171"
+    },
+    {
+      "path": "test/native_faults/test_rearm_production_lock.cpp",
+      "size_bytes": 1043,
+      "sha256": "0dc5cc8e7db665634205df0fb2c6cd1ba43776d83676f3798eee891e74cc15cd"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "size_bytes": 6607,
+      "sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f"
+    },
+    {
+      "path": "test/native_config_service/test_config_service.cpp",
+      "size_bytes": 17771,
+      "sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd"
+    },
+    {
+      "path": "test/native_config_parser/test_config_parser.cpp",
+      "size_bytes": 5094,
+      "sha256": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+    },
+    {
+      "path": "test/native_kinematics/test_kinematics.cpp",
+      "size_bytes": 3740,
+      "sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1"
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "size_bytes": 6124,
+      "sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893"
+    },
+    {
+      "path": "test/native_udp_transport/test_udp_transport.cpp",
+      "size_bytes": 4735,
+      "sha256": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9"
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "size_bytes": 5096,
+      "sha256": "a1580474f3b7b9f004918108f26187b840ba656b6bd1db579a3a0e6532ca2015"
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "size_bytes": 43650,
+      "sha256": "ae5d90c9f539c53c628688d8584e3e017e4468f79745975f8a378b0eecda5744"
+    }
+  ]
+}

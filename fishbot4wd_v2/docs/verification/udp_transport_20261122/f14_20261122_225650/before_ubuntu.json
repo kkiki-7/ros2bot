@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-22T22:58:23.383977+08:00",
+  "files": [
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "sha256": "b70f82aee0eb2d96b94eefa2185bb7df266aa2eedc2b16977a3eec92fdd3aa0c"
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "e6e0ae5330cdb931ea97f2419cedb72f345245827e981bf2f7d23b01e5edcca0"
+    }
+  ]
+}

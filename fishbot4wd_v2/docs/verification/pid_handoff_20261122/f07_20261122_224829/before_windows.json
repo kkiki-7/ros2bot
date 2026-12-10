@@ -1,0 +1,18 @@
+[
+  {
+    "path": "src/fishbot.cpp",
+    "sha256": "3c48adea36074de3fbc90478ecd634a39f5acd5891bb7b3746d46152a1fc8a24"
+  },
+  {
+    "path": "tools/verify_config_service.py",
+    "sha256": "2e20b7192aaa63b1274ce148a28bee756f1806ec5e6dcb50d177801079966c32"
+  },
+  {
+    "path": "test/native_config_service/test_config_service.cpp",
+    "sha256": "fce0f8a8931ae09a27be9fcea3240ef64a8528569c19190a97fc7c54fb4a1c9c"
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "sha256": "4e8b0b5a17917f0f2efcf0b6fe6102579cab7efbe52a6d5572aca6eabe09d5eb"
+  }
+]

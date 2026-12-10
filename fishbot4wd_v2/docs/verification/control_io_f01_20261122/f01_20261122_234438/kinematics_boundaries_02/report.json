@@ -1,0 +1,36 @@
+{
+  "started": "2026-11-22T23:56:18.969200+08:00",
+  "scope": "Actual Kinematics.cpp with fake Arduino. Only new cases, not wheel accuracy or anomaly protection.",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.h": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+    "/home/kiki/fishbot4wd_v2/test/native_kinematics/test_kinematics.cpp": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+    "/home/kiki/fishbot4wd_v2/test/native_kinematics/Arduino.h": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93"
+  },
+  "portability_limit": "Signed count rollover currently relies on implementation-defined int64->int32 narrowing. GCC test is not a portable-language proof.",
+  "hardware_status": "BLOCKED_HARDWARE",
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-variable",
+    "-g",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/home/kiki/fishbot4wd_v2/test/native_kinematics",
+    "-I",
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics",
+    "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp",
+    "/home/kiki/fishbot4wd_v2/test/native_kinematics/test_kinematics.cpp",
+    "-o",
+    "/tmp/fishbot_f09_9m2pbos5/kinematics"
+  ],
+  "returncode": 0,
+  "passed_groups": 4,
+  "failed_groups": 0,
+  "ended": "2026-11-22T23:56:19.409358+08:00",
+  "status": "PASS"
+}

@@ -1,0 +1,20 @@
+{
+  "started": "2026-11-22T23:51:05.733559+08:00",
+  "static_checks": {
+    "no_slow_io_in_control": true,
+    "no_unbounded_control_lock": true,
+    "bounded_uart_batch": true,
+    "wifi_display_single_owner": false,
+    "synchronous_validated_pwm": true,
+    "no_new_task_or_queue": false
+  },
+  "scope": "Actual functions + std::mutex/host threads. No FreeRTOS/driver WCET proof.",
+  "source_sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+  "queue_creation_full_output_backlog": "N/A: no queue or output task; fixed latest-value mailbox and direct PWM",
+  "wire_order": "Twist has no source sequence/stamp; only local receipt order is known. Network replay/order cannot be proven.",
+  "board_timing": null,
+  "hardware_status": "BLOCKED_HARDWARE",
+  "returncode": 1,
+  "ended": "2026-11-22T23:51:05.733685+08:00",
+  "status": "FAIL"
+}

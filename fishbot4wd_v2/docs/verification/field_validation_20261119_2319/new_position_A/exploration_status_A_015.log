@@ -1,0 +1,100 @@
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 0, "next_goal": null}'
+---
+data: '{"state": "started", "enabled": true, "candidate_count": 0}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 3, "goal": {"x": 0.06031069331829286, "y": -0.38686718041932444, "ya...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 3, "result_status": 4}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 17, "goal": {"x": 0.16031069480840898, "y": -0.7486217802941448, "ya...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 17, "result_status": 4}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 21, "goal": {"x": -0.2396893111520555, "y": -0.7168567932639025, "ya...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 21, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 12, "goal": {"x": -0.18968931040699744, "y": 0.6331432268526651, "ya...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 12, "result_status": 4}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 22, "goal": {"x": -1.3396893275433328, "y": 1.086657087225376, "yaw"...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 22, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 14, "goal": {"x": 0.46031069927875734, "y": 1.136657087970434, "yaw"...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 14, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 14, "goal": {"x": 0.5603107007688735, "y": 1.886657099146305, "yaw":...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 14, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 14, "goal": {"x": 0.5603107007688735, "y": 1.4866570931858405, "yaw"...'
+---
+data: '{"state": "goal_finished", "enabled": true, "candidate_count": 14, "result_status": 6}'
+---
+data: '{"state": "navigating", "enabled": true, "candidate_count": 12, "goal": {"x": 0.9103107059842799, "y": 2.3866571065968856, "yaw"...'
+---
+data: '{"state": "stopped_by_user", "enabled": false, "candidate_count": 12}'
+---
+data: '{"state": "goal_finished", "enabled": false, "candidate_count": 12, "result_status": 5}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "stopped_by_user", "enabled": false, "candidate_count": 12}'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---
+data: '{"state": "ready_disabled", "enabled": false, "candidate_count": 12, "next_goal": {"x": 0.9103107059842799, "y": 2.3866571065968...'
+---

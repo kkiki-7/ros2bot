@@ -1,0 +1,85 @@
+[INFO] [1795186739.376789542] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+At time 1795186740.533641163
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186741.433795651
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186742.533683150
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186743.533476253
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186744.533613900
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186745.533817013
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186746.534221945
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1795186747.534557451
+- Translation: [-0.879, 0.609, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.324, 0.946]
+- Rotation: in RPY (radian) [0.000, 0.000, -0.660]
+- Rotation: in RPY (degree) [0.000, 0.000, -37.793]
+- Matrix:
+  0.790  0.613  0.000 -0.879
+ -0.613  0.790 -0.000  0.609
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1795186748.213999958] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[INFO] [1795186748.232059887] [rclcpp]: signal_handler(signum=15)

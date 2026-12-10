@@ -1,0 +1,3 @@
+Type: fishbot_interfaces/srv/FishBotConfig
+Clients count: 0
+Services count: 2

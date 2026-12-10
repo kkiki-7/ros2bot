@@ -1,0 +1,71 @@
+[221]@62>D:first_startup=0
+=================================================
+     wwww.fishros.com        
+fishbot-motion-control-{VERSION}
+=================================================
+
+[245]@62>D:first_startup=0
+
+$motion=differential
+$wifi_ssid=CJ_taiku
+[credential redacted]
+$serial_baud=921600
+$wifi_ap_ssid=FISHBOT_1774
+[credential redacted]
+$microros_mode=udp_client
+$udpserver_ip=192.168.1.112
+$udpserver_port=8888
+$ros2_nodename=fishbot_motion_control
+$ros2_namespace=
+$ros2_domainid=0
+$odom_topic=odom
+$odom_frameid=odom
+$odom_c_frameid=base_footprint
+$twist_topic=cmd_vel
+$odom_pub_period=50
+$dspeed_factor=103.13
+$mspeed_factor=76.16
+$calib_mx=1.00
+$calib_dx=1.24
+$calib_myaw=1.22
+$calib_dyaw=1.00
+$wheel_dist=170.00
+$wheel_dist_a=216.00
+$wheel_dist_b=177.00
+$pid_kp=0.80
+$pid_ki=0.05
+$pid_kd=0.00
+$pid_outlimit=100.00$first_startup=0
+$board=fishbot_motion_4driver_v2
+$version=v2.0.0
+
+init motor param 0: speed_factor=103133
+init motor param 1: speed_factor=103133
+init motor param 2: speed_factor=103133
+init motor param 3: speed_factor=103133
+WIFI EVENT!
+WIFI EVENT!
+WIFI EVENT!
+WIFI EVENT!
+[7858]@383>D:transport ready heap=194392
+[7866]@550>D:current_time:1070183032
+[28609]@532>D:session lost; reconnecting
+[28631]@420>D:transport cleared heap=198024
+[29470]@383>D:transport ready heap=194236
+[29476]@550>D:current_time:1070183032
+[59389]@532>D:session lost; reconnecting
+[59411]@420>D:transport cleared heap=200784
+[60104]@383>D:transport ready heap=194236
+[60112]@550>D:current_time:1070183032
+[90184]@532>D:session lost; reconnecting
+[90205]@420>D:transport cleared heap=199496
+[90940]@383>D:transport ready heap=196664
+[90963]@550>D:current_time:1070183032
+[113598]@532>D:session lost; reconnecting
+[113621]@420>D:transport cleared heap=199092
+[119375]@383>D:transport ready heap=194244
+[119383]@550>D:current_time:1
+[140733]@532>D:session lost; reconnecting
+[140754]@420>D:transport cleared heap=198024
+[159221]@383>D:transport ready heap=194244
+[159234]@550>D:current_time:1

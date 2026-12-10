@@ -1,0 +1,1 @@
+User confirmed a second contact with a low obstacle. Run stopped_by_user at 255.482949259s. Commands and odometry zero after stop. B not started. User requests recovery design; reverse remains disabled pending contact/rear-clearance sensing.

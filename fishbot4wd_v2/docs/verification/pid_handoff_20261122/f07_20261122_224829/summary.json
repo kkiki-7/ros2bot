@@ -1,0 +1,15 @@
+{
+  "run_id": "f07_20261122_224829",
+  "ended": "2026-11-22T22:55:15.384775+08:00",
+  "native_test_groups": 20,
+  "native_status": "PASS",
+  "concurrent_snapshots": 10000,
+  "platformio": "PASS",
+  "firmware_sha256": "f5730d8530cfb2769b6f23eed0280a12c64a71e225810fdffdd0b1fff8590e09",
+  "flashed": false,
+  "ros_services_called": false,
+  "nodes_started": false,
+  "domain0_resampled": false,
+  "real_hardware_measurements": null,
+  "real_link": "BLOCKED"
+}

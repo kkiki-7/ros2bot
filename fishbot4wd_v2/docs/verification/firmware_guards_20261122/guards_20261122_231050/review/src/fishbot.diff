@@ -1,0 +1,280 @@
+--- before/src/fishbot.cpp
++++ after/src/fishbot.cpp
+@@ -24,7 +24,19 @@
+ fishbot_interfaces__srv__FishBotConfig_Response config_res; // 机器人的配置信息
+ fishbot_interfaces__srv__FishBotConfig_Request config_req;  // 请求机器人的配置信息
+ static micro_ros_utilities_memory_conf_t conf = {0};        // 配置 Micro-ROS 库中的静态的内存管理器
+-static int keyvalue_capacity = 100;                         // 机器人配置信息中键值对（key-value）的最大容量，即最多能存储多少个键值对
++// CONFIG_MESSAGE_BUFFERS_BEGIN
++static constexpr size_t keyvalue_capacity = 100; // 单个配置字符串最大有效字节数
++static char config_string_buffers[4][keyvalue_capacity + 1] = {};
++
++static void init_config_service_strings()
++{
++    std::memset(config_string_buffers, 0, sizeof(config_string_buffers));
++    config_req.key = {config_string_buffers[0], 0, sizeof(config_string_buffers[0])};
++    config_req.value = {config_string_buffers[1], 0, sizeof(config_string_buffers[1])};
++    config_res.key = {config_string_buffers[2], 0, sizeof(config_string_buffers[2])};
++    config_res.value = {config_string_buffers[3], 0, sizeof(config_string_buffers[3])};
++}
++// CONFIG_MESSAGE_BUFFERS_END
+ 
+ /*==================MicroROS订阅发布者服务========================*/
+ rcl_publisher_t odom_publisher;      // 用于发布机器人的里程计信息（Odom）
+@@ -93,6 +105,44 @@
+ MPU6050 mpu(Wire);               // 初始化MPU6050对象
+ ImuDriver imu(mpu);              // 初始化Imu对象
+ imu_t imu_data;                  // IMU 数据对象
++
++// SENSOR_SNAPSHOT_BEGIN
++// The control task owns live kinematics/IMU state. Transport copies only this
++// complete snapshot; no sensor I/O or publisher call is made inside the lock.
++static portMUX_TYPE sensor_snapshot_mux = portMUX_INITIALIZER_UNLOCKED;
++static struct SensorSnapshot {
++    odom_t odom;
++    float wheel[4];
++    imu_t imu;
++    int64_t stamp_ms;
++    bool imu_valid;
++    bool valid;
++} sensor_snapshot{};
++
++static void update_sensor_snapshot()
++{
++    SensorSnapshot next{};
++    next.odom = kinematics.odom();
++    for (size_t i = 0; i < 4; ++i)
++        next.wheel[i] = kinematics.motor_speed(i);
++    next.imu_valid = imu.isEnable();
++    if (next.imu_valid)
++        imu.getImuDriverData(next.imu);
++    next.stamp_ms = rmw_uros_epoch_millis(); // Snapshot acquisition, not later publication time.
++    next.valid = true;
++    portENTER_CRITICAL(&sensor_snapshot_mux);
++    sensor_snapshot = next;
++    portEXIT_CRITICAL(&sensor_snapshot_mux);
++}
++
++static bool read_sensor_snapshot(SensorSnapshot &snapshot)
++{
++    portENTER_CRITICAL(&sensor_snapshot_mux);
++    snapshot = sensor_snapshot;
++    portEXIT_CRITICAL(&sensor_snapshot_mux);
++    return snapshot.valid;
++}
++// SENSOR_SNAPSHOT_END
+ 
+ // PID_CONFIGURATION_HANDOFF_BEGIN
+ // Only the control task may mutate live PID controllers after setup. Transport
+@@ -299,6 +349,11 @@
+         // 并将传入的 "key" 和 "value" 分别作为参数来初始化这两个对象。
+         String recv_key(key);
+         String recv_value(value);
++        if (!config.valid_config_value(recv_key, recv_value))
++        {
++            Serial.print("$result=error value\n");
++            return;
++        }
+         // 调用 "config.config" 方法，将 "recv_key" 和 "recv_value" 作为参数传递给它，将它们存储到当前配置中
+         if (!config.config(recv_key, recv_value))
+         {
+@@ -317,7 +372,7 @@
+  */
+ bool setup_fishbot_transport()
+ {
+-    bool setup_success = true;
++    bool setup_success = false;
+     // 函数检查配置中的传输模式是否为 "CONFIG_TRANSPORT_MODE_WIFI_UDP_CLIENT"
+     if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_WIFI_UDP_CLIENT)
+     {
+@@ -330,15 +385,14 @@
+         display.updateTransMode("udp_client");
+     }
+     // 检查配置中的传输模式是否为 "CONFIG_TRANSPORT_MODE_SERIAL
+-    if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_SERIAL)
++    else if (config.microros_transport_mode() == CONFIG_TRANSPORT_MODE_SERIAL)
+     {
+         // 将日志输出目标设置为蓝牙串口
+         fishlog_set_target_null(); // 不输出日志
+-        microros_setup_transport_serial_(Serial);
++        setup_success = microros_setup_transport_serial_(Serial);
+         display.updateTransMode("serial");
+     }
+-    // 返回 true，表示传输模式设置成功
+-    return true;
++    return setup_success;
+ }
+ 
+ // 用于创建 FishBot 的通信节点和相关通信组件的函数。
+@@ -463,6 +517,18 @@
+ /**
+  * @brief 【主控制循环】约 100Hz：读编码器 → 算里程计 → PID → 输出 PWM
+  */
++void stop_fishbot_motion()
++{
++    // Called by the control task only, after motor setup has returned success.
++    invalidate_motion_command();
++    for (size_t i = 0; i < 4; ++i)
++    {
++        pid_controller[i].reset();
++        pid_controller[i].update_target(0.0f);
++        motor.updateMotorSpeed(i, 0);
++    }
++}
++
+ void loop_fishbot_control()
+ {
+     apply_pending_pid_configuration();
+@@ -478,6 +544,11 @@
+     for (int i = 0; i < 4; ++i)
+     {
+         const float target = command_fresh ? command.wheel[i] : 0.0f;
++        if (!std::isfinite(target))
++        {
++            stop_fishbot_motion();
++            return;
++        }
+         if (target == 0.0f && pid_controller[i].target_ != 0.0f)
+             pid_controller[i].reset();
+         pid_controller[i].update_target(target);
+@@ -492,10 +563,27 @@
+         }
+         else
+         {
++            const float measured = kinematics.motor_speed(index);
++            if (!std::isfinite(measured))
++            {
++                stop_fishbot_motion();
++                return;
++            }
+             // 使用 pid_controller 控制器对电机速度进行 PID 控制
+-            out_motor_speed[index] = pid_controller[index].update(kinematics.motor_speed(index));  // PID：输入实测速度，输出 PWM
+-        }
+-        // 将 PID 控制器的输出值作为电机的目标速度进行控制
++            out_motor_speed[index] = pid_controller[index].update(measured);
++        }
++        if (!std::isfinite(out_motor_speed[index]))
++        {
++            stop_fishbot_motion();
++            return;
++        }
++        // MCPWM duty is a percentage, independent of the configured PID limit.
++        if (out_motor_speed[index] > 100.0f) out_motor_speed[index] = 100.0f;
++        if (out_motor_speed[index] < -100.0f) out_motor_speed[index] = -100.0f;
++    }
++    // Validate all four before writing any nonzero output for this cycle.
++    for (index = 0; index < 4; ++index)
++    {
+         motor.updateMotorSpeed(index, out_motor_speed[index]);  // 把 PWM 下发给电机驱动，负值表示反转
+     }
+     // 电量信息
+@@ -513,6 +601,7 @@
+     // 用于处理按钮事件等操作
+     button.tick();
+     imu.update();
++    update_sensor_snapshot();
+ }
+ 
+ /**
+@@ -646,10 +735,7 @@
+     uint32_t agent_port = config.microros_uclient_server_port();
+ 
+     // 初始化数据接收配置
+-    config_req.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_req.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_res.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_res.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
++    init_config_service_strings();
+ 
+     display.updateWIFISSID(ssid);
+     display.updateWIFIPSWD(password);
+@@ -683,15 +769,8 @@
+     imu_msg.header.frame_id = micro_ros_string_utilities_set(imu_msg.header.frame_id, "imu");
+     const unsigned int timer_timeout = config.odom_publish_period();
+     // 初始化数据接收配置
+-    // 初始化了四个名为config_req和config_res的结构体变量。
+-    // 这些结构体变量包含两个名为key和value的指针，它们用于在MicroROS配置请求和响应中存储键值对数据
+-    // micro_ros_string_utilities_init_with_size函数用于初始化一个指定大小的字符串缓冲区，并返回指向该缓冲区的指针。
+-    // 在这里，keyvalue_capacity是一个预定义的常量，它表示缓冲区的大小。
+-    // 这些缓冲区将用于存储MicroROS配置请求和响应中的键值对数据
+-    config_req.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_req.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_res.key = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
+-    config_res.value = micro_ros_string_utilities_init_with_size(keyvalue_capacity);
++    // 固定缓冲区在 transport/executor 启动之前初始化，不依赖堆分配。
++    init_config_service_strings();
+     // 获取串口波特率
+     uint32_t serial_baudraate = config.serial_baudrate();
+     // 使用Serial.updateBaudRate函数更新串口波特率
+@@ -712,10 +791,13 @@
+     RCLC_UNUSED(last_call_time);
+     if (timer != NULL)
+     {
++        SensorSnapshot snapshot;
++        if (!read_sensor_snapshot(snapshot))
++            return;
+         // 用于获取当前的时间戳，并将其存储在消息的头部中
+-        int64_t stamp = rmw_uros_epoch_millis();
++        const int64_t stamp = snapshot.stamp_ms;
+         // 获取机器人的位置和速度信息，并将其存储在一个ROS消息（odom_msg）中
+-        odom_t odom = kinematics.odom();
++        odom_t &odom = snapshot.odom; // Local copy; legacy display setters take non-const references.
+         odom_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+         odom_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
+         odom_msg.pose.pose.position.x = odom.x;
+@@ -735,15 +817,15 @@
+ 
+         for (int wi = 0; wi < 4; wi++)
+         {
+-            wheel_speed_data[wi] = kinematics.motor_speed(wi);
++            wheel_speed_data[wi] = snapshot.wheel[wi];
+         }
+         RCSOFTCHECK(rcl_publish(&wheel_speed_pub, &wheel_speed_msg, NULL));
+ 
+         RCSOFTCHECK(rcl_publish(&odom_publisher, &odom_msg, NULL));  // 发布 /odom（曾因 MTU=512 一直失败）
+ 
+-        if (imu.isEnable())
+-        {
+-            imu.getImuDriverData(imu_data);
++        if (snapshot.imu_valid)
++        {
++            const imu_t &imu_data = snapshot.imu;
+ 
+             imu_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+             imu_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
+@@ -773,15 +855,21 @@
+ void callback_twist_subscription_(const void *msgin)
+ {
+     const geometry_msgs__msg__Twist *msg = (const geometry_msgs__msg__Twist *)msgin;
+-    if (!std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
++    if (msg == nullptr || !std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
+         !std::isfinite(msg->angular.z))
+     {
+         invalidate_motion_command();
+         return;
+     }
+-    float target_motor_speed1, target_motor_speed2, target_motor_speed3, target_motor_speed4;
++    float target_motor_speed1 = 0, target_motor_speed2 = 0, target_motor_speed3 = 0, target_motor_speed4 = 0;
+     kinematics.kinematic_inverse(msg->linear.x * 1000, msg->linear.y * 1000, msg->angular.z,  // ×1000：ROS 用 m/s，固件内部用 mm/s
+                                  target_motor_speed1, target_motor_speed2, target_motor_speed3, target_motor_speed4);
++    if (!std::isfinite(target_motor_speed1) || !std::isfinite(target_motor_speed2) ||
++        !std::isfinite(target_motor_speed3) || !std::isfinite(target_motor_speed4))
++    {
++        invalidate_motion_command();
++        return;
++    }
+     portENTER_CRITICAL(&motion_command_mux);
+     motion_command.wheel[0] = target_motor_speed1;
+     motion_command.wheel[1] = target_motor_speed2;
+@@ -853,6 +941,11 @@
+         fail("error:allocation_failed");
+         return;
+     }
++    if (!config.valid_config_value(recv_key, recv_value))
++    {
++        fail("error:invalid_value");
++        return;
++    }
+     if (!config.config(recv_key, recv_value))
+     {
+         fail("error:storage_failed");

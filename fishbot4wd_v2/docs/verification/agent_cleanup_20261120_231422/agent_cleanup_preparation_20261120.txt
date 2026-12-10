@@ -1,0 +1,55 @@
+
+--- Preparation status time ---
+2026-11-20T23:05:58+08:00
+
+--- SLAM ---
+active [3]
+
+--- Final gate status ---
+{"enabled": false, "stop_reason": "disabled", "vx": 0.0, "wz": 0.0, "max_linear_speed": 0.15, "max_angular_speed": 0.25, "paused": false, "fault_reason": "", "health_reason": ""}
+---
+
+--- Final exploration status ---
+{"state": "ready_disabled", "enabled": false, "candidate_count": 15, "recovery_stage": "", "recovery_attempts": 0, "recovery_reason": "", "next_goal": {"x": 0.41012537565079477, "y": 1.086657087225376, "yaw": -0.009199154941832217, "path_distance": 1.600000023841858, "frontier_cells": 8, "score": 2.3855385493610353}}
+---
+
+--- Final cmd_vel ---
+linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+---
+
+--- Current endpoint counts ---
+Publisher count: 1
+GID: 01.0f.41.fa.f2.4e.c9.df.00.00.00.00.00.00.15.03
+Subscription count: 2
+GID: 01.0f.41.fa.0c.00.84.70.00.00.04.00.00.00.04.04
+GID: 01.0f.41.fa.0c.00.84.70.02.00.0f.00.00.00.04.04
+Publisher count: 2
+GID: 01.0f.41.fa.0c.00.84.70.00.00.04.00.00.00.01.03
+GID: 01.0f.41.fa.0c.00.84.70.02.00.0f.00.00.00.01.03
+GID: 01.0f.41.fa.c3.15.e5.ed.00.00.00.00.00.00.14.04
+GID: 01.0f.41.fa.ee.4e.2f.c0.00.00.00.00.00.00.bf.04
+GID: 01.0f.41.fa.f0.4e.1f.13.00.00.00.00.00.00.a4.04
+GID: 01.0f.41.fa.f2.4e.c9.df.00.00.00.00.00.00.19.04
+Type: fishbot_interfaces/srv/FishBotConfig
+Clients count: 0
+Services count: 2
+
+--- Agent unchanged process tree ---
+PID                 PPID                COMMAND
+2318                2279                /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+2462                2318                /uros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888
+
+--- Saved evidence files ---
+-rw-rw-r-- 1 kiki    kiki        556 Nov 20 23:00 /tmp/agent_help_20261120.txt
+-rw-r--r-- 1 tcpdump tcpdump 4282718 Nov 20 23:03 /tmp/agent_udp_30s.pcap
+-rw-rw-r-- 1 kiki    kiki       1765 Nov 20 23:04 /tmp/agent_udp_30s_summary_20261120.json
+-rw-rw-r-- 1 kiki    kiki      15985 Nov 20 23:01 /tmp/agent_udp_ss_20261120.txt
+-rw-rw-r-- 1 kiki    kiki       3253 Nov 20 22:59 /tmp/map_odom_before_cleanup_20261120.txt
+-rw-rw-r-- 1 kiki    kiki        332 Nov 20 23:05 /tmp/odom_gid_sample_before_cleanup_20261120.json

@@ -1,0 +1,37 @@
+{
+  "run_id": "real_hardware_debug_4_ab_20261124_223153",
+  "status": "PARTIAL",
+  "change": {
+    "file": "extra_packages/fishbot_bringup/config/slam.yaml",
+    "parameter": "scan_queue_size",
+    "before": 1,
+    "after": 5,
+    "other_parameters_changed": false,
+    "local_sha256_before": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f",
+    "local_sha256_after": "789aa77ae1838d8b20bf1d6f9cb6e6516ab84704256f96f5b27197aecc7ebfe0"
+  },
+  "ab_windows": [
+    {"variant": "B1", "scan_queue_size": 5, "duration_seconds": 60, "queue_full": 0, "old_tf_timestamp": 0},
+    {"variant": "A", "scan_queue_size": 1, "duration_seconds": 60, "queue_full_start": 2, "queue_full_end": 5, "queue_full_delta": 3, "old_tf_timestamp": 0},
+    {"variant": "B2", "scan_queue_size": 5, "duration_seconds": 60, "queue_full": 0, "old_tf_timestamp": 0},
+    {"variant": "B2-clean", "scan_queue_size": 5, "duration_seconds": 60, "queue_full": 0, "old_tf_timestamp": 0}
+  ],
+  "final_runtime": {
+    "slam_lifecycle": "active [3]",
+    "scan_publishers": 1,
+    "scan_subscribers": 1,
+    "map_publishers": 1,
+    "cmd_vel_publishers": 0,
+    "nav2": "NOT_RUN",
+    "explorer": "NOT_RUN",
+    "velocity_gate": "NOT_RUN",
+    "motion_service": "NOT_RUN",
+    "motion_command": "NOT_RUN",
+    "firmware_flash": "NOT_RUN"
+  },
+  "notes": [
+    "The first B instance had four old-TF timestamp messages in its full log after the 60-second window; B2 and the clean window did not reproduce them.",
+    "Static map publication is not a map-quality or navigation acceptance test.",
+    "Two leftover read-only scan-rate probes were terminated; final scan subscription count is one."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "started": "2026-11-23T21:58:35.428224+08:00",
+  "case": "all",
+  "scope": "actual control and Twist callbacks with fake hardware; no protection/timing proof",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot.cpp": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_control\\test_control.cpp": "07aae44d665138715f76e3aaf5f002b27c3622fe5fdac84f36edfb4a930ac7b1"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-DFISHBOT_NATIVE_TEST=1",
+    "-DFISHBOT_TEST_REARM_SEAM=1",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-variable",
+    "-g",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_control_func34lg",
+    "-I",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\include",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_control\\test_control.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_control_func34lg\\test_control"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 11,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:37.052590+08:00",
+  "status": "PASS"
+}

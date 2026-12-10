@@ -1,0 +1,114 @@
+{
+  "run_id": "f02_f03_20261123_193714",
+  "record_dir": "docs/verification/fault_management_20261123/f02_f03_20261123_193714",
+  "started": "2026-11-23T19:37:14.4604934+08:00",
+  "git_present": false,
+  "f01_firmware_sha256": "48c8d29bfa80b9dd6cec52008c3369592b298243192a414ba1bb773347da35dd",
+  "files": [
+    {
+      "path": "src/fishbot.cpp",
+      "sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+      "size": 48024,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/src/fishbot.cpp"
+    },
+    {
+      "path": "src/main.cpp",
+      "sha256": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+      "size": 3422,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/src/main.cpp"
+    },
+    {
+      "path": "include/fishbot.h",
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+      "size": 3137,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/include/fishbot.h"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+      "size": 14063,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp"
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+      "size": 5756,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.h"
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "size": 3733,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/lib/PidController/PidController.cpp"
+    },
+    {
+      "path": "lib/PidController/PidController.h",
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "size": 668,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/lib/PidController/PidController.h"
+    },
+    {
+      "path": "platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "size": 1036,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/platformio.ini"
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "sha256": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+      "size": 4684,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/tools/verify_control_io_isolation.py"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+      "size": 3218,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/tools/verify_control_boundary.py"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "sha256": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+      "size": 3352,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/tools/verify_firmware_startup.py"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "sha256": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+      "size": 6218,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/test/native_control/test_control.cpp"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "sha256": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+      "size": 6300,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp"
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "sha256": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+      "size": 6569,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/test/native_control_io/test_io.cpp"
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+      "size": 36258,
+      "source": "Windows project",
+      "build_path": "/home/kiki/fishbot4wd_v2/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md"
+    }
+  ]
+}

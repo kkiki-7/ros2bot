@@ -1,0 +1,4 @@
+PASS comparator_rejects_nonfinite
+PASS positive_encoder_wrap
+PASS negative_encoder_wrap
+PASS delayed_interval_arithmetic_only

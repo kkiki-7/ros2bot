@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "production_acceptance": {
+    "exit_code": 0,
+    "result": "ACCEPTED_LOCAL",
+    "launcher_calls": 1,
+    "unchanged": {
+      "boot_id": "c42bf88e-26b1-41aa-a7b5-514cc2ad297a",
+      "container_id": "ed89f7e4ddf0024cd14bd31b0160f482c4f7be67ccdfe207716a5c480bed5756",
+      "image_id": "sha256:76b7a4382ea1d34f65027449c518335dea5641154bcaa62bfe84b1691eb33c53",
+      "started_at": "2026-11-19T13:27:38.78755381Z",
+      "restart_count": 0,
+      "init": {
+        "pid": 2318,
+        "start_ticks": 2015
+      },
+      "agent": {
+        "pid": 2462,
+        "start_ticks": 2446
+      },
+      "socket": {
+        "inode": "39551",
+        "fds": [
+          3
+        ]
+      }
+    },
+    "scope": "Local Agent only; robot and ROS data unverified"
+  },
+  "postinstall": {
+    "exit_code": 0,
+    "observed_at": "2026-11-19T13:32:04.202930+00:00",
+    "uid": 1000,
+    "files": {
+      "/usr/local/libexec/fishbot-agent-evidence.py": {
+        "sha256": "2af8cccff416865256ce422547a1a8c3b7fb6f68bc2ce5c4da84c977e7334c95",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "nlink": 1
+      },
+      "/usr/local/libexec/fishbot-agent-launcher.py": {
+        "sha256": "d9d2fe5002be9de8571d2dbe85482a062dd0767f6ab7a5e18aae985316a7c87d",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "nlink": 1
+      },
+      "/usr/local/sbin/fishbot-agent-evidence": {
+        "sha256": "1cc89eaab49aa6cd57a28b2aabbd53f28d6d109512b1de91f3012ef1827aa3e4",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "nlink": 1
+      },
+      "/home/kiki/start_agent.sh": {
+        "sha256": "06f4f0141be8cadbda6727d0139e2a15eb0609e055b141ae0f66bf0eb48a53a8",
+        "uid": 1000,
+        "gid": 1000,
+        "mode": "0o755",
+        "nlink": 1
+      },
+      "/etc/sudoers.d/fishbot-agent-evidence": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o440",
+        "nlink": 1,
+        "content_read": false
+      }
+    },
+    "privileged_paths_not_writable": true,
+    "sudo_checks": [
+      {
+        "args": [],
+        "cache_ignored": true,
+        "exit": 0,
+        "stdout_empty": false
+      },
+      {
+        "args": [
+          "8888"
+        ],
+        "cache_ignored": true,
+        "exit": 1,
+        "stdout_empty": true
+      },
+      {
+        "args": [
+          "--pid",
+          "1"
+        ],
+        "cache_ignored": true,
+        "exit": 1,
+        "stdout_empty": true
+      }
+    ],
+    "original_backup_sha256": "afd61fba44997b075aaf2f068508d629763f6e526723035f2171397feb5fc86d",
+    "root_state_parent": {
+      "path": "/var/lib/fishbot-agent-guard",
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "contents_read": false
+    },
+    "current_evidence": {
+      "schema_version": 1,
+      "result": "READY_LOCAL",
+      "code": 0,
+      "stable": true,
+      "observed_monotonic": 285.988214107,
+      "target": "micro_ros",
+      "image_id": "sha256:76b7a4382ea1d34f65027449c518335dea5641154bcaa62bfe84b1691eb33c53",
+      "network": "host",
+      "port": 8888,
+      "boot_id": "c42bf88e-26b1-41aa-a7b5-514cc2ad297a",
+      "container_id": "ed89f7e4ddf0024cd14bd31b0160f482c4f7be67ccdfe207716a5c480bed5756",
+      "started_at": "2026-11-19T13:27:38.78755381Z",
+      "restart_count": 0,
+      "init": {
+        "pid": 2318,
+        "start_ticks": 2015
+      },
+      "agent": {
+        "pid": 2462,
+        "start_ticks": 2446
+      },
+      "socket": {
+        "inode": "39551",
+        "fds": [
+          3
+        ]
+      },
+      "observed_at": "2026-11-19T13:32:05.043Z",
+      "checks": {
+        "stable": true,
+        "snapshots": 2,
+        "interval_seconds": 0.5
+      }
+    },
+    "direct_wrapper_argument_exit": 64,
+    "result": "POSTINSTALL_CHECKS_PASSED"
+  },
+  "administrator_install": {
+    "source": "User-provided Ubuntu terminal output",
+    "result": "INSTALLED",
+    "rollback_command": "sudo /usr/bin/python3 -I -B /var/lib/fishbot-agent-guard/20261119-v1/install_guard.py --rollback"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "guards_20261122_231050",
+  "ended": "2026-11-22T23:34:58.567408+08:00",
+  "reports": {
+    "config_green": {
+      "status": "PASS",
+      "groups": 26
+    },
+    "parser_green": {
+      "status": "PASS",
+      "groups": 10
+    },
+    "startup_green": {
+      "status": "PASS",
+      "groups": 7
+    },
+    "snapshot_timestamp_green": {
+      "status": "PASS",
+      "groups": 4
+    },
+    "imu_green": {
+      "status": "PASS",
+      "groups": 4
+    },
+    "control_green": {
+      "status": "PASS",
+      "groups": 10
+    }
+  },
+  "native_groups": 61,
+  "platformio": "PASS",
+  "firmware_sha256": "fb4eb80fb05f660a2345dca6d998802ac4abb58acdb2b03ef344c91e8c092205",
+  "flashed": false,
+  "nodes_started": false,
+  "agent_restarted": false,
+  "ros_services_called": false,
+  "motion_commands_published": false,
+  "hardware_power_changed": false,
+  "physical_state": "last user report: whole vehicle powered off; cannot independently inhibit motor drive",
+  "real_link": "BLOCKED",
+  "runtime_measurements": {
+    "parameters": null,
+    "endpoints": null,
+    "tf": null,
+    "cpu": null,
+    "battery": null,
+    "scan": null,
+    "odom": null,
+    "map": null
+  },
+  "null_reason": "offline-only batch; actual ROS/hardware not sampled",
+  "changed_source_sha256": {
+    "src/fishbot.cpp": "770886d9c46e1b614cf28f6a6af4b5c692701d077e23585e167ff29bbdc1bcbe",
+    "src/fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "src/main.cpp": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560",
+    "include/fishbot_config.h": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+    "include/fishbot.h": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+    "lib/Imu/ImuDriver.cpp": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+    "tools/verify_config_service.py": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80",
+    "tools/verify_config_parser.py": "a2969cbf9e258f0b786d10ded5402d3582498305801210454c42ba07bd44cc97",
+    "tools/verify_firmware_startup.py": "a9298293fcd79065e823555ec699fb7f7bac541cd28ba67aba80f0fd84ec1379",
+    "tools/verify_sensor_snapshot.py": "6ee4fb066d51a62931b9a5a820017c6b0df845f7a8c765a1d35b375a46794ae6",
+    "tools/verify_imu_units.py": "1672959ab48ebf74088f065f401b68fe7f30504cceed2df6a1c0170d799a7a36",
+    "tools/verify_control_boundary.py": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+    "test/native_config_service/test_config_service.cpp": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443",
+    "test/native_config_parser/test_config_parser.cpp": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060",
+    "test/native_startup/test_startup.cpp": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda",
+    "test/native_sensor_snapshot/test_snapshot.cpp": "5f53946af210e3aae048732e70e4fb17dd8b56028490b7b04663385fc2338dc2",
+    "test/native_imu/test_imu.cpp": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68",
+    "test/native_control/test_control.cpp": "361a37d452cb619f2b343fa566b092395ffcb805306ec4a2b6df5f7c712074b3",
+    "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435"
+  }
+}

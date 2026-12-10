@@ -1,0 +1,25 @@
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Miniconda\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Miniconda\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Miniconda\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x80 in position 31: illegal multibyte sequence
+Traceback (most recent call last):
+  File "E:\ROS2����\fishbot4wd_v2\docs\verification\dev_env_20261123\dev_env_a_20261123_214813\run_native_without_sanitizers.py", line 59, in <module>
+    main()
+  File "E:\ROS2����\fishbot4wd_v2\docs\verification\dev_env_20261123\dev_env_a_20261123_214813\run_native_without_sanitizers.py", line 38, in main
+    runpy.run_path(str(runner), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\ROS2����\fishbot4wd_v2\tools\verify_control_io_isolation.py", line 74, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\ROS2����\fishbot4wd_v2\tools\verify_control_io_isolation.py", line 61, in main
+    (args.output_dir / 'build.log').write_text(build.stdout + build.stderr)
+                                               ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+TypeError: can only concatenate str (not "NoneType") to str

@@ -1,0 +1,36 @@
+{
+  "started": "2026-11-23T21:58:43.208997+08:00",
+  "scope": "Actual Kinematics.cpp with fake Arduino. Only new cases, not wheel accuracy or anomaly protection.",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.cpp": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.h": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics\\test_kinematics.cpp": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics\\Arduino.h": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93"
+  },
+  "portability_limit": "Modular delta now converts through explicit int64 range; PCNT trust/physical pulse bounds still unproved.",
+  "hardware_status": "BLOCKED_HARDWARE",
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-variable",
+    "-g",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics",
+    "-I",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\lib\\Kinematics\\Kinematics.cpp",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_kinematics\\test_kinematics.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_f09__am82gab\\kinematics"
+  ],
+  "returncode": 0,
+  "passed_groups": 10,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:44.131650+08:00",
+  "status": "PASS"
+}

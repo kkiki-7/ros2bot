@@ -1,0 +1,6 @@
+{
+  "no_linked_rearm_entry": true,
+  "no_linked_stock_encoder": true,
+  "no_out_of_line_atomic_helper": false,
+  "note": "Symbol absence is not timing or authentication proof. SDK locks/logging remain."
+}

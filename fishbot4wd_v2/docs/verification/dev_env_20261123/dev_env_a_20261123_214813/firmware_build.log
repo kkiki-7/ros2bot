@@ -1,0 +1,5 @@
+DEV-ENV-A full firmware build status: NOT RUN.
+
+Reason: project lib_deps contains five GitHub URLs and the Windows host could not connect to github.com:443 or codeload.github.com. The historical revisions were identified from F10-A1 evidence, but this machine has no cached Git libraries. To avoid resolving unpinned branches or downloading approximately 593 MB of PlatformIO registry packages for a build that cannot resolve all inputs, the Espressif32 platform and ESP32 toolchains were not installed.
+
+No ELF, MAP, BIN, RAM/Flash size report, or new firmware SHA256 was produced. No source, platformio.ini, dependency version, or firmware artifact was changed.

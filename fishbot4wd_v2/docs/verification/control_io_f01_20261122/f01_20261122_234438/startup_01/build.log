@@ -1,0 +1,11 @@
+In file included from /home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp:60:
+/tmp/fishbot_startup_zo6wslus/main.inc:21:13: error: redefinition of ‘void wait_control_period()’
+   21 | static void wait_control_period()
+      |             ^~~~~~~~~~~~~~~~~~~
+/tmp/fishbot_startup_zo6wslus/main.inc:6:13: note: ‘void wait_control_period()’ previously defined here
+    6 | static void wait_control_period()
+      |             ^~~~~~~~~~~~~~~~~~~
+/tmp/fishbot_startup_zo6wslus/main.inc:21:13: error: ‘void wait_control_period()’ defined but not used [-Werror=unused-function]
+   21 | static void wait_control_period()
+      |             ^~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

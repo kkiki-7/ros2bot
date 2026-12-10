@@ -1,0 +1,69 @@
+Processing fishbot_motion_control_four_driver_v2 (platform: espressif32@6.8.1; board: fishbot_motion_control_four_driver_v2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/fishbot_motion_control_four_driver_v2.html
+PLATFORM: Espressif 32 (6.8.1) > Espressif ESP32-S3-DevKitC-1-N8 (4 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Installing importlib-resources with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install importlib-resources
+Requirement already satisfied: importlib-resources in /home/kiki/.platformio/penv/lib/python3.14/site-packages (7.1.0)
+Installing pyyaml with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install pyyaml
+Requirement already satisfied: pyyaml in /home/kiki/.platformio/penv/lib/python3.14/site-packages (6.0.3)
+Installing markupsafe==2.0.1 with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install markupsafe==2.0.1
+Requirement already satisfied: markupsafe==2.0.1 in /home/kiki/.platformio/penv/lib/python3.14/site-packages (2.0.1)
+Installing empy==3.3.4 with pip at PlatformIO environment
+/home/kiki/.platformio/penv/bin/python -m pip install empy==3.3.4
+Requirement already satisfied: empy==3.3.4 in /home/kiki/.platformio/penv/lib/python3.14/site-packages (3.3.4)
+Configuring fishbot_motion_control_four_driver_v2 with transport custom
+micro-ROS already built
+Found 49 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- MPU6050_light @ 1.2.1+sha.d3e10a2
+|-- ESP32-TWAI-CAN @ 1.1.0+sha.01251a4
+|-- Esp32McpwmMotor @ 0.1.0+sha.145c06d
+|-- Esp32PcntEncoder @ 0.1.0+sha.7cce8d0
+|-- micro_ros_platformio @ 0.0.1+sha.cfee17f
+|-- Adafruit SSD1306 @ 2.5.17
+|-- OneButton @ 2.6.2
+|-- Time @ 1.6.1
+|-- Displays
+|-- FishbotUtils
+|-- MicroRosRwm
+|-- Imu
+|-- Kinematics
+|-- PidController
+|-- WiFi @ 2.0.0
+|-- Preferences @ 2.0.0
+Building in release mode
+Compiling .pio/build/fishbot_motion_control_four_driver_v2/src/fishbot.cpp.o
+src/fishbot.cpp: In function 'void callback_sensor_publisher_timer_(rcl_timer_t*, int64_t)':
+src/fishbot.cpp:791:39: error: binding reference of type 'float&' to 'const float' discards qualifiers
+         display.updateBotAngular(odom.angular_speed);
+                                  ~~~~~^~~~~~~~~~~~~
+In file included from include/fishbot.h:40,
+                 from src/fishbot.cpp:11:
+lib/Displays/fishbot_display.h:62:10: note:   initializing argument 1 of 'void FishBotDisplay::updateBotAngular(float&)'
+     void updateBotAngular(float &bot_angular);
+          ^~~~~~~~~~~~~~~~
+src/fishbot.cpp:792:38: error: binding reference of type 'float&' to 'const float' discards qualifiers
+         display.updateBotLinear(odom.linear_x_speed);
+                                 ~~~~~^~~~~~~~~~~~~~
+In file included from include/fishbot.h:40,
+                 from src/fishbot.cpp:11:
+lib/Displays/fishbot_display.h:63:10: note:   initializing argument 1 of 'void FishBotDisplay::updateBotLinear(float&)'
+     void updateBotLinear(float &bot_linear);
+          ^~~~~~~~~~~~~~~
+Compiling .pio/build/fishbot_motion_control_four_driver_v2/lib865/Imu/ImuDriver.cpp.o
+*** [.pio/build/fishbot_motion_control_four_driver_v2/src/fishbot.cpp.o] Error 1
+========================== [FAILED] Took 7.85 seconds ==========================

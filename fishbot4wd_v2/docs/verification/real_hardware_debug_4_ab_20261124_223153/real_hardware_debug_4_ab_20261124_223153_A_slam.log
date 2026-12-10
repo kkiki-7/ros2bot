@@ -1,0 +1,23 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-24-22-41-12-910719-kiki-VMware-Virtual-Platform-13625
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [13674]
+[async_slam_toolbox_node-1] [INFO] [1795531275.155926076] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795531275.317685238] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795531275.357482091] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795531275.359256490] [slam_toolbox]: CeresSolver: Using HuberLoss loss function.
+[async_slam_toolbox_node-1] [INFO] [1795531275.359274788] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795531275.460206998] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : laser_frame]
+[async_slam_toolbox_node-1] [INFO] [1795531287.140927959] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531287.035 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531290.955902442] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531290.840 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531349.362063846] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531349.256 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531354.325600924] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531354.216 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531397.231304137] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531397.216 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531401.673115925] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531401.475 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531458.998206024] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795531458.896 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795531462.053696244] [rclcpp]: signal_handler(signum=15)
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar : laser_frame
+[async_slam_toolbox_node-1] [WARN] [1795531462.120033461] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 13674]

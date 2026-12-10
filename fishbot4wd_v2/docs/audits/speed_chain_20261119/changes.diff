@@ -1,0 +1,230 @@
+--- a/extra_packages/fishbot_autonomy/launch/exploration.launch.py
++++ b/extra_packages/fishbot_autonomy/launch/exploration.launch.py
+@@ -1,4 +1,6 @@
+ from pathlib import Path
++
++import yaml
+ 
+ from ament_index_python.packages import get_package_share_directory
+ from launch import LaunchDescription
+@@ -12,11 +14,19 @@
+     share = Path(get_package_share_directory("fishbot_autonomy"))
+     params = str(share / "config" / "navigation.yaml")
+     tree = str(share / "config" / "exploration_tree.xml")
++    with open(params, encoding="utf-8") as stream:
++        config = yaml.safe_load(stream)
++    default_linear = config["controller_server"]["ros__parameters"]["FollowPath"]["desired_linear_vel"]
++    if type(default_linear) not in (int, float) or not 0 < default_linear <= 0.25:
++        raise ValueError("YAML FollowPath.desired_linear_vel must be in (0, 0.25] m/s")
+     linear = ParameterValue(LaunchConfiguration("max_linear_speed"), value_type=float)
+     angular = ParameterValue(LaunchConfiguration("max_angular_speed"), value_type=float)
+     return LaunchDescription([
+         DeclareLaunchArgument("max_run_seconds", default_value="20.0"),
+-        DeclareLaunchArgument("max_linear_speed", default_value="0.07"),
++        # YAML supplies the default; an explicit launch override updates both
++        # the controller and gate together, including lower-speed trials.
++        DeclareLaunchArgument("max_linear_speed", default_value=str(default_linear),
++                              description="Defaults to YAML desired_linear_vel; gate supports <= 0.25 m/s"),
+         DeclareLaunchArgument("max_angular_speed", default_value="0.25"),
+         Node(package="nav2_controller", executable="controller_server", name="controller_server",
+              parameters=[params, {"FollowPath.desired_linear_vel": linear,
+--- a/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py
++++ b/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py
+@@ -22,12 +22,12 @@
+         super().__init__("fishbot_velocity_gate")
+         self.declare_parameter("max_run_seconds", 20.0)
+         fixed = ParameterDescriptor(read_only=True)
+-        self.declare_parameter("max_linear_speed", 0.07, fixed)
++        self.declare_parameter("max_linear_speed", 0.25, fixed)
+         self.declare_parameter("max_angular_speed", 0.25, fixed)
+         self.max_linear_speed = self.get_parameter("max_linear_speed").value
+         self.max_angular_speed = self.get_parameter("max_angular_speed").value
+-        if not (0 < self.max_linear_speed <= 0.15 and 0 < self.max_angular_speed <= 0.30):
+-            raise ValueError("supported limits: 0 < linear <= 0.15 m/s, 0 < angular <= 0.30 rad/s")
++        if not (0 < self.max_linear_speed <= 0.25 and 0 < self.max_angular_speed <= 0.30):
++            raise ValueError("supported limits: 0 < linear <= 0.25 m/s, 0 < angular <= 0.30 rad/s")
+         self.enabled = False
+         self.enabled_at = 0.0
+         self.scan = None
+--- a/extra_packages/fishbot_autonomy/config/navigation.yaml
++++ b/extra_packages/fishbot_autonomy/config/navigation.yaml
+@@ -33,8 +33,8 @@
+       enforce_path_rotation: false
+     FollowPath:
+       plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+-      # Test target only: launch max_linear_speed overrides this value;
+-      # the existing velocity gate supports at most 0.15 m/s.
++      # Default shared by controller and gate; an explicit max_linear_speed
++      # launch argument overrides both together (supported maximum 0.25 m/s).
+       desired_linear_vel: 0.25
+       min_linear_vel: 0.0
+       max_angular_vel: 0.25
+--- a/extra_packages/fishbot_autonomy/package.xml
++++ b/extra_packages/fishbot_autonomy/package.xml
+@@ -15,5 +15,6 @@
+   <exec_depend>nav2_bringup</exec_depend>
+   <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend><exec_depend>nav2_navfn_planner</exec_depend>
+   <exec_depend>launch_ros</exec_depend><exec_depend>ament_index_python</exec_depend>
++  <exec_depend>python3-yaml</exec_depend>
+   <export><build_type>ament_cmake</build_type></export>
+ </package>
+--- a/tools/verify_velocity_gate.py
++++ b/tools/verify_velocity_gate.py
+@@ -8,8 +8,9 @@
+     raise SystemExit("Run with ROS_DOMAIN_ID=91; never use the robot domain")
+ 
+ test_linear_limit = float(os.environ.get("FISHBOT_GATE_TEST_MAX_LINEAR_SPEED", "0.07"))
+-if not 0 < test_linear_limit <= 0.15:
+-    raise SystemExit("FISHBOT_GATE_TEST_MAX_LINEAR_SPEED must be in (0, 0.15]")
++if not 0 < test_linear_limit <= 0.25:
++    raise SystemExit("FISHBOT_GATE_TEST_MAX_LINEAR_SPEED must be in (0, 0.25]")
++settle_seconds = max(1.8, test_linear_limit / 0.10 + 0.5)
+ 
+ import rclpy
+ from geometry_msgs.msg import TransformStamped, Twist, TwistStamped
+@@ -100,7 +101,7 @@
+     stopped()
+     checks.append("default_disabled")
+     enable(True)
+-    run(1.8)
++    run(settle_seconds)
+     assert outputs and abs(outputs[-1].linear.x-linear_limit) < .001
+     assert all(0 <= msg.linear.x <= linear_limit for msg in outputs)
+     checks.append("fresh_command_and_speed_limit")
+@@ -119,13 +120,13 @@
+     checks.append("obstacle_during_angular_braking")
+     state.update(obstacle=False, obstacle_index=180, obstacle_range=.25)
+     state["vx"], state["wz"] = .5, 0.
+-    run(1.8)
++    run(settle_seconds)
+     state.update(vx=0., obstacle=True, obstacle_range=.33)
+     run(.2)
+     stopped()
+     checks.append("obstacle_during_linear_braking")
+     state.update(vx=.5, obstacle=False, obstacle_range=.25)
+-    run(1.8)
++    run(settle_seconds)
+     for field, value, name in [("command", False, "command_timeout"),
+                                 ("obstacle", True, "front_obstacle"),
+                                 ("odom", False, "odom_timeout"),
+--- a/extra_packages/fishbot_autonomy/test/test_safety.py
++++ b/extra_packages/fishbot_autonomy/test/test_safety.py
+@@ -33,6 +33,16 @@
+     assert obstacle_reason(clear + [(.30, 0)], 0, 0, .15, 0) == "obstacle_in_front_envelope"
+ 
+ 
++def test_braking_envelope_expands_for_025_mps_limit():
++    clear = [(1.0, float(y)/100) for y in range(-10, 11)]
++    # An obstacle beyond the 0.15 m/s envelope must stop the 0.25 m/s case,
++    # including deceleration after the controller has requested zero.
++    obstacle = clear + [(.34, 0)]
++    assert not obstacle_reason(obstacle, .15, 0)
++    assert obstacle_reason(obstacle, .25, 0) == "obstacle_in_front_envelope"
++    assert obstacle_reason(obstacle, 0, 0, .25, 0) == "obstacle_in_front_envelope"
++
++
+ def test_switching_to_rotation_still_checks_forward_motion():
+     clear = [(1.0, float(y)/100) for y in range(-10, 11)]
+     # The point is outside the turn circle but inside the forward stopping area.
+--- /dev/null
++++ b/extra_packages/fishbot_autonomy/test/test_speed_chain.py
+@@ -0,0 +1,99 @@
++"""Resolve actual launch defaults/overrides and gate limits without robot I/O.
++
++Run in ROS_DOMAIN_ID=91, ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST only.
++"""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest import mock
++
++if (os.environ.get("ROS_DOMAIN_ID") != "91"
++        or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST"):
++    raise RuntimeError("Speed-chain tests require loopback-only ROS domain 91")
++
++import rclpy
++from launch import LaunchContext
++from launch.actions import DeclareLaunchArgument
++from launch_ros.actions import Node
++from launch_ros.utilities import evaluate_parameters
++from fishbot_autonomy.velocity_gate import VelocityGate
++import yaml
++
++PACKAGE = Path(__file__).resolve().parents[1]
++spec = importlib.util.spec_from_file_location(
++    "fishbot_speed_chain_launch", PACKAGE / "launch" / "exploration.launch.py")
++launch_module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(launch_module)
++
++
++class SpeedChainTests(unittest.TestCase):
++    def resolve(self, override=None, share=PACKAGE):
++        with mock.patch.object(launch_module, "get_package_share_directory", return_value=str(share)):
++            description = launch_module.generate_launch_description()
++        context = LaunchContext()
++        if override is not None:
++            context.launch_configurations["max_linear_speed"] = str(override)
++        resolved = []
++        for action in description.entities:
++            if isinstance(action, DeclareLaunchArgument):
++                action.execute(context)
++            elif isinstance(action, Node):
++                resolved.append(evaluate_parameters(context, action._Node__parameters))
++        # Inspect launch substitutions only: never execute a Node action.
++        return resolved[0][-1]["FollowPath.desired_linear_vel"], resolved[4][-1]["max_linear_speed"]
++
++    def test_default_uses_yaml_for_both_controller_and_gate(self):
++        self.assertEqual(self.resolve(), (0.25, 0.25))
++
++    def test_lower_launch_override_keeps_both_limits_equal(self):
++        for value in (0.07, 0.15):
++            with self.subTest(value=value):
++                self.assertEqual(self.resolve(value), (value, value))
++
++    def test_subsequent_yaml_change_is_not_masked_by_an_old_default(self):
++        with tempfile.TemporaryDirectory() as directory:
++            share = Path(directory)
++            (share / "config").mkdir()
++            (share / "config" / "navigation.yaml").write_text(yaml.safe_dump({
++                "controller_server": {"ros__parameters": {"FollowPath": {"desired_linear_vel": 0.12}}}}))
++            self.assertEqual(self.resolve(share=share), (0.12, 0.12))
++
++    def test_unsupported_yaml_fails_before_node_actions_are_returned(self):
++        for value in (0, -0.1, 0.251, float("nan"), float("inf"), True, "0.25"):
++            with self.subTest(value=value), tempfile.TemporaryDirectory() as directory:
++                share = Path(directory)
++                (share / "config").mkdir()
++                (share / "config" / "navigation.yaml").write_text(yaml.safe_dump({
++                    "controller_server": {"ros__parameters": {"FollowPath": {"desired_linear_vel": value}}}}))
++                with self.assertRaises(ValueError):
++                    self.resolve(share=share)
++
++    def test_gate_accepts_025_starts_disabled_and_keeps_limit_read_only(self):
++        rclpy.init(args=[])
++        gate = None
++        try:
++            gate = VelocityGate()
++            self.assertEqual(gate.max_linear_speed, 0.25)
++            self.assertFalse(gate.enabled)
++            self.assertTrue(gate.describe_parameter("max_linear_speed").read_only)
++        finally:
++            if gate is not None:
++                gate.destroy_node()
++            rclpy.shutdown()
++
++    def test_gate_rejects_above_supported_maximum(self):
++        rclpy.init(args=["--ros-args", "-p", "max_linear_speed:=0.251"])
++        gate = VelocityGate.__new__(VelocityGate)
++        try:
++            with self.assertRaisesRegex(ValueError, "linear <= 0.25"):
++                gate.__init__()
++        finally:
++            gate.destroy_node()
++            rclpy.shutdown()
++
++
++if __name__ == "__main__":
++    unittest.main()

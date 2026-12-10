@@ -1,0 +1,52 @@
+{
+  "run_id": "f01_20261122_234438",
+  "record_dir": "docs/verification/control_io_f01_20261122/f01_20261122_234438",
+  "time": "2026-11-22T23:44:38.5614106+08:00",
+  "git_present": false,
+  "files": [
+    {
+      "path": "src/fishbot.cpp",
+      "sha256": "770886d9c46e1b614cf28f6a6af4b5c692701d077e23585e167ff29bbdc1bcbe"
+    },
+    {
+      "path": "src/main.cpp",
+      "sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560"
+    },
+    {
+      "path": "include/fishbot.h",
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "sha256": "361a37d452cb619f2b343fa566b092395ffcb805306ec4a2b6df5f7c712074b3"
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "sha256": "6ee4fb066d51a62931b9a5a820017c6b0df845f7a8c765a1d35b375a46794ae6"
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "sha256": "5f53946af210e3aae048732e70e4fb17dd8b56028490b7b04663385fc2338dc2"
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "sha256": "a9298293fcd79065e823555ec699fb7f7bac541cd28ba67aba80f0fd84ec1379"
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "sha256": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda"
+    },
+    {
+      "path": "test/native_config_service/test_config_service.cpp",
+      "sha256": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443"
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435"
+    }
+  ]
+}

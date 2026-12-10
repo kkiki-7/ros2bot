@@ -1,0 +1,35 @@
+{
+  "started": "2026-11-22T22:59:13.802062+08:00",
+  "scope": "actual callback bodies with fake UDP/clock; native only",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "/home/kiki/fishbot4wd_v2/test/native_udp_transport/test_udp_transport.cpp": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9",
+    "/home/kiki/fishbot4wd_v2/tools/verify_config_service.py": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c",
+    "/home/kiki/fishbot4wd_v2/tools/verify_udp_transport.py": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+  },
+  "case": "all",
+  "hardware_test": null,
+  "flashed": false,
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/tmp/fishbot_udp_o47tv6mt",
+    "/home/kiki/fishbot4wd_v2/test/native_udp_transport/test_udp_transport.cpp",
+    "-o",
+    "/tmp/fishbot_udp_o47tv6mt/test_udp"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 9,
+  "failed_groups": 0,
+  "ended": "2026-11-22T22:59:14.906745+08:00",
+  "status": "PASS"
+}

@@ -1,0 +1,50 @@
+{
+  "prior_run": "/home/kiki/fishbot4wd_v2/docs/verification/control_io_f01_20261122/f01_20261122_234438",
+  "items": [
+    {
+      "function": "bool setup_fishbot_transport()",
+      "unchanged": true,
+      "before_sha256": "74ef0270ed468609a4b31e7976aa46dbcf1e021544bd348ee4f8214fdc66a0fb",
+      "after_sha256": "74ef0270ed468609a4b31e7976aa46dbcf1e021544bd348ee4f8214fdc66a0fb"
+    },
+    {
+      "function": "void callback_config_service_(const void *req, void *res)",
+      "unchanged": true,
+      "before_sha256": "9bf2f9116ffdfffdda24d60ae51ac5bfa0fbc75c725b22f21b8c2838264beb6c",
+      "after_sha256": "9bf2f9116ffdfffdda24d60ae51ac5bfa0fbc75c725b22f21b8c2838264beb6c"
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "prior_path": "/home/kiki/fishbot4wd_v2/docs/verification/control_io_f01_20261122/f01_20261122_234438/sources/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "prior_exists": true,
+      "prior_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "current_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "unchanged": true
+    },
+    {
+      "path": "lib/Imu/ImuDriver.cpp",
+      "prior_path": "/home/kiki/fishbot4wd_v2/docs/verification/control_io_f01_20261122/f01_20261122_234438/sources/lib/Imu/ImuDriver.cpp",
+      "prior_exists": true,
+      "prior_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "current_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "unchanged": true
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "prior_path": "/home/kiki/fishbot4wd_v2/docs/verification/fault_management_20261123/f02_f03_20261123_193714/before/lib/PidController/PidController.cpp",
+      "prior_exists": true,
+      "prior_sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "current_sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "unchanged": true
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "prior_path": "/home/kiki/fishbot4wd_v2/docs/verification/control_io_f01_20261122/f01_20261122_234438/sources/src/fishbot_config.cpp",
+      "prior_exists": true,
+      "prior_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "current_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "unchanged": true
+    }
+  ],
+  "not_recounted": "Unchanged UDP/parser/IMU historical suites are not part of current 124 groups; parser dispatcher gained read_fault and was re-tested in config_02."
+}

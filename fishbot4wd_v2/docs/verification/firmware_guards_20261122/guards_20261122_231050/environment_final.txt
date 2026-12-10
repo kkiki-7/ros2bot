@@ -1,0 +1,10 @@
+kiki-VMware-Virtual-Platform
+2026-11-22T23:34:57+08:00
+CST +0800
+ROS_DISTRO=lyrical ROS_DOMAIN_ID in SSH=unset (unset means default 0; no graph sampled)
+Agent running=true started=2026-11-22T12:37:29.221949984Z network=host
+recovery import: /home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/recovery.py
+/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/recovery.py 2c7da49c1110dda62a8ecf1eef9dddfa474b43fe9d0a0e87f525c928a948715b
+/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/recovery.py 2c7da49c1110dda62a8ecf1eef9dddfa474b43fe9d0a0e87f525c928a948715b
+   2315    2259 ros2            /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+   2598    2315 micro_ros_agent /uros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888

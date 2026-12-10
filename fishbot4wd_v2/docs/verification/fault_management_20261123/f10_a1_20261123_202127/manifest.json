@@ -1,0 +1,117 @@
+{
+  "run_id": "f10_a1_20261123_202127",
+  "generated": "2026-11-23T20:42:09.2286642+08:00",
+  "scope": "F10-A1 offline audit/design archive; manifest excludes itself",
+  "files": [
+    {
+      "path": "dependency_evidence.json",
+      "sha256": "9889ae8585a831506ce55c8d8d3179632a86952c9904375ccbf2a80b10fa45c0",
+      "size": 3431
+    },
+    {
+      "path": "encoder_sampling_contract.md",
+      "sha256": "91c043d87d26a13fbdbd913e47df365da8f1d84d5db576a097a6a3c0046f54a7",
+      "size": 4935
+    },
+    {
+      "path": "pcnt_blockers.md",
+      "sha256": "d4930a0eafce8145d3e6586ed389b814759df3321dff0dc66b884bc026d6eed3",
+      "size": 2810
+    },
+    {
+      "path": "pcnt_dependency_audit.md",
+      "sha256": "f9c11d0fe8f1be2c8dbb00da14806da41478d822731e6b4ba2ac35a22bcfaa1e",
+      "size": 5041
+    },
+    {
+      "path": "pcnt_mechanism_analysis.md",
+      "sha256": "2e2007f40d2f01f792886bc12bd35978535510865c1c0fac50236f38c36a76f6",
+      "size": 5798
+    },
+    {
+      "path": "pcnt_strategy_comparison.md",
+      "sha256": "6cf0b803979f3096a6b5dc3a5effa91efa236489f39b713f5ad4b700f53ccf03",
+      "size": 3908
+    },
+    {
+      "path": "summary.json",
+      "sha256": "bf6c6842ef72cb3b081a9975d381e1bcccbaec10f918dc7efe0e42c040b38e21",
+      "size": 3369
+    },
+    {
+      "path": "test_plan.md",
+      "sha256": "63eabe2cf9c223df2e1b447a0329300545ec14fc42802f613b14a743f15ebe78",
+      "size": 3377
+    },
+    {
+      "path": "dependency_evidence/Esp32PcntEncoder.cpp",
+      "sha256": "6919826247ed30aa808e7b177503639d9ff4cc8d14649455725ed483a58f72d0",
+      "size": 3848
+    },
+    {
+      "path": "dependency_evidence/Esp32PcntEncoder.h",
+      "sha256": "a401b4108c3371a9cc54bcdd96be568d58902f78b6f15b7b646acb682b5a01b9",
+      "size": 713
+    },
+    {
+      "path": "dependency_evidence/package_versions.txt",
+      "sha256": "25c675e0e5ab7021d856268ddb1a6a6d09ea31c5d7acaca2e41840a62a545c0b",
+      "size": 1783
+    },
+    {
+      "path": "dependency_evidence/pcnt_driver_disassembly.txt",
+      "sha256": "1d7fdf44847fd5f8810a3665795df3e36c64557ad91f0f53d6e0f4d346141a18",
+      "size": 35299
+    },
+    {
+      "path": "dependency_evidence/pcnt_driver_symbols.txt",
+      "sha256": "bb94bb74b9111a6b757f6cd5d80af283b2ccee21f00c5c1ca30bee1febb11157",
+      "size": 331224
+    },
+    {
+      "path": "dependency_evidence/pcnt_idf.h",
+      "sha256": "12821a704b3851f8c28d5d1b840533f875916ed07acce99a344f740cd0489421",
+      "size": 15629
+    },
+    {
+      "path": "dependency_evidence/pcnt_ll.h",
+      "sha256": "e2aa3018b8094cb42524e71719fbd207cd138e61393ca5ab9db23f9397918a64",
+      "size": 11782
+    },
+    {
+      "path": "dependency_evidence/README.md",
+      "sha256": "3dcbeed818ecf522d52d54ff087c320f80b3c1414b20c6b1cca6368262124f3a",
+      "size": 1282
+    },
+    {
+      "path": "dependency_evidence/sdkconfig.h",
+      "sha256": "64e2f7e69a043f93df887256ad2ff0f18850e3559c4abfcc50e2c4eb174743a7",
+      "size": 44425
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/FrameworkArduino/main.cpp.d",
+      "sha256": "ef90ce26434bb4bee169c8ee89c8a696c5fb8f438ed3f6f405d41ff93c78087b",
+      "size": 26927
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/lib382/Kinematics/Kinematics.cpp.d",
+      "sha256": "61f30a20304b285d72fe72acf226c2c640c15e5ba418b719ea3dd6f03c9ef71f",
+      "size": 26440
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/checked_control_io.cpp.d",
+      "sha256": "0c903170ea769fa231775057d0693bc1939cf9ccd40053c6c50b080e66ed196d",
+      "size": 27050
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/fishbot.cpp.d",
+      "sha256": "c389c659db6576a3e930994bd3db155daacb68a056cb86dd49e9268ea665b8de",
+      "size": 62028
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/main.cpp.d",
+      "sha256": "9a388193a7f203ed591182c088d85f1668c388b972f35c22d58a82269b04efd4",
+      "size": 60861
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+test_average_rate_does_not_hide_dropout (test_static_chain.StaticEvidenceTests.test_average_rate_does_not_hide_dropout) ... ok
+test_blocked_and_fail_propagate (test_static_chain.StaticEvidenceTests.test_blocked_and_fail_propagate) ... ok
+test_healthy_samples_pass (test_static_chain.StaticEvidenceTests.test_healthy_samples_pass) ... ok
+test_missing_values_are_null_and_blocked (test_static_chain.StaticEvidenceTests.test_missing_values_are_null_and_blocked) ... ok
+test_nonzero_sample_cannot_be_overwritten_by_final_zero (test_static_chain.StaticEvidenceTests.test_nonzero_sample_cannot_be_overwritten_by_final_zero) ... ok
+test_old_or_future_stamps_fail (test_static_chain.StaticEvidenceTests.test_old_or_future_stamps_fail) ... ok
+test_regressing_stamp_fails (test_static_chain.StaticEvidenceTests.test_regressing_stamp_fails) ... ok
+test_tail_dropout_is_counted (test_static_chain.StaticEvidenceTests.test_tail_dropout_is_counted) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

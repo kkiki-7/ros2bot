@@ -1,0 +1,35 @@
+{
+  "duration_s": 60.015941641999234,
+  "scan_hz": 11.093055098394522,
+  "odom_hz": 20.001636315652636,
+  "scan_count": 646,
+  "scan_tf_ok": 641,
+  "scan_tf_failed": 0,
+  "map_messages": 30,
+  "last_scan": {
+    "points": 712,
+    "finite_ranges": 250,
+    "span_rad": 6.204645395278931,
+    "range_max": 8.0,
+    "frame": "laser_frame",
+    "age_s": 0.000451487
+  },
+  "scan_max_gap_s": 0.17353377299878048,
+  "scan_min_finite_ranges": 243,
+  "scan_max_age_s": 0.051095051,
+  "slam_state": "active",
+  "map": {
+    "width": 178,
+    "height": 246,
+    "resolution": 0.05000000074505806,
+    "frame": "map",
+    "known_cells": 1253,
+    "occupied_cells": 145
+  },
+  "map_to_laser_tf": [
+    -0.09010563023576935,
+    -2.85991231000094e-05,
+    0.14500000365761323
+  ],
+  "passed": true
+}

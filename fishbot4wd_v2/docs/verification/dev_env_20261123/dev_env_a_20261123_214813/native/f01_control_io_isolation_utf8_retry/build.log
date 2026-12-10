@@ -1,0 +1,5 @@
+In file included from E:\ROS2开发\fishbot4wd_v2\test\native_control_io\test_io.cpp:17:
+E:/ROS2开发/fishbot4wd_v2/test/native_control/test_control.cpp: In function 'void reset()':
+E:/ROS2开发/fishbot4wd_v2/test/native_control/test_control.cpp:80:79: error: 'VERIFIED_LOCAL' is not a member of 'fishbot_safety::Authority'
+   80 |     fishbot_safety::RearmEvidence e; e.authority = fishbot_safety::Authority::VERIFIED_LOCAL;
+      |                                                                               ^~~~~~~~~~~~~~

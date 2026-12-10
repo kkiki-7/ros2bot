@@ -1,0 +1,69 @@
+{
+  "run_id": "final_offline_20261123_224152",
+  "started_at": "2026-11-23T22:42:57.627+08:00",
+  "completed_at": "2026-11-23T22:56:08+08:00",
+  "timezone": "Asia/Shanghai",
+  "project_root": "E:/ROS2开发/fishbot4wd_v2",
+  "git": {
+    "repository_present": false,
+    "commit": null,
+    "worktree_status": "NOT_AVAILABLE_NO_GIT_METADATA"
+  },
+  "source_baseline": {
+    "file_count": 145,
+    "baseline_manifest_sha256": "b8dc7425bb23084eabfd930c889e72291732fea241275faa040467d8908319dc",
+    "files_changed": 0,
+    "files_missing": 0,
+    "status": "PASS"
+  },
+  "dev_env_a2": {
+    "platformio_core": "6.2.0_REUSED",
+    "project_config_parse": "PASS",
+    "esp32_platform_packages_cached": false,
+    "historical_git_dependencies_pinned_in_platformio_ini": false,
+    "github_git_transport": "BLOCKED_BY_PREVIOUS_RECORDED_TIMEOUT_RESET",
+    "full_esp32s3_build": "BLOCKED_NOT_RUN",
+    "firmware_sha256": null,
+    "elf_sha256": null,
+    "map_sha256": null,
+    "bin_sha256": null,
+    "ram_flash_usage": null
+  },
+  "tests": {
+    "historical_host_tests": {
+      "f03_b": "59/59_PASS_UNINSTRUMENTED",
+      "related_regressions": "94/94_PASS_UNINSTRUMENTED",
+      "total": "153/153_PASS_UNINSTRUMENTED",
+      "source_changed_since_test_run": false,
+      "rerun_this_run": false
+    },
+    "sanitizer": "BLOCKED_NOT_RUN",
+    "firmware_build": "BLOCKED_NOT_RUN"
+  },
+  "f10_b": {
+    "decision": "OPTION_3_CURRENT_MECHANISM_CANNOT_BE_PROVEN_TRUSTWORTHY_FROM_AVAILABLE_EVIDENCE",
+    "production_accumulator_approved": false,
+    "f10_a2_production_implementation_allowed": false,
+    "coherent_must_remain_false": true,
+    "trusted_must_remain_false": true,
+    "status": "BLOCKED_HARDWARE_AND_SILICON_SEMANTICS"
+  },
+  "ros_audit": {
+    "windows_source_audit": "PARTIAL_PASS",
+    "ubuntu_source_workspace_visible": false,
+    "installed_workspace_parity": "BLOCKED_NOT_VERIFIABLE",
+    "runtime_graph_inspected": false,
+    "nodes_started": false
+  },
+  "production_changes": false,
+  "dependency_changes": false,
+  "vehicle_powered": false,
+  "serial_connected": false,
+  "firmware_flashed": false,
+  "ros_business_started": false,
+  "agent_or_docker_started_or_restarted": false,
+  "motion_service_called": false,
+  "motion_command_sent": false,
+  "robot_motion": false,
+  "overall_status": "PARTIAL_BLOCKED"
+}

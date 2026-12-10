@@ -1,0 +1,40 @@
+# 构建与缓存
+**/build/
+**/install/
+**/log/
+.pio/
+__pycache__/
+*.pyc
+fishbot4wd_v2/pip-*/
+docs/verification/**/pio_venv/
+fishbot4wd_v2/docs/verification/**/pio_venv/
+**/pio_venv/
+*.egg-info/
+
+# 临时/本地
+.tmp/
+.dsh_scratch/
+.acl-diag/
+.exe/
+.claude/settings.local.json
+.claude/**/*.local.*
+fishbot4wd_v2.tar.gz
+
+# 密钥与环境
+*.env
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets*
+
+# 大文件（固件产物、证据包、抓包、会话检查点）
+*.elf
+*.map
+*.zip
+*.pcap
+*.tar.gz
+**/checkpoints/
+core.bin
+!fishbot4wd_v2/backups/*.zip

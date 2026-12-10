@@ -1,0 +1,12 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-24-22-44-47-626210-kiki-VMware-Virtual-Platform-14063
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [14112]
+[async_slam_toolbox_node-1] [INFO] [1795531489.947126392] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795531490.210002055] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795531490.223604744] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795531490.223914489] [slam_toolbox]: CeresSolver: Using HuberLoss loss function.
+[async_slam_toolbox_node-1] [INFO] [1795531490.223929442] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795531490.395392315] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : laser_frame]

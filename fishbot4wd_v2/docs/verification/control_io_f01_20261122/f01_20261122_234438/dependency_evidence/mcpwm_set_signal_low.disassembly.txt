@@ -1,0 +1,19 @@
+
+docs/verification/control_io_f01_20261122/f01_20261122_234438/firmware_f01/firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42019af0 <mcpwm_set_signal_low>:
+42019af0:	004136        	entry	a1, 32
+42019af3:	02a0d2        	movi	a13, 2
+42019af6:	20c440        	or	a12, a4, a4
+42019af9:	20b330        	or	a11, a3, a3
+42019afc:	02ad      	mov.n	a10, a2
+42019afe:	ff8365        	call8	42019334 <mcpwm_set_duty_type>
+42019b01:	0a2d      	mov.n	a2, a10
+42019b03:	f01d      	retw.n

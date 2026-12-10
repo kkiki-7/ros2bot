@@ -1,0 +1,8 @@
+In file included from /home/kiki/fishbot4wd_v2/test/native_control_io/test_io.cpp:17:
+/home/kiki/fishbot4wd_v2/test/native_control_io/../native_control/test_control.cpp:27:12: error: ‘int analogReadMilliVolts(int)’ defined but not used [-Werror=unused-function]
+   27 | static int analogReadMilliVolts(int) { return 1000; }
+      |            ^~~~~~~~~~~~~~~~~~~~
+/home/kiki/fishbot4wd_v2/test/native_control_io/../native_control/test_control.cpp:20:16: error: ‘int64_t rmw_uros_epoch_millis()’ defined but not used [-Werror=unused-function]
+   20 | static int64_t rmw_uros_epoch_millis() { return now_ms; }
+      |                ^~~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

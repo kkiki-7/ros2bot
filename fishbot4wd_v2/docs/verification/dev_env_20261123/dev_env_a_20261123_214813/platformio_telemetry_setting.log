@@ -1,0 +1,3 @@
+Name              Current value [Default]    Description
+----------------  -------------------------  ---------------------------------------------------------
+enable_telemetry  No [Yes]                   Telemetry service <https://bit.ly/pio-telemetry> (Yes/No)

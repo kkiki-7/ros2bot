@@ -1,0 +1,41 @@
+{
+  "started": "2026-11-23T19:59:15.036438+08:00",
+  "static_checks": {
+    "no_slow_io_in_control": true,
+    "no_unbounded_control_lock": true,
+    "bounded_uart_batch": true,
+    "wifi_display_single_owner": true,
+    "synchronous_validated_pwm": true,
+    "no_new_task_or_queue": true
+  },
+  "scope": "Actual functions + std::mutex/host threads. No FreeRTOS/driver WCET proof.",
+  "source_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+  "queue_creation_full_output_backlog": "N/A: no queue or output task; fixed latest-value mailbox and direct PWM",
+  "wire_order": "Twist has no source sequence/stamp; only local receipt order is known. Network replay/order cannot be proven.",
+  "board_timing": null,
+  "hardware_status": "BLOCKED_HARDWARE",
+  "returncode": 0,
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-variable",
+    "-g",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "/tmp/fishbot_f01_3ghzawrq",
+    "-I",
+    "/home/kiki/fishbot4wd_v2/include",
+    "/home/kiki/fishbot4wd_v2/test/native_control_io/test_io.cpp",
+    "-o",
+    "/tmp/fishbot_f01_3ghzawrq/io"
+  ],
+  "passed_groups": 11,
+  "failed_groups": 0,
+  "ended": "2026-11-23T19:59:19.036961+08:00",
+  "status": "PASS"
+}

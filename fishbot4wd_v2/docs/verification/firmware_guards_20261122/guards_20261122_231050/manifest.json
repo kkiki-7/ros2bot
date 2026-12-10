@@ -1,0 +1,571 @@
+{
+  "run_id": "guards_20261122_231050",
+  "created": "2026-11-22T23:34:58.609350+08:00",
+  "files": [
+    {
+      "path": "MPU6050_dependency.cpp",
+      "bytes": 9103,
+      "sha256": "c8d8b48d53f9d1a3e84a872141348a66ca3e99f29004a6bb3a776fec83e751fc"
+    },
+    {
+      "path": "RECORD.md",
+      "bytes": 10159,
+      "sha256": "a668f2fd2f0697616ffee942132d7706e62ac527791a3a1dbf0099032055352a"
+    },
+    {
+      "path": "before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 31282,
+      "sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e"
+    },
+    {
+      "path": "before/include/fishbot.h",
+      "bytes": 3047,
+      "sha256": "4c085bb64e995fcd5a0185823ae1859b449fee4ca2d6b195114abd3de2453a47"
+    },
+    {
+      "path": "before/include/fishbot_config.h",
+      "bytes": 5890,
+      "sha256": "39ee9971755223e44f7e332b4f45cbbd42e58b65366466929025e9ba33f634c3"
+    },
+    {
+      "path": "before/lib/Imu/ImuDriver.cpp",
+      "bytes": 2276,
+      "sha256": "99d1217c998bcfea1910cdabeb7af57e0a762f572bd786fa5a16027963e4853b"
+    },
+    {
+      "path": "before/src/fishbot.cpp",
+      "bytes": 42137,
+      "sha256": "632483d6ed945a58bed9449a4a2645b7656e51d1f400e788470433dec2deb8a1"
+    },
+    {
+      "path": "before/src/fishbot_config.cpp",
+      "bytes": 11589,
+      "sha256": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336"
+    },
+    {
+      "path": "before/src/main.cpp",
+      "bytes": 2100,
+      "sha256": "9d929a803190bf362283e2e35fbd620994068193d858407ad9d86f38cd82a13c"
+    },
+    {
+      "path": "before/test/native_config_service/test_config_service.cpp",
+      "bytes": 14185,
+      "sha256": "cbee7be611105df6032ee1e0e4eaac96a20635bd57c7219dacb770f1723ead49"
+    },
+    {
+      "path": "before/tools/verify_config_service.py",
+      "bytes": 4880,
+      "sha256": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c"
+    },
+    {
+      "path": "before_ubuntu.json",
+      "bytes": 1386,
+      "sha256": "9aa61cbd591b58a5a68d0048a460685f528724b576e9ec043e2fe819d4fd347d"
+    },
+    {
+      "path": "before_windows.json",
+      "bytes": 1434,
+      "sha256": "902607a5f5182d56d171571f68baa54c27c75a62996423940e42c242b7cb9d16"
+    },
+    {
+      "path": "changes.json",
+      "bytes": 3801,
+      "sha256": "5584d9f0e5ea279c4404576e2cc4889e5d85448b12e1716cfc1ff81a21d8ae9d"
+    },
+    {
+      "path": "config_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config_green/report.json",
+      "bytes": 1397,
+      "sha256": "bc72947ed32af19f256f57ec9e3ab71eb8141a577e22aa657b06f7e39e1ad649"
+    },
+    {
+      "path": "config_green/tests.log",
+      "bytes": 626,
+      "sha256": "a7a850c5978cc7456a2b17af59ed54a07edcfee4826e67afde6db7eb30fff4f9"
+    },
+    {
+      "path": "control_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control_green/report.json",
+      "bytes": 995,
+      "sha256": "e36a99b426aefc272fdb427d5e7876d1e5b89b55667c4d3d7ff190a6925df455"
+    },
+    {
+      "path": "control_green/tests.log",
+      "bytes": 207,
+      "sha256": "ddccd1dffd8a77cb1bd5026d15d2003c50ee265472aa983c70fa5a521787349f"
+    },
+    {
+      "path": "control_red_fixed/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control_red_fixed/report.json",
+      "bytes": 1171,
+      "sha256": "2a2c381148ad5fb74b2ae971bcf0566e4e4fe56ce70694d11719208e1ff7d028"
+    },
+    {
+      "path": "control_red_fixed/tests.log",
+      "bytes": 45,
+      "sha256": "636ca0168a5d9b4af15113185cac0d11f6611aa36624124a77e73ab66e5c99c9"
+    },
+    {
+      "path": "control_red_fixed_runner.log",
+      "bytes": 1171,
+      "sha256": "2a2c381148ad5fb74b2ae971bcf0566e4e4fe56ce70694d11719208e1ff7d028"
+    },
+    {
+      "path": "control_red_runner.log",
+      "bytes": 893,
+      "sha256": "1613195caead81e2d445c3480d84e7c535ee673b15fe0f6bc8bcd538b3c9d131"
+    },
+    {
+      "path": "dependency_evidence/Esp32McpwmMotor.cpp",
+      "bytes": 2770,
+      "sha256": "5021167cd6daaed76f270a2a814bd46cc48c5e509ea29919a7f27ffb5055b7c7"
+    },
+    {
+      "path": "dependency_evidence/MPU6050_light.h",
+      "bytes": 4113,
+      "sha256": "e24ae216d0a14940ac23a115c30edcd77e3850f745005bab67865324ce68ce35"
+    },
+    {
+      "path": "dependency_evidence/fish_bot_config__type_support_c.c",
+      "bytes": 13929,
+      "sha256": "49053fddb9779cfe1137b020e4a497b10e8557ca2d468819e180dc6f38b851ce"
+    },
+    {
+      "path": "dependency_evidence/platformio.ini",
+      "bytes": 1036,
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+    },
+    {
+      "path": "dependency_evidence/rclc_executor.c",
+      "bytes": 75494,
+      "sha256": "61904dab13653d1af503a4a5c23fd980c05f700fb47bdf039e7b147720f527fd"
+    },
+    {
+      "path": "environment_final.txt",
+      "bytes": 897,
+      "sha256": "a8f2fbfda8b1986f48fecedd844c362dcb6ffad392b2aea65948201bba4bc45d"
+    },
+    {
+      "path": "evidence_reuse.json",
+      "bytes": 1442,
+      "sha256": "4ceecdfa23352de9ce8efd6e17b8e4aa632e2883597517d8c4dc12bbf5d6fb15"
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "bytes": 899280,
+      "sha256": "fb4eb80fb05f660a2345dca6d998802ac4abb58acdb2b03ef344c91e8c092205"
+    },
+    {
+      "path": "imu_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "imu_green/report.json",
+      "bytes": 1317,
+      "sha256": "4b68b7609efd6ce9817b7be42e0062e64a9720b9ae616071a79dcb298ba09294"
+    },
+    {
+      "path": "imu_green/tests.log",
+      "bytes": 79,
+      "sha256": "3d010e3ce8b4bae6acd16edde8fb7236fb6c656dfd4da820e593e08f4d70928a"
+    },
+    {
+      "path": "imu_red/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "imu_red/report.json",
+      "bytes": 1413,
+      "sha256": "54985b870995abf0abb76844541a88f4a575e7cc5ce3fd0a65db0ad4acf5a262"
+    },
+    {
+      "path": "imu_red/tests.log",
+      "bytes": 356,
+      "sha256": "bc5451035a1a074a2ae342eb5861d687006a35d6abf870f09da67d10d9b76fff"
+    },
+    {
+      "path": "imu_red_runner.log",
+      "bytes": 1413,
+      "sha256": "54985b870995abf0abb76844541a88f4a575e7cc5ce3fd0a65db0ad4acf5a262"
+    },
+    {
+      "path": "inputs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 33368,
+      "sha256": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435"
+    },
+    {
+      "path": "inputs/include/fishbot.h",
+      "bytes": 3137,
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf"
+    },
+    {
+      "path": "inputs/include/fishbot_config.h",
+      "bytes": 6026,
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4"
+    },
+    {
+      "path": "inputs/src/fishbot.cpp",
+      "bytes": 42169,
+      "sha256": "3d7bb946ae40b15419f741130c3fe1834c4f3a51d151a95db9653c6881c0cb76"
+    },
+    {
+      "path": "inputs/src/fishbot_config.cpp",
+      "bytes": 14065,
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+    },
+    {
+      "path": "inputs/src/main.cpp",
+      "bytes": 2753,
+      "sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560"
+    },
+    {
+      "path": "inputs/test/native_config_parser/test_config_parser.cpp",
+      "bytes": 5094,
+      "sha256": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+    },
+    {
+      "path": "inputs/test/native_config_service/test_config_service.cpp",
+      "bytes": 17128,
+      "sha256": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443"
+    },
+    {
+      "path": "inputs/test/native_imu/test_imu.cpp",
+      "bytes": 2019,
+      "sha256": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68"
+    },
+    {
+      "path": "inputs/test/native_sensor_snapshot/test_snapshot.cpp",
+      "bytes": 3485,
+      "sha256": "e406fb38c2c1302f7e8a24760c10ed4704726299b2f98498411b57903b4a6be4"
+    },
+    {
+      "path": "inputs/test/native_startup/test_startup.cpp",
+      "bytes": 5590,
+      "sha256": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda"
+    },
+    {
+      "path": "inputs/tools/verify_config_parser.py",
+      "bytes": 2942,
+      "sha256": "a2969cbf9e258f0b786d10ded5402d3582498305801210454c42ba07bd44cc97"
+    },
+    {
+      "path": "inputs/tools/verify_config_service.py",
+      "bytes": 5694,
+      "sha256": "549fb700501b6ac2a9116f88d495179f3a90cb8e2d6731d06e705674badba663"
+    },
+    {
+      "path": "inputs/tools/verify_firmware_startup.py",
+      "bytes": 3156,
+      "sha256": "de6060d67cf6cd009aa9a0eb67d331a166497ef0034b9ca93d59c94dfdd3f718"
+    },
+    {
+      "path": "parser_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "parser_green/report.json",
+      "bytes": 1059,
+      "sha256": "8052ff0b0f34a33b0c24ebb3b68ba8003910fa2bac424297d930dc1ab562c52e"
+    },
+    {
+      "path": "parser_green/tests.log",
+      "bytes": 158,
+      "sha256": "dd575ba071850c9f865b683816bd80677adf599a43dd568ecbaec4d2f81415d5"
+    },
+    {
+      "path": "parser_red/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "parser_red/report.json",
+      "bytes": 1140,
+      "sha256": "5ee83ecf54ffc24720b6da4b0be0196e0b705985dd72f40a1803fad1bb4f4561"
+    },
+    {
+      "path": "parser_red/tests.log",
+      "bytes": 223,
+      "sha256": "e9a5db4a23f3650ee201ac5f6e6bcc4510d4328d36c9aba5b140407d47ad305c"
+    },
+    {
+      "path": "parser_red_runner.log",
+      "bytes": 1140,
+      "sha256": "5ee83ecf54ffc24720b6da4b0be0196e0b705985dd72f40a1803fad1bb4f4561"
+    },
+    {
+      "path": "pid_red/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pid_red/report.json",
+      "bytes": 1488,
+      "sha256": "8747f8dbfc4c740b4206377936a0e0f47d383b4b16a751e17a789b460fa2d719"
+    },
+    {
+      "path": "pid_red/tests.log",
+      "bytes": 74,
+      "sha256": "c9dfcd714f1c0758486e831e7ceca43de9a6c57438373054fafec345d59c82b5"
+    },
+    {
+      "path": "pid_red_runner.log",
+      "bytes": 1488,
+      "sha256": "8747f8dbfc4c740b4206377936a0e0f47d383b4b16a751e17a789b460fa2d719"
+    },
+    {
+      "path": "platformio_build.log",
+      "bytes": 3852,
+      "sha256": "05a6f15e4cc0008b81ab6a68b08e2e63b936124bffef4c81efe046c27e924242"
+    },
+    {
+      "path": "platformio_control_build.log",
+      "bytes": 3694,
+      "sha256": "9c444d9ce6de05432aa77471f0b5e154254a735ce31c9835872259da692b13df"
+    },
+    {
+      "path": "platformio_final_build.log",
+      "bytes": 4027,
+      "sha256": "3ebf33b8f60cd88fb5c2382207656bac20fb3025cdda4377b10181be61167c0f"
+    },
+    {
+      "path": "platformio_packages.log",
+      "bytes": 1783,
+      "sha256": "25c675e0e5ab7021d856268ddb1a6a6d09ea31c5d7acaca2e41840a62a545c0b"
+    },
+    {
+      "path": "platformio_timestamp_build.log",
+      "bytes": 3843,
+      "sha256": "76585cb7f2963472b5a09b32396e8cef71c152497fd0a5c665594980ec136413"
+    },
+    {
+      "path": "review/include/fishbot.diff",
+      "bytes": 496,
+      "sha256": "7d7b926cf33d0ac7e02aa7c8349276d6cda5b8bee4f2edec4325d8976139e678"
+    },
+    {
+      "path": "review/include/fishbot_config.diff",
+      "bytes": 483,
+      "sha256": "8c97d542e75684e2e8120ef1925d8685728d1db6129fb893969b369a577e30d1"
+    },
+    {
+      "path": "review/lib/Imu/ImuDriver.diff",
+      "bytes": 1313,
+      "sha256": "0e43d01f922a6f1e35a3ef7cf0ac11df44ad34941a70204f79149377142119b0"
+    },
+    {
+      "path": "review/src/fishbot.diff",
+      "bytes": 12203,
+      "sha256": "7d4aec577258313ae00425603d52d1bea6d4f8d7d575780c333d4297e2a662ed"
+    },
+    {
+      "path": "review/src/fishbot_config.diff",
+      "bytes": 4646,
+      "sha256": "fc472ab6def5252ea5e440b4c6f7660d15a5a84c18c482bf6624e2a76ab13817"
+    },
+    {
+      "path": "review/src/main.diff",
+      "bytes": 2604,
+      "sha256": "8e835f08b9993e67c388fa463c6805c605d709339da9a9f3b70bb5b8c3bf5900"
+    },
+    {
+      "path": "snapshot_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshot_green/report.json",
+      "bytes": 1209,
+      "sha256": "38249e4903aaf83bd306eb98ebee130c8c931c81bf676e1b677fdecbe34fe210"
+    },
+    {
+      "path": "snapshot_green/tests.log",
+      "bytes": 89,
+      "sha256": "33f913d5675a11b52d62614dfb10e2b3cc80bf8d3d6dde6299f126d8378ad3df"
+    },
+    {
+      "path": "snapshot_timestamp_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshot_timestamp_green/report.json",
+      "bytes": 1209,
+      "sha256": "bf2c58163641bb657e038ef02bf3d42672649e00a0c41c206bd087b67e89fba5"
+    },
+    {
+      "path": "snapshot_timestamp_green/tests.log",
+      "bytes": 89,
+      "sha256": "33f913d5675a11b52d62614dfb10e2b3cc80bf8d3d6dde6299f126d8378ad3df"
+    },
+    {
+      "path": "sources/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 33368,
+      "sha256": "3f85b7ab4787631f4a2d06bdfb611361946b1a520966750be5c3ae7343593435"
+    },
+    {
+      "path": "sources/include/fishbot.h",
+      "bytes": 3137,
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf"
+    },
+    {
+      "path": "sources/include/fishbot_config.h",
+      "bytes": 6026,
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4"
+    },
+    {
+      "path": "sources/lib/Imu/ImuDriver.cpp",
+      "bytes": 2569,
+      "sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16"
+    },
+    {
+      "path": "sources/src/fishbot.cpp",
+      "bytes": 44475,
+      "sha256": "770886d9c46e1b614cf28f6a6af4b5c692701d077e23585e167ff29bbdc1bcbe"
+    },
+    {
+      "path": "sources/src/fishbot_config.cpp",
+      "bytes": 14065,
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a"
+    },
+    {
+      "path": "sources/src/main.cpp",
+      "bytes": 2753,
+      "sha256": "4bc393fb8455ad78f165e64ad7df1d8d98a7b2ad71c179bd2bd7b572e5b45560"
+    },
+    {
+      "path": "sources/test/native_config_parser/test_config_parser.cpp",
+      "bytes": 5094,
+      "sha256": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+    },
+    {
+      "path": "sources/test/native_config_service/test_config_service.cpp",
+      "bytes": 17128,
+      "sha256": "02fa7bf58ff819bae7f3641c784da98cac7eec9fd140a37994dd117aaac4c443"
+    },
+    {
+      "path": "sources/test/native_control/test_control.cpp",
+      "bytes": 5190,
+      "sha256": "361a37d452cb619f2b343fa566b092395ffcb805306ec4a2b6df5f7c712074b3"
+    },
+    {
+      "path": "sources/test/native_imu/test_imu.cpp",
+      "bytes": 2019,
+      "sha256": "c1676687071f3be3a0226b15d1dac3e97b7697bc94c0c01a44ee61eb490b6d68"
+    },
+    {
+      "path": "sources/test/native_sensor_snapshot/test_snapshot.cpp",
+      "bytes": 3731,
+      "sha256": "5f53946af210e3aae048732e70e4fb17dd8b56028490b7b04663385fc2338dc2"
+    },
+    {
+      "path": "sources/test/native_startup/test_startup.cpp",
+      "bytes": 5590,
+      "sha256": "ab8ea692182b4699b4070d6cf4d8d0440fb4dfec0b9e0499c6ae0ebbae1f6eda"
+    },
+    {
+      "path": "sources/tools/verify_config_parser.py",
+      "bytes": 2942,
+      "sha256": "a2969cbf9e258f0b786d10ded5402d3582498305801210454c42ba07bd44cc97"
+    },
+    {
+      "path": "sources/tools/verify_config_service.py",
+      "bytes": 5843,
+      "sha256": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80"
+    },
+    {
+      "path": "sources/tools/verify_control_boundary.py",
+      "bytes": 3218,
+      "sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d"
+    },
+    {
+      "path": "sources/tools/verify_firmware_startup.py",
+      "bytes": 3297,
+      "sha256": "a9298293fcd79065e823555ec699fb7f7bac541cd28ba67aba80f0fd84ec1379"
+    },
+    {
+      "path": "sources/tools/verify_imu_units.py",
+      "bytes": 3382,
+      "sha256": "1672959ab48ebf74088f065f401b68fe7f30504cceed2df6a1c0170d799a7a36"
+    },
+    {
+      "path": "sources/tools/verify_sensor_snapshot.py",
+      "bytes": 3597,
+      "sha256": "6ee4fb066d51a62931b9a5a820017c6b0df845f7a8c765a1d35b375a46794ae6"
+    },
+    {
+      "path": "startup_green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup_green/report.json",
+      "bytes": 1078,
+      "sha256": "7a58046705d87076f958723fda8e4e79fe1bb6b92b6d31d5bf3b1001806d7ed0"
+    },
+    {
+      "path": "startup_green/tests.log",
+      "bytes": 178,
+      "sha256": "5d6578b7ce2d7d85c351fa0c3b0756fc3652d6c7308af59059fbc89f553a3b7d"
+    },
+    {
+      "path": "startup_red/build.log",
+      "bytes": 436,
+      "sha256": "d51dff4ded688e9287bb0e7dc3abaebefe803884e7f05213935d0696095aecbd"
+    },
+    {
+      "path": "startup_red/report.json",
+      "bytes": 1219,
+      "sha256": "bcefa9a6a63dac7592b5f22f28f8be6845a9e0fc2c59c3e98c924d94973d6941"
+    },
+    {
+      "path": "startup_red_fixed/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup_red_fixed/report.json",
+      "bytes": 1299,
+      "sha256": "5821368741c9b75e10a211551d88896862b2f56cab83720d3b95dabfc26afc81"
+    },
+    {
+      "path": "startup_red_fixed/tests.log",
+      "bytes": 58,
+      "sha256": "f69b585f364cd4af5c79025fb58a67718f1122b435307141e723f5654ce318ec"
+    },
+    {
+      "path": "startup_red_fixed_runner.log",
+      "bytes": 1299,
+      "sha256": "5821368741c9b75e10a211551d88896862b2f56cab83720d3b95dabfc26afc81"
+    },
+    {
+      "path": "startup_red_runner.log",
+      "bytes": 1219,
+      "sha256": "bcefa9a6a63dac7592b5f22f28f8be6845a9e0fc2c59c3e98c924d94973d6941"
+    },
+    {
+      "path": "static_review.json",
+      "bytes": 619,
+      "sha256": "eeb007470f5b5c27659d4c4dc00723231bf84e20a27e224fbe61cb908d9580a8"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3331,
+      "sha256": "d09e07169bc6c193cd6b526e29c18ed59f1b166a41424580efa1a830fb2f6628"
+    }
+  ]
+}

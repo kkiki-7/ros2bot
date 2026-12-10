@@ -1,0 +1,25 @@
+{
+  "cmd_vel_publishers": [],
+  "production_navigation_processes": [],
+  "installed_module_hashes": {
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py": "1e8532a5f4819600aa5327331c8d64215dda6d4fffdcb8e4c6acefd1387ac92f",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py": "1e8532a5f4819600aa5327331c8d64215dda6d4fffdcb8e4c6acefd1387ac92f",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py": "1e8532a5f4819600aa5327331c8d64215dda6d4fffdcb8e4c6acefd1387ac92f",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369"
+  },
+  "protected_workspace_hashes": {
+    "fishbot_autonomy/launch/exploration.launch.py": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033",
+    "fishbot_autonomy/config/navigation.yaml": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d",
+    "fishbot_bringup/config/slam.yaml": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f"
+  },
+  "both_ubuntu_config_copies_match_own_backups": true,
+  "old_project_config_copy_present": true,
+  "agent_pid_2462_present": true,
+  "robot_movement_started": false,
+  "user_requested_power_off_work": true
+}

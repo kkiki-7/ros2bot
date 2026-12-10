@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 253, in <module>
+    main()
+    ~~~~^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 153, in main
+    run_process('static_check', ['/usr/bin/python3', str(tools/'verify_static_chain.py'), '--seconds', '5',
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                '--physical-inhibit-confirmed', '--output-dir', str(root/'static_check')])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 138, in run_process
+    raise AssertionError(name+' exit='+str(process.returncode)+'; see '+str(root/(name+'.log')))
+AssertionError: static_check exit=1; see /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_attempt3/static_check.log

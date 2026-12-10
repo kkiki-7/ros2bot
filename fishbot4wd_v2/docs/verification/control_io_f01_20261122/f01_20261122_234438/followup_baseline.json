@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-22T23:55:24.4722989+08:00",
+  "path": "test/native_kinematics/test_kinematics.cpp",
+  "sha256": "44bd42cbb56169baede19254e7292b402d335d8f9c7e834e88bf7678389330b1",
+  "reason": "F09 boundary evidence and F18 nonfinite-comparator review; no production arithmetic changes"
+}

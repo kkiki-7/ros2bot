@@ -1,0 +1,143 @@
+
+docs/verification/control_io_f01_20261122/f01_20261122_234438/firmware_f01/firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+420191d4 <mcpwm_set_duty>:
+420191d4:	00a136        	entry	a1, 80
+420191d7:	fa1550        	wfr	f1, a5
+420191da:	2622b6        	bltui	a2, 2, 42019204 <mcpwm_set_duty+0x30>
+420191dd:	9f2e81        	l32r	a8, 42000e98 <_stext+0xe78>
+420191e0:	0008e0        	callx8	a8
+420191e3:	a0e5b1        	l32r	a11, 42001578 <_stext+0x1558>
+420191e6:	0aa122        	movi	a2, 0x10a
+420191e9:	a0eaf1        	l32r	a15, 42001594 <_stext+0x1574>
+420191ec:	a0e4c1        	l32r	a12, 4200157c <_stext+0x155c>
+420191ef:	006122        	s32i	a2, a1, 0
+420191f2:	20ebb0        	or	a14, a11, a11
+420191f5:	20daa0        	or	a13, a10, a10
+420191f8:	1a0c      	movi.n	a10, 1
+420191fa:	2598a5        	call8	4203eb84 <__wrap_esp_log_write>
+420191fd:	02a122        	movi	a2, 0x102
+42019200:	f01d      	retw.n
+42019202:	00          	.byte 00
+42019203:	00          	.byte 00
+42019204:	1c33b6        	bltui	a3, 3, 42019224 <mcpwm_set_duty+0x50>
+42019207:	9f2481        	l32r	a8, 42000e98 <_stext+0xe78>
+4201920a:	0008e0        	callx8	a8
+4201920d:	a0dab1        	l32r	a11, 42001578 <_stext+0x1558>
+42019210:	0aa122        	movi	a2, 0x10a
+42019213:	0129      	s32i.n	a2, a1, 0
+42019215:	a0dff1        	l32r	a15, 42001594 <_stext+0x1574>
+42019218:	0bed      	mov.n	a14, a11
+4201921a:	0add      	mov.n	a13, a10
+4201921c:	a0dcc1        	l32r	a12, 4200158c <_stext+0x156c>
+4201921f:	fff546        	j	420191f8 <mcpwm_set_duty+0x24>
+42019222:	00          	.byte 00
+42019223:	00          	.byte 00
+42019224:	a0d361        	l32r	a6, 42001570 <_stext+0x1550>
+42019227:	1172a0        	slli	a7, a2, 6
+4201922a:	567a      	add.n	a5, a6, a7
+4201922c:	0588      	l32i.n	a8, a5, 0
+4201922e:	026856        	bnez	a8, 42019258 <mcpwm_set_duty+0x84>
+42019231:	9f1981        	l32r	a8, 42000e98 <_stext+0xe78>
+42019234:	0008e0        	callx8	a8
+42019237:	a0d0b1        	l32r	a11, 42001578 <_stext+0x1558>
+4201923a:	0aa122        	movi	a2, 0x10a
+4201923d:	a0d5f1        	l32r	a15, 42001594 <_stext+0x1574>
+42019240:	a0d4c1        	l32r	a12, 42001590 <_stext+0x1570>
+42019243:	0129      	s32i.n	a2, a1, 0
+42019245:	0add      	mov.n	a13, a10
+42019247:	20ebb0        	or	a14, a11, a11
+4201924a:	01a0a2        	movi	a10, 1
+4201924d:	259365        	call8	4203eb84 <__wrap_esp_log_write>
+42019250:	03a122        	movi	a2, 0x103
+42019253:	ffea46        	j	42019200 <mcpwm_set_duty+0x2c>
+42019256:	00          	.byte 00
+42019257:	00          	.byte 00
+42019258:	1a24b6        	bltui	a4, 2, 42019276 <mcpwm_set_duty+0xa2>
+4201925b:	9f0f81        	l32r	a8, 42000e98 <_stext+0xe78>
+4201925e:	0008e0        	callx8	a8
+42019261:	a0c5b1        	l32r	a11, 42001578 <_stext+0x1558>
+42019264:	0aa122        	movi	a2, 0x10a
+42019267:	0129      	s32i.n	a2, a1, 0
+42019269:	a0caf1        	l32r	a15, 42001594 <_stext+0x1574>
+4201926c:	0bed      	mov.n	a14, a11
+4201926e:	0add      	mov.n	a13, a10
+42019270:	a0cac1        	l32r	a12, 42001598 <_stext+0x1578>
+42019273:	ffe046        	j	420191f8 <mcpwm_set_duty+0x24>
+42019276:	02ad      	mov.n	a10, a2
+42019278:	074113        	ssi	f1, a1, 28
+4201927b:	ffd3e5        	call8	42018fb8 <mcpwm_critical_enter>
+4201927e:	0528      	l32i.n	a2, a5, 0
+42019280:	1153c0        	slli	a5, a3, 4
+42019283:	525a      	add.n	a5, a2, a5
+42019285:	0020c0        	memw
+42019288:	1558      	l32i.n	a5, a5, 4
+4201928a:	1183d0        	slli	a8, a3, 3
+4201928d:	0020c0        	memw
+42019290:	b159      	s32i.n	a5, a1, 44
+42019292:	0020c0        	memw
+42019295:	b198      	l32i.n	a9, a1, 44
+42019297:	070113        	lsi	f1, a1, 28
+4201929a:	f49890        	extui	a9, a9, 8, 16
+4201929d:	991b      	addi.n	a9, a9, 1
+4201929f:	c03830        	sub	a3, a8, a3
+420192a2:	ca0900        	float.s	f0, a9, 0
+420192a5:	1153f0        	slli	a5, a3, 1
+420192a8:	2a0010        	mul.s	f0, f0, f1
+420192ab:	554a      	add.n	a5, a5, a4
+420192ad:	1155e0        	slli	a5, a5, 2
+420192b0:	525a      	add.n	a5, a2, a5
+420192b2:	0020c0        	memw
+420192b5:	102582        	l32i	a8, a5, 64
+420192b8:	9c11b1        	l32r	a11, 420002fc <_stext+0x2dc>
+420192bb:	faa040        	rfr	a10, f0
+420192be:	0020c0        	memw
+420192c1:	a189      	s32i.n	a8, a1, 40
+420192c3:	9d0181        	l32r	a8, 420006c8 <_stext+0x6a8>
+420192c6:	0008e0        	callx8	a8
+420192c9:	fa0a50        	wfr	f0, a10
+420192cc:	0020c0        	memw
+420192cf:	a198      	l32i.n	a9, a1, 40
+420192d1:	9f8781        	l32r	a8, 420010f0 <_stext+0x10d0>
+420192d4:	eaa000        	utrunc.s	a10, f0, 0
+420192d7:	109980        	and	a9, a9, a8
+420192da:	f4a0a0        	extui	a10, a10, 0, 16
+420192dd:	2099a0        	or	a9, a9, a10
+420192e0:	0020c0        	memw
+420192e3:	a199      	s32i.n	a9, a1, 40
+420192e5:	0020c0        	memw
+420192e8:	a188      	l32i.n	a8, a1, 40
+420192ea:	1133d0        	slli	a3, a3, 3
+420192ed:	0020c0        	memw
+420192f0:	106582        	s32i	a8, a5, 64
+420192f3:	823a      	add.n	a8, a2, a3
+420192f5:	0020c0        	memw
+420192f8:	f838      	l32i.n	a3, a8, 60
+420192fa:	1144e0        	slli	a4, a4, 2
+420192fd:	120c      	movi.n	a2, 1
+420192ff:	401400        	ssl	a4
+42019302:	a12200        	sll	a2, a2
+42019305:	202230        	or	a2, a2, a3
+42019308:	0020c0        	memw
+4201930b:	f829      	s32i.n	a2, a8, 60
+4201930d:	0020c0        	memw
+42019310:	f838      	l32i.n	a3, a8, 60
+42019312:	220c      	movi.n	a2, 2
+42019314:	401400        	ssl	a4
+42019317:	a14200        	sll	a4, a2
+4201931a:	204430        	or	a4, a4, a3
+4201931d:	a74b      	addi.n	a10, a7, 4
+4201931f:	0020c0        	memw
+42019322:	f849      	s32i.n	a4, a8, 60
+42019324:	a6aa      	add.n	a10, a6, a10
+42019326:	9b4781        	l32r	a8, 42000044 <_stext+0x24>
+42019329:	0008e0        	callx8	a8
+4201932c:	020c      	movi.n	a2, 0
+4201932e:	ffb386        	j	42019200 <mcpwm_set_duty+0x2c>

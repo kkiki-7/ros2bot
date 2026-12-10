@@ -1,0 +1,150 @@
+{
+  "run_id": "f14_20261122_225650",
+  "files": [
+    {
+      "path": "RECORD.md",
+      "bytes": 4935,
+      "sha256": "d7d38dbdf3e9a89cfab24bc36a122635d656eb8c01be936b8ef8c074f7b95bb6"
+    },
+    {
+      "path": "actual_preferences_api_excerpt.txt",
+      "bytes": 698,
+      "sha256": "b5dfaeb80e143eb075dfb7eb10ae9a66a652390965de4ace7751edbb64ba4c14"
+    },
+    {
+      "path": "before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 30401,
+      "sha256": "e6e0ae5330cdb931ea97f2419cedb72f345245827e981bf2f7d23b01e5edcca0"
+    },
+    {
+      "path": "before/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "bytes": 1647,
+      "sha256": "b70f82aee0eb2d96b94eefa2185bb7df266aa2eedc2b16977a3eec92fdd3aa0c"
+    },
+    {
+      "path": "before_ubuntu.json",
+      "bytes": 408,
+      "sha256": "59f59514ec363ec553b9a1a8fdab1c3e377b8670ad1639398989228faea3c03a"
+    },
+    {
+      "path": "before_windows.json",
+      "bytes": 337,
+      "sha256": "cfcf8d51b51002608597261e49ec75d4fc67be7e6eddf5548191eaf6c80ef045"
+    },
+    {
+      "path": "changes.json",
+      "bytes": 874,
+      "sha256": "d466663cbd737a9079d915c08ce0474cb648c35ee7210915a3d0e6df20b1f1f4"
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "bytes": 897440,
+      "sha256": "a96ca208654228823aaf5f187bf70dbf9577527e4e4ba1f1398766e84c563688"
+    },
+    {
+      "path": "green/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "green/report.json",
+      "bytes": 1300,
+      "sha256": "2d37cd828e5d17b88bdedcb7dc2a1d2167f63af7094f6f484f56fa9eebe5b3e7"
+    },
+    {
+      "path": "green/tests.log",
+      "bytes": 199,
+      "sha256": "bacdd5a729c019e2380cf25daeece23207a96c2c68474ad1d5e4f411dc150ca0"
+    },
+    {
+      "path": "inputs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 31282,
+      "sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e"
+    },
+    {
+      "path": "inputs/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "bytes": 2363,
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+    },
+    {
+      "path": "inputs/test/native_udp_transport/test_udp_transport.cpp",
+      "bytes": 4735,
+      "sha256": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9"
+    },
+    {
+      "path": "inputs/tools/verify_udp_transport.py",
+      "bytes": 3072,
+      "sha256": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+    },
+    {
+      "path": "platformio_build.log",
+      "bytes": 3895,
+      "sha256": "bb00a565c6ccfa3adb5481647f1a8dfa26711e7bab08f5588daad86d3931ca15"
+    },
+    {
+      "path": "platformio_packages.log",
+      "bytes": 1783,
+      "sha256": "25c675e0e5ab7021d856268ddb1a6a6d09ea31c5d7acaca2e41840a62a545c0b"
+    },
+    {
+      "path": "red/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "red/report.json",
+      "bytes": 1383,
+      "sha256": "fc7811125c8d54cbee9215fe41fddc3ccfb8cc1b490310eeee44e1c1250d770c"
+    },
+    {
+      "path": "red/tests.log",
+      "bytes": 76,
+      "sha256": "e33872378d8e36aeb1265a12d2627bfb150be14b546584de82a5351ab86c2269"
+    },
+    {
+      "path": "red_runner.log",
+      "bytes": 1383,
+      "sha256": "fc7811125c8d54cbee9215fe41fddc3ccfb8cc1b490310eeee44e1c1250d770c"
+    },
+    {
+      "path": "sources/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "bytes": 31282,
+      "sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e"
+    },
+    {
+      "path": "sources/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "bytes": 2363,
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+    },
+    {
+      "path": "sources/test/native_udp_transport/test_udp_transport.cpp",
+      "bytes": 4735,
+      "sha256": "885dc10023ed08e0b1d43339f07c25c8510ad33443482bbc530c83e36e20b4a9"
+    },
+    {
+      "path": "sources/tools/verify_config_service.py",
+      "bytes": 4880,
+      "sha256": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c"
+    },
+    {
+      "path": "sources/tools/verify_udp_transport.py",
+      "bytes": 3072,
+      "sha256": "2be870c402ce450727c2bdc87dcc67ea13063fdfb8920fe636126252b88b40a2"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1638,
+      "sha256": "b47adc83c4533d52b4fb34d602c06c2d46c455d606f1fc94ef4a64c5f39adf64"
+    },
+    {
+      "path": "wifi_api_excerpt.txt",
+      "bytes": 730,
+      "sha256": "49038148dd195d946c1d16714d839cf356664b7398c4bdae52e018df9a711658"
+    },
+    {
+      "path": "xrce_custom_transport.c",
+      "bytes": 4922,
+      "sha256": "ba3227ccca2003726eebe5a24e33e48445cf559743103edaf45c6aafb1155c1f"
+    }
+  ]
+}

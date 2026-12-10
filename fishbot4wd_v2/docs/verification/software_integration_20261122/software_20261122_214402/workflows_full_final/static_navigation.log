@@ -1,0 +1,354 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-22-22-15-18-969743-kiki-VMware-Virtual-Platform-11230
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [11248]
+[INFO] [amcl-2]: process started with pid [11249]
+[INFO] [lifecycle_manager-3]: process started with pid [11250]
+[INFO] [controller_server-4]: process started with pid [11251]
+[INFO] [planner_server-5]: process started with pid [11252]
+[INFO] [bt_navigator-6]: process started with pid [11253]
+[INFO] [lifecycle_manager-7]: process started with pid [11254]
+[INFO] [velocity_gate-8]: process started with pid [11255]
+[INFO] [frontier_explorer-9]: process started with pid [11256]
+[amcl-2] [INFO] [1795356920.985298587] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1795356920.986383072] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1795356921.123400121] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1795356921.123833035] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-3] [INFO] [1795356921.124534511] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-7] [INFO] [1795356921.213144453] [lifecycle_manager_autonomy]: Creating
+[lifecycle_manager-7] [INFO] [1795356921.213580823] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-7] [INFO] [1795356921.215137977] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-1] [INFO] [1795356921.219557550] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1795356921.219627352] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1795356921.229634963] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[lifecycle_manager-3] [INFO] [1795356921.322544624] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1795356921.322594225] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1795356921.327341283] [map_server]: Configuring
+[map_server-1] [INFO] [1795356921.327450971] [map_io]: Loading yaml file: /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.yaml
+[map_server-1] [INFO] [1795356921.327659971] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1795356921.327668029] [map_io]: origin[0]: -2.09
+[map_server-1] [INFO] [1795356921.327672165] [map_io]: origin[1]: -2
+[map_server-1] [INFO] [1795356921.327675885] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1795356921.327679750] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1795356921.327683559] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1795356921.327688299] [map_io]: mode: trinary
+[map_server-1] [INFO] [1795356921.327771027] [map_io]: negate: 0
+[map_server-1] [INFO] [1795356921.327946665] [map_io]: Loading image_file: /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.pgm
+[map_server-1] [INFO] [1795356921.333252823] [map_io]: Read map /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.pgm: 80 X 80 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1795356921.415059087] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1795356921.419187611] [amcl]: Configuring
+[amcl-2] [INFO] [1795356921.419574645] [amcl]: initTransforms
+[amcl-2] [INFO] [1795356921.451367701] [amcl]: initPubSub
+[amcl-2] [INFO] [1795356921.519487308] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1795356921.528860103] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1795356921.539371236] [map_server]: Activating
+[map_server-1] [INFO] [1795356921.539609516] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1795356921.541455736] [amcl]: Received a 80 X 80 map @ 0.050 m/pix
+[bt_navigator-6] [INFO] [1795356921.763283648] [bt_navigator]: 
+[bt_navigator-6] 	bt_navigator lifecycle node launched. 
+[bt_navigator-6] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-6] [INFO] [1795356921.777222919] [bt_navigator]: Creating
+[lifecycle_manager-3] [INFO] [1795356921.815647450] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1795356921.815693694] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1795356921.815918655] [amcl]: Activating
+[amcl-2] [INFO] [1795356921.815969964] [amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-2] [INFO] [1795356921.832870504] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1795356921.832979497] [amcl]: Setting pose (1795356921.832980): 0.000 0.000 0.000
+[amcl-2] [INFO] [1795356921.844486842] [amcl]: createLaserObject
+[controller_server-4] [INFO] [1795356921.866692006] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1795356921.908955175] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[planner_server-5] [INFO] [1795356921.922810403] [planner_server]: 
+[planner_server-5] 	planner_server lifecycle node launched. 
+[planner_server-5] 	Waiting on external lifecycle transitions to activate
+[planner_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1795356921.925742434] [controller_server]: Creating controller server
+[planner_server-5] [INFO] [1795356921.935532241] [planner_server]: Creating
+[lifecycle_manager-7] [INFO] [1795356922.005973944] [lifecycle_manager_autonomy]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1795356922.006020427] [lifecycle_manager_autonomy]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1795356922.067763241] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[planner_server-5] [INFO] [1795356922.074536964] [global_costmap.global_costmap]: 
+[planner_server-5] 	global_costmap lifecycle node launched. 
+[planner_server-5] 	Waiting on external lifecycle transitions to activate
+[planner_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-3] [INFO] [1795356922.076453904] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1795356922.076485457] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1795356922.076505871] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1795356922.077790928] [local_costmap.local_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1795356922.078103240] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1795356922.078127750] [local_costmap.local_costmap]: Configuring
+[planner_server-5] [INFO] [1795356922.078773180] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1795356922.103876797] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-4] [INFO] [1795356922.126034763] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1795356922.163578305] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-4] [INFO] [1795356922.163942662] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1795356922.164090624] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1795356922.357913953] [controller_server]: Controller frequency set to 15.0000Hz
+[controller_server-4] [INFO] [1795356922.357947101] [controller_server]: getting progress checker plugins..
+[controller_server-4] [INFO] [1795356922.357970086] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1795356922.357991519] [controller_server]: getting controller plugins..
+[controller_server-4] [INFO] [1795356922.358014375] [controller_server]: getting path handler plugins..
+[controller_server-4] [INFO] [1795356922.378601193] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-4] [INFO] [1795356922.382209899] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-4] [INFO] [1795356922.392600360] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1795356922.392652303] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1795356922.401807006] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-4] [INFO] [1795356922.401914119] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-4] [INFO] [1795356922.409430752] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [WARN] [1795356922.409526652] [controller_server]: Parameter 'FollowPath.desired_linear_vel' is deprecated. Use 'FollowPath.max_linear_vel' instead.
+[controller_server-4] [INFO] [1795356922.435343081] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1795356922.527393054] [lifecycle_manager_autonomy]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-5] [INFO] [1795356922.536556325] [planner_server]: Configuring
+[planner_server-5] [INFO] [1795356922.536599696] [global_costmap.global_costmap]: Configuring
+[planner_server-5] [INFO] [1795356922.579837888] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-5] [INFO] [1795356922.605186251] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-5] [INFO] [1795356922.643503670] [global_costmap.global_costmap]: Subscribing to updates
+[planner_server-5] [INFO] [1795356922.656389961] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-5] [INFO] [1795356922.656419697] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-5] [INFO] [1795356922.656522610] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-5] [INFO] [1795356922.663628250] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-5] [INFO] [1795356922.664010196] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-5] [INFO] [1795356922.664349133] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-5] [INFO] [1795356922.804424267] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-5] [INFO] [1795356922.804463632] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1795356922.804573653] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-5] [INFO] [1795356922.806652440] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 80 X 80 at 0.050000 m/pix
+[planner_server-5] [WARN] [1795356922.807256378] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-5] Map origin: (-2, -2) | Resolution: 0
+[lifecycle_manager-7] [INFO] [1795356922.877433555] [lifecycle_manager_autonomy]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-6] [INFO] [1795356922.882503515] [bt_navigator]: Configuring
+[bt_navigator-6] [INFO] [1795356922.910296138] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-6] [WARN] [1795356922.929723451] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-6] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-6] [INFO] [1795356922.974393921] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-6] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-6] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1795356923.439285982] [lifecycle_manager_autonomy]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1795356923.442822998] [controller_server]: Activating
+[controller_server-4] [INFO] [1795356923.442930214] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1795356923.442943598] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1795356923.443049180] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1795356923.600998427] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1795356923.601376354] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795356923.889077360] [lifecycle_manager_autonomy]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1795356923.889133842] [lifecycle_manager_autonomy]: [34m[1mActivating planner_server[0m[0m
+[planner_server-5] [INFO] [1795356923.898364562] [planner_server]: Activating
+[planner_server-5] [INFO] [1795356923.898421609] [global_costmap.global_costmap]: Activating
+[planner_server-5] [INFO] [1795356923.898444870] [global_costmap.global_costmap]: Checking transform
+[planner_server-5] [INFO] [1795356923.898561777] [global_costmap.global_costmap]: start
+[planner_server-5] [INFO] [1795356924.402525296] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1795356924.406580756] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795356924.669340538] [lifecycle_manager_autonomy]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1795356924.669379042] [lifecycle_manager_autonomy]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-6] [INFO] [1795356924.670914867] [bt_navigator]: Activating
+[bt_navigator-6] [INFO] [1795356924.723152559] [bt_navigator]: Created BT from ID: Explore
+[bt_navigator-6] [INFO] [1795356924.726661987] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[bt_navigator-6] [INFO] [1795356924.901349681] [bt_navigator]: Begin navigating from current location (0.01, 0.02) to (0.50, 0.00)
+[planner_server-5] [INFO] [1795356924.908934268] [planner_server]: Computing path to goal.
+[controller_server-4] [INFO] [1795356924.943609379] [controller_server]: Received a goal, begin computing control effort.
+[lifecycle_manager-7] [INFO] [1795356924.992279381] [lifecycle_manager_autonomy]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1795356924.992308365] [lifecycle_manager_autonomy]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1795356924.992319114] [lifecycle_manager_autonomy]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-4] [INFO] [1795356925.010455761] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-4] [INFO] [1795356925.010502229] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-6] [INFO] [1795356925.011178713] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-6] [INFO] [1795356925.011378986] [bt_navigator]: Goal canceled
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[planner_server-5] [INFO] [1795356925.011978227] [rclcpp]: signal_handler(signum=2)
+[planner_server-5] [INFO] [1795356925.012015757] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-5] [INFO] [1795356925.012041597] [planner_server]: Deactivating
+[planner_server-5] [INFO] [1795356925.012058865] [global_costmap.global_costmap]: Deactivating
+[controller_server-4] [INFO] [1795356925.011990233] [rclcpp]: signal_handler(signum=2)
+[controller_server-4] [INFO] [1795356925.012018630] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-4] [INFO] [1795356925.012041809] [controller_server]: Deactivating
+[controller_server-4] [INFO] [1795356925.012049149] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1795356925.012082447] [local_costmap.local_costmap]: Deactivating
+[map_server-1] [INFO] [1795356925.012082638] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1795356925.012132627] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1795356925.012158474] [map_server]: Deactivating
+[map_server-1] [INFO] [1795356925.012162531] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1795356925.012124611] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-3] [INFO] [1795356925.012169316] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[INFO] [frontier_explorer-9]: sending signal 'SIGINT' to process[frontier_explorer-9]
+[INFO] [velocity_gate-8]: sending signal 'SIGINT' to process[velocity_gate-8]
+[INFO] [lifecycle_manager-7]: sending signal 'SIGINT' to process[lifecycle_manager-7]
+[INFO] [bt_navigator-6]: sending signal 'SIGINT' to process[bt_navigator-6]
+[INFO] [planner_server-5]: sending signal 'SIGINT' to process[planner_server-5]
+[INFO] [controller_server-4]: sending signal 'SIGINT' to process[controller_server-4]
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1795356925.012184696] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[bt_navigator-6] [INFO] [1795356925.012958340] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-6] [INFO] [1795356925.012984772] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-6] [INFO] [1795356925.013020689] [bt_navigator]: Deactivating
+[bt_navigator-6] [INFO] [1795356925.013027693] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795356925.013010895] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-7] [INFO] [1795356925.013048880] [lifecycle_manager_autonomy]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_autonomy)
+[lifecycle_manager-7] [INFO] [1795356925.013072480] [lifecycle_manager_autonomy]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-2] [INFO] [1795356925.013202260] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356925.013233563] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1795356925.013256373] [amcl]: Deactivating
+[amcl-2] [INFO] [1795356925.013264826] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[frontier_explorer-9] Traceback (most recent call last):
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/frontier_explorer", line 3, in <module>
+[frontier_explorer-9]     main()
+[frontier_explorer-9]     ~~~~^^
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py", line 378, in main
+[frontier_explorer-9]     node.stop("node_shutdown")
+[frontier_explorer-9]     ~~~~~~~~~^^^^^^^^^^^^^^^^^
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py", line 111, in stop
+[frontier_explorer-9]     if self.gate.service_is_ready():
+[frontier_explorer-9]        ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[frontier_explorer-9]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/client.py", line 74, in service_is_ready
+[frontier_explorer-9]     return self.__client.service_server_is_available()
+[frontier_explorer-9]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[frontier_explorer-9] rclpy._rclpy_pybind11.RCLError: failed to check service availability: rcl node's context is invalid, at ./src/rcl/node.c:409
+[frontier_explorer-9] Error in sys.excepthook:
+[frontier_explorer-9] Traceback (most recent call last):
+[frontier_explorer-9]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
+[frontier_explorer-9]     return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+[frontier_explorer-9]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[frontier_explorer-9]     import apport.report
+[frontier_explorer-9]   File "/usr/lib/python3/dist-packages/apport/report.py", line 32, in <module>
+[frontier_explorer-9]     import subprocess
+[frontier_explorer-9]   File "/usr/lib/python3.14/subprocess.py", line 125, in <module>
+[frontier_explorer-9]     import selectors
+[frontier_explorer-9]   File "<frozen importlib._bootstrap>", line 1368, in _find_and_load
+[frontier_explorer-9]   File "<frozen importlib._bootstrap>", line 424, in __exit__
+[frontier_explorer-9]   File "<frozen importlib._bootstrap>", line 378, in release
+[frontier_explorer-9] KeyboardInterrupt
+[frontier_explorer-9] 
+[frontier_explorer-9] Original exception was:
+[frontier_explorer-9] Traceback (most recent call last):
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/frontier_explorer", line 3, in <module>
+[frontier_explorer-9]     main()
+[frontier_explorer-9]     ~~~~^^
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py", line 378, in main
+[frontier_explorer-9]     node.stop("node_shutdown")
+[frontier_explorer-9]     ~~~~~~~~~^^^^^^^^^^^^^^^^^
+[frontier_explorer-9]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py", line 111, in stop
+[frontier_explorer-9]     if self.gate.service_is_ready():
+[frontier_explorer-9]        ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[frontier_explorer-9]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/client.py", line 74, in service_is_ready
+[frontier_explorer-9]     return self.__client.service_server_is_available()
+[frontier_explorer-9]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[frontier_explorer-9] rclpy._rclpy_pybind11.RCLError: failed to check service availability: rcl node's context is invalid, at ./src/rcl/node.c:409
+[lifecycle_manager-3] [INFO] [1795356925.058377280] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-3] [INFO] [1795356925.062203713] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[velocity_gate-8] Traceback (most recent call last):
+[velocity_gate-8]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/velocity_gate", line 3, in <module>
+[velocity_gate-8]     main()
+[velocity_gate-8]     ~~~~^^
+[velocity_gate-8]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/velocity_gate.py", line 241, in main
+[velocity_gate-8]     node.publisher.publish(Twist())
+[velocity_gate-8]     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[velocity_gate-8]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/publisher.py", line 67, in publish
+[velocity_gate-8]     self.__publisher.publish(msg)
+[velocity_gate-8]     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+[velocity_gate-8] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:427
+[velocity_gate-8] Error in sys.excepthook:
+[velocity_gate-8] Traceback (most recent call last):
+[velocity_gate-8]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
+[velocity_gate-8]     return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+[velocity_gate-8]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[velocity_gate-8]     import apport.report
+[velocity_gate-8]   File "/usr/lib/python3/dist-packages/apport/report.py", line 39, in <module>
+[velocity_gate-8]     import urllib.request
+[velocity_gate-8]   File "/usr/lib/python3.14/urllib/request.py", line 89, in <module>
+[velocity_gate-8]     import http.client
+[velocity_gate-8]   File "/usr/lib/python3.14/http/client.py", line 77, in <module>
+[velocity_gate-8]     import socket
+[velocity_gate-8]   File "/usr/lib/python3.14/socket.py", line 83, in <module>
+[velocity_gate-8]     IntEnum._convert_(
+[velocity_gate-8]     ~~~~~~~~~~~~~~~~~^
+[velocity_gate-8]             'SocketKind',
+[velocity_gate-8]             ^^^^^^^^^^^^^
+[velocity_gate-8]             __name__,
+[velocity_gate-8]             ^^^^^^^^^
+[velocity_gate-8]             lambda C: C.isupper() and C.startswith('SOCK_'))
+[velocity_gate-8]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[velocity_gate-8]   File "/usr/lib/python3.14/enum.py", line 900, in _convert_
+[velocity_gate-8]     if filter(name)]
+[velocity_gate-8]        ~~~~~~^^^^^^
+[velocity_gate-8]   File "/usr/lib/python3.14/socket.py", line 86, in <lambda>
+[velocity_gate-8]     lambda C: C.isupper() and C.startswith('SOCK_'))
+[velocity_gate-8]     
+[velocity_gate-8] KeyboardInterrupt
+[velocity_gate-8] 
+[velocity_gate-8] Original exception was:
+[velocity_gate-8] Traceback (most recent call last):
+[velocity_gate-8]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/velocity_gate", line 3, in <module>
+[velocity_gate-8]     main()
+[velocity_gate-8]     ~~~~^^
+[velocity_gate-8]   File "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/velocity_gate.py", line 241, in main
+[velocity_gate-8]     node.publisher.publish(Twist())
+[velocity_gate-8]     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[velocity_gate-8]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/publisher.py", line 67, in publish
+[velocity_gate-8]     self.__publisher.publish(msg)
+[velocity_gate-8]     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+[velocity_gate-8] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:427
+[controller_server-4] [INFO] [1795356925.080503778] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[map_server-1] [INFO] [1795356925.112690476] [map_server]: Cleaning up
+[map_server-1] [INFO] [1795356925.112741228] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1795356925.113494928] [amcl]: Cleaning up
+[bt_navigator-6] [INFO] [1795356925.113583585] [bt_navigator]: Cleaning up
+[map_server-1] [INFO] [1795356925.139690825] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356925.159958057] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1795356925.162057836] [map_server]: Destroying
+[map_server-1] [WARN] [1795356925.162078690] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[amcl-2] [INFO] [1795356925.173075941] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356925.179446420] [amcl]: Destroying
+[amcl-2] [WARN] [1795356925.179467867] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[controller_server-4] [INFO] [1795356925.182944089] [controller_server]: Cleaning up
+[controller_server-4] [INFO] [1795356925.182977663] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1795356925.183047768] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-7] [INFO] [1795356925.183931514] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-7] [INFO] [1795356925.190190622] [lifecycle_manager_autonomy]: Destroying lifecycle_manager_autonomy
+[planner_server-5] [INFO] [1795356925.243654689] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795356924.938 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-6] [INFO] [1795356925.255801269] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[bt_navigator-6] [WARN] [1795356925.255929101] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 11250]
+[bt_navigator-6] [INFO] [1795356925.312582570] [bt_navigator]: Completed Cleaning up
+[bt_navigator-6] [INFO] [1795356925.312630910] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-6] [INFO] [1795356925.315043729] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-6] [INFO] [1795356925.327940327] [bt_navigator]: Destroying
+[bt_navigator-6] [WARN] [1795356925.327960910] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[controller_server-4] [INFO] [1795356925.330489283] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-4] [INFO] [1795356925.332708930] [rclcpp]: signal_handler(signum=2)
+[controller_server-4] [INFO] [1795356925.341850253] [local_costmap.local_costmap]: Destroying
+[controller_server-4] [WARN] [1795356925.341881061] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[ERROR] [velocity_gate-8]: process has died [pid 11255, exit code -2, cmd '/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/velocity_gate --ros-args --params-file /tmp/launch_params_rv6xd9zh'].
+[controller_server-4] [INFO] [1795356925.396834688] [controller_server]: Destroying
+[controller_server-4] [WARN] [1795356925.396868148] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 11254]
+[planner_server-5] [INFO] [1795356925.400508582] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1795356925.400542957] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [map_server-1]: process has finished cleanly [pid 11248]
+[planner_server-5] [INFO] [1795356925.412356732] [planner_server]: Cleaning up
+[planner_server-5] [INFO] [1795356925.422534435] [global_costmap.global_costmap]: Cleaning up
+[planner_server-5] [INFO] [1795356925.425053813] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1795356925.425084646] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1795356925.434971168] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-5] [INFO] [1795356925.437351708] [rclcpp]: signal_handler(signum=2)
+[planner_server-5] [INFO] [1795356925.440010413] [global_costmap.global_costmap]: Destroying
+[planner_server-5] [WARN] [1795356925.440041621] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [amcl-2]: process has finished cleanly [pid 11249]
+[planner_server-5] [INFO] [1795356925.447039989] [planner_server]: Destroying
+[planner_server-5] [WARN] [1795356925.447306957] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[ERROR] [frontier_explorer-9]: process has died [pid 11256, exit code -2, cmd '/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/fishbot_autonomy/frontier_explorer --ros-args --params-file /tmp/launch_params_ia1a2_h0'].
+[INFO] [bt_navigator-6]: process has finished cleanly [pid 11253]
+[INFO] [controller_server-4]: process has finished cleanly [pid 11251]
+[INFO] [planner_server-5]: process has finished cleanly [pid 11252]

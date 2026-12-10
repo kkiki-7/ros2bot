@@ -1,0 +1,4 @@
+FAIL gyro_rad: near(data.angular_velocity.x, 3.14159265f) && near(data.angular_velocity.y, -1.57079633f) && near(data.angular_velocity.z, 6.28318531f)
+FAIL acceleration_si: near(data.linear_acceleration.x, -4.903325f) && near(data.linear_acceleration.y, 2.4516625f) && near(data.linear_acceleration.z, 9.80665f)
+PASS orientation_preserved
+PASS zero_values

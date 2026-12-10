@@ -1,0 +1,102 @@
+[
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/verify_static_chain.py",
+    "sha256": "0fae5ac34793f41a5cccf7c34c7b1425d92b310bd2f7f04fb9ce4493b2a46d02",
+    "snapshot": "sources/0_verify_static_chain.py"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/test_static_chain.py",
+    "sha256": "967e2fc2155871e5fa38849f218faa014ff31f1ad14742c35596442065b8403a",
+    "snapshot": "sources/1_test_static_chain.py"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/mapping_checkpoint.py",
+    "sha256": "6deede2eaeec47535d4cec41b06e6149f187bcada97d81d9ce0697b974aea1ba",
+    "snapshot": "sources/2_mapping_checkpoint.py"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/test_mapping_checkpoint.py",
+    "sha256": "47c191e14615ded46617d91fa1d93917c68c2348a49851b1f6b21938a347f5a6",
+    "snapshot": "sources/3_test_mapping_checkpoint.py"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py",
+    "sha256": "074abbc335260a7b52aa937d692906435754c01efbacc493aeda370f601900ca",
+    "snapshot": "sources/4_verify_software_workflows.py"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/tools/map_to_cloud.py",
+    "sha256": "aead4a89640326f1db3f78f334ce89da2e3ad714e2c0b9b04482da8a2bef840c",
+    "snapshot": "sources/5_map_to_cloud.py"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/launch/localization.launch.py",
+    "sha256": "4acfde66cbdc3659cafc0a39024db9d02a0d2258f44c18f2ebbc0958d781ec77",
+    "snapshot": "sources/6_localization.launch.py"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/config/localization.yaml",
+    "sha256": "ca627bca0db28602e273a1dd66aee4f715d22edcaecb93d0fd5d75fa9e105770",
+    "snapshot": "sources/7_localization.yaml"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/launch/mapping.launch.py",
+    "sha256": "ceb995f7ff64edad5a6c5b88558213846b860bf099ed6bf88d253d92d382810b",
+    "snapshot": "sources/8_mapping.launch.py"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/package.xml",
+    "sha256": "7624220d98cbbb4efa78a38e9ae7d1a4b11f852535b4c539a625562b5dd90705",
+    "snapshot": "sources/9_package.xml"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.cpp",
+    "sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+    "snapshot": "sources/10_Kinematics.cpp"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/lib/Kinematics/Kinematics.h",
+    "sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+    "snapshot": "sources/11_Kinematics.h"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_bringup/config/mapping.rviz",
+    "sha256": "cb4df4b8b3f6e3283ad8c0fbbdd2954c96ac19d068759576e18757f354002d1e",
+    "snapshot": "sources/12_mapping.rviz"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_autonomy/config/navigation.yaml",
+    "sha256": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d",
+    "snapshot": "sources/13_navigation.yaml"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_autonomy/launch/exploration.launch.py",
+    "sha256": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033",
+    "snapshot": "sources/14_exploration.launch.py"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_autonomy/config/exploration_tree.xml",
+    "sha256": "61b047bdd3e0066a31fa5b003c09b67c658da73b80ad369c9a1bc09025a6ecf0",
+    "snapshot": "sources/15_exploration_tree.xml"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/config/slam.yaml",
+    "sha256": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f",
+    "snapshot": "sources/16_slam.yaml"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_description/fishbot_description/odom_tf_broadcaster.py",
+    "sha256": "b3633383c7f0fc2dd61d6a4976a44c1896d1662a569d79a2c6afbaf0e4d149b4",
+    "snapshot": "sources/17_odom_tf_broadcaster.py"
+  },
+  {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_description/urdf/fishbot.urdf",
+    "sha256": "136bf189848a2bedb875d80a9b44fbad54a860ad06c5c8f6290b0a7a8b404f6f",
+    "snapshot": "sources/18_fishbot.urdf"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/platformio.ini",
+    "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+    "snapshot": "sources/19_platformio.ini"
+  }
+]

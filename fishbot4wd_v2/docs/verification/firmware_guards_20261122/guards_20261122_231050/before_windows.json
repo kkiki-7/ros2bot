@@ -1,0 +1,47 @@
+[
+  {
+    "path": "src/fishbot.cpp",
+    "sha256": "632483d6ed945a58bed9449a4a2645b7656e51d1f400e788470433dec2deb8a1",
+    "bytes": 42137
+  },
+  {
+    "path": "src/fishbot_config.cpp",
+    "sha256": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336",
+    "bytes": 11589
+  },
+  {
+    "path": "include/fishbot_config.h",
+    "sha256": "39ee9971755223e44f7e332b4f45cbbd42e58b65366466929025e9ba33f634c3",
+    "bytes": 5890
+  },
+  {
+    "path": "src/main.cpp",
+    "sha256": "9d929a803190bf362283e2e35fbd620994068193d858407ad9d86f38cd82a13c",
+    "bytes": 2100
+  },
+  {
+    "path": "include/fishbot.h",
+    "sha256": "4c085bb64e995fcd5a0185823ae1859b449fee4ca2d6b195114abd3de2453a47",
+    "bytes": 3047
+  },
+  {
+    "path": "tools/verify_config_service.py",
+    "sha256": "f58e8cbbe9f58967c193b4aa50828a5969084d584203f3f338e32a3001c9696c",
+    "bytes": 4880
+  },
+  {
+    "path": "test/native_config_service/test_config_service.cpp",
+    "sha256": "cbee7be611105df6032ee1e0e4eaac96a20635bd57c7219dacb770f1723ead49",
+    "bytes": 14185
+  },
+  {
+    "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "sha256": "98517cfdea380bc2dcd69c990a9d220f8261adde4d13ac78825a56b061a9544e",
+    "bytes": 31282
+  },
+  {
+    "path": "lib/Imu/ImuDriver.cpp",
+    "sha256": "99d1217c998bcfea1910cdabeb7af57e0a762f572bd786fa5a16027963e4853b",
+    "bytes": 2276
+  }
+]

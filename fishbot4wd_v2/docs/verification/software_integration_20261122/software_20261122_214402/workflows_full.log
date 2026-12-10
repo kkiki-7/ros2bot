@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 366, in <module>
+    main()
+    ~~~~^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 288, in main
+    wait(lambda: not any(n in ('amcl', 'planner_server', 'controller_server', 'bt_navigator',
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              'map_server', 'fishbot_velocity_gate', 'fishbot_frontier_explorer')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         for n, _ in fixture.get_node_names_and_namespaces()), 15, 'preview graph did not exit')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 187, in wait
+    raise AssertionError(label)
+AssertionError: preview graph did not exit

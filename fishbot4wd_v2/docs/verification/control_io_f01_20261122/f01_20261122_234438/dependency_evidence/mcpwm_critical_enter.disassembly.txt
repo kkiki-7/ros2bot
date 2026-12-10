@@ -1,0 +1,20 @@
+
+docs/verification/control_io_f01_20261122/f01_20261122_234438/firmware_f01/firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42018fb8 <mcpwm_critical_enter>:
+42018fb8:	004136        	entry	a1, 32
+42018fbb:	1122a0        	slli	a2, a2, 6
+42018fbe:	a16ca1        	l32r	a10, 42001570 <_stext+0x1550>
+42018fc1:	224b      	addi.n	a2, a2, 4
+42018fc3:	fb7c      	movi.n	a11, -1
+42018fc5:	aa2a      	add.n	a10, a10, a2
+42018fc7:	9c1e81        	l32r	a8, 42000040 <_stext+0x20>
+42018fca:	0008e0        	callx8	a8
+42018fcd:	f01d      	retw.n

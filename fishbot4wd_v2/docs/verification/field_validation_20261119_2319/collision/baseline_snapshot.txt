@@ -1,0 +1,32 @@
+2026-11-19T23:25:45+08:00
+Double value is: 0.15
+Double value is: 0.15
+Boolean value is: False
+Double value is: 0.25
+Type: nav2_msgs/msg/SpeedLimit
+
+Publisher count: 0
+
+Subscription count: 1
+
+Node name: controller_server
+Node namespace: /
+Topic type: nav2_msgs/msg/SpeedLimit
+Topic type hash: RIHS01_83d8e4e842559f4d9a988b19d31b162216ec738536389f98438d1a166f91845a
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.41.fa.89.21.80.68.00.00.00.00.00.00.67.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+8373 /opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_ns3t9wzc --params-file /tmp/launch_params_ge3r3bff
+   8373  3.1  0.4 /opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_ns3t9wzc --params-file /tmp/launch_params_ge3r3bff
+JSON 顶层 keys: ['cmd_vel_publishers', 'cmd_vel_samples', 'command_count', 'exploration', 'exploration_samples', 'gate', 'gate_samples', 'last_command', 'lifecycle', 'map', 'map_samples', 'max_run_seconds', 'maximum_odom_displacement_m', 'nonzero_command_count', 'observer_elapsed_s', 'observer_requested_seconds', 'odom_count', 'odom_samples', 'raw_cmd_vel_samples', 'scan_count', 'schema_version', 'speed_limit_samples', 'start_requested', 'status_errors', 'termination_reason']
+gate 列表首元素 keys: ['enabled', 'health_reason', 'max_angular_speed', 'max_linear_speed', 'stop_reason', 'vx', 'wz']
+gate_samples 首元素 keys: ['enabled', 'health_reason', 'max_angular_speed', 'max_linear_speed', 'phase', 'stop_reason', 't_s', 'vx', 'wz']
+cmd_vel_samples 首元素 keys: ['angular_z', 'linear_x', 'phase', 't_s']

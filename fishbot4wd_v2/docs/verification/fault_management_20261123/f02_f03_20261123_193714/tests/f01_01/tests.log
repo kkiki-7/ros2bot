@@ -1,0 +1,14 @@
+PASS command_lock_fault
+PASS stop_does_not_wait
+PASS parameter_lock_defers
+PASS empty_latest_duplicate_stopped_consumer
+PASS corrupt_parameter_rejected
+FAIL invalidation_epoch: motor.values[0] != 0
+FAIL timeout_wrap_repeated: motor.values[0] != 0
+SIMULATION UART receive delay: stalled transport does not hold control; stale command zero
+PASS uart_delay
+SIMULATION UDP delay/failure/network unavailable: stalled transport does not hold control; stale command zero
+PASS udp_delay_failure
+SIMULATION NVS incomplete/transport exit: stalled transport does not hold control; stale command zero
+PASS storage_delay_transport_exit
+PASS concurrent_parameters_20000

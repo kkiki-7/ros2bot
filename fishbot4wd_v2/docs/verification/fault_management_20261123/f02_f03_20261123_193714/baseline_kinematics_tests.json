@@ -1,0 +1,12 @@
+[
+  {
+    "path": "test/native_kinematics/test_kinematics.cpp",
+    "sha256": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+    "size": 3617
+  },
+  {
+    "path": "tools/verify_kinematics_boundaries.py",
+    "sha256": "5464fa427615ae19555fa8da26935fe07ba0549b03e6d7caf2cfb78a367d3458",
+    "size": 2637
+  }
+]

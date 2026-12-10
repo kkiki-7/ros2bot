@@ -1,0 +1,173 @@
+{
+  "symbols": {
+    "F01": [
+      "4207deac T __atomic_exchange_8",
+      "4207dd3c T __atomic_load_8",
+      "4207ddf4 T __atomic_store_8"
+    ],
+    "candidate": [
+      "4207e3c8 T __atomic_exchange_8",
+      "4207e258 T __atomic_load_8",
+      "4207e310 T __atomic_store_8"
+    ]
+  },
+  "direct_call_references": {
+    "F01": [
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c699:\t016a25        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c6a9:\t016925        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c6b7:\t016865        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c6f6:\t016fe5        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c705:\t016ee5        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c72e:\t0160e5        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c74d:\t016a65        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c76d:\t0173e5        \tcall8\t4207deac <__atomic_exchange_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c7aa:\t0164a5        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207c668 <_rcl_timer_time_jump>:",
+        "call": "4207c7cc:\t016265        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207c9dc <rcl_timer_call>:",
+        "call": "4207ca19:\t014925        \tcall8\t4207deac <__atomic_exchange_8>"
+      },
+      {
+        "function": "4207c9dc <rcl_timer_call>:",
+        "call": "4207ca34:\t013065        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c9dc <rcl_timer_call>:",
+        "call": "4207ca42:\t012fa5        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207c9dc <rcl_timer_call>:",
+        "call": "4207ca6c:\t013865        \tcall8\t4207ddf4 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cb18 <rcl_timer_is_ready>:",
+        "call": "4207cb61:\t011da5        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "4207cba0 <rcl_timer_get_time_until_next_call>:",
+        "call": "4207cbd9:\t011625        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "42085c70 <rcl_send_request>:",
+        "call": "42085c9a:\tf80a25        \tcall8\t4207dd3c <__atomic_load_8>"
+      },
+      {
+        "function": "42085c70 <rcl_send_request>:",
+        "call": "42085cd3:\tf81da5        \tcall8\t4207deac <__atomic_exchange_8>"
+      },
+      {
+        "function": "420861a4 <rcl_get_ros_time>:",
+        "call": "420861b3:\tf7b8a5        \tcall8\t4207dd3c <__atomic_load_8>"
+      }
+    ],
+    "candidate": [
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cbb5:\t016a25        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cbc5:\t016925        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cbd3:\t016865        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cc12:\t016fe5        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cc21:\t016ee5        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cc4a:\t0160e5        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cc69:\t016a65        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cc89:\t0173e5        \tcall8\t4207e3c8 <__atomic_exchange_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207ccc6:\t0164a5        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cb84 <_rcl_timer_time_jump>:",
+        "call": "4207cce8:\t016265        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207cef8 <rcl_timer_call>:",
+        "call": "4207cf35:\t014925        \tcall8\t4207e3c8 <__atomic_exchange_8>"
+      },
+      {
+        "function": "4207cef8 <rcl_timer_call>:",
+        "call": "4207cf50:\t013065        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cef8 <rcl_timer_call>:",
+        "call": "4207cf5e:\t012fa5        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207cef8 <rcl_timer_call>:",
+        "call": "4207cf88:\t013865        \tcall8\t4207e310 <__atomic_store_8>"
+      },
+      {
+        "function": "4207d034 <rcl_timer_is_ready>:",
+        "call": "4207d07d:\t011da5        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4207d0bc <rcl_timer_get_time_until_next_call>:",
+        "call": "4207d0f5:\t011625        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4208618c <rcl_send_request>:",
+        "call": "420861b6:\tf80a25        \tcall8\t4207e258 <__atomic_load_8>"
+      },
+      {
+        "function": "4208618c <rcl_send_request>:",
+        "call": "420861ef:\tf81da5        \tcall8\t4207e3c8 <__atomic_exchange_8>"
+      },
+      {
+        "function": "420866c0 <rcl_get_ros_time>:",
+        "call": "420866cf:\tf7b8a5        \tcall8\t4207e258 <__atomic_load_8>"
+      }
+    ]
+  },
+  "scope": "32-bit/bool new handoff has no linked out-of-line atomic helper; whole ELF contains inherited 64-bit helpers. Indirect calls are not exhaustively resolved."
+}

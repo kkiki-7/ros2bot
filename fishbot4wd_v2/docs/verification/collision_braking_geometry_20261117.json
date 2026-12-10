@@ -1,0 +1,23 @@
+{
+  "geometry_tests_passed": 7,
+  "ros_isolated_tests": "not_run",
+  "deployed": false,
+  "motion_started": false,
+  "regressions": [
+    {
+      "scenario": "linear_braking",
+      "before": "",
+      "after": "obstacle_in_front_envelope"
+    },
+    {
+      "scenario": "forward_to_rotation",
+      "before": "",
+      "after": "obstacle_in_front_envelope"
+    },
+    {
+      "scenario": "angular_braking",
+      "before": "",
+      "after": "obstacle_in_turn_envelope"
+    }
+  ]
+}

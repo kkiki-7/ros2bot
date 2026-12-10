@@ -1,0 +1,47 @@
+{
+  "run_id": "full_system_optimization_20261123_232833",
+  "date": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "status": "PARTIAL",
+  "project_root": "E:/ROS2开发/fishbot4wd_v2",
+  "changes": [
+    "strict map YAML/image validation and save-time postcheck",
+    "exploration duplicate-node guard",
+    "shared ROS launch preflight"
+  ],
+  "modified_files": [
+    "tools/mapping_checkpoint.py",
+    "tools/validate_map.py",
+    "tools/save_mapping.sh",
+    "tools/ros_preflight.sh",
+    "tools/start_mapping.sh",
+    "tools/start_description.sh",
+    "tools/start_autonomy.sh",
+    "tools/start_laser.sh",
+    "tools/test_mapping_checkpoint.py",
+    "tools/test_exploration_guard.py",
+    "extra_packages/fishbot_autonomy/launch/exploration.launch.py"
+  ],
+  "tests": {
+    "mock_exploration_guard": {"status": "PASS", "passed": 2, "total": 2},
+    "map_validator": {"status": "BLOCKED", "total": 8, "reason": "PyYAML unavailable; unittest skipped"},
+    "python_compile": "PASS",
+    "shell_syntax": "PASS",
+    "ros_integration": "BLOCKED",
+    "cpp_tests": "BLOCKED",
+    "firmware_build": "BLOCKED",
+    "hardware": "NOT_RUN"
+  },
+  "historical_evidence_not_repeated": {
+    "ordinary_host_tests": 153,
+    "status": "HISTORICAL_ONLY"
+  },
+  "safety": {
+    "gate_default_disabled": true,
+    "explorer_default_disabled": true,
+    "allow_reversing": false,
+    "pcnt_trusted": false,
+    "pcnt_coherent": false,
+    "hardware_inhibit_verified": false
+  }
+}

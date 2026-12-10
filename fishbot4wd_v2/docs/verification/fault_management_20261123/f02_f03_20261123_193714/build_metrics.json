@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "command": "/home/kiki/.platformio/penv/bin/pio run",
+  "upload": false,
+  "elapsed_s": 20.57,
+  "ram_used_bytes": 114568,
+  "ram_capacity_bytes": 327680,
+  "flash_used_bytes": 900461,
+  "flash_capacity_bytes": 2097152,
+  "warning_lines": [],
+  "warning_count": 0,
+  "artifacts": {
+    "firmware.elf": {
+      "sha256": "69b33340c0bca0343870c5e3a0c4bf4cd2c2e32b2282ba224d0b2ba769db1477",
+      "size": 17676128
+    },
+    "firmware.bin": {
+      "sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+      "size": 900832
+    },
+    "firmware.map": {
+      "sha256": "45433da0dfe1f651e88cfcf652295dfd85fcf006117047d7cfe673893d8e2447",
+      "size": 15595922
+    }
+  }
+}

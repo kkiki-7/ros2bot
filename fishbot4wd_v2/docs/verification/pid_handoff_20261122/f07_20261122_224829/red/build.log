@@ -1,0 +1,5 @@
+In file included from /home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp:98:
+/tmp/fishbot_f19_wbnybl5n/deal.inc:1:13: error: ‘void deal_command(char*, char*)’ defined but not used [-Werror=unused-function]
+    1 | static void deal_command(char key[32], char value[32])
+      |             ^~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

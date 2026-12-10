@@ -1,0 +1,16 @@
+--- before/include/fishbot_config.h
++++ after/include/fishbot_config.h
+@@ -88,6 +88,8 @@
+     uint32_t is_first_startup();
+ 
+     bool config(String key, String value);
++    // Syntax/representation checks only; does not certify physical safe gains.
++    bool valid_config_value(String key, String value);
+ 
+     String motion_mode();
+     String config_str();
+@@ -138,4 +140,4 @@
+     ~FishBotConfig() = default;
+ };
+ 
+-#endif // __FISHBOT_CONFIG_H__+#endif // __FISHBOT_CONFIG_H__

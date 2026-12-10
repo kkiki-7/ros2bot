@@ -1,0 +1,64 @@
+
+docs/verification/control_io_f01_20261122/f01_20261122_234438/firmware_f01/firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42013ee8 <pcnt_get_counter_value>:
+42013ee8:	006136        	entry	a1, 48
+42013eeb:	b46381        	l32r	a8, 42001078 <_stext+0x1058>
+42013eee:	002882        	l32i	a8, a8, 0
+42013ef1:	028856        	bnez	a8, 42013f1d <pcnt_get_counter_value+0x35>
+42013ef4:	b3e981        	l32r	a8, 42000e98 <_stext+0xe78>
+42013ef7:	0008e0        	callx8	a8
+42013efa:	b46321        	l32r	a2, 42001088 <_stext+0x1068>
+42013efd:	b460b1        	l32r	a11, 42001080 <_stext+0x1060>
+42013f00:	016122        	s32i	a2, a1, 4
+42013f03:	b484f1        	l32r	a15, 42001114 <_stext+0x10f4>
+42013f06:	62a022        	movi	a2, 98
+42013f09:	b45ec1        	l32r	a12, 42001084 <_stext+0x1064>
+42013f0c:	006122        	s32i	a2, a1, 0
+42013f0f:	0add      	mov.n	a13, a10
+42013f11:	0bed      	mov.n	a14, a11
+42013f13:	1a0c      	movi.n	a10, 1
+42013f15:	2ac6e5        	call8	4203eb84 <__wrap_esp_log_write>
+42013f18:	03a122        	movi	a2, 0x103
+42013f1b:	f01d      	retw.n
+42013f1d:	2b42b6        	bltui	a2, 4, 42013f4c <pcnt_get_counter_value+0x64>
+42013f20:	b3de81        	l32r	a8, 42000e98 <_stext+0xe78>
+42013f23:	0008e0        	callx8	a8
+42013f26:	b45921        	l32r	a2, 4200108c <_stext+0x106c>
+42013f29:	b455b1        	l32r	a11, 42001080 <_stext+0x1060>
+42013f2c:	016122        	s32i	a2, a1, 4
+42013f2f:	63a022        	movi	a2, 99
+42013f32:	b478f1        	l32r	a15, 42001114 <_stext+0x10f4>
+42013f35:	b453c1        	l32r	a12, 42001084 <_stext+0x1064>
+42013f38:	006122        	s32i	a2, a1, 0
+42013f3b:	20daa0        	or	a13, a10, a10
+42013f3e:	0bed      	mov.n	a14, a11
+42013f40:	1a0c      	movi.n	a10, 1
+42013f42:	2ac425        	call8	4203eb84 <__wrap_esp_log_write>
+42013f45:	02a122        	movi	a2, 0x102
+42013f48:	fff3c6        	j	42013f1b <pcnt_get_counter_value+0x33>
+42013f4b:	00          	.byte 00
+42013f4c:	23dc      	bnez.n	a3, 42013f62 <pcnt_get_counter_value+0x7a>
+42013f4e:	b3d281        	l32r	a8, 42000e98 <_stext+0xe78>
+42013f51:	0008e0        	callx8	a8
+42013f54:	b47121        	l32r	a2, 42001118 <_stext+0x10f8>
+42013f57:	b44ab1        	l32r	a11, 42001080 <_stext+0x1060>
+42013f5a:	1129      	s32i.n	a2, a1, 4
+42013f5c:	64a022        	movi	a2, 100
+42013f5f:	fff3c6        	j	42013f32 <pcnt_get_counter_value+0x4a>
+42013f62:	0888      	l32i.n	a8, a8, 0
+42013f64:	22cb      	addi.n	a2, a2, 12
+42013f66:	1122e0        	slli	a2, a2, 2
+42013f69:	282a      	add.n	a2, a8, a2
+42013f6b:	0020c0        	memw
+42013f6e:	0228      	l32i.n	a2, a2, 0
+42013f70:	005322        	s16i	a2, a3, 0
+42013f73:	020c      	movi.n	a2, 0
+42013f75:	ffe886        	j	42013f1b <pcnt_get_counter_value+0x33>

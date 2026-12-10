@@ -1,0 +1,36 @@
+{
+  "workspace_launch": {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_autonomy/launch/exploration.launch.py",
+    "sha256": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033"
+  },
+  "installed_launch": {
+    "path": "/home/kiki/fishbot_ws/install/fishbot_autonomy/share/fishbot_autonomy/launch/exploration.launch.py",
+    "sha256": "ebcaa9137ac53ceccfdd532c9a7bfbbf42c4638ef715dd36564f89cac808c033"
+  },
+  "workspace_nav": {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_autonomy/config/navigation.yaml",
+    "sha256": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d",
+    "desired_linear_vel": 0.25,
+    "regulated": false,
+    "yaw_tolerance": 0.35
+  },
+  "installed_nav": {
+    "path": "/home/kiki/fishbot_ws/install/fishbot_autonomy/share/fishbot_autonomy/config/navigation.yaml",
+    "sha256": "34bcc2f52c62f881bd1713ef022ef5809683bf08a4da1fce6005139e8cb5f95d",
+    "desired_linear_vel": 0.25,
+    "regulated": false,
+    "yaw_tolerance": 0.35
+  },
+  "workspace_slam": {
+    "path": "/home/kiki/fishbot_ws/src/fishbot_bringup/config/slam.yaml",
+    "sha256": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f",
+    "ceres_loss_function": "HuberLoss",
+    "restamp_tf": true
+  },
+  "installed_slam": {
+    "path": "/home/kiki/fishbot_ws/install/fishbot_bringup/share/fishbot_bringup/config/slam.yaml",
+    "sha256": "9349b12de94675039251a17fba19d30da516c0ded2487f02dd92dac929f1353f",
+    "ceres_loss_function": "HuberLoss",
+    "restamp_tf": true
+  }
+}

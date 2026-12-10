@@ -1,0 +1,14 @@
+{
+  "disable_motion": {
+    "success": true,
+    "message": "motion disabled"
+  },
+  "stop_exploration": {
+    "success": true,
+    "message": "stopping exploration and motion"
+  },
+  "map_prefix": "/home/kiki/fishbot_maps/endofday_20261117_001017",
+  "serialize_pose_graph": {
+    "result": 0
+  }
+}

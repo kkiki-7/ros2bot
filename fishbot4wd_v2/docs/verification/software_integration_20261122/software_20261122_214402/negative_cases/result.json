@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "domain": 91,
+  "fake_sensors": true,
+  "real_hardware_tested": false,
+  "rejected": [
+    "nonzero command",
+    "duplicate node",
+    "duplicate odom publisher",
+    "two ROS config servers",
+    "two publishers of same TF edge"
+  ]
+}

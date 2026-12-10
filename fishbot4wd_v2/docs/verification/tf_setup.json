@@ -1,0 +1,80 @@
+{
+  "observation_s": 15.032636620999256,
+  "odom_count": 272,
+  "scan_count": 0,
+  "dynamic_tf_counts": {
+    "odom->base_footprint": 300
+  },
+  "tf_publishers": [
+    "robot_state_publisher",
+    "fishbot_odom_tf_broadcaster"
+  ],
+  "transforms": {
+    "odom->base_footprint": {
+      "xyz": [
+        -0.0008410516893491149,
+        1.9374701878405176e-06,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        -0.00335440575145185,
+        0.9999943971633911
+      ]
+    },
+    "base_footprint->base_link": {
+      "xyz": [
+        0.0,
+        0.0,
+        0.075
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_link->laser_frame": {
+      "xyz": [
+        -0.09,
+        0.0,
+        0.06999999999999999
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_footprint->laser_frame": {
+      "xyz": [
+        -0.09,
+        0.0,
+        0.145
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "odom->laser_frame": {
+      "xyz": [
+        -0.09083903049816969,
+        0.0006057271224954513,
+        0.14500000672743732
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        -0.00335440575145185,
+        0.9999943971633911
+      ]
+    }
+  },
+  "passed_tf": true
+}

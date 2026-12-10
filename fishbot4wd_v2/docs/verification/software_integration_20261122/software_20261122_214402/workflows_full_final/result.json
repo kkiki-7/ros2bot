@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "domain": 91,
+  "discovery": "LOCALHOST",
+  "fake_sensors": true,
+  "actual_motion": false,
+  "real_hardware_tested": false,
+  "checks": [
+    "stationary_observer_full_synthetic_chain",
+    "real_slam_grid_and_posegraph_saved_with_hashes",
+    "real_slam_deserialize_synthetic_session",
+    "localization_refuses_existing_slam",
+    "real_amcl_initial_pose_and_real_nav2_plan_no_motion",
+    "real_nav2_raw_commands_cannot_bypass_disabled_gate",
+    "real_nav2_cancel_reaches_terminal_without_motion",
+    "late_map_cloud_subscriber_receives_single_cached_map"
+  ]
+}

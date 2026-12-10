@@ -1,0 +1,809 @@
+--- before/src/fishbot.cpp
++++ src/fishbot.cpp
+@@ -11,6 +11,7 @@
+ #include "fishbot.h"
+ #include <cmath>
+ #include <cstring>
++#include <atomic>
+ #include <std_msgs/msg/float32_multi_array.h>
+ 
+ /*==================MicroROS消息============================*/
+@@ -58,18 +59,21 @@
+ // command snapshot; the motor task independently enforces the timeout even
+ // when WiFi, executor, or the host stops making progress.
+ static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
++static_assert(ATOMIC_INT_LOCK_FREE == 2, "Control invalidation requires lock-free atomics");
++static std::atomic<uint32_t> motion_command_epoch{0};
+ static portMUX_TYPE motion_command_mux = portMUX_INITIALIZER_UNLOCKED;
+ static struct MotionCommand {
+     float wheel[4] = {0, 0, 0, 0};
+     uint32_t received_ms = 0;
++    uint32_t epoch = 0;
+     bool valid = false;
+ } motion_command;
+ 
+ static void invalidate_motion_command()
+ {
+-    portENTER_CRITICAL(&motion_command_mux);
+-    motion_command.valid = false;
+-    portEXIT_CRITICAL(&motion_command_mux);
++    // Also usable on the control fault path while the other core holds the
++    // mailbox lock. A callback that started before this invalidation stays old.
++    motion_command_epoch.fetch_add(1, std::memory_order_acq_rel);
+ }
+ 
+ // 初始化失败必须中止本轮，不能用只记录错误的 RCSOFTCHECK 冒充连接成功。
+@@ -90,7 +94,8 @@
+     AGENT_CONNECTED,
+     AGENT_DISCONNECTED
+ } state;                           // 定义了一个枚举类型 states，用于表示机器人当前的状态
+-fishbot_wifi_status_t wifi_status; // 创建WIFI状态存储
++static std::atomic<fishbot_wifi_status_t> wifi_status{FISHBOT_WIFI_STATUS_WAIT_CONNECT};
++static std::atomic<int> wifi_disconnect_reason{0};
+ 
+ /*========================FishBot控制相关====================*/
+ // Stream *microros_serial;         // Serial 模式下microros使用的串口指针
+@@ -107,40 +112,66 @@
+ imu_t imu_data;                  // IMU 数据对象
+ 
+ // SENSOR_SNAPSHOT_BEGIN
+-// The control task owns live kinematics/IMU state. Transport copies only this
+-// complete snapshot; no sensor I/O or publisher call is made inside the lock.
++// Control owns kinematics; transport owns Wire/IMU/display after setup.
++// Only fixed-size odom/wheel data crosses cores. No rmw context access here.
+ static portMUX_TYPE sensor_snapshot_mux = portMUX_INITIALIZER_UNLOCKED;
+ static struct SensorSnapshot {
+     odom_t odom;
+     float wheel[4];
+     imu_t imu;
+     int64_t stamp_ms;
++    int64_t imu_stamp_ms;
++    uint32_t captured_ms;
++    bool outputs_zero;
+     bool imu_valid;
+     bool valid;
+ } sensor_snapshot{};
+ 
+-static void update_sensor_snapshot()
++static void update_sensor_snapshot(bool outputs_zero)
+ {
+     SensorSnapshot next{};
+     next.odom = kinematics.odom();
+     for (size_t i = 0; i < 4; ++i)
+         next.wheel[i] = kinematics.motor_speed(i);
+-    next.imu_valid = imu.isEnable();
+-    if (next.imu_valid)
+-        imu.getImuDriverData(next.imu);
+-    next.stamp_ms = rmw_uros_epoch_millis(); // Snapshot acquisition, not later publication time.
++    next.captured_ms = millis();
++    next.outputs_zero = outputs_zero;
+     next.valid = true;
+-    portENTER_CRITICAL(&sensor_snapshot_mux);
++    if (!portTRY_ENTER_CRITICAL(&sensor_snapshot_mux, portMUX_TRY_LOCK))
++        return; // Drop telemetry, never wait before the next PWM cycle.
+     sensor_snapshot = next;
+     portEXIT_CRITICAL(&sensor_snapshot_mux);
+ }
+ 
+ static bool read_sensor_snapshot(SensorSnapshot &snapshot)
+ {
+-    portENTER_CRITICAL(&sensor_snapshot_mux);
++    if (!portTRY_ENTER_CRITICAL(&sensor_snapshot_mux, portMUX_TRY_LOCK))
++        return false;
+     snapshot = sensor_snapshot;
+     portEXIT_CRITICAL(&sensor_snapshot_mux);
+-    return snapshot.valid;
++    const uint32_t age_ms = millis() - snapshot.captured_ms;
++    // Reuse the existing 500ms software freshness budget; this is telemetry
++    // suppression, not a new physical sensor safety limit.
++    if (!snapshot.valid || age_ms > CMD_VEL_TIMEOUT_MS || !rmw_uros_epoch_synchronized())
++        return false;
++    snapshot.stamp_ms = rmw_uros_epoch_millis() - age_ms;
++    // IMU is sampled by this transport reader, with its own acquisition stamp.
++    // The installed driver has no I2C-success result: validity below cannot
++    // prove bus freshness on hardware (F06/F15 remains open).
++    snapshot.imu_valid = imu.isEnable();
++    if (snapshot.imu_valid)
++    {
++        imu.update();
++        imu.getImuDriverData(snapshot.imu);
++        snapshot.imu_stamp_ms = rmw_uros_epoch_millis();
++        const float values[] = {snapshot.imu.angular_velocity.x, snapshot.imu.angular_velocity.y,
++            snapshot.imu.angular_velocity.z, snapshot.imu.linear_acceleration.x,
++            snapshot.imu.linear_acceleration.y, snapshot.imu.linear_acceleration.z,
++            snapshot.imu.orientation.x, snapshot.imu.orientation.y,
++            snapshot.imu.orientation.z, snapshot.imu.orientation.w};
++        for (float value : values)
++            snapshot.imu_valid = snapshot.imu_valid && std::isfinite(value);
++    }
++    return static_cast<uint32_t>(millis() - snapshot.captured_ms) <= CMD_VEL_TIMEOUT_MS;
+ }
+ // SENSOR_SNAPSHOT_END
+ 
+@@ -166,12 +197,16 @@
+ static void apply_pending_pid_configuration()
+ {
+     PendingPidConfiguration next;
+-    portENTER_CRITICAL(&pid_configuration_mux);
++    if (!portTRY_ENTER_CRITICAL(&pid_configuration_mux, portMUX_TRY_LOCK))
++        return; // Keep the last applied configuration; retry next cycle.
+     next = pending_pid_configuration;
+     pending_pid_configuration.pending = false;
+     portEXIT_CRITICAL(&pid_configuration_mux);
+     if (!next.pending)
+         return;
++    if (!std::isfinite(next.kp) || !std::isfinite(next.ki) || !std::isfinite(next.kd) ||
++        !std::isfinite(next.out_limit) || next.out_limit <= 0.0f || next.out_limit > 100.0f)
++        return; // Defensive handoff validation; retain the last valid PID set.
+     // Apply all four before this cycle computes any wheel output. No NVS, I/O
+     // or live PID computation runs in the cross-core critical section.
+     for (size_t i = 0; i < 4; ++i)
+@@ -186,26 +221,22 @@
+ // WiFiEvent_t event 是一个 WiFi 事件类型的变量，用于存储捕获到的 WiFi 事件。
+ void WiFiEventCB(WiFiEvent_t event, WiFiEventInfo_t info)
+ {
+-    Serial.println("WIFI EVENT!");
+-    // 根据不同的 WiFi 事件类型进行不同的处理
++    // ESP event task must not mutate Arduino Strings owned by transport.
+     switch (event)
+     {
+         // 断开连接原因提示
+     case SYSTEM_EVENT_STA_DISCONNECTED:
+-        fishlog_debug("wifi", "WIFI DISCONNECTED REASON:%d", info.wifi_sta_disconnected.reason);
++        wifi_disconnect_reason.store(info.wifi_sta_disconnected.reason, std::memory_order_relaxed);
+         if (info.wifi_sta_disconnected.reason == 15)
+         {
+-            display.updateWIFIInfo("password error", FISHBOT_WIFI_STATUS_PASD_ERROR);
+             wifi_status = FISHBOT_WIFI_STATUS_PASD_ERROR;
+         }
+         else if (info.wifi_sta_disconnected.reason == 201)
+         {
+-            display.updateWIFIInfo("wifi not found", FISHBOT_WIFI_STATUS_NO_FOUND);
+             wifi_status = FISHBOT_WIFI_STATUS_NO_FOUND;
+         }
+         else
+         {
+-            display.updateWIFIInfo(String("unknow:") + String(int(info.wifi_sta_disconnected.reason)), FISHBOT_WIFI_STATUS_UNKNOW);
+             wifi_status = FISHBOT_WIFI_STATUS_UNKNOW;
+         }
+         break;
+@@ -214,14 +245,11 @@
+     case SYSTEM_EVENT_STA_GOT_IP:
+         // 更新机器人的 IP 地址信息
+         wifi_status = FISHBOT_WIFI_STATUS_GOT_IP;
+-        display.updateWIFIInfo("got ip", FISHBOT_WIFI_STATUS_GOT_IP);
+-        display.updateWIFIIp(WiFi.localIP().toString());
+         break;
+     // 处理当 ESP32 失去 WiFi 连接时的情况
+     case SYSTEM_EVENT_STA_LOST_IP:
+         // 调用 display.updateWIFIIp 函数，显示 "wait connect!"
+         wifi_status = FISHBOT_WIFI_STATUS_WAIT_CONNECT;
+-        display.updateWIFIInfo("wait connect", FISHBOT_WIFI_STATUS_WAIT_CONNECT);
+         break;
+     };
+ }
+@@ -533,13 +561,16 @@
+ {
+     apply_pending_pid_configuration();
+     static float out_motor_speed[4];
+-    static uint64_t last_update_info_time = millis();
+     static uint8_t index = 0;
+     MotionCommand command;
+-    portENTER_CRITICAL(&motion_command_mux);
++    if (!portTRY_ENTER_CRITICAL(&motion_command_mux, portMUX_TRY_LOCK))
++    {
++        stop_fishbot_motion();
++        return;
++    }
+     command = motion_command;
+     portEXIT_CRITICAL(&motion_command_mux);
+-    const bool command_fresh = command.valid &&
++    const bool command_fresh = command.valid && command.epoch == motion_command_epoch.load(std::memory_order_acquire) &&
+         static_cast<uint32_t>(millis() - command.received_ms) <= CMD_VEL_TIMEOUT_MS;
+     for (int i = 0; i < 4; ++i)
+     {
+@@ -582,37 +613,74 @@
+         if (out_motor_speed[index] < -100.0f) out_motor_speed[index] = -100.0f;
+     }
+     // Validate all four before writing any nonzero output for this cycle.
++    if (command_fresh && command.epoch != motion_command_epoch.load(std::memory_order_acquire))
++    {
++        stop_fishbot_motion();
++        return;
++    }
+     for (index = 0; index < 4; ++index)
+     {
+         motor.updateMotorSpeed(index, out_motor_speed[index]);  // 把 PWM 下发给电机驱动，负值表示反转
+     }
+-    // 电量信息
+-    // 电机速度为零，则读取电池电压
+-    if (out_motor_speed[0] == 0 && out_motor_speed[1] == 0)
+-    {
+-        // 将电池电压信息显示在屏幕上
+-        battery_voltage = 5.02 * ((float)analogReadMilliVolts(14) * 1e-3);
++    update_sensor_snapshot(out_motor_speed[0] == 0 && out_motor_speed[1] == 0 &&
++                           out_motor_speed[2] == 0 && out_motor_speed[3] == 0);
++}
++
++// SLOW_IO_BEGIN
++static void service_slow_io()
++{
++    // Called only by transport. All post-setup OLED/String/button/ADC access
++    // stays here or in transport callbacks; Wire is never touched by control.
++    const auto status = wifi_status.load(std::memory_order_acquire);
++    static fishbot_wifi_status_t shown = FISHBOT_WIFI_STATUS_UNKNOW;
++    if (status != shown)
++    {
++        shown = status;
++        switch (status)
++        {
++        case FISHBOT_WIFI_STATUS_GOT_IP:
++            display.updateWIFIInfo("got ip", status);
++            display.updateWIFIIp(WiFi.localIP().toString());
++            break;
++        case FISHBOT_WIFI_STATUS_PASD_ERROR: display.updateWIFIInfo("password error", status); break;
++        case FISHBOT_WIFI_STATUS_NO_FOUND: display.updateWIFIInfo("wifi not found", status); break;
++        case FISHBOT_WIFI_STATUS_WAIT_CONNECT: display.updateWIFIInfo("wait connect", status); break;
++        default:
++            display.updateWIFIInfo(String("unknown:") + String(wifi_disconnect_reason.load()), status);
++            break;
++        }
++    }
++    SensorSnapshot snapshot{};
++    bool stopped = false;
++    if (portTRY_ENTER_CRITICAL(&sensor_snapshot_mux, portMUX_TRY_LOCK))
++    {
++        snapshot = sensor_snapshot;
++        portEXIT_CRITICAL(&sensor_snapshot_mux);
++        stopped = snapshot.valid && snapshot.outputs_zero &&
++            static_cast<uint32_t>(millis() - snapshot.captured_ms) <= CMD_VEL_TIMEOUT_MS;
++    }
++    if (stopped)
++    {
++        battery_voltage = 5.02f * (analogReadMilliVolts(14) * 1e-3f);
+         display.updateBatteryInfo(battery_voltage);
+     }
+-    // 更新系统信息
+     display.updateCurrentTime(rmw_uros_epoch_millis());
+-    // 刷新显示屏幕
+     display.updateDisplay();
+-    // 用于处理按钮事件等操作
+-    button.tick();
+-    imu.update();
+-    update_sensor_snapshot();
+-}
++    button.tick(); // NVS/restart callbacks remain non-real-time work.
++}
++// SLOW_IO_END
+ 
+ /**
+  * @brief 【通信状态机】跑在独立任务里：处理串口命令 + 维护与 agent 的连接
+  */
+ void loop_fishbot_transport()
+ {
++    service_slow_io();
+     static char result[10][32];
+     static int config_result; // 用于存储解析配置数据的结果
+     // 不断读取串口数据，直到串口中没有数据可读
+-    while (Serial.available())
++    // Bound one batch so continuous UART traffic cannot starve the state machine.
++    for (size_t bytes = 0; bytes < 128 && Serial.available(); ++bytes)
+     {
+         int c = Serial.read();
+         // 调用config对象的loop_config_uart函数，该函数用于解析读取到的配置数据，并将解析结果存储在result数组中
+@@ -827,8 +895,8 @@
+         {
+             const imu_t &imu_data = snapshot.imu;
+ 
+-            imu_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+-            imu_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
++            imu_msg.header.stamp.sec = static_cast<int32_t>(snapshot.imu_stamp_ms / 1000);
++            imu_msg.header.stamp.nanosec = static_cast<uint32_t>((snapshot.imu_stamp_ms % 1000) * 1e6);
+ 
+             imu_msg.angular_velocity.x = imu_data.angular_velocity.x;
+             imu_msg.angular_velocity.y = imu_data.angular_velocity.y;
+@@ -854,6 +922,7 @@
+  */
+ void callback_twist_subscription_(const void *msgin)
+ {
++    const uint32_t epoch = motion_command_epoch.load(std::memory_order_acquire);
+     const geometry_msgs__msg__Twist *msg = (const geometry_msgs__msg__Twist *)msgin;
+     if (msg == nullptr || !std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
+         !std::isfinite(msg->angular.z))
+@@ -876,6 +945,7 @@
+     motion_command.wheel[2] = target_motor_speed3;
+     motion_command.wheel[3] = target_motor_speed4;
+     motion_command.received_ms = millis();
++    motion_command.epoch = epoch;
+     motion_command.valid = true;
+     portEXIT_CRITICAL(&motion_command_mux);
+ }
+--- before/src/main.cpp
++++ src/main.cpp
+@@ -6,7 +6,7 @@
+  *   ESP32 是双核的，这里用了"两个任务"：
+  *     - 核心任务 loop()：只管控制（PID、电机输出），要求实时
+  *     - 另一个任务 transport：只管 micro-ROS 通信，可能阻塞
+- *   分开的好处：网络卡顿不会让电机失控。
++ *   控制不主动等待通信/I/O；跨核 Flash/cache、驱动和调度时延仍需板端验证。
+  */
+ #include <Arduino.h>        // Arduino 框架基础（pinMode/delay/millis 等）
+ #include "fishbot.h"        // FishBot 主类的声明：setup_fishbot / loop_fishbot_control 等
+@@ -15,6 +15,22 @@
+ // STARTUP_STATE_BEGIN
+ static std::atomic<bool> startup_fault{false};
+ static bool control_ready = false; // Only setup()/loop() access this flag.
++static std::atomic<uint32_t> control_deadline_misses{0}; // Debugger-visible, not a board measurement.
++
++static void wait_control_period()
++{
++  static TickType_t last_wake = xTaskGetTickCount();
++  const TickType_t period = pdMS_TO_TICKS(10); // Preserve the original nominal 10ms budget.
++  const TickType_t now = xTaskGetTickCount();
++  if (static_cast<TickType_t>(now - last_wake) >= period)
++  {
++    ++control_deadline_misses;
++    if (control_ready)
++      stop_fishbot_motion(); // Reject the previous command, do not replay missed cycles.
++    last_wake = now;
++  }
++  vTaskDelayUntil(&last_wake, period);
++}
+ // STARTUP_STATE_END
+ 
+ /**
+@@ -53,7 +69,7 @@
+       "transport_task",             // 任务名字（调试用）
+       10240,                        // 栈大小 10240 字节（micro-ROS 需要较大栈）
+       NULL,                         // 传给任务的参数，无
+-      1,                            // 任务优先级（1，较低，让控制任务优先）
++      1,                            // 与 Arduino loopTask 同为优先级1；依靠双核隔离
+       NULL,                         // 任务句柄，不需要
+       0) != pdPASS)                  // 绑定到 CPU 核心 0
+   {
+@@ -68,7 +84,7 @@
+  */
+ void loop()
+ {
+-  delay(10);                   // 每轮延时 10ms → 控制频率约 100Hz
++  wait_control_period();       // Absolute tick cadence; no catch-up PWM burst after an overrun.
+   if (!control_ready)
+     return;
+   if (startup_fault.load(std::memory_order_acquire))
+--- before/test/native_control/test_control.cpp
++++ test/native_control/test_control.cpp
+@@ -1,4 +1,5 @@
+ #include <cmath>
++#include <atomic>
+ #include <cstdint>
+ #include <iostream>
+ #include <limits>
+@@ -10,20 +11,27 @@
+ struct portMUX_TYPE { std::mutex mutex; };
+ #define portMUX_INITIALIZER_UNLOCKED {}
+ #define portENTER_CRITICAL(mux) (mux)->mutex.lock()
++#define portMUX_TRY_LOCK 0
++#define portTRY_ENTER_CRITICAL(mux, timeout) (mux)->mutex.try_lock()
+ #define portEXIT_CRITICAL(mux) (mux)->mutex.unlock()
+ static uint32_t now_ms = 100;
+ static uint32_t millis() { return now_ms; }
+ static uint32_t micros() { return now_ms * 1000; }
+ static int64_t rmw_uros_epoch_millis() { return now_ms; }
+ #include "command.inc"
++#ifndef F01_HANDOFF_TESTS
+ static void apply_pending_pid_configuration() {}
+-static void update_sensor_snapshot() {}
++#endif
++static void update_sensor_snapshot(bool) {}
+ static float battery_voltage = 0;
+ static int analogReadMilliVolts(int) { return 1000; }
+ static struct Pid {
+     float target_ = 0, output = 10;
+     void reset() { target_ = 0; }
+     void update_target(float target) { target_ = target; }
++    float kp = 0, ki = 0, kd = 0, limit = 100;
++    void update_pid(float p, float i, float d) { kp = p; ki = i; kd = d; }
++    void out_limit(float, float high) { limit = high; }
+     float update(float) { return output; }
+ } pid_controller[4];
+ static struct Motor {
+@@ -48,43 +56,47 @@
+ static struct Button { void tick() {} } button;
+ static struct Imu { void update() {} } imu;
+ struct geometry_msgs__msg__Twist { struct { double x = 0, y = 0, z = 0; } linear, angular; };
++#ifdef F01_HANDOFF_TESTS
++#include "handoff.inc"
++#endif
+ #include "control.inc"
+ static void reset() {
+-    now_ms = 100; motion_command = {}; motor.values.clear(); kinematics = Kinematics();
++    (void)&analogReadMilliVolts; (void)&rmw_uros_epoch_millis; // Kept for optional pre-isolation fixtures.
++    now_ms = 100; motion_command = {}; motion_command_epoch.store(0); motor.values.clear(); kinematics = Kinematics();
+     for (auto &pid : pid_controller) pid = Pid();
+ }
+ static void fresh_command() {
+-    motion_command.valid = true; motion_command.received_ms = now_ms;
++    motion_command.valid = true; motion_command.received_ms = now_ms; motion_command.epoch = motion_command_epoch.load();
+     for (auto &wheel : motion_command.wheel) wheel = 50;
+ }
+ static void zeros() {
+     CHECK(motor.values.size() == 4);
+     for (int value : motor.values) CHECK(value == 0);
+ }
+-static void null_twist() { fresh_command(); callback_twist_subscription_(nullptr); CHECK(!motion_command.valid); }
++static void null_twist() { fresh_command(); callback_twist_subscription_(nullptr); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid); }
+ static void finite_inverse() {
+     geometry_msgs__msg__Twist msg; msg.linear.x = .15; callback_twist_subscription_(&msg);
+     CHECK(motion_command.valid && motion_command.wheel[0] == 150);
+ }
+ static void inverse_overflow() {
+     fresh_command(); geometry_msgs__msg__Twist msg; msg.linear.x = .1; kinematics.inverse_overflow = true;
+-    callback_twist_subscription_(&msg); CHECK(!motion_command.valid);
++    callback_twist_subscription_(&msg); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid);
+ }
+ static void double_to_float_overflow() {
+     geometry_msgs__msg__Twist msg; msg.linear.x = std::numeric_limits<double>::max();
+-    callback_twist_subscription_(&msg); CHECK(!motion_command.valid);
++    callback_twist_subscription_(&msg); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid);
+ }
+ static void timeout_zero() {
+     fresh_command(); motion_command.received_ms = now_ms - 501; loop_fishbot_control(); zeros();
+ }
+ static void nan_target() {
+-    fresh_command(); motion_command.wheel[3] = std::numeric_limits<float>::quiet_NaN(); loop_fishbot_control(); zeros(); CHECK(!motion_command.valid);
++    fresh_command(); motion_command.wheel[3] = std::numeric_limits<float>::quiet_NaN(); loop_fishbot_control(); zeros(); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid);
+ }
+ static void nonfinite_measurement() {
+-    fresh_command(); kinematics.measured[3] = std::numeric_limits<float>::infinity(); loop_fishbot_control(); zeros(); CHECK(!motion_command.valid);
++    fresh_command(); kinematics.measured[3] = std::numeric_limits<float>::infinity(); loop_fishbot_control(); zeros(); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid);
+ }
+ static void nonfinite_pid() {
+-    fresh_command(); pid_controller[3].output = std::numeric_limits<float>::quiet_NaN(); loop_fishbot_control(); zeros(); CHECK(!motion_command.valid);
++    fresh_command(); pid_controller[3].output = std::numeric_limits<float>::quiet_NaN(); loop_fishbot_control(); zeros(); CHECK(motion_command.epoch != motion_command_epoch.load() || !motion_command.valid);
+ }
+ static void percent_clamp() {
+     fresh_command(); pid_controller[0].output = 12345; pid_controller[1].output = -12345;
+--- before/tools/verify_sensor_snapshot.py
++++ tools/verify_sensor_snapshot.py
+@@ -31,14 +31,15 @@
+                 declarations.append(re.search(r"typedef struct\s*\{[^{}]*\}\s*" + name + r";", text).group(0))
+         (scratch / "types.inc").write_text("\n".join(declarations))
+         text = source.read_text(encoding="utf-8")
+-        region = text.split("// SENSOR_SNAPSHOT_BEGIN", 1)[1].split("// SENSOR_SNAPSHOT_END", 1)[0]
++        region = "static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;\n" + text.split("// SENSOR_SNAPSHOT_BEGIN", 1)[1].split("// SENSOR_SNAPSHOT_END", 1)[0]
+         (scratch / "snapshot.inc").write_text(region)
+         callback = function_source(source, "void callback_sensor_publisher_timer_(rcl_timer_t *timer, int64_t last_call_time)")
+         assert "read_sensor_snapshot(snapshot)" in callback
+         assert "stamp = snapshot.stamp_ms" in callback and "rmw_uros_epoch_millis()" not in callback
+         assert "kinematics." not in callback and "imu.getImuDriverData" not in callback and "imu.isEnable" not in callback
+         control = function_source(source, "void loop_fishbot_control()")
+-        assert control.index("imu.update();") < control.index("update_sensor_snapshot();")
++        assert "imu." not in control and "update_sensor_snapshot(" in control
++        assert "snapshot.imu_stamp_ms" in callback
+         command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g", "-fsanitize=address,undefined",
+                    "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), str(harness), "-o", str(scratch / "test_snapshot")]
+         build = subprocess.run(command, capture_output=True, text=True)
+--- before/test/native_sensor_snapshot/test_snapshot.cpp
++++ test/native_sensor_snapshot/test_snapshot.cpp
+@@ -1,69 +1,119 @@
+ #include <atomic>
++#include <cmath>
+ #include <cstdint>
+ #include <iostream>
++#include <limits>
+ #include <mutex>
+ #include <stdexcept>
+ #include <thread>
++#include <chrono>
++#include <future>
+ #include "types.inc"
+ #define CHECK(c) do { if (!(c)) throw std::runtime_error(#c); } while (0)
+ struct portMUX_TYPE { std::mutex mutex; };
+ #define portMUX_INITIALIZER_UNLOCKED {}
+-#define portENTER_CRITICAL(mux) (mux)->mutex.lock()
++#define portMUX_TRY_LOCK 0
++#define portTRY_ENTER_CRITICAL(mux, timeout) (mux)->mutex.try_lock()
+ #define portEXIT_CRITICAL(mux) (mux)->mutex.unlock()
++static std::atomic<uint32_t> now_ms{100};
++static uint32_t millis() { return now_ms.load(); }
++static bool synchronized = true;
++static int64_t rmw_uros_epoch_millis() { return 100000LL + millis(); }
++static bool rmw_uros_epoch_synchronized() { return synchronized; }
+ static struct KinematicsSubstitute {
+     float sample = 0;
+     odom_t odom() {
+-        odom_t result{}; result.x = sample; result.y = -sample; result.yaw = sample + .25f;
+-        result.quaternion.w = sample + .5f; result.linear_x_speed = sample + .75f; return result;
++        odom_t s{}; s.x = sample; s.y = -sample; s.yaw = sample + .25f;
++        s.quaternion.w = sample + .5f; s.linear_x_speed = sample + .75f; return s;
+     }
+     float motor_speed(size_t i) { return sample + static_cast<float>(i); }
+ } kinematics;
+ static struct ImuSubstitute {
+-    float sample = 0;
+-    bool enabled = true;
++    bool enabled = true, invalid = false;
++    uint32_t delay_ms = 0;
++    unsigned updates = 0;
+     bool isEnable() { return enabled; }
+-    void getImuDriverData(imu_t &result) {
+-        result = {}; result.angular_velocity.x = sample; result.linear_acceleration.z = sample + 1;
+-        result.orientation.w = sample + 2; result.orientation_euler.y = sample + 3;
++    void update() { now_ms.fetch_add(delay_ms); ++updates; }
++    void getImuDriverData(imu_t &s) {
++        s = {}; s.angular_velocity.x = invalid ? std::numeric_limits<float>::infinity() : 3;
++        s.linear_acceleration.z = 4; s.orientation.w = 1;
+     }
+ } imu;
+-static int64_t rmw_uros_epoch_millis() { return static_cast<int64_t>(kinematics.sample) + 1000; }
+ #include "snapshot.inc"
+ static bool coherent(const SensorSnapshot &s) {
+     const float n = s.odom.x;
+-    bool valid = s.valid && s.stamp_ms == static_cast<int64_t>(n) + 1000 && s.odom.y == -n && s.odom.yaw == n + .25f && s.odom.quaternion.w == n + .5f && s.odom.linear_x_speed == n + .75f;
++    bool valid = s.valid && s.odom.y == -n && s.odom.yaw == n + .25f &&
++        s.odom.quaternion.w == n + .5f && s.odom.linear_x_speed == n + .75f;
+     for (size_t i = 0; i < 4; ++i) valid = valid && s.wheel[i] == n + static_cast<float>(i);
+-    return valid && (!s.imu_valid || (s.imu.angular_velocity.x == n && s.imu.linear_acceleration.z == n + 1 &&
+-        s.imu.orientation.w == n + 2 && s.imu.orientation_euler.y == n + 3));
++    return valid;
+ }
+-static void initial_invalid() { sensor_snapshot = {}; SensorSnapshot s; CHECK(!read_sensor_snapshot(s)); }
++static void initial_invalid() { SensorSnapshot s; CHECK(!read_sensor_snapshot(s)); }
+ static void independent_copy() {
+-    kinematics.sample = imu.sample = 7; imu.enabled = true; update_sensor_snapshot();
+-    SensorSnapshot copy; CHECK(read_sensor_snapshot(copy) && coherent(copy));
+-    copy.wheel[0] = -100; kinematics.sample = imu.sample = 10;
+-    SensorSnapshot previous; CHECK(read_sensor_snapshot(previous) && previous.odom.x == 7 && previous.wheel[0] == 7);
+-    CHECK(previous.stamp_ms == 1007); // Reading again does not give an old sample a new timestamp.
++    kinematics.sample = 7; update_sensor_snapshot(false);
++    CHECK(imu.updates == 0);
++    now_ms = 150; SensorSnapshot s; CHECK(read_sensor_snapshot(s) && coherent(s));
++    CHECK(s.stamp_ms == 100100 && s.imu_stamp_ms == 100150 && s.imu_valid);
++    s.wheel[0] = -100; kinematics.sample = 10;
++    SensorSnapshot again; CHECK(read_sensor_snapshot(again) && again.odom.x == 7 && again.wheel[0] == 7);
++    CHECK(again.stamp_ms == 100100);
+ }
+ static void disabled_imu() {
+-    kinematics.sample = imu.sample = 5; imu.enabled = false; update_sensor_snapshot();
+-    SensorSnapshot s; CHECK(read_sensor_snapshot(s) && coherent(s) && !s.imu_valid && s.imu.linear_acceleration.z == 0);
++    imu.enabled = false; update_sensor_snapshot(true);
++    SensorSnapshot s; CHECK(read_sensor_snapshot(s) && !s.imu_valid && s.outputs_zero && imu.updates == 0);
++}
++static void stale_or_unsynchronized() {
++    update_sensor_snapshot(false); SensorSnapshot s;
++    now_ms = 600; CHECK(read_sensor_snapshot(s));
++    now_ms = 601; CHECK(!read_sensor_snapshot(s));
++    now_ms = 100; synchronized = false; CHECK(!read_sensor_snapshot(s));
++}
++static void imu_delay_and_nonfinite() {
++    update_sensor_snapshot(false); imu.invalid = true; SensorSnapshot s;
++    CHECK(read_sensor_snapshot(s) && !s.imu_valid);
++    imu.invalid = false; imu.delay_ms = 501; CHECK(!read_sensor_snapshot(s));
++}
++static void monotonic_wrap() {
++    now_ms = UINT32_MAX - 20; update_sensor_snapshot(false); now_ms = 29;
++    SensorSnapshot s; CHECK(read_sensor_snapshot(s) && s.stamp_ms == 99979);
+ }
+ static void concurrent_reads() {
+-    sensor_snapshot = {}; imu.enabled = true;
+     std::atomic<bool> done{false};
+     std::thread producer([&done]() {
+-        for (unsigned n = 1; n <= 20000; ++n) { kinematics.sample = imu.sample = static_cast<float>(n); update_sensor_snapshot(); }
+-        done.store(true);
++        for (int n = 1; n <= 20000; ++n) { kinematics.sample = static_cast<float>(n); update_sensor_snapshot(false); }
++        done = true;
+     });
+     bool valid = true;
+     do { SensorSnapshot s; if (read_sensor_snapshot(s)) valid = valid && coherent(s); } while (!done.load());
+-    producer.join(); SensorSnapshot last; CHECK(read_sensor_snapshot(last) && coherent(last) && last.odom.x == 20000 && valid);
++    producer.join(); update_sensor_snapshot(false);
++    SensorSnapshot last; CHECK(read_sensor_snapshot(last) && coherent(last) && last.odom.x == 20000 && valid);
++}
++static void abnormal_holder_drops_telemetry() {
++    kinematics.sample = 7; update_sensor_snapshot(false);
++    std::promise<void> locked;
++    std::thread holder([&]() {
++        sensor_snapshot_mux.mutex.lock(); locked.set_value();
++        std::this_thread::sleep_for(std::chrono::milliseconds(200));
++        sensor_snapshot_mux.mutex.unlock();
++    });
++    locked.get_future().wait();
++    kinematics.sample = 9;
++    const auto start = std::chrono::steady_clock::now();
++    update_sensor_snapshot(false); SensorSnapshot s;
++    const bool rejected = !read_sensor_snapshot(s);
++    const bool fast = std::chrono::steady_clock::now() - start < std::chrono::milliseconds(150);
++    holder.join();
++    CHECK(rejected && fast && sensor_snapshot.odom.x == 7);
++    update_sensor_snapshot(false); CHECK(read_sensor_snapshot(s) && s.odom.x == 9);
+ }
+ int main() {
+     struct Case { const char *name; void (*run)(); };
+-    const Case cases[] = {{"initial_invalid", initial_invalid}, {"independent_copy", independent_copy}, {"disabled_imu", disabled_imu}, {"concurrent_reads_20000", concurrent_reads}};
++    const Case cases[] = {{"initial_invalid", initial_invalid}, {"independent_copy", independent_copy},
++        {"disabled_imu", disabled_imu}, {"stale_or_unsynchronized", stale_or_unsynchronized},
++        {"imu_delay_and_nonfinite", imu_delay_and_nonfinite}, {"monotonic_wrap", monotonic_wrap},
++        {"concurrent_reads_20000", concurrent_reads}, {"abnormal_holder_drops_telemetry", abnormal_holder_drops_telemetry}};
+     unsigned failed = 0;
+     for (const auto &test : cases) {
++        sensor_snapshot = {}; now_ms = 100; synchronized = true; imu = ImuSubstitute();
+         try { test.run(); std::cout << "PASS " << test.name << '\n'; }
+         catch (const std::exception &e) { ++failed; std::cout << "FAIL " << test.name << ": " << e.what() << '\n'; }
+     }
+--- before/test/native_startup/test_startup.cpp
++++ test/native_startup/test_startup.cpp
+@@ -5,6 +5,11 @@
+ #include <string>
+ #include <thread>
+ #define CHECK(c) do { if (!(c)) throw std::runtime_error(#c); } while (0)
++using TickType_t = uint32_t;
++static TickType_t fake_tick = 0;
++static TickType_t xTaskGetTickCount() { return fake_tick; }
++#define pdMS_TO_TICKS(ms) (ms)
++static void vTaskDelayUntil(TickType_t *last, TickType_t period) { *last += period; fake_tick = *last; }
+ static const int pdPASS = 1;
+ static bool hardware_ok = true, udp_ok = true, serial_ok = true;
+ static int creation_result = pdPASS;
+@@ -48,7 +53,6 @@
+ static bool setup_fishbot() { return hardware_ok; }
+ static void loop_fishbot_control() { ++control_calls; }
+ static void loop_fishbot_transport() { ++transport_calls; throw EndFakeTransportLoop(); }
+-static void delay(unsigned) {}
+ static void vTaskDelete(void *) { ++task_deletions; }
+ static int xTaskCreatePinnedToCore(void (*)(void *), const char *, unsigned, void *, unsigned, void *, int) {
+     ++task_creations; return creation_result; // Never start a real task.
+@@ -97,6 +101,12 @@
+     catch (const EndFakeTransportLoop &) {}
+     CHECK(transport_calls == 1 && task_deletions == 0 && !startup_fault.load());
+ }
++static void overrun_rejects_old_command() {
++    setup(); loop(); fake_tick += 50;
++    const auto misses = control_deadline_misses.load();
++    loop(); CHECK(control_deadline_misses.load() == misses + 1); zero_outputs();
++    const auto tick = fake_tick; loop(); CHECK(fake_tick == tick + 10);
++}
+ static void stop_clears_all() {
+     stop_fishbot_motion(); zero_outputs();
+     for (const auto &pid : pid_controller) CHECK(pid.resets == 1);
+@@ -106,7 +116,7 @@
+     struct Case { const char *name; void (*run)(); };
+     const Case cases[] = {{"transport_return_failure", transport_return_failure}, {"transport_return_success", transport_return_success},
+         {"hardware_failure", hardware_failure}, {"task_creation_failure", task_creation_failure},
+-        {"transport_failure_latched", transport_failure_latched}, {"normal_path", normal_path}, {"stop_clears_all", stop_clears_all}};
++        {"transport_failure_latched", transport_failure_latched}, {"normal_path", normal_path}, {"stop_clears_all", stop_clears_all}, {"overrun_rejects_old_command", overrun_rejects_old_command}};
+     unsigned ran = 0, failed = 0;
+     for (const auto &test : cases) {
+         if (selected != "all" && selected != test.name) continue;
+--- before/test/native_config_service/test_config_service.cpp
++++ test/native_config_service/test_config_service.cpp
+@@ -79,6 +79,8 @@
+ struct portMUX_TYPE { std::mutex mutex; };
+ #define portMUX_INITIALIZER_UNLOCKED {}
+ #define portENTER_CRITICAL(mux) (mux)->mutex.lock()
++#define portMUX_TRY_LOCK 0
++#define portTRY_ENTER_CRITICAL(mux, timeout) (mux)->mutex.try_lock()
+ #define portEXIT_CRITICAL(mux) (mux)->mutex.unlock()
+ #include "handoff.inc"
+ static void drain_pid() {
+@@ -323,7 +325,7 @@
+     std::atomic<bool> done{false};
+     std::thread producer([&done]() {
+         for (int n = 1; n <= 10000; ++n) {
+-            const float p = static_cast<float>(n);
++            const float p = static_cast<float>((n - 1) % 100); // Exact quarters; all PWM limits <=100.
+             config.preferences.values["pid_kp"] = std::to_string(p);
+             config.preferences.values["pid_ki"] = std::to_string(p + .25f);
+             config.preferences.values["pid_kd"] = std::to_string(p + .5f);
+@@ -344,7 +346,7 @@
+     } while (!done.load());
+     producer.join(); drain_pid();
+     CHECK(coherent);
+-    for (const auto &pid : pid_controller) CHECK(pid.kp == 10000 && pid.high == 10000.75f);
++    for (const auto &pid : pid_controller) CHECK(pid.kp == 99 && pid.high == 99.75f);
+ }
+ #endif
+ int main(int argc, char **argv) {
+--- before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md
++++ docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md
+@@ -3,13 +3,23 @@
+ 更新日期：2026-11-22（Asia/Shanghai）  
+ 状态口径：区分已实现、已部署、隔离测试、静止实测和运动实车验收；任何一类证据都不替代其他类别。
+ 
+-## 2026-11-22 启动、配置和传感器边界更新（最新批次）
++## F01 控制/I/O隔离候选版本更新（2026-11-22起，最新批次）
++
++记录：[f01_20261122_234438](verification/control_io_f01_20261122/f01_20261122_234438/RECORD.md)；[风险与架构](verification/control_io_f01_20261122/f01_20261122_234438/RISK_AND_DESIGN.md)。仅改 `src/fishbot.cpp` 与 `src/main.cpp` 两个生产文件：OLED、ADC、按键及其NVS回调、IMU移出控制周期；控制命令/PID/遥测采用单次try-lock，命令锁失败归零并以原子epoch废弃旧命令，参数忙延后、遥测忙跳过。保留同步四轮PWM，没有新增任务或输出队列。绝对tick调度保留名义10ms、优先级及栈；错过周期先归零清旧命令再重锚，真实周期未测。
++
++通信线程独占初始化后的显示String和IMU，WiFi事件只传递原子状态；UART每批最多128字节。控制仅存单调采集时刻，通信按年龄映射已同步epoch，超过现有500ms软件预算或未同步时不发布；IMU独立采样戳和有限值检查不能证明真实I2C读成功。IMU采样跟随通信发布周期，滤波/积分影响待板端测试。
++
++最终63组F01相关原生检查通过；后续F09/F18仅新增4组边界/比较器检查，共67组，另有6项静态条件通过。算术验证比较器的NaN误通过风险已修正，未改生产轮速算法或补做已取消的标定。完整固件构建PASS（13.37s，RAM114184/327680，Flash899629/2097152），候选SHA见专项记录。中间重复测试及未变化的UDP/解析/IMU历史检查不累计。
++
++**F01：应用层隔离离线PASS，整体PARTIAL，真实板端BLOCKED_HARDWARE。** SDK MCPWM内部仍有无限等待临界区和错误日志；PCNT/ISR一致性、Flash/cache跨核停顿、控制任务挂起后的独立停车、严重故障重新授权仍未闭环，不能给出硬实时或安全放行结论。未烧录、未上电、未连接串口、未停启Agent、未调用真实ROS服务或发送运动指令。下一项优先完善F02/F03板端故障状态及编码器错误传播；物理阈值和台架/实车验证仍需独立条件。
++
++## 2026-11-22 启动、配置和传感器边界更新（上一批次）
+ 
+ 记录：[guards_20261122_231050](verification/firmware_guards_20261122/guards_20261122_231050/RECORD.md)。在上一批候选代码基础上继续修补：串口行/字段边界及错误行整行丢弃；PID 数值语法、有限值和 PWM 百分比接口校验；固定配置字符串缓冲；传输初始化/任务创建失败向上传播并锁定软件控制入口；位姿、四轮速度和 IMU 跨核快照；odom/IMU 沿用快照采集时间；IMU °/s→rad/s、g→m/s²；逆解/测量/PID 非有限值拦截及 PWM 接口硬限幅。
+ 
+ 本批 61 组原生检查通过（配置26、解析10、启动7、快照4、IMU单位4、控制边界10），含 ASan/UBSan、2万次快照并发与2000轮解析随机输入；修改前解析越界、PID非法值、传输失败、IMU单位和逆解错误有对应失败证据。完整 PlatformIO 构建通过，**未烧录、未连接串口、未启动真实或隔离 ROS 业务节点、未发送运动指令**。历史恢复/建图/定位测试继承，不重复执行。
+ 
+-F02/F06/F07/F12/F13/F15/F19 仍为部分完成：本批解决具体软件缺口，不代表板端故障锁存、轮级堵转保护、物理限值、独立硬件禁动、真实时延或实车验收通过。F01 控制循环中的 OLED/I²C/IMU 阻塞仍未消除。用户最新供电限制继续有效，真实静止链路 BLOCKED，不要求拆线或给整车上电。
++F02/F06/F07/F12/F13/F15/F19 仍为部分完成：本批解决具体软件缺口，不代表板端故障锁存、轮级堵转保护、物理限值、独立硬件禁动、真实时延或实车验收通过。该批结束时F01慢I/O尚未消除；现已由上方F01候选版本移出，SDK/Flash/独立保护风险仍开项。用户最新供电限制继续有效，真实静止链路 BLOCKED，不要求拆线或给整车上电。
+ 
+ ## 2026-11-22 F14 UDP 错误处理更新
+ 
+@@ -207,7 +217,7 @@
+ 
+ | 编号 | 工程项 | 当前状态 | 尚需完成 |
+ |---|---|---|---|
+-| F01 | 控制任务阻塞 | `[部分完成]` | 控制循环仍有 I²C/OLED/IMU 工作；确定性周期、非控制 I/O 隔离及独立健康保护 |
++| F01 | 控制任务阻塞 | `[PARTIAL；离线PASS，未烧录]` | 慢I/O移出、单次try-lock、epoch废弃旧命令和绝对tick调度已验证；SDK内部锁/日志、Flash/cache、真实周期、独立健康停车与严重故障锁存仍未闭环 |
+ | F02 | 编码器异常/堵转/超速/硬限幅 | `[部分完成；未烧录]` | 新增逆解/目标/测量/PID非有限值拦截、先全轮校验后输出、PWM百分比接口硬限幅；轮级堵转/超速、锁存、物理限值与台架仍待闭环 |
+ | F03 | 严重故障后重新授权 | `[部分完成]` | 区分短暂归零与严重锁定，清除旧命令、取消旧目标并明确人工重新授权条件 |
+ | F04 | 单平面雷达盲区 | `[未完成]` | 近地感知或明确清障使用边界；不能用虚假 TF/障碍高度代替观测 |
+@@ -253,7 +263,13 @@
+ 1. `[完成]` 新版 `recovery.py` 已同步至 `/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/recovery.py`，并构建到 `/home/kiki/fishbot_ws/install/`。
+ 2. `[完成]` 单包构建及离线逻辑测试通过；`frontier_explorer.py`、`velocity_gate.py`、`navigation.yaml` 和探索 launch 哈希未改变。
+ 3. `[当前待复核]` 虚拟机已重启；Agent 存活，但 SLAM/Nav2/Gate/Explorer/雷达驱动未运行。端点和话题健康状态须在重新建立只读 ROS 基线后判断。
+-4. **实车阶段1当前 BLOCKED：现有设备不能独立禁用驱动，用户不允许断开动力连接。** 保持整车断电，不重复要求分供电；继续按单问题推进离线软件。F01 控制/I/O隔离、完整板端故障策略和真实静止联调均未完成。在阶段1通过前不进入实车恢复、A/B或长时建图。
++4. **实车阶段1当前 BLOCKED：现有设备不能独立禁用驱动，用户不允许断开动力连接。** 保持整车断电，不重复要求分供电；继续按单问题推进离线软件。F01应用层控制/I/O隔离已有离线证据；SDK/Flash与独立保护、完整板端故障策略和真实静止联调仍未完成。在阶段1通过前不进入实车恢复、A/B或长时建图。
++
++### F01后候选板端任务结构
++
++- Arduino loopTask：core1、priority1、8192字节栈，10ms名义绝对tick周期；四轮PCNT→PID→校验→同步PWM，控制侧快照不等待通信锁。
++- transport_task：core0、priority1、10240字节栈，UART/UDP/Agent/executor/NVS/日志、OLED/ADC/按键及IMU。网络等待可能推迟界面/IMU，Flash写入仍可能影响另一核。
++- 参数/命令/遥测复用固定邮箱；没有异步电机任务和输出积压。WiFi事件只存原子状态。上述栈大小为配置值，未测高水位；底层驱动风险见专项记录。
+ 
+ ## 8. 仍需用户决定的事项
+ 
+--- before/test/native_kinematics/test_kinematics.cpp
++++ test/native_kinematics/test_kinematics.cpp
+@@ -2,10 +2,15 @@
+ #include "Kinematics.h"
+ #include <cstdio>
+ #include <cstdlib>
++#include <cstring>
++#include <limits>
+ TestSerial Serial;
+ 
++static bool finite_close(float actual, float expected) {
++    return std::isfinite(actual) && std::isfinite(expected) && std::abs(actual-expected) <= 1e-5f;
++}
+ static void close(float actual, float expected, const char *label) {
+-    if (std::abs(actual-expected) > 1e-5f) {
++    if (!finite_close(actual, expected)) {
+         std::fprintf(stderr, "%s: got %.9g expected %.9g\n", label, actual, expected);
+         std::exit(1);
+     }
+@@ -17,7 +22,31 @@
+     value.set_kinematic_calib(1.f, 1.f, 1.f, 1.f);
+     return value;
+ }
+-int main() {
++static void boundary_cases() {
++    if (finite_close(std::numeric_limits<float>::quiet_NaN(), 0) ||
++        finite_close(0, std::numeric_limits<float>::infinity())) std::exit(1);
++    std::puts("PASS comparator_rejects_nonfinite");
++
++    auto forward_wrap = make();
++    forward_wrap.update_motor_ticks(10000, INT32_MAX, INT32_MAX, INT32_MAX, INT32_MAX);
++    forward_wrap.update_motor_ticks(20000, INT32_MIN, INT32_MIN, INT32_MIN, INT32_MIN);
++    for (int i = 0; i < 4; ++i) close(forward_wrap.motor_speed(i), 10.313f, "positive signed-count wrap");
++    std::puts("PASS positive_encoder_wrap");
++
++    auto reverse_wrap = make();
++    reverse_wrap.update_motor_ticks(10000, INT32_MIN, INT32_MIN, INT32_MIN, INT32_MIN);
++    reverse_wrap.update_motor_ticks(20000, INT32_MAX, INT32_MAX, INT32_MAX, INT32_MAX);
++    for (int i = 0; i < 4; ++i) close(reverse_wrap.motor_speed(i), -10.313f, "negative signed-count wrap");
++    std::puts("PASS negative_encoder_wrap");
++
++    auto delayed = make();
++    delayed.update_motor_ticks(1000000, 1, 1, 1, 1);
++    close(delayed.motor_speed(0), .10313f, "longer interval arithmetic");
++    close(delayed.odom().x, .00010313f, "longer interval distance");
++    std::puts("PASS delayed_interval_arithmetic_only");
++}
++int main(int argc, char **argv) {
++    if (argc > 1 && std::strcmp(argv[1], "--boundaries-only") == 0) { boundary_cases(); return 0; }
+     auto fraction = make();
+     fraction.update_motor_ticks(15000, 2, 2, 2, 2);
+     for (int i=0; i<4; ++i) close(fraction.motor_speed(i), 2.f*103130.f/15000.f, "fractional wheel speed");

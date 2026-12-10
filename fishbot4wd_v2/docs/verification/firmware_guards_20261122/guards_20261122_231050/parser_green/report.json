@@ -1,0 +1,31 @@
+{
+  "started": "2026-11-22T23:18:54.140849+08:00",
+  "scope": "native parser only; no UART/NVS/hardware",
+  "case": "all",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "/home/kiki/fishbot4wd_v2/include/fishbot_config.h": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+    "/home/kiki/fishbot4wd_v2/test/native_config_parser/test_config_parser.cpp": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/tmp/fishbot_parser_ikyeci7c",
+    "/home/kiki/fishbot4wd_v2/test/native_config_parser/test_config_parser.cpp",
+    "-o",
+    "/tmp/fishbot_parser_ikyeci7c/test_parser"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 10,
+  "failed_groups": 0,
+  "ended": "2026-11-22T23:18:56.762056+08:00",
+  "status": "PASS"
+}

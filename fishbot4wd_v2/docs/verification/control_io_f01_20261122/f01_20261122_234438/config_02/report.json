@@ -1,0 +1,38 @@
+{
+  "started": "2026-11-22T23:53:06.350106+08:00",
+  "scope": "native actual callback; substituted Arduino/NVS/RTOS/PID; no hardware or DDS",
+  "case": "all",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/src/fishbot.cpp": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+    "/home/kiki/fishbot4wd_v2/src/fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp": "87f2b6a53a087c487540a2be2d584d2bf4909fc32506d701d63c1146e0a718cf",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_interfaces/srv/FishBotConfig.srv": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5"
+  },
+  "hardware_test": null,
+  "flashed": false,
+  "handoff_present": true,
+  "fixed_config_buffers": true,
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "/tmp/fishbot_f19_xp6cz54i",
+    "/home/kiki/fishbot4wd_v2/test/native_config_service/test_config_service.cpp",
+    "-o",
+    "/tmp/fishbot_f19_xp6cz54i/test_config_service"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 26,
+  "failed_groups": 0,
+  "ended": "2026-11-22T23:53:08.766231+08:00",
+  "status": "PASS"
+}

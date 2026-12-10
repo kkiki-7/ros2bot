@@ -1,0 +1,6 @@
+In file included from /home/kiki/fishbot4wd_v2/test/native_startup/test_startup.cpp:33:
+/tmp/fishbot_startup_e8ltjzxu/transport.inc: In function ‘bool setup_fishbot_transport()’:
+/tmp/fishbot_startup_e8ltjzxu/transport.inc:3:10: error: variable ‘setup_success’ set but not used [-Werror=unused-but-set-variable]
+    3 |     bool setup_success = true;
+      |          ^~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

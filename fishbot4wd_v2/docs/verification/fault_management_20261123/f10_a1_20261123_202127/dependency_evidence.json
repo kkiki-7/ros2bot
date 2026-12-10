@@ -1,0 +1,56 @@
+{
+  "run_id": "f10_a1_20261123_202127",
+  "build_root": "/home/kiki/fishbot4wd_v2/",
+  "platformio_ini": {
+    "path": "/home/kiki/fishbot4wd_v2/platformio.ini",
+    "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890"
+  },
+  "environment": {
+    "platform": "espressif32@6.8.1",
+    "framework_package": "framework-arduinoespressif32@3.20017.241212+sha.dcc1105b",
+    "chip_target": "ESP32-S3",
+    "chip_revision": null,
+    "chip_revision_reason": "Board unpowered; no eFuse/revision read. Build target is proven from SDK config only.",
+    "arduino_core": "2.0.17",
+    "arduino_version_header_sha256": "b63e57731a24289b06eb96ded9e481ea719f4cde2ce7c41bd83c7646e0a6fe51",
+    "esp_idf": "4.4.7",
+    "esp_idf_version_header_sha256": "56be0b78266695b3b2a5fd8af5e8661e26e270f7ea35cf0961b9444712c09aaa",
+    "xtensa_gcc": "8.4.0+2021r2-patch5",
+    "selected_sdkconfig": "tools/sdk/esp32s3/qio_qspi/include/sdkconfig.h",
+    "selected_sdkconfig_sha256": "64e2f7e69a043f93df887256ad2ff0f18850e3559c4abfcc50e2c4eb174743a7"
+  },
+  "legacy_pcnt": {
+    "api": "driver/pcnt.h",
+    "source_path": "/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/tools/sdk/esp32s3/include/driver/include/driver/pcnt.h",
+    "source_sha256": "12821a704b3851f8c28d5d1b840533f875916ed07acce99a344f740cd0489421",
+    "compiled_implementation": "/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/tools/sdk/esp32s3/lib/libdriver.a:pcnt.c.obj",
+    "archive_sha256": "b8ab992d477263dba3306c057af7cb08f2808a22bc6aeec668c3a0d20e189773",
+    "member_sha256": "fa4a313376c634692d87033397c5dcebef187f29c66452c81ddb777c3e651f70",
+    "source_available": false,
+    "source_availability_note": "Installed framework has no legacy PCNT C source; binary disassembly retained instead."
+  },
+  "encoder_library": {
+    "path": ".pio/libdeps/fishbot_motion_control_four_driver_v2/Esp32PcntEncoder/",
+    "revision": "7cce8d01fa2d343878f3e70c71d95cb51a387316",
+    "cpp_sha256": "6919826247ed30aa808e7b177503639d9ff4cc8d14649455725ed483a58f72d0",
+    "header_sha256": "a401b4108c3371a9cc54bcdd96be568d58902f78b6f15b7b646acb682b5a01b9",
+    "compiled_in_build_graph": true,
+    "linked_stock_encoder_symbols_in_candidate": false,
+    "candidate_firmware_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143"
+  },
+  "current_candidate_sources": {
+    "src/fishbot.cpp": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+    "src/checked_control_io.cpp": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+    "include/checked_control_io.h": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+    "include/control_faults.h": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+    "candidate_elf_sha256": "69b33340c0bca0343870c5e3a0c4bf4cd2c2e32b2282ba224d0b2ba769db1477"
+  },
+  "additional_actual_header_hashes": {
+    "pcnt_hal.h": "56157e5ff9f6c57b328b00dc9412e40fa0a29c1997a2f0e4e967933aa721d9de",
+    "pcnt_ll.h": "e2aa3018b8094cb42524e71719fbd207cd138e61393ca5ab9db23f9397918a64",
+    "pcnt_caps.h": "1ed917724c3702489186e2cfd7a8698b04fc8334d4db159bc194225776c0d1bd",
+    "pcnt_struct.h": "e2776169fb4a48ef3e2ea4d57348e233926d9cec9cac8813aa21c93e964c5349",
+    "pcnt_reg.h": "140b5724be83fc0bf75afaad3bda47e31adde1f6e3c586a3070de11d39b23754"
+  },
+  "no_hardware_claim": true
+}

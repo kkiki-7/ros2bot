@@ -1,0 +1,7 @@
+#!/bin/sh
+# This root-controlled entry point accepts no command-line arguments.
+if [ "$#" -ne 0 ]; then
+    printf '%s\n' '{"schema_version":1,"result":"ERROR","code":64,"reason":"NO_ARGUMENTS_ALLOWED"}'
+    exit 64
+fi
+exec /usr/bin/python3 -I -B /usr/local/libexec/fishbot-agent-evidence.py </dev/null

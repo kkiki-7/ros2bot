@@ -1,0 +1,31 @@
+{
+  "started": "2026-11-22T23:18:52.670523+08:00",
+  "scope": "native parser only; no UART/NVS/hardware",
+  "case": "field_bounds",
+  "sources": {
+    "/home/kiki/fishbot4wd_v2/docs/verification/firmware_guards_20261122/guards_20261122_231050/before/src/fishbot_config.cpp": "e487d65b7d14163a8d9bf3922f9b73816faa3389cc0d27a2c6d74b0c579d4336",
+    "/home/kiki/fishbot4wd_v2/include/fishbot_config.h": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+    "/home/kiki/fishbot4wd_v2/test/native_config_parser/test_config_parser.cpp": "9b2622e0cd104a6ec1764257d3fba73c09b8edade09ea5960ace759035fd3060"
+  },
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/tmp/fishbot_parser_nuhbzlww",
+    "/home/kiki/fishbot4wd_v2/test/native_config_parser/test_config_parser.cpp",
+    "-o",
+    "/tmp/fishbot_parser_nuhbzlww/test_parser"
+  ],
+  "compile_returncode": 0,
+  "returncode": 1,
+  "passed_groups": 0,
+  "failed_groups": 1,
+  "ended": "2026-11-22T23:18:54.034182+08:00",
+  "status": "FAIL"
+}

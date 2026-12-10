@@ -1,0 +1,14 @@
+{
+  "run_id": "record_smoke",
+  "sources": [
+    "/home/kiki/fishbot4wd_v2/tools/verify_static_chain.py"
+  ],
+  "missing_configs": [],
+  "files": {
+    "check.json": "17183502e85e4465b9801fa7c26e4a0fc69b2e5c9aee48905600dd4018e7a7b1",
+    "messages.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RECORD.md": "bebfa588e8d7a2841c78242938bc5be58d0d48c67857d738579affd64584b39d",
+    "events.jsonl": "4cb3e7c26bf0f88756b32ecb0f86d2d31fcf555a98f5de979db5d4ea24b9fe46",
+    "configs/0_verify_static_chain.py": "0fae5ac34793f41a5cccf7c34c7b1425d92b310bd2f7f04fb9ce4493b2a46d02"
+  }
+}

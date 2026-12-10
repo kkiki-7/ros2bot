@@ -1,0 +1,1042 @@
+{
+  "run_id": "f02_f03_20261123_193714",
+  "generated": "2026-11-23T20:09:28.844234+08:00",
+  "scope": "All archive files except manifest.json itself and Python caches; raw/intermediate failures retained.",
+  "files": [
+    {
+      "path": "RECORD.md",
+      "sha256": "b891629b59a80d691d1561773c59944e8085d2aa28713a2032a06384a841116f",
+      "size": 4086
+    },
+    {
+      "path": "RISK_AND_DESIGN.md",
+      "sha256": "944901ce97a76c314718b4248d4bc05876b19460429b6e5cfac8c202d637b514",
+      "size": 3696
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "11322b34f0cdbde0f2073d7b6cc4d5564091b38a93f8f74e257f56f9147cbfb0",
+      "size": 4449
+    },
+    {
+      "path": "TEST_COVERAGE.md",
+      "sha256": "ae8e084d12b5d0ed8539b9f31a16409a2184503dc60a0743624d863c389f4fdc",
+      "size": 4604
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "1139a4537b5260a0fe7557a216e4af53b40d8190cbc7bc32b48181be2bdb5657",
+      "size": 4607
+    },
+    {
+      "path": "baseline_kinematics_tests.json",
+      "sha256": "0b5c1e087bc6861a92367abd34a87ec87c7dcb9051995771823d1eeaed664cd1",
+      "size": 342
+    },
+    {
+      "path": "baseline_regressions.json",
+      "sha256": "35ed8b0d45f3a8a65d57632d3314620d87bf11945a0c72d88792f0ee134e8a18",
+      "size": 729
+    },
+    {
+      "path": "before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+      "size": 36258
+    },
+    {
+      "path": "before/include/fishbot.h",
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+      "size": 3137
+    },
+    {
+      "path": "before/lib/Kinematics/Kinematics.cpp",
+      "sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+      "size": 14063
+    },
+    {
+      "path": "before/lib/Kinematics/Kinematics.h",
+      "sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+      "size": 5756
+    },
+    {
+      "path": "before/lib/PidController/PidController.cpp",
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "size": 3733
+    },
+    {
+      "path": "before/lib/PidController/PidController.h",
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "size": 668
+    },
+    {
+      "path": "before/platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "size": 1036
+    },
+    {
+      "path": "before/src/fishbot.cpp",
+      "sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+      "size": 48024
+    },
+    {
+      "path": "before/src/main.cpp",
+      "sha256": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+      "size": 3422
+    },
+    {
+      "path": "before/test/native_control/test_control.cpp",
+      "sha256": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+      "size": 6218
+    },
+    {
+      "path": "before/test/native_control_io/test_io.cpp",
+      "sha256": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+      "size": 6569
+    },
+    {
+      "path": "before/test/native_kinematics/test_kinematics.cpp",
+      "sha256": "00daa94bba87ad80f2d12eddbd6f364ea540de0db569f5250a7d9b2ee0541d5f",
+      "size": 3617
+    },
+    {
+      "path": "before/test/native_sensor_snapshot/test_snapshot.cpp",
+      "sha256": "90757a57148b3e9f207e2255014d4aec7b3127f562185cc92b455616474a6e34",
+      "size": 5711
+    },
+    {
+      "path": "before/test/native_startup/test_startup.cpp",
+      "sha256": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+      "size": 6300
+    },
+    {
+      "path": "before/tools/verify_config_service.py",
+      "sha256": "f8606f9e89fc0882b51e57fdf593f269f9a2aa39b6a9913d0ebfcfab802a6a80",
+      "size": 5843
+    },
+    {
+      "path": "before/tools/verify_control_boundary.py",
+      "sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+      "size": 3218
+    },
+    {
+      "path": "before/tools/verify_control_io_isolation.py",
+      "sha256": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+      "size": 4684
+    },
+    {
+      "path": "before/tools/verify_firmware_startup.py",
+      "sha256": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+      "size": 3352
+    },
+    {
+      "path": "before/tools/verify_kinematics_boundaries.py",
+      "sha256": "5464fa427615ae19555fa8da26935fe07ba0549b03e6d7caf2cfb78a367d3458",
+      "size": 2637
+    },
+    {
+      "path": "before/tools/verify_sensor_snapshot.py",
+      "sha256": "b0eb4fc2fbfb1f00bdf5aa1e1eb0dfc9077e332898df5a545ae2fc9b86b6f74d",
+      "size": 3754
+    },
+    {
+      "path": "build.log",
+      "sha256": "785230a927980062bcdbd51c01c8c0439995b62e9dbae5df48c0d040a105f477",
+      "size": 3856
+    },
+    {
+      "path": "build_01.log",
+      "sha256": "4b082d1b3bc4d849ee8b42fde7fe7fa483f90e73e3e0e9cea2d5bd8bf6b8d492",
+      "size": 10299
+    },
+    {
+      "path": "build_02.log",
+      "sha256": "64e25c9207c255981de52353c902f5c13fd9ed2f32621edcda8373c72d818ef9",
+      "size": 15549
+    },
+    {
+      "path": "build_before_final.log",
+      "sha256": "032417f36d6d9ea2ba2b0ecd970a2216fd268e19149645877b4c4e229c5ba592",
+      "size": 3694
+    },
+    {
+      "path": "build_final.log",
+      "sha256": "785230a927980062bcdbd51c01c8c0439995b62e9dbae5df48c0d040a105f477",
+      "size": 3856
+    },
+    {
+      "path": "build_metrics.json",
+      "sha256": "1f4adff7f7f132bf19e12db9c1c2a4e738b157a3323f674c2abfb2a0152997ca",
+      "size": 717
+    },
+    {
+      "path": "changes.json",
+      "sha256": "7dc07af6edbe2850f1332f116f1a93a31faeb98d15bfe13f0c65fdcb9aa6799a",
+      "size": 6872
+    },
+    {
+      "path": "changes.patch",
+      "sha256": "4e79ccd296eccebd28819b57f209bd816827f4372947d404bd947aad20c31377",
+      "size": 44715
+    },
+    {
+      "path": "collect_evidence.py",
+      "sha256": "ee09aed17039e6caf46c652cada99c9f736c8562fdb506d07ef243d7f127dc09",
+      "size": 10614
+    },
+    {
+      "path": "consistency.json",
+      "sha256": "fd2b7c210423e0b61b1cc0142f8acd017d92a405810081f50141558f2b155f51",
+      "size": 16585
+    },
+    {
+      "path": "dependency_evidence/Esp32McpwmMotor.cpp",
+      "sha256": "5021167cd6daaed76f270a2a814bd46cc48c5e509ea29919a7f27ffb5055b7c7",
+      "size": 2770
+    },
+    {
+      "path": "dependency_evidence/Esp32McpwmMotor.h",
+      "sha256": "f6640dcdc84f89f450ea1b3050bc4346ba964d0282c91a13442d35636060fe35",
+      "size": 661
+    },
+    {
+      "path": "dependency_evidence/Esp32PcntEncoder.cpp",
+      "sha256": "6919826247ed30aa808e7b177503639d9ff4cc8d14649455725ed483a58f72d0",
+      "size": 3848
+    },
+    {
+      "path": "dependency_evidence/Esp32PcntEncoder.h",
+      "sha256": "a401b4108c3371a9cc54bcdd96be568d58902f78b6f15b7b646acb682b5a01b9",
+      "size": 713
+    },
+    {
+      "path": "dependency_evidence/arduino_main.cpp",
+      "sha256": "130ee85dbf77f5343ce3b7a4f9b9355316fb293105603af8cd70ebbcaff5d9ff",
+      "size": 1709
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/FrameworkArduino/main.cpp.d",
+      "sha256": "ef90ce26434bb4bee169c8ee89c8a696c5fb8f438ed3f6f405d41ff93c78087b",
+      "size": 26927
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/lib382/Kinematics/Kinematics.cpp.d",
+      "sha256": "61f30a20304b285d72fe72acf226c2c640c15e5ba418b719ea3dd6f03c9ef71f",
+      "size": 26440
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/checked_control_io.cpp.d",
+      "sha256": "0c903170ea769fa231775057d0693bc1939cf9ccd40053c6c50b080e66ed196d",
+      "size": 27050
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/fishbot.cpp.d",
+      "sha256": "c389c659db6576a3e930994bd3db155daacb68a056cb86dd49e9268ea665b8de",
+      "size": 62028
+    },
+    {
+      "path": "dependency_evidence/build_dependencies/src/main.cpp.d",
+      "sha256": "9a388193a7f203ed591182c088d85f1668c388b972f35c22d58a82269b04efd4",
+      "size": 60861
+    },
+    {
+      "path": "dependency_evidence/mcpwm_idf.h",
+      "sha256": "9b1667448750f2f1eed5112fb2bad0ffd97d897d9588fbb629c397b95143d2eb",
+      "size": 36344
+    },
+    {
+      "path": "dependency_evidence/package_versions.txt",
+      "sha256": "25c675e0e5ab7021d856268ddb1a6a6d09ea31c5d7acaca2e41840a62a545c0b",
+      "size": 1783
+    },
+    {
+      "path": "dependency_evidence/pcnt_idf.h",
+      "sha256": "12821a704b3851f8c28d5d1b840533f875916ed07acce99a344f740cd0489421",
+      "size": 15629
+    },
+    {
+      "path": "dependency_evidence/pcnt_ll.h",
+      "sha256": "e2aa3018b8094cb42524e71719fbd207cd138e61393ca5ab9db23f9397918a64",
+      "size": 11782
+    },
+    {
+      "path": "dependency_evidence/sdkconfig.h",
+      "sha256": "64e2f7e69a043f93df887256ad2ff0f18850e3559c4abfcc50e2c4eb174743a7",
+      "size": 44425
+    },
+    {
+      "path": "encoder_audit.md",
+      "sha256": "e7da2a812cef32c136f32dedd5187e88071795e7f734c5c3d5674c4a5fd33096",
+      "size": 3642
+    },
+    {
+      "path": "evidence_reuse.json",
+      "sha256": "6965063027a8618f9d1800ce822dd7982e26410e8f7a52ca94177779e10fde9a",
+      "size": 2654
+    },
+    {
+      "path": "fault_state_machine.md",
+      "sha256": "1aa2b2b9b89930b2fefc082bfdf3cf6240f7328966211a76b6c8e668824c3ccf",
+      "size": 3730
+    },
+    {
+      "path": "finalize_evidence.py",
+      "sha256": "15ea2591d4ad1dcc4b2a4d3c15e5e2e8224017deed69c4558da9e2a60f18cb6e",
+      "size": 4479
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+      "size": 900832
+    },
+    {
+      "path": "firmware/firmware.elf",
+      "sha256": "69b33340c0bca0343870c5e3a0c4bf4cd2c2e32b2282ba224d0b2ba769db1477",
+      "size": 17676128
+    },
+    {
+      "path": "firmware/firmware.map",
+      "sha256": "45433da0dfe1f651e88cfcf652295dfd85fcf006117047d7cfe673893d8e2447",
+      "size": 15595922
+    },
+    {
+      "path": "firmware_intermediate/firmware.bin",
+      "sha256": "d7961ebb09666764557345a4af7153be9db486e27398cf86f30d0d78ab56a051",
+      "size": 900800
+    },
+    {
+      "path": "firmware_intermediate/firmware.elf",
+      "sha256": "cbb29a92bead5b7e12c220c3f165abce5b323ce43b073e77309da795a810d809",
+      "size": 17675676
+    },
+    {
+      "path": "firmware_intermediate/firmware.map",
+      "sha256": "0202832d9ba619305611cb2fb6fadfd8908fa258a98496acbd9a922f992b3c0d",
+      "size": 15596057
+    },
+    {
+      "path": "review/agent_read_only.txt",
+      "sha256": "5912436e644b46a5e02c431e3cdf6540ab145a0e71a5408a86c382179821d2dc",
+      "size": 79
+    },
+    {
+      "path": "review/atomic_helpers.json",
+      "sha256": "1231b4be57a1f7c92a8c395daaabe885876d8bb0ceec9b057de894263339827a",
+      "size": 6304
+    },
+    {
+      "path": "review/build_dependencies.json",
+      "sha256": "1b2b488b6b95a9ed85827dfcbe69fc21a9650a87c138b69ad1c74982eae499c4",
+      "size": 1023
+    },
+    {
+      "path": "review/control_paths.disassembly.txt",
+      "sha256": "1d7fdf44847fd5f8810a3665795df3e36c64557ad91f0f53d6e0f4d346141a18",
+      "size": 35299
+    },
+    {
+      "path": "review/f01_source_map_reference.json",
+      "sha256": "a997d7054adf12bcd53b28e0ec6ad0bda434d1183290f8c10a7d274f54f3e7bf",
+      "size": 3915
+    },
+    {
+      "path": "review/sections.txt",
+      "sha256": "9e3e7124609ab47fdf913552404c07b8804eacc6cc23b800d72f804cb3fea8d2",
+      "size": 18269
+    },
+    {
+      "path": "review/static_review.json",
+      "sha256": "b114a54c0e70663f5cee0db9eb20e37d9fe254b678fedfa0b249e877e52c93a2",
+      "size": 1870
+    },
+    {
+      "path": "review/static_review_initial.json",
+      "sha256": "29bf9997e6b5ab3361fed5f06267c34e32afca787e7b4611afe7174ff2176eb5",
+      "size": 1497
+    },
+    {
+      "path": "review/symbol_checks.json",
+      "sha256": "ab3a06e4d7393f27f7a7274fbfb7164a36bc618b0b7d1251a32452335b0fa1a3",
+      "size": 205
+    },
+    {
+      "path": "review/symbols.txt",
+      "sha256": "3d245763019c3b271b5acc9a7f31bc3d67717f9fc3f6be4fde000cc8002b32a1",
+      "size": 343811
+    },
+    {
+      "path": "review/symbols_final.txt",
+      "sha256": "bb94bb74b9111a6b757f6cd5d80af283b2ccee21f00c5c1ca30bee1febb11157",
+      "size": 331224
+    },
+    {
+      "path": "review/symbols_raw.txt",
+      "sha256": "8a456b030563913c9237a24562e6d668ff264b24c82ad66514b82055792ec467",
+      "size": 337141
+    },
+    {
+      "path": "review/ubuntu_time.txt",
+      "sha256": "4efaf763ec21338f754d75aa1fa5416c745ba3568662b47d2ca1b55e7fd062df",
+      "size": 26
+    },
+    {
+      "path": "rollback.md",
+      "sha256": "3686b973f952816b056c44f9a309229bfadd4775ed9bbd2230999f15a2f288e1",
+      "size": 1859
+    },
+    {
+      "path": "source_map.json",
+      "sha256": "458a012820ff2d35cf03da9688c8844fd6ace20961d9b9835866c8295a2f8528",
+      "size": 12055
+    },
+    {
+      "path": "sources/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d",
+      "size": 39084
+    },
+    {
+      "path": "sources/extra_packages/fishbot_interfaces/srv/FishBotConfig.srv",
+      "sha256": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5",
+      "size": 51
+    },
+    {
+      "path": "sources/include/README",
+      "sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4",
+      "size": 1386
+    },
+    {
+      "path": "sources/include/checked_control_io.h",
+      "sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+      "size": 773
+    },
+    {
+      "path": "sources/include/control_faults.h",
+      "sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "size": 8105
+    },
+    {
+      "path": "sources/include/fishbot.h",
+      "sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43",
+      "size": 3293
+    },
+    {
+      "path": "sources/include/fishbot_config.h",
+      "sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "size": 6026
+    },
+    {
+      "path": "sources/include/fishlog.h",
+      "sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c",
+      "size": 2500
+    },
+    {
+      "path": "sources/lib/Imu/ImuDriver.cpp",
+      "sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "size": 2569
+    },
+    {
+      "path": "sources/lib/Imu/ImuDriver.h",
+      "sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+      "size": 1562
+    },
+    {
+      "path": "sources/lib/Kinematics/Kinematics.cpp",
+      "sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+      "size": 14760
+    },
+    {
+      "path": "sources/lib/Kinematics/Kinematics.h",
+      "sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+      "size": 5832
+    },
+    {
+      "path": "sources/lib/MicroRosRwm/micro_ros_transport_serial.cpp",
+      "sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825",
+      "size": 1012
+    },
+    {
+      "path": "sources/lib/MicroRosRwm/micro_ros_transport_serial.h",
+      "sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a",
+      "size": 709
+    },
+    {
+      "path": "sources/lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "size": 2363
+    },
+    {
+      "path": "sources/lib/MicroRosRwm/micro_ros_transport_wifi_udp.h",
+      "sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef",
+      "size": 2731
+    },
+    {
+      "path": "sources/lib/PidController/PidController.cpp",
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "size": 3733
+    },
+    {
+      "path": "sources/lib/PidController/PidController.h",
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "size": 668
+    },
+    {
+      "path": "sources/platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "size": 1036
+    },
+    {
+      "path": "sources/src/checked_control_io.cpp",
+      "sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+      "size": 4022
+    },
+    {
+      "path": "sources/src/fishbot.cpp",
+      "sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "size": 56298
+    },
+    {
+      "path": "sources/src/fishbot_config.cpp",
+      "sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "size": 14065
+    },
+    {
+      "path": "sources/src/main.cpp",
+      "sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+      "size": 3580
+    },
+    {
+      "path": "sources/test/native_config_service/test_config_service.cpp",
+      "sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+      "size": 17771
+    },
+    {
+      "path": "sources/test/native_control/test_control.cpp",
+      "sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "size": 7912
+    },
+    {
+      "path": "sources/test/native_control_io/test_io.cpp",
+      "sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727",
+      "size": 6666
+    },
+    {
+      "path": "sources/test/native_faults/stubs/Arduino.h",
+      "sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd",
+      "size": 623
+    },
+    {
+      "path": "sources/test/native_faults/stubs/driver/mcpwm.h",
+      "sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198",
+      "size": 810
+    },
+    {
+      "path": "sources/test/native_faults/stubs/driver/pcnt.h",
+      "sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7",
+      "size": 1092
+    },
+    {
+      "path": "sources/test/native_faults/test_faults.cpp",
+      "sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3",
+      "size": 23233
+    },
+    {
+      "path": "sources/test/native_kinematics/Arduino.h",
+      "sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+      "size": 220
+    },
+    {
+      "path": "sources/test/native_kinematics/test_kinematics.cpp",
+      "sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+      "size": 3740
+    },
+    {
+      "path": "sources/test/native_sensor_snapshot/test_snapshot.cpp",
+      "sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893",
+      "size": 6124
+    },
+    {
+      "path": "sources/test/native_startup/test_startup.cpp",
+      "sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f",
+      "size": 6607
+    },
+    {
+      "path": "sources/tools/verify_config_service.py",
+      "sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+      "size": 6034
+    },
+    {
+      "path": "sources/tools/verify_control_boundary.py",
+      "sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "size": 3468
+    },
+    {
+      "path": "sources/tools/verify_control_io_isolation.py",
+      "sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "size": 5014
+    },
+    {
+      "path": "sources/tools/verify_fault_management.py",
+      "sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b",
+      "size": 3706
+    },
+    {
+      "path": "sources/tools/verify_firmware_startup.py",
+      "sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0",
+      "size": 3381
+    },
+    {
+      "path": "sources/tools/verify_kinematics_boundaries.py",
+      "sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7",
+      "size": 2758
+    },
+    {
+      "path": "sources/tools/verify_pcnt_original_failures.py",
+      "sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72",
+      "size": 3704
+    },
+    {
+      "path": "sources/tools/verify_sensor_snapshot.py",
+      "sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a",
+      "size": 3757
+    },
+    {
+      "path": "summary.json",
+      "sha256": "644e69f92e611848e8b0baf03f5140412a2b7e4006f057a8a7b4cf104f6b1069",
+      "size": 939
+    },
+    {
+      "path": "tests/config_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/config_01/report.json",
+      "sha256": "62c34310602e0460b9567950f5a86624c7f8d94e16962d572d0c96084538bb5d",
+      "size": 1397
+    },
+    {
+      "path": "tests/config_01/tests.log",
+      "sha256": "a7a850c5978cc7456a2b17af59ed54a07edcfee4826e67afde6db7eb30fff4f9",
+      "size": 626
+    },
+    {
+      "path": "tests/config_02/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/config_02/report.json",
+      "sha256": "a795a196c34f328f8249f462720d03e66b9f2d780f6609b9403fcf142bf7bfdc",
+      "size": 1397
+    },
+    {
+      "path": "tests/config_02/tests.log",
+      "sha256": "a7a850c5978cc7456a2b17af59ed54a07edcfee4826e67afde6db7eb30fff4f9",
+      "size": 626
+    },
+    {
+      "path": "tests/config_02_stdout.json",
+      "sha256": "a795a196c34f328f8249f462720d03e66b9f2d780f6609b9403fcf142bf7bfdc",
+      "size": 1397
+    },
+    {
+      "path": "tests/control_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/control_01/report.json",
+      "sha256": "42aa459d0e7dedacfcc6db266e3578cb981fae4cb5168e42df8ae41b8310cae6",
+      "size": 1045
+    },
+    {
+      "path": "tests/control_01/tests.log",
+      "sha256": "ddccd1dffd8a77cb1bd5026d15d2003c50ee265472aa983c70fa5a521787349f",
+      "size": 207
+    },
+    {
+      "path": "tests/control_02/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/control_02/report.json",
+      "sha256": "3277fc8358d8da187c5d060cbd07e59d4dd32fdf638c90a0b542ebed270de15f",
+      "size": 1045
+    },
+    {
+      "path": "tests/control_02/tests.log",
+      "sha256": "ddccd1dffd8a77cb1bd5026d15d2003c50ee265472aa983c70fa5a521787349f",
+      "size": 207
+    },
+    {
+      "path": "tests/control_03/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/control_03/report.json",
+      "sha256": "961eecd71640ecc0f351cb6966d7b5975206cc3124408e2fa05ba872511682f9",
+      "size": 1045
+    },
+    {
+      "path": "tests/control_03/tests.log",
+      "sha256": "6944b0da38ec7389df13fc19733f8a57b5aa5c273c3b148c3816c1f33d9c031e",
+      "size": 240
+    },
+    {
+      "path": "tests/f01_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/f01_01/report.json",
+      "sha256": "96ca8bf25a1e8fd3d97a218234752e9e983182da83217d882f959cf1add3a466",
+      "size": 1356
+    },
+    {
+      "path": "tests/f01_01/tests.log",
+      "sha256": "9b5354eb6e45ecb82b5b0ae24f8b1f2c7521f6b25aea0eb1e2cabcbb13727546",
+      "size": 656
+    },
+    {
+      "path": "tests/f01_02/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/f01_02/report.json",
+      "sha256": "6b92371965c61ae50b2fe731a38169c962dbf5141d612cfc50d008aedca05bb2",
+      "size": 1357
+    },
+    {
+      "path": "tests/f01_02/tests.log",
+      "sha256": "3bb94827ab00ea31d167be2bc4a38c2303b1a7f3d490b56c2356c965e98ff8dd",
+      "size": 612
+    },
+    {
+      "path": "tests/f01_03/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/f01_03/report.json",
+      "sha256": "344b521b69f5c82936fb56a8f1caedf5c2d724ec0d8fd6340a46a77f7c84ad31",
+      "size": 1357
+    },
+    {
+      "path": "tests/f01_03/tests.log",
+      "sha256": "3bb94827ab00ea31d167be2bc4a38c2303b1a7f3d490b56c2356c965e98ff8dd",
+      "size": 612
+    },
+    {
+      "path": "tests/f01_04/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/f01_04/report.json",
+      "sha256": "15a131e702049f3d1b64f49bc7c66101f810f4dfaca5e957d4589b6e3584c9e2",
+      "size": 1357
+    },
+    {
+      "path": "tests/f01_04/tests.log",
+      "sha256": "3bb94827ab00ea31d167be2bc4a38c2303b1a7f3d490b56c2356c965e98ff8dd",
+      "size": 612
+    },
+    {
+      "path": "tests/faults_01/compile.log",
+      "sha256": "7083d0b5954f845a7e8c0812a736f00398e10bc7b8de45e10937131fa55d91a5",
+      "size": 1181
+    },
+    {
+      "path": "tests/faults_01/report.json",
+      "sha256": "9b8eb610b69cc8420358e2aa78ff2622cf9214860626e3f6cbbc1ec739169a70",
+      "size": 2651
+    },
+    {
+      "path": "tests/faults_02/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/faults_02/report.json",
+      "sha256": "a860147a98c41858a852e98cbec82dde1e80806250b729bd29d366273cd1d4cf",
+      "size": 2696
+    },
+    {
+      "path": "tests/faults_02/tests.log",
+      "sha256": "9a172c2ed1282967b1ad959f6f52093b5ffe90dd4dab900c0da28c6c5a234b0d",
+      "size": 1155
+    },
+    {
+      "path": "tests/faults_03/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/faults_03/report.json",
+      "sha256": "b17433c096f1fce47a928fc175be0241400ff9dd2bb42b10c498b837d18ce003",
+      "size": 2696
+    },
+    {
+      "path": "tests/faults_03/tests.log",
+      "sha256": "7f937a18f74292faa6d7dc27338ed850b9f952e1c7a596d7f424436587dc9a56",
+      "size": 1137
+    },
+    {
+      "path": "tests/faults_04/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/faults_04/report.json",
+      "sha256": "964be7340b140f23aa767151a4376089f75c2503b6d0881bba4cb496160a208d",
+      "size": 2696
+    },
+    {
+      "path": "tests/faults_04/tests.log",
+      "sha256": "d0b22461dfad9291496f410dbadd72adb1ce2e90bdff1bb2f2963065d73a514f",
+      "size": 1215
+    },
+    {
+      "path": "tests/faults_05/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/faults_05/report.json",
+      "sha256": "0db0604dbbd2ed74aeea3bc858b380b665d0d2ea473490f7623b4a8753fb8a51",
+      "size": 2696
+    },
+    {
+      "path": "tests/faults_05/tests.log",
+      "sha256": "185b3f826f739b781cb3c3aeba003bf7872d0a1da94c7a5e5fc1ddaa57d09522",
+      "size": 1249
+    },
+    {
+      "path": "tests/faults_06/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/faults_06/report.json",
+      "sha256": "2969b1545a207222d9bcee9144dca1b71f66a7fc9397786522a2cc794b9a8682",
+      "size": 2696
+    },
+    {
+      "path": "tests/faults_06/tests.log",
+      "sha256": "a5a4eb9887d942045807b55993d8faaf0623b06387bd376a09520d8cbae05c91",
+      "size": 1318
+    },
+    {
+      "path": "tests/final_selection.json",
+      "sha256": "d8a8fc4de53494b5ce64e6a48e02c859ec57441b493504a650606a5d3ae97eb5",
+      "size": 1814
+    },
+    {
+      "path": "tests/kinematics_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/kinematics_01/report.json",
+      "sha256": "a4ccc92e4fdd65b46a63cc4f9d486564d4fd2d1b95d0d7ca87017e3de684c191",
+      "size": 1559
+    },
+    {
+      "path": "tests/kinematics_01/tests.log",
+      "sha256": "31ae8b05e772d7589e405a028728b40106fe0277589fa43048fe9deeaa7b6074",
+      "size": 254
+    },
+    {
+      "path": "tests/pcnt_red/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/pcnt_red/ignored_read_error.log",
+      "sha256": "aa48f4883cf21d84136998a6d43479fd0589194ee33b14202f39d54202d4de6d",
+      "size": 57
+    },
+    {
+      "path": "tests/pcnt_red/report.json",
+      "sha256": "361f474c2c9436bec15dbed88eb0edeb059a502619439b414c024e41f0a3691b",
+      "size": 867
+    },
+    {
+      "path": "tests/pcnt_red/signed_accumulator_overflow.log",
+      "sha256": "14e6e7451f6e7e1e1e2229a2abad22dc1416bd52c665f9439f85cf2dfda60018",
+      "size": 139
+    },
+    {
+      "path": "tests/pcnt_red/torn_count.log",
+      "sha256": "ae18768e1749a6874b4e071dabcd3f1cd1e461e0c52e05f12c9bd4ac383082bc",
+      "size": 47
+    },
+    {
+      "path": "tests/pcnt_red_corrected_masks/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/pcnt_red_corrected_masks/ignored_read_error.log",
+      "sha256": "aa48f4883cf21d84136998a6d43479fd0589194ee33b14202f39d54202d4de6d",
+      "size": 57
+    },
+    {
+      "path": "tests/pcnt_red_corrected_masks/report.json",
+      "sha256": "4c82bcfc87c641e5cf4db26a140caedcda4286c353616dfeda0fb732a09a5a7c",
+      "size": 867
+    },
+    {
+      "path": "tests/pcnt_red_corrected_masks/signed_accumulator_overflow.log",
+      "sha256": "8fd39aa6bcd75b9e8a835c1c60d851d60fab346abe907910557c8be0cda6d634",
+      "size": 139
+    },
+    {
+      "path": "tests/pcnt_red_corrected_masks/torn_count.log",
+      "sha256": "ae18768e1749a6874b4e071dabcd3f1cd1e461e0c52e05f12c9bd4ac383082bc",
+      "size": 47
+    },
+    {
+      "path": "tests/sensor_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/sensor_01/report.json",
+      "sha256": "6019d5af8599b90577116caa9ee7b4a3e4ac30259a30cf127d3054fced5be7aa",
+      "size": 1209
+    },
+    {
+      "path": "tests/sensor_01/tests.log",
+      "sha256": "85df16af057600a27f3189b4c7201195e3af142018faac839bdd80287cff35a0",
+      "size": 204
+    },
+    {
+      "path": "tests/sensor_02/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/sensor_02/report.json",
+      "sha256": "f55f5ba3a41e520c18d99331de352fd9e5a02973adfd47ecb3ff6a0b437a8da9",
+      "size": 1209
+    },
+    {
+      "path": "tests/sensor_02/tests.log",
+      "sha256": "4489ec247e204e7ee0f44f024322d002e6b6c73a12f7dfa5d41bedd95716be95",
+      "size": 241
+    },
+    {
+      "path": "tests/startup_01/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/startup_01/report.json",
+      "sha256": "e48e6a45c269cc8ef3620a800d3cda1039e66190b74313c599e7053f129c7dd8",
+      "size": 1128
+    },
+    {
+      "path": "tests/startup_01/tests.log",
+      "sha256": "a529e4ac734198cad2553df8ab33fec524de680f7a2b7adc8d51d20e822161c5",
+      "size": 211
+    },
+    {
+      "path": "tests/startup_02/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "tests/startup_02/report.json",
+      "sha256": "fe396e9f3a516c8427c653b224607455056baa210742dd22e71a9dfa416891b2",
+      "size": 1128
+    },
+    {
+      "path": "tests/startup_02/tests.log",
+      "sha256": "a529e4ac734198cad2553df8ab33fec524de680f7a2b7adc8d51d20e822161c5",
+      "size": 211
+    },
+    {
+      "path": "tests/startup_02_stdout.json",
+      "sha256": "fe396e9f3a516c8427c653b224607455056baa210742dd22e71a9dfa416891b2",
+      "size": 1128
+    },
+    {
+      "path": "ubuntu_before/docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "sha256": "bcb97211f4086ff7ed1fba2cecc5295888ea265245d18f051dcb818f89d9619f",
+      "size": 36258
+    },
+    {
+      "path": "ubuntu_before/include/fishbot.h",
+      "sha256": "617e9fc49cb4a3e2c27c4fdcc9ab7d37d98c03aca0b54ce58e87665fe2689fdf",
+      "size": 3137
+    },
+    {
+      "path": "ubuntu_before/lib/Kinematics/Kinematics.cpp",
+      "sha256": "70d2da1dfc753e5505fd84e85fd03547220edd35c8707db4c1d5925f8580a972",
+      "size": 14063
+    },
+    {
+      "path": "ubuntu_before/lib/Kinematics/Kinematics.h",
+      "sha256": "3b6b4be0db635fa90bf3430bfecb54fc3091ec09d0e6e112adc2e9ee429065c5",
+      "size": 5756
+    },
+    {
+      "path": "ubuntu_before/lib/PidController/PidController.cpp",
+      "sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "size": 3733
+    },
+    {
+      "path": "ubuntu_before/lib/PidController/PidController.h",
+      "sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "size": 668
+    },
+    {
+      "path": "ubuntu_before/platformio.ini",
+      "sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "size": 1036
+    },
+    {
+      "path": "ubuntu_before/src/fishbot.cpp",
+      "sha256": "fce0b594b6c8682948158e62b0b025cce8a5bfafad2efa19d51a4e1ebb789a45",
+      "size": 48024
+    },
+    {
+      "path": "ubuntu_before/src/main.cpp",
+      "sha256": "610b1e47649465c10aa58ee8a7c6c9eea112091a3ff8eca417731881a7b44fd6",
+      "size": 3422
+    },
+    {
+      "path": "ubuntu_before/test/native_control/test_control.cpp",
+      "sha256": "d57691b4f92aee352b3c8567c1cc622a50c710fd8bdad827f08529fefd75ae50",
+      "size": 6218
+    },
+    {
+      "path": "ubuntu_before/test/native_control_io/test_io.cpp",
+      "sha256": "6b49d79d13fa8ff12d320875a964e41e0b50e1182f92db3fcf3687391af3e57c",
+      "size": 6569
+    },
+    {
+      "path": "ubuntu_before/test/native_startup/test_startup.cpp",
+      "sha256": "da2c2a145d923adca1aa27aad10d97bb69be4293a7fe212f03b814765f8a3f07",
+      "size": 6300
+    },
+    {
+      "path": "ubuntu_before/tools/verify_control_boundary.py",
+      "sha256": "c97caee59a6a3ea73b47d3143c23967b488252a24096789a168a4ef6b661c78d",
+      "size": 3218
+    },
+    {
+      "path": "ubuntu_before/tools/verify_control_io_isolation.py",
+      "sha256": "eb5c059750a2be01f1abd809954f4958c635d305c81bbebf83e858d2f43f4504",
+      "size": 4684
+    },
+    {
+      "path": "ubuntu_before/tools/verify_firmware_startup.py",
+      "sha256": "529f22a3d262c2ff0b78e270229b5625be4196dbd484299a7f74f0a8d4077627",
+      "size": 3352
+    }
+  ]
+}

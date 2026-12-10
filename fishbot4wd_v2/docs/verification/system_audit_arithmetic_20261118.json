@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-11-18T09:37:52.791158+00:00",
+  "kind": "static arithmetic reproduction from source; NOT a hardware measurement",
+  "speed_factor_basis": "historical dspeed_factor=103.13 multiplied by 1000 in setup_fishbot",
+  "wheel_speed_integer_division": [
+    {
+      "dt_us": 10000,
+      "delta_ticks": 10,
+      "current_mmps": 100,
+      "float_reference_mmps": 103.13,
+      "error_percent": -3.035004363424798
+    },
+    {
+      "dt_us": 12000,
+      "delta_ticks": 12,
+      "current_mmps": 96,
+      "float_reference_mmps": 103.13,
+      "error_percent": -6.9136041888878115
+    },
+    {
+      "dt_us": 20000,
+      "delta_ticks": 20,
+      "current_mmps": 100,
+      "float_reference_mmps": 103.13,
+      "error_percent": -3.035004363424798
+    },
+    {
+      "dt_us": 30000,
+      "delta_ticks": 30,
+      "current_mmps": 90,
+      "float_reference_mmps": 103.13,
+      "error_percent": -12.731503927082322
+    },
+    {
+      "dt_us": 150000,
+      "delta_ticks": 150,
+      "current_mmps": 0,
+      "float_reference_mmps": 103.13,
+      "error_percent": -100.0
+    }
+  ],
+  "integration_dt_example": {
+    "dt_us": 10999,
+    "current_s": 0.01,
+    "float_reference_s": 0.010999
+  },
+  "differential_forward_inverse": [
+    {
+      "v_mmps": 100.0,
+      "w_radps": 0.0,
+      "wheels_mmps": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "forward_v_mmps": 100.0,
+      "forward_w_radps": 0.0
+    },
+    {
+      "v_mmps": 0.0,
+      "w_radps": 0.25,
+      "wheels_mmps": [
+        -21.25,
+        21.25,
+        -21.25,
+        21.25
+      ],
+      "forward_v_mmps": 0.0,
+      "forward_w_radps": 0.25
+    },
+    {
+      "v_mmps": 80.0,
+      "w_radps": -0.3,
+      "wheels_mmps": [
+        105.5,
+        54.5,
+        105.5,
+        54.5
+      ],
+      "forward_v_mmps": 80.0,
+      "forward_w_radps": -0.3
+    }
+  ],
+  "pure_rotation_wheel_speed_mmps": 25.5,
+  "tick_quantization_at_10ms_mmps": 10.313,
+  "gate_ramp_s_from_zero_to_015": 1.4999999999999998
+}

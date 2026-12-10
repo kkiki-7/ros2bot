@@ -1,0 +1,26 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-24-22-44-47-626210-kiki-VMware-Virtual-Platform-14063
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [14112]
+[async_slam_toolbox_node-1] [INFO] [1795531489.947126392] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795531490.210002055] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795531490.223604744] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795531490.223914489] [slam_toolbox]: CeresSolver: Using HuberLoss loss function.
+[async_slam_toolbox_node-1] [INFO] [1795531490.223929442] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795531490.395392315] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : laser_frame]
+[async_slam_toolbox_node-1] [INFO] [1795532215.523174720] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795532215.221 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795532512.411731962] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795532512.111 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795532595.755684350] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795532595.455 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795532764.884890362] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795532764.579 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795533040.337658026] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795533040.036 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795533396.365759021] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795533396.065 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795533547.607733989] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795533547.306 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795533903.795814546] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795533903.495 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534355.101366322] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534354.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534371.216158130] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534370.915 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534376.686394859] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534376.386 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534379.221528862] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534378.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534425.956314579] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534425.656 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795534508.860689285] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795534507.955 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

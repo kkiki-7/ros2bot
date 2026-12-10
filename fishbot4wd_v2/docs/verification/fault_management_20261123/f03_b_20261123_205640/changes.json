@@ -1,0 +1,71 @@
+{
+  "run_id": "f03_b_20261123_205640",
+  "scope": "Offline F03 rearm audit and state-machine hardening; no hardware/runtime actions",
+  "production_changes": [
+    {
+      "path": "include/control_faults.h",
+      "before_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "before_copy": "docs/verification/fault_management_20261123/f03_b_20261123_205640/before/include/control_faults.h",
+      "after_sha256": "6ee52cb6fc7aa86c8979d142100b1bd91324cf410417afc2bf49c2922c547764",
+      "summary": "Test-only authority seam, request/generation/freshness checks, pending timeout and expanded recovery evidence; production authority remains unavailable"
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "before_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "before_copy": "docs/verification/fault_management_20261123/f02_f03_20261123_193714/sources/src/fishbot.cpp; independently recorded in F10-A1 dependency_evidence.json; F10-A1 reports production_changes=false",
+      "after_sha256": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935",
+      "summary": "Control thread processes pending rearm timeout and invalidates motion command epoch"
+    }
+  ],
+  "test_and_tool_changes": [
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "before_sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930ba20cf33238121bc94636aa3",
+      "after_sha256": "e0e8b09b6f9e76b188090f3ca2d7fe72d03d64e6aade86af3ea8a21113316171",
+      "summary": "Adds F03 transaction, precondition, timeout, stale/replay, stop/fault and lock-boundary cases; 59 named groups defined, not run"
+    },
+    {
+      "path": "test/native_faults/test_rearm_production_lock.cpp",
+      "before_sha256": null,
+      "after_sha256": "0dc5cc8e7db665634205df0fb2c6cd1ba43776d83676f3798eee891e74cc15cd",
+      "summary": "New standalone compile/run assertion that default production authority cannot rearm"
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "before_sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "after_sha256": "07aae44d665138715f76e3aaf5f002b27c3622fe5fdac84f36edfb4a930ac7b1",
+      "summary": "Extends native control harness for the test-only rearm seam"
+    },
+    {
+      "path": "tools/verify_fault_management.py",
+      "before_sha256": "77a541f5e49822b5e25f0b20bc2a46abe1e712b3528d20d7a9a413dfc5eaf04b",
+      "after_sha256": "223e9adb2d6b2bd5dd40311b0d48d4db813212cbeadb0c2a2ecb2423e2b4af1a",
+      "summary": "Runner includes standalone default-production-lock build/run"
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "before_sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "after_sha256": "c8445fcdf54588045b24f7c3de61571268233a290bdd270664be456f6795a70d",
+      "summary": "Extracted control test build enables the guarded test-only authorization seam"
+    }
+  ],
+  "documentation_changes": [
+    "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/TEST_COVERAGE.md",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/rearm_state_machine.md",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/rollback.md",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/summary.json"
+  ],
+  "new_archive_documents": [
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/changes.json",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/consistency.json",
+    "docs/verification/fault_management_20261123/f03_b_20261123_205640/manifest.json"
+  ],
+  "not_modified": [
+    "platformio.ini",
+    "PCNT driver dependencies",
+    "firmware configuration and ROS launch files"
+  ],
+  "build_artifacts": null,
+  "new_firmware_sha256": null
+}

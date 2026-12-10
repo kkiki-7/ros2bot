@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/home/kiki/fishbot4wd_v2/.pio/build/fishbot_motion_control_four_driver_v2/FrameworkArduino/main.cpp.d",
+    "sha256": "ef90ce26434bb4bee169c8ee89c8a696c5fb8f438ed3f6f405d41ff93c78087b"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/.pio/build/fishbot_motion_control_four_driver_v2/src/main.cpp.d",
+    "sha256": "9a388193a7f203ed591182c088d85f1668c388b972f35c22d58a82269b04efd4"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/.pio/build/fishbot_motion_control_four_driver_v2/src/fishbot.cpp.d",
+    "sha256": "c389c659db6576a3e930994bd3db155daacb68a056cb86dd49e9268ea665b8de"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/.pio/build/fishbot_motion_control_four_driver_v2/src/checked_control_io.cpp.d",
+    "sha256": "0c903170ea769fa231775057d0693bc1939cf9ccd40053c6c50b080e66ed196d"
+  },
+  {
+    "path": "/home/kiki/fishbot4wd_v2/.pio/build/fishbot_motion_control_four_driver_v2/lib382/Kinematics/Kinematics.cpp.d",
+    "sha256": "61f30a20304b285d72fe72acf226c2c640c15e5ba418b719ea3dd6f03c9ef71f"
+  }
+]

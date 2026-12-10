@@ -1,0 +1,323 @@
+{
+  "status": "PASS",
+  "checked": "2026-11-23T20:08:20.787859+08:00",
+  "source_files": [
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "windows_sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d",
+      "ubuntu_sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d",
+      "archived_sha256": "fc9bd92e9f3a8cf9060f40ba30d064b73e359d2a3e69140e0c249fc0d8f9a00d",
+      "match": true
+    },
+    {
+      "path": "extra_packages/fishbot_interfaces/srv/FishBotConfig.srv",
+      "windows_sha256": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5",
+      "ubuntu_sha256": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5",
+      "archived_sha256": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5",
+      "match": true
+    },
+    {
+      "path": "include/README",
+      "windows_sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4",
+      "ubuntu_sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4",
+      "archived_sha256": "af0e186680b645fa539e1db9ec876c13bc54478bbd967c1a916bf486f15a11c4",
+      "match": true
+    },
+    {
+      "path": "include/checked_control_io.h",
+      "windows_sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+      "ubuntu_sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+      "archived_sha256": "4956f14e91516b25702b78090fbc84e12286f249b3e12b638d9bc7cace6350d4",
+      "match": true
+    },
+    {
+      "path": "include/control_faults.h",
+      "windows_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "ubuntu_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "archived_sha256": "edc4f632e32330b5c2c4b9df48f3ca8f595f4482581e1e08f064eb67280f19b5",
+      "match": true
+    },
+    {
+      "path": "include/fishbot.h",
+      "windows_sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43",
+      "ubuntu_sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43",
+      "archived_sha256": "39367abecb37d25b2ec5bd230176213a4ecde36615fa82b4bc284eeaa3f8fb43",
+      "match": true
+    },
+    {
+      "path": "include/fishbot_config.h",
+      "windows_sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "ubuntu_sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "archived_sha256": "ba3b3482060b7b29b42935b20d3158fe279f554cf2aeed895854c59ffb1f8dd4",
+      "match": true
+    },
+    {
+      "path": "include/fishlog.h",
+      "windows_sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c",
+      "ubuntu_sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c",
+      "archived_sha256": "225c91fb2ff47cb5013a8ff65b0501e4a592ac84738c4757f231822a8db01c9c",
+      "match": true
+    },
+    {
+      "path": "lib/Imu/ImuDriver.cpp",
+      "windows_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "ubuntu_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "archived_sha256": "f73d34da9c06175ac3d77703ca23e4276812e594480e80ec34add7174d97fe16",
+      "match": true
+    },
+    {
+      "path": "lib/Imu/ImuDriver.h",
+      "windows_sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+      "ubuntu_sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+      "archived_sha256": "7ba489dad7cdbc87252ed29d4d17081da61f824ab711f57808867af3cd986d56",
+      "match": true
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.cpp",
+      "windows_sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+      "ubuntu_sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+      "archived_sha256": "c027d711d5020116c6e9f0f89d41cc03c81e58e87d7309afbe2823875b70e273",
+      "match": true
+    },
+    {
+      "path": "lib/Kinematics/Kinematics.h",
+      "windows_sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+      "ubuntu_sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+      "archived_sha256": "b787a547258bff061446e7ce30d1deac0a2e2af77e227ca557b6be88abb5a8b2",
+      "match": true
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.cpp",
+      "windows_sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825",
+      "ubuntu_sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825",
+      "archived_sha256": "a02af5953b5f7c6935683ff48a43de43686acc64b0178a800a3baf3055a42825",
+      "match": true
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_serial.h",
+      "windows_sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a",
+      "ubuntu_sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a",
+      "archived_sha256": "666ef17a00576288fc32bb62cd4f75960b4b0e599fd183cd957937de518fae6a",
+      "match": true
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+      "windows_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "ubuntu_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "archived_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+      "match": true
+    },
+    {
+      "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.h",
+      "windows_sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef",
+      "ubuntu_sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef",
+      "archived_sha256": "8785851b8911a67daf57ccfa580de11a8a1bd197ff88e04619f74906413fb2ef",
+      "match": true
+    },
+    {
+      "path": "lib/PidController/PidController.cpp",
+      "windows_sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "ubuntu_sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "archived_sha256": "80a679e9ed9b73e0b3f518c66954f6da467698de314d47b25be7d047981cc229",
+      "match": true
+    },
+    {
+      "path": "lib/PidController/PidController.h",
+      "windows_sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "ubuntu_sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "archived_sha256": "6fe6a1c96ea74e12445c84c91bbd982cf13c80de63215047a967636e507ff790",
+      "match": true
+    },
+    {
+      "path": "platformio.ini",
+      "windows_sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "ubuntu_sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "archived_sha256": "693bbe3bc63a3b7cd97635300a76187a964eade01ff7ad5f4f856756068f5890",
+      "match": true
+    },
+    {
+      "path": "src/checked_control_io.cpp",
+      "windows_sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+      "ubuntu_sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+      "archived_sha256": "510f9d5ba93ad0a95058cd0e9f0ded1f62f414020639e30d167328dd2eb4f3b1",
+      "match": true
+    },
+    {
+      "path": "src/fishbot.cpp",
+      "windows_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "ubuntu_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "archived_sha256": "d6b218b555bd2f48a23387d159c0da4fe118420a702ba982d93b484716c44211",
+      "match": true
+    },
+    {
+      "path": "src/fishbot_config.cpp",
+      "windows_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "ubuntu_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "archived_sha256": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+      "match": true
+    },
+    {
+      "path": "src/main.cpp",
+      "windows_sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+      "ubuntu_sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+      "archived_sha256": "a21d7e39fc76235a8c132f9be6e6ba2e88d8a8bd987ba0d0a95d7c224b411187",
+      "match": true
+    },
+    {
+      "path": "test/native_config_service/test_config_service.cpp",
+      "windows_sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+      "ubuntu_sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+      "archived_sha256": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+      "match": true
+    },
+    {
+      "path": "test/native_control/test_control.cpp",
+      "windows_sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "ubuntu_sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "archived_sha256": "4c9c489372c4e9738f83ac17ee5146a85713b4d6d708daaf7d5541e7dd27e113",
+      "match": true
+    },
+    {
+      "path": "test/native_control_io/test_io.cpp",
+      "windows_sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727",
+      "ubuntu_sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727",
+      "archived_sha256": "e887a070e239dad5ebd10b7fb5e120693027053af0f26efb79410a80de757727",
+      "match": true
+    },
+    {
+      "path": "test/native_faults/stubs/Arduino.h",
+      "windows_sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd",
+      "ubuntu_sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd",
+      "archived_sha256": "883b9caf059cc6a8963761f167319e404810671b06386cd4a65688b8a6e874cd",
+      "match": true
+    },
+    {
+      "path": "test/native_faults/stubs/driver/mcpwm.h",
+      "windows_sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198",
+      "ubuntu_sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198",
+      "archived_sha256": "1278220cedad541944d49b698fc795ff79035574513c579806d88cde0b1b2198",
+      "match": true
+    },
+    {
+      "path": "test/native_faults/stubs/driver/pcnt.h",
+      "windows_sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7",
+      "ubuntu_sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7",
+      "archived_sha256": "4cde8a4c2bdc6f3593b5a5d79922778add4d1a64e4a8d8c9384825190e8977e7",
+      "match": true
+    },
+    {
+      "path": "test/native_faults/test_faults.cpp",
+      "windows_sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3",
+      "ubuntu_sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3",
+      "archived_sha256": "4ecf188231bc58dac3b043ba8b25a78d0608930baa20cf33238121bc94636aa3",
+      "match": true
+    },
+    {
+      "path": "test/native_kinematics/Arduino.h",
+      "windows_sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+      "ubuntu_sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+      "archived_sha256": "4035f65247c1d7782fe334229a30f976cf29fc10684e46e41adec92b6a78bb93",
+      "match": true
+    },
+    {
+      "path": "test/native_kinematics/test_kinematics.cpp",
+      "windows_sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+      "ubuntu_sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+      "archived_sha256": "82082b6bd8911d84426e75f2594451cdeb8f65030d53914043cc8dfcf96649b1",
+      "match": true
+    },
+    {
+      "path": "test/native_sensor_snapshot/test_snapshot.cpp",
+      "windows_sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893",
+      "ubuntu_sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893",
+      "archived_sha256": "dc98988d474df9d5765472700203501bc70d51bb335fb909a8d784c1a618f893",
+      "match": true
+    },
+    {
+      "path": "test/native_startup/test_startup.cpp",
+      "windows_sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f",
+      "ubuntu_sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f",
+      "archived_sha256": "fa60030231e11ec5908fbe04066be2860414c941e6d51d4083e21f79fb1f807f",
+      "match": true
+    },
+    {
+      "path": "tools/verify_config_service.py",
+      "windows_sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+      "ubuntu_sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+      "archived_sha256": "175bb9d98c244bd4b3dda1cb1de36277166ff9f21a2bddac44ec271f43eebf32",
+      "match": true
+    },
+    {
+      "path": "tools/verify_control_boundary.py",
+      "windows_sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "ubuntu_sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "archived_sha256": "1f3ae6adc18422a98df8424e583492de1469267ffc20242577a5e32beaff69bb",
+      "match": true
+    },
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "windows_sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "ubuntu_sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "archived_sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "match": true
+    },
+    {
+      "path": "tools/verify_fault_management.py",
+      "windows_sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b",
+      "ubuntu_sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b",
+      "archived_sha256": "77a541f5e4981367f0b5e20bc2a46abce1e712b3528d20d7a9a413dfc5eaf04b",
+      "match": true
+    },
+    {
+      "path": "tools/verify_firmware_startup.py",
+      "windows_sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0",
+      "ubuntu_sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0",
+      "archived_sha256": "b2d34922f96eaf8bf39267f01fe85dbd6e6670a02e2f18a203346c7d6a55e9f0",
+      "match": true
+    },
+    {
+      "path": "tools/verify_kinematics_boundaries.py",
+      "windows_sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7",
+      "ubuntu_sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7",
+      "archived_sha256": "9a2a9e4db3824d6eb79e9a895ae31c0075ced92b387def42d4fa8dba5afa00f7",
+      "match": true
+    },
+    {
+      "path": "tools/verify_pcnt_original_failures.py",
+      "windows_sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72",
+      "ubuntu_sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72",
+      "archived_sha256": "50ed4293fff3f83059831099b574a61c0c2f7bb182a65fe852af646a9f890e72",
+      "match": true
+    },
+    {
+      "path": "tools/verify_sensor_snapshot.py",
+      "windows_sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a",
+      "ubuntu_sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a",
+      "archived_sha256": "200131732856254b315be41a7aa22bc3e12f01dadf506d3fa1509b621b34613a",
+      "match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "firmware/firmware.elf",
+      "windows_archive_sha256": "69b33340c0bca0343870c5e3a0c4bf4cd2c2e32b2282ba224d0b2ba769db1477",
+      "ubuntu_archive_sha256": "69b33340c0bca0343870c5e3a0c4bf4cd2c2e32b2282ba224d0b2ba769db1477",
+      "match": true
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "windows_archive_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+      "ubuntu_archive_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+      "match": true
+    },
+    {
+      "path": "firmware/firmware.map",
+      "windows_archive_sha256": "45433da0dfe1f651e88cfcf652295dfd85fcf006117047d7cfe673893d8e2447",
+      "ubuntu_archive_sha256": "45433da0dfe1f651e88cfcf652295dfd85fcf006117047d7cfe673893d8e2447",
+      "match": true
+    }
+  ],
+  "scope": "Windows live sources vs Ubuntu collected build-source SHA vs archived sources; firmware bin/elf/map bytes checked after download.",
+  "ubuntu_project": "/home/kiki/fishbot4wd_v2/",
+  "ros_workspace_untouched": true
+}

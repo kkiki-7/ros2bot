@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 253, in <module>
+    main()
+    ~~~~^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 187, in main
+    wait(amcl_client.service_is_ready, 15, 'AMCL service missing')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kiki/fishbot4wd_v2/tools/verify_software_workflows.py", line 132, in wait
+    raise AssertionError(label)
+AssertionError: AMCL service missing

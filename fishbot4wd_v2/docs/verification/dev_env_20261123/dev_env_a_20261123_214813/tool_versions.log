@@ -1,0 +1,12 @@
+Windows: 11 10.0.26200 x64
+PowerShell: 7.6.9
+Python 3.12.7
+pip 24.2 from E:\ROS2����\fishbot4wd_v2\docs\verification\dev_env_20261123\dev_env_a_20261123_214813\pio_venv\Lib\site-packages\pip (python 3.12)
+
+PlatformIO Core, version 6.2.0
+g++.exe (GCC) 13.1.0
+GCC target: x86_64-w64-mingw32
+cmake version 4.1.2 (CMake; JetBrains IDE bundle; build 36)
+Ninja CLion: 1.12.1
+Ninja Conda: 1.13.0.git.kitware.jobserver-pipe-1
+Git: git version 2.55.0.windows.5

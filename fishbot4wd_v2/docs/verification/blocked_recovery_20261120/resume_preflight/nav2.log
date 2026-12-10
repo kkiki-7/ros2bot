@@ -1,0 +1,272 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-20-21-00-15-211227-kiki-VMware-Virtual-Platform-20096
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [20206]
+[INFO] [planner_server-2]: process started with pid [20207]
+[INFO] [bt_navigator-3]: process started with pid [20208]
+[INFO] [lifecycle_manager-4]: process started with pid [20209]
+[INFO] [velocity_gate-5]: process started with pid [20210]
+[INFO] [frontier_explorer-6]: process started with pid [20211]
+[planner_server-2] [INFO] [1795179616.640616804] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795179616.655385661] [planner_server]: Creating
+[lifecycle_manager-4] [INFO] [1795179616.673135391] [lifecycle_manager_autonomy]: Creating
+[lifecycle_manager-4] [INFO] [1795179616.675866458] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-4] [INFO] [1795179616.737071686] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-1] [INFO] [1795179616.899604697] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1795179617.088891817] [controller_server]: Creating controller server
+[planner_server-2] [INFO] [1795179617.486289238] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795179617.490848746] [global_costmap.global_costmap]: Creating Costmap
+[bt_navigator-3] [INFO] [1795179617.678237741] [bt_navigator]: 
+[bt_navigator-3] 	bt_navigator lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-3] [INFO] [1795179617.720117662] [bt_navigator]: Creating
+[lifecycle_manager-4] [INFO] [1795179617.934214762] [lifecycle_manager_autonomy]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[controller_server-1] [INFO] [1795179618.246348282] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1795179618.265601501] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-4] [INFO] [1795179618.339691996] [lifecycle_manager_autonomy]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1795179618.339769670] [lifecycle_manager_autonomy]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1795179618.348564735] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1795179618.348637302] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1795179618.483532273] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795179618.516198400] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1795179618.577166026] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795179618.577216146] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1795179618.588930747] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1795179619.275414386] [controller_server]: Controller frequency set to 15.0000Hz
+[controller_server-1] [INFO] [1795179619.275472531] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1795179619.275538130] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1795179619.275560846] [controller_server]: getting controller plugins..
+[controller_server-1] [INFO] [1795179619.275597850] [controller_server]: getting path handler plugins..
+[controller_server-1] [INFO] [1795179619.276531003] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1795179619.276553837] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1795179619.277028184] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1795179619.277045189] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1795179619.277616548] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-1] [INFO] [1795179619.296203332] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-1] [INFO] [1795179619.305596250] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [WARN] [1795179619.305798772] [controller_server]: Parameter 'FollowPath.desired_linear_vel' is deprecated. Use 'FollowPath.max_linear_vel' instead.
+[controller_server-1] [INFO] [1795179619.363940175] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-4] [INFO] [1795179619.593841232] [lifecycle_manager_autonomy]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1795179619.600878797] [planner_server]: Configuring
+[planner_server-2] [INFO] [1795179619.606885973] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1795179619.735370641] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1795179619.777236214] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-2] [INFO] [1795179619.813422119] [global_costmap.global_costmap]: Subscribing to updates
+[planner_server-2] [INFO] [1795179619.867315876] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1795179619.867376377] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795179619.867863216] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1795179619.905462015] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795179619.905500709] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1795179619.916210893] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1795179620.529930489] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 284 X 331 at 0.050000 m/pix
+[planner_server-2] [WARN] [1795179620.544210710] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-2] Map origin: (-8, -8) | Resolution: 0
+[planner_server-2] [INFO] [1795179620.545151036] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-2] [INFO] [1795179620.545175785] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1795179620.554918709] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-4] [INFO] [1795179620.939376721] [lifecycle_manager_autonomy]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1795179620.952567131] [bt_navigator]: Configuring
+[bt_navigator-3] [INFO] [1795179621.060932901] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-3] [WARN] [1795179621.107077767] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-3] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-3] [INFO] [1795179621.417182720] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-3] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-3] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1795179622.326238130] [lifecycle_manager_autonomy]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1795179622.334594103] [controller_server]: Activating
+[controller_server-1] [INFO] [1795179622.334647044] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1795179622.334659005] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1795179622.334795119] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1795179622.496092608] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795179622.500664476] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795179622.815385924] [lifecycle_manager_autonomy]: Server controller_server connected with bond.
+[lifecycle_manager-4] [INFO] [1795179622.815569335] [lifecycle_manager_autonomy]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1795179622.815844665] [planner_server]: Activating
+[planner_server-2] [INFO] [1795179622.815888477] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1795179622.815900214] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1795179622.816024453] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1795179623.348197396] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1795179623.394953223] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795179623.693090801] [lifecycle_manager_autonomy]: Server planner_server connected with bond.
+[lifecycle_manager-4] [INFO] [1795179623.693146103] [lifecycle_manager_autonomy]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-3] [INFO] [1795179623.694827419] [bt_navigator]: Activating
+[bt_navigator-3] [INFO] [1795179624.364355606] [bt_navigator]: Created BT from ID: Explore
+[bt_navigator-3] [INFO] [1795179624.443652448] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1795179624.798949211] [lifecycle_manager_autonomy]: Server bt_navigator connected with bond.
+[lifecycle_manager-4] [INFO] [1795179624.798995947] [lifecycle_manager_autonomy]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1795179624.799031997] [lifecycle_manager_autonomy]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-2] [INFO] [1795179629.287764599] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179628.985 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179629.293703652] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179628.985 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-3] [INFO] [1795179651.666765436] [bt_navigator]: Begin navigating from current location (-0.96, 0.69) to (-1.34, 1.09)
+[planner_server-2] [INFO] [1795179651.670942407] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179651.715398211] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795179652.736618405] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179652.915966807] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179653.873564764] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179653.916615873] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179654.911254891] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179654.982645972] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179655.942911373] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179655.982527238] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179656.972287238] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179657.050253927] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179658.010924904] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179658.115775222] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179659.054308948] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179659.116020870] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179660.112137196] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179660.183744063] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179661.133768580] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179661.182922674] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179662.191734449] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179662.249363431] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179663.253484705] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179663.315797370] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179664.300327230] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179664.382561985] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179665.335583528] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179665.382738060] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179666.383565636] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179666.449437782] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179667.414225938] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179667.517739037] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179668.461191705] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179668.515786172] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179669.505042814] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179669.582970143] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179670.567465448] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795179670.871562706] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 3.2886 Hz Waited 0.256060s for costmap update.
+[controller_server-1] [INFO] [1795179670.915776725] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1795179671.849293116] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1795179671.920365270] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[planner_server-2] [INFO] [1795179671.924908026] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179671.983416799] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795179672.584881545] [controller_server]: Reached the goal!
+[bt_navigator-3] [INFO] [1795179672.628440852] [bt_navigator]: Goal succeeded
+[planner_server-2] [INFO] [1795179674.224425756] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179673.920 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179674.231868586] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179673.920 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-3] [INFO] [1795179677.176902539] [bt_navigator]: Begin navigating from current location (-1.21, 1.11) to (0.41, 1.09)
+[planner_server-2] [INFO] [1795179677.183067669] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179677.222530119] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-2] [INFO] [1795179678.225154293] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179678.291964579] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795179678.597425412] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179678.293 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179678.598046895] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179678.293 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179679.301901919] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179679.357550772] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179680.362469852] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179680.425646518] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179681.389826739] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179681.491853094] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179682.441136938] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179682.491079213] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179683.462344955] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179683.559076944] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179684.504933520] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179684.558177062] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179685.559909204] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179685.624928437] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179686.601254086] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179686.690909483] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179687.664739520] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179687.691893487] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179688.706853694] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179688.757686241] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179689.757712522] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179689.826405837] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179690.812244523] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179690.891258331] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179691.869219922] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179691.957665562] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179692.933156435] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179692.957750402] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179693.950009087] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179694.024591514] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179694.981010001] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179695.025040325] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179696.038301150] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179696.091610933] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179697.083022711] [planner_server]: Computing path to goal.
+[planner_server-2] [WARN] [1795179697.328381259] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.0449 Hz Waited 0.240687s for costmap update.
+[controller_server-1] [INFO] [1795179697.358162725] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179698.388491861] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179698.425293598] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179699.395262016] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179699.491134704] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179700.436198711] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179700.491836446] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179701.240347097] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179700.939 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179701.243857548] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179700.939 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179701.473153860] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179701.500189766] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179702.512369319] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179702.558634238] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179703.571661465] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179703.624601520] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179704.613075506] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179704.693340085] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179705.655153395] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179705.757812176] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179706.712753433] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179706.757972479] [controller_server]: Passing new path to controller.
+[planner_server-2] [INFO] [1795179707.734657435] [planner_server]: Computing path to goal.
+[controller_server-1] [INFO] [1795179707.824554243] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1795179708.491225820] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1795179708.491713639] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-3] [INFO] [1795179708.504806342] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-3] [INFO] [1795179708.512237426] [bt_navigator]: Goal canceled
+[planner_server-2] [INFO] [1795179719.842549483] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179719.539 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179719.843169612] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179719.539 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179776.914168713] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179776.602 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179776.919441215] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179776.602 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179828.619503291] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179828.318 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179828.622743230] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179828.318 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179831.164013678] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179830.863 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179831.164617990] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179830.863 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179833.713852529] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179833.413 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179833.717816158] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179833.413 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179839.464918360] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179839.153 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179839.465360721] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179839.153 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179843.528431495] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179843.224 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179843.531160781] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179843.224 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179846.126588843] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179845.782 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179846.126793611] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179845.782 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179854.787846529] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179854.484 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179854.789136823] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179854.484 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179857.354227315] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179857.043 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179857.364604451] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179857.043 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179868.125999290] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179867.825 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179868.131688100] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179867.825 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179879.654646677] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179879.352 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179879.655071886] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179879.352 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179888.736426403] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179888.433 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179888.736656194] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179888.433 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179896.998825752] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179896.697 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179896.999603427] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179896.697 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179899.544522715] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179899.243 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179899.546015325] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179899.243 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179908.990642090] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179908.689 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179908.998526641] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179908.689 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179934.109759924] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179933.808 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179934.111605202] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179933.808 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179953.965159942] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179953.664 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179953.970079905] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179953.664 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179956.509650349] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179956.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179956.515169932] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179956.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795179959.039506357] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179958.738 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795179959.039822712] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795179958.738 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO] [1795180017.787081592] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795180017.481 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-2] [INFO] [1795180017.787229779] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795180017.481 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

@@ -1,0 +1,65 @@
+{
+  "run_id": "f03_b_20261123_205640",
+  "date": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "stage": "F03-B independent rearm source audit, transaction hardening, offline test design",
+  "parents": {
+    "f01": "f01_20261122_234438",
+    "f02_f03_a": "f02_f03_20261123_193714",
+    "f10_a1": "f10_a1_20261123_202127",
+    "parent_firmware_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143"
+  },
+  "status": {
+    "source_audit": "PASS_OFFLINE",
+    "offline_state_machine_changes": "IMPLEMENTED_NOT_COMPILED",
+    "native_tests": "NOT_RUN_NO_CPP_TOOLCHAIN",
+    "sanitizers": "NOT_RUN_NO_CPP_TOOLCHAIN",
+    "firmware_build": "NOT_RUN_NO_PLATFORMIO_TOOLCHAIN",
+    "production_authorization_entrypoint": false,
+    "real_human_authorization_verified": false,
+    "hardware_evidence": "BLOCKED_HARDWARE",
+    "f03_overall": "PARTIAL"
+  },
+  "findings": {
+    "independent_authorization_input_exists": false,
+    "operator_identity_verified": false,
+    "request_freshness_and_uniqueness": "Implemented in the offline state machine only; no production request source, authenticated session, or reboot nonce exists",
+    "ordinary_commands_can_clear_serious_fault": false,
+    "production_authority_usable": false,
+    "production_default_rearm_result": "DENY_AND_LATCH",
+    "rearm_preconditions_include_pcnt_trust": true,
+    "pcnt_is_trusted_in_current_candidate": false,
+    "test_groups_defined": 59
+  },
+  "production_files_modified": [
+    "include/control_faults.h",
+    "src/fishbot.cpp"
+  ],
+  "test_and_tool_files_modified": [
+    "test/native_faults/test_faults.cpp",
+    "test/native_faults/test_rearm_production_lock.cpp",
+    "test/native_control/test_control.cpp",
+    "tools/verify_fault_management.py",
+    "tools/verify_control_boundary.py"
+  ],
+  "new_firmware_sha256": null,
+  "previous_candidate_sha256": "886d9d88aabbfb40dc7c1fca340b0bbdcc68c23493218bbd9f338461fe049143",
+  "physical_or_runtime_actions": {
+    "vehicle_powered": false,
+    "firmware_flashed": false,
+    "serial_connected": false,
+    "ros_business_started": false,
+    "agent_started_or_restarted": false,
+    "motion_service_called": false,
+    "motion_command_sent": false,
+    "robot_motion": false
+  },
+  "blockers": [
+    "No existing production input can prove operator identity, explicit rearm intent, and request authority",
+    "No authenticated boot/session nonce or network anti-replay protocol exists",
+    "F10-A1 provides no trusted PCNT accumulator or approved production timing policy",
+    "No local C++ compiler or PlatformIO installation is available in this Windows workspace; modified native tests and firmware were not built",
+    "Pending rearm timeout is polled by the control task; a control-task stall has no independent timeout enforcement in this change",
+    "No independent motor isolation path or board-side authorization behavior has been verified"
+  ]
+}

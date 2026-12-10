@@ -1,0 +1,32 @@
+[
+  {
+    "function": "bool setup_fishbot()",
+    "unchanged": true,
+    "before_sha256": "274ac1e2f144e272db44e8259fb264764184eb10301a0b1049709845aab911a4",
+    "after_sha256": "274ac1e2f144e272db44e8259fb264764184eb10301a0b1049709845aab911a4"
+  },
+  {
+    "function": "bool setup_fishbot_transport()",
+    "unchanged": true,
+    "before_sha256": "74ef0270ed468609a4b31e7976aa46dbcf1e021544bd348ee4f8214fdc66a0fb",
+    "after_sha256": "74ef0270ed468609a4b31e7976aa46dbcf1e021544bd348ee4f8214fdc66a0fb"
+  },
+  {
+    "function": "void callback_config_service_(const void *req, void *res)",
+    "unchanged": true,
+    "before_sha256": "9bf2f9116ffdfffdda24d60ae51ac5bfa0fbc75c725b22f21b8c2838264beb6c",
+    "after_sha256": "9bf2f9116ffdfffdda24d60ae51ac5bfa0fbc75c725b22f21b8c2838264beb6c"
+  },
+  {
+    "function": "static void deal_command(char key[32], char value[32])",
+    "unchanged": true,
+    "before_sha256": "f6046941798c17c95d20a61e7d131dac71967ac3fa3259d765cf564d5fa152fb",
+    "after_sha256": "f6046941798c17c95d20a61e7d131dac71967ac3fa3259d765cf564d5fa152fb"
+  },
+  {
+    "path": "lib/MicroRosRwm/micro_ros_transport_wifi_udp.cpp",
+    "unchanged": true,
+    "before_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618",
+    "after_sha256": "302a633859696b418d5b4652e1d7a9babb1570cd70e8c3f8ca10878311556618"
+  }
+]

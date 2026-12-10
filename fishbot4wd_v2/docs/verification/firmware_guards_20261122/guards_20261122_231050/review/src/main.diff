@@ -1,0 +1,73 @@
+--- before/src/main.cpp
++++ after/src/main.cpp
+@@ -10,6 +10,12 @@
+  */
+ #include <Arduino.h>        // Arduino 框架基础（pinMode/delay/millis 等）
+ #include "fishbot.h"        // FishBot 主类的声明：setup_fishbot / loop_fishbot_control 等
++#include <atomic>
++
++// STARTUP_STATE_BEGIN
++static std::atomic<bool> startup_fault{false};
++static bool control_ready = false; // Only setup()/loop() access this flag.
++// STARTUP_STATE_END
+ 
+ /**
+  * @brief micro-ROS 通信任务（跑在另一个 FreeRTOS 任务里）
+@@ -17,7 +23,13 @@
+  */
+ void fishbot_loop_transport_task(void *param)
+ {
+-  setup_fishbot_transport();   // 一次性初始化：连 WiFi、配 UDP、等 agent
++  if (!setup_fishbot_transport())
++  {
++    startup_fault.store(true, std::memory_order_release);
++    Serial.println("transport setup failed; control locked until restart");
++    vTaskDelete(nullptr);
++    return;
++  }
+   while (true)                 // 通信任务永不退出
+   {
+     loop_fishbot_transport();  // 状态机：等待 agent / 建实体 / spin 收发数据
+@@ -29,16 +41,26 @@
+  */
+ void setup()
+ {
+-  setup_fishbot();             // 初始化硬件：串口、电机、编码器、OLED、PID、运动学参数
++  if (!setup_fishbot())
++  {
++    Serial.println("hardware setup failed; control not started");
++    return;
++  }
++  control_ready = true;
+   // 创建 FreeRTOS 任务，把通信逻辑放到"0 号核心"
+-  xTaskCreatePinnedToCore(
++  if (xTaskCreatePinnedToCore(
+       fishbot_loop_transport_task,  // 任务函数
+       "transport_task",             // 任务名字（调试用）
+       10240,                        // 栈大小 10240 字节（micro-ROS 需要较大栈）
+       NULL,                         // 传给任务的参数，无
+       1,                            // 任务优先级（1，较低，让控制任务优先）
+       NULL,                         // 任务句柄，不需要
+-      0);                           // 绑定到 CPU 核心 0
++      0) != pdPASS)                  // 绑定到 CPU 核心 0
++  {
++    startup_fault.store(true, std::memory_order_release);
++    stop_fishbot_motion();
++    Serial.println("transport task creation failed; control locked until restart");
++  }
+ }
+ 
+ /**
+@@ -47,5 +69,12 @@
+ void loop()
+ {
+   delay(10);                   // 每轮延时 10ms → 控制频率约 100Hz
++  if (!control_ready)
++    return;
++  if (startup_fault.load(std::memory_order_acquire))
++  {
++    stop_fishbot_motion();
++    return;
++  }
+   loop_fishbot_control();      // 读编码器 → 算里程计 → PID → 输出 PWM 到电机
+ }

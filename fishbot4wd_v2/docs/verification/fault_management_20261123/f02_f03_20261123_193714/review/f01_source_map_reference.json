@@ -1,0 +1,182 @@
+[
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static void invalidate_motion_command()",
+    "line": 68
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static void update_sensor_snapshot(",
+    "line": 122
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static bool read_sensor_snapshot(",
+    "line": 138
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static void stage_pid_configuration()",
+    "line": 156
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static void apply_pending_pid_configuration()",
+    "line": 166
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void WiFiEventCB(",
+    "line": 187
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void stop_fishbot_motion()",
+    "line": 520
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void loop_fishbot_control()",
+    "line": 532
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "static void service_slow_io()",
+    "line": null
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void loop_fishbot_transport()",
+    "line": 610
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void callback_sensor_publisher_timer_(",
+    "line": 789
+  },
+  {
+    "version": "before",
+    "file": "src/fishbot.cpp",
+    "function": "void callback_twist_subscription_(",
+    "line": 855
+  },
+  {
+    "version": "before",
+    "file": "src/main.cpp",
+    "function": "static void wait_control_period()",
+    "line": null
+  },
+  {
+    "version": "before",
+    "file": "src/main.cpp",
+    "function": "void setup()",
+    "line": 42
+  },
+  {
+    "version": "before",
+    "file": "src/main.cpp",
+    "function": "void loop()",
+    "line": 69
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static void invalidate_motion_command()",
+    "line": 72
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static void update_sensor_snapshot(",
+    "line": 130
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static bool read_sensor_snapshot(",
+    "line": 145
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static void stage_pid_configuration()",
+    "line": 187
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static void apply_pending_pid_configuration()",
+    "line": 197
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void WiFiEventCB(",
+    "line": 222
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void stop_fishbot_motion()",
+    "line": 548
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void loop_fishbot_control()",
+    "line": 560
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "static void service_slow_io()",
+    "line": 630
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void loop_fishbot_transport()",
+    "line": 676
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void callback_sensor_publisher_timer_(",
+    "line": 857
+  },
+  {
+    "version": "sources",
+    "file": "src/fishbot.cpp",
+    "function": "void callback_twist_subscription_(",
+    "line": 923
+  },
+  {
+    "version": "sources",
+    "file": "src/main.cpp",
+    "function": "static void wait_control_period()",
+    "line": 20
+  },
+  {
+    "version": "sources",
+    "file": "src/main.cpp",
+    "function": "void setup()",
+    "line": 58
+  },
+  {
+    "version": "sources",
+    "file": "src/main.cpp",
+    "function": "void loop()",
+    "line": 85
+  }
+]

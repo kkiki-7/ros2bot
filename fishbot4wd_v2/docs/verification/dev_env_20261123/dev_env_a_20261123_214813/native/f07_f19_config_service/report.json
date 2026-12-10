@@ -1,0 +1,42 @@
+{
+  "started": "2026-11-23T21:58:39.837349+08:00",
+  "scope": "native actual callback; substituted Arduino/NVS/RTOS/PID; no hardware or DDS",
+  "case": "all",
+  "sources": {
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot.cpp": "7e25ee4c898b37fe9fb013edbce840410d264d44d3891d55c9291cb6f06f2935",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\src\\fishbot_config.cpp": "ae06c3dd5cbc5130ac89191f46bb27ea24298e9ef0816e50983eb4393f9eb91a",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_config_service\\test_config_service.cpp": "2b74a31cbdbd001a181ff1850979c301d5083c7ba3d2dff4a9c5066c0d3dcabd",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\extra_packages\\fishbot_interfaces\\srv\\FishBotConfig.srv": "95619a30bd8e27c20fc3cbf89845c945a78156c4ba1e77d39d3950fdf8f850f5"
+  },
+  "hardware_test": null,
+  "flashed": false,
+  "handoff_present": true,
+  "fixed_config_buffers": true,
+  "compile_command": [
+    "g++",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-pthread",
+    "-I",
+    "C:\\Temp\\Temp\\fishbot_f19_k8nyrfn0",
+    "E:\\ROS2\u5f00\u53d1\\fishbot4wd_v2\\test\\native_config_service\\test_config_service.cpp",
+    "-o",
+    "C:\\Temp\\Temp\\fishbot_f19_k8nyrfn0\\test_config_service"
+  ],
+  "compile_returncode": 0,
+  "returncode": 0,
+  "passed_groups": 26,
+  "failed_groups": 0,
+  "ended": "2026-11-23T21:58:41.463101+08:00",
+  "status": "PASS",
+  "sanitizers_applied": false,
+  "sanitizer_adapter": "run_native_without_sanitizers.py",
+  "stripped_sanitizer_flags": [
+    "-fsanitize=address,undefined"
+  ]
+}

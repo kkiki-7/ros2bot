@@ -1,0 +1,158 @@
+[INFO] [launch]: All log files can be found below /home/kiki/.ros/log/2026-11-22-22-15-10-997856-kiki-VMware-Virtual-Platform-11110
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [11128]
+[INFO] [amcl-2]: process started with pid [11129]
+[INFO] [lifecycle_manager-3]: process started with pid [11130]
+[INFO] [planner_server-4]: process started with pid [11131]
+[INFO] [lifecycle_manager-5]: process started with pid [11132]
+[amcl-2] [INFO] [1795356913.516491985] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1795356913.516969870] [amcl]: Creating
+[lifecycle_manager-5] [INFO] [1795356913.554687427] [lifecycle_manager_static_planner]: Creating
+[lifecycle_manager-5] [INFO] [1795356913.555707737] [lifecycle_manager_static_planner]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-5] [INFO] [1795356913.556616823] [lifecycle_manager_static_planner]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-3] [INFO] [1795356913.597923595] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1795356913.598784732] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-3] [INFO] [1795356913.599376721] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-1] [INFO] [1795356913.630150922] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1795356913.631356162] [map_server]: Creating
+[planner_server-4] [INFO] [1795356913.698708951] [planner_server]: 
+[planner_server-4] 	planner_server lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1795356913.705435270] [planner_server]: Creating
+[planner_server-4] [INFO] [1795356913.742269531] [global_costmap.global_costmap]: 
+[planner_server-4] 	global_costmap lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1795356913.742720743] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1795356913.767673347] [lifecycle_manager_static_planner]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[lifecycle_manager-5] [INFO] [1795356913.781065834] [lifecycle_manager_static_planner]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1795356913.781574115] [lifecycle_manager_static_planner]: [34m[1mConfiguring planner_server[0m[0m
+[lifecycle_manager-3] [INFO] [1795356913.843880028] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[lifecycle_manager-3] [INFO] [1795356913.854560436] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1795356913.854613500] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1795356913.854807888] [map_server]: Configuring
+[map_server-1] [INFO] [1795356913.854865994] [map_io]: Loading yaml file: /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.yaml
+[map_server-1] [INFO] [1795356913.854994731] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1795356913.854997707] [map_io]: origin[0]: -2.09
+[map_server-1] [INFO] [1795356913.854999317] [map_io]: origin[1]: -2
+[map_server-1] [INFO] [1795356913.855000811] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1795356913.855002368] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1795356913.855003817] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1795356913.855005851] [map_io]: mode: trinary
+[map_server-1] [INFO] [1795356913.855007910] [map_io]: negate: 0
+[map_server-1] [INFO] [1795356913.855127635] [map_io]: Loading image_file: /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.pgm
+[map_server-1] [INFO] [1795356913.855294732] [map_io]: Read map /home/kiki/fishbot4wd_v2/docs/verification/software_integration_20261122/software_20261122_214402/workflows_full_final/checkpoints/20261122T141504_998222Z_e752398e/map.pgm: 80 X 80 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1795356913.866032641] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1795356913.867163098] [amcl]: Configuring
+[amcl-2] [INFO] [1795356913.868050708] [amcl]: initTransforms
+[planner_server-4] [INFO] [1795356913.931005523] [planner_server]: Configuring
+[planner_server-4] [INFO] [1795356913.931053549] [global_costmap.global_costmap]: Configuring
+[amcl-2] [INFO] [1795356913.936778246] [amcl]: initPubSub
+[planner_server-4] [INFO] [1795356913.966214876] [global_costmap.global_costmap]: Using plugin "static_layer"
+[amcl-2] [INFO] [1795356913.984597832] [amcl]: Subscribed to map topic.
+[planner_server-4] [INFO] [1795356913.983462597] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[lifecycle_manager-3] [INFO] [1795356913.997170983] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1795356913.997435473] [map_server]: Activating
+[amcl-2] [INFO] [1795356913.998453910] [amcl]: Received a 80 X 80 map @ 0.050 m/pix
+[map_server-1] [INFO] [1795356913.998616856] [map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-4] [INFO] [1795356914.002650857] [global_costmap.global_costmap]: Subscribing to updates
+[planner_server-4] [INFO] [1795356914.014914873] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-4] [INFO] [1795356914.014945873] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-4] [INFO] [1795356914.015055906] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-4] [INFO] [1795356914.034326740] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-4] [INFO] [1795356914.034954405] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-4] [INFO] [1795356914.035093494] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-4] [INFO] [1795356914.186654505] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 80 X 80 at 0.050000 m/pix
+[planner_server-4] [WARN] [1795356914.186703082] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-4] Map origin: (-2, -2) | Resolution: 0
+[planner_server-4] [INFO] [1795356914.194346104] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-4] [INFO] [1795356914.194382085] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1795356914.194484551] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-5] [INFO] [1795356914.230562819] [lifecycle_manager_static_planner]: [34m[1mActivating planner_server[0m[0m
+[planner_server-4] [INFO] [1795356914.235519409] [planner_server]: Activating
+[planner_server-4] [INFO] [1795356914.235565576] [global_costmap.global_costmap]: Activating
+[planner_server-4] [INFO] [1795356914.235575533] [global_costmap.global_costmap]: Checking transform
+[planner_server-4] [INFO] [1795356914.235607612] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[lifecycle_manager-3] [INFO] [1795356914.274619471] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1795356914.274671025] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1795356914.274848966] [amcl]: Activating
+[amcl-2] [INFO] [1795356914.274894213] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1795356914.528815572] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1795356914.528862835] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1795356914.529033649] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-4] [INFO] [1795356914.736613254] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1795356914.950669829] [amcl]: createLaserObject
+[amcl-2] [INFO] [1795356914.955408209] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1795356914.955459813] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1795356914.955435 but the latest data is at time 1795356914.888347, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-2] [INFO] [1795356914.955466589] [amcl]: Setting pose (1795356914.955467): 0.000 0.000 0.000
+[planner_server-4] [INFO] [1795356915.236008689] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1795356915.187953 but the earliest data is at time 1795356915.937662, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-4] [INFO] [1795356915.739018560] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1795356915.688440 but the earliest data is at time 1795356915.937662, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-4] [INFO] [1795356916.236007925] [global_costmap.global_costmap]: start
+[planner_server-4] [INFO] [1795356916.739250377] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1795356916.740006337] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[planner_server-4] [INFO] [1795356916.760272588] [planner_server]: Computing path to goal.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[lifecycle_manager-5] [INFO] [1795356916.769900591] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-5] [INFO] [1795356916.769968984] [lifecycle_manager_static_planner]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_static_planner)
+[INFO] [lifecycle_manager-5]: sending signal 'SIGINT' to process[lifecycle_manager-5]
+[INFO] [planner_server-4]: sending signal 'SIGINT' to process[planner_server-4]
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1795356916.771437429] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-3] [INFO] [1795356916.771498192] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1795356916.771528571] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[map_server-1] [INFO] [1795356916.771739778] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1795356916.771891405] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1795356916.771941247] [map_server]: Deactivating
+[map_server-1] [INFO] [1795356916.772008695] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[planner_server-4] [INFO] [1795356916.773069735] [rclcpp]: signal_handler(signum=2)
+[planner_server-4] [INFO] [1795356916.773136387] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-4] [INFO] [1795356916.773175071] [planner_server]: Deactivating
+[planner_server-4] [INFO] [1795356916.773209981] [global_costmap.global_costmap]: Deactivating
+[amcl-2] [INFO] [1795356916.773239662] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356916.783581746] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1795356916.783630948] [amcl]: Deactivating
+[amcl-2] [INFO] [1795356916.783652162] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1795356916.873075860] [map_server]: Cleaning up
+[map_server-1] [INFO] [1795356916.873541605] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1795356916.874136096] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1795356916.876920028] [map_server]: Destroying
+[map_server-1] [WARN] [1795356916.876942161] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[amcl-2] [INFO] [1795356916.885129270] [amcl]: Cleaning up
+[amcl-2] [INFO] [1795356916.899034679] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1795356916.906382527] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356916.906724920] [rclcpp]: signal_handler(signum=2)
+[amcl-2] [INFO] [1795356916.906927706] [amcl]: Destroying
+[amcl-2] [WARN] [1795356916.906942225] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[lifecycle_manager-3] [INFO] [1795356916.915184137] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [map_server-1]: process has finished cleanly [pid 11128]
+[lifecycle_manager-5] [INFO] [1795356917.001424545] [lifecycle_manager_static_planner]: Server planner_server connected with bond.
+[lifecycle_manager-5] [INFO] [1795356917.001470141] [lifecycle_manager_static_planner]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1795356917.001491513] [lifecycle_manager_static_planner]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [amcl-2]: process has finished cleanly [pid 11129]
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 11130]
+[planner_server-4] [INFO] [1795356917.055069592] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795356916.739 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-5] [INFO] [1795356917.103896571] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-5] [INFO] [1795356917.105011464] [lifecycle_manager_static_planner]: Destroying lifecycle_manager_static_planner
+[INFO] [lifecycle_manager-5]: process has finished cleanly [pid 11132]
+[planner_server-4] [INFO] [1795356917.236538846] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1795356917.236589407] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-4] [INFO] [1795356917.246822799] [planner_server]: Cleaning up
+[planner_server-4] [INFO] [1795356917.249066812] [global_costmap.global_costmap]: Cleaning up
+[planner_server-4] [INFO] [1795356917.250131567] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1795356917.250147258] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1795356917.251628228] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-4] [INFO] [1795356917.252221466] [rclcpp]: signal_handler(signum=2)
+[planner_server-4] [INFO] [1795356917.252595435] [global_costmap.global_costmap]: Destroying
+[planner_server-4] [WARN] [1795356917.252628542] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[planner_server-4] [INFO] [1795356917.254255608] [planner_server]: Destroying
+[planner_server-4] [WARN] [1795356917.254269723] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [planner_server-4]: process has finished cleanly [pid 11131]

@@ -1,0 +1,22 @@
+{
+  "current_enabled": false,
+  "current_gate_health": "",
+  "sampled_final_commands": 41,
+  "all_final_commands_zero": true,
+  "installed_and_source_hashes_match": true,
+  "module_hashes": {
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py": "c2e8649bca9e3734ab8a4d74f009c9eeb1afb3d1a4b595840b31ff89a49e04b1",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/frontier_explorer.py": "c2e8649bca9e3734ab8a4d74f009c9eeb1afb3d1a4b595840b31ff89a49e04b1",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/frontier_explorer.py": "c2e8649bca9e3734ab8a4d74f009c9eeb1afb3d1a4b595840b31ff89a49e04b1",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/velocity_gate.py": "dbc6269d090bf12f5373a9410ac81573994979d036fa1c40c3b936077e2857a2",
+    "/home/kiki/fishbot4wd_v2/extra_packages/fishbot_autonomy/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369",
+    "/home/kiki/fishbot_ws/src/fishbot_autonomy/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369",
+    "/home/kiki/fishbot_ws/install/fishbot_autonomy/lib/python3.14/site-packages/fishbot_autonomy/recovery.py": "c98716829838bdfe558b1d7ba61ed5818a0ae699b371c6ba28ac9b7bbc618369"
+  },
+  "run_elapsed_s": 60.01207289000013,
+  "run_termination": "observer_duration_finished",
+  "run_nonzero_commands": 1045,
+  "agent_pid_2462_present": true
+}

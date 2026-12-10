@@ -1,0 +1,35 @@
+/home/kiki/.platformio/packages/framework-arduinoespressif32@3.20017.241212+sha.dcc1105b/libraries/WiFi/src/WiFiUdp.cpp
+int WiFiUDP::read(unsigned char* buffer, size_t len){
+  return read((char *)buffer, len);
+}
+
+int WiFiUDP::read(char* buffer, size_t len){
+  if(!rx_buffer) return 0;
+  int out = rx_buffer->read(buffer, len);
+  if(!rx_buffer->available()){
+    cbuf *b = rx_buffer;
+    rx_buffer = 0;
+    delete b;
+  }
+  return out;
+}
+
+int WiFiUDP::peek(){
+  if(!rx_buffer) return -1;
+  return rx_buffer->peek();
+}
+
+void WiFiUDP::flush(){
+  if(!rx_buffer) return;
+  cbuf *b = rx_buffer;
+  rx_buffer = 0;
+  delete b;
+}
+
+IPAddress WiFiUDP::remoteIP(){
+  return remote_ip;
+}
+
+uint16_t WiFiUDP::remotePort(){
+  return remote_port;
+}

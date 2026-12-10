@@ -1,0 +1,14 @@
+PASS command_lock_fault
+PASS stop_does_not_wait
+PASS parameter_lock_defers
+PASS empty_latest_duplicate_stopped_consumer
+PASS corrupt_parameter_rejected
+PASS invalidation_epoch
+PASS timeout_wrap_repeated
+SIMULATION UART receive delay: stalled transport does not hold control; stale command zero
+PASS uart_delay
+SIMULATION UDP delay/failure/network unavailable: stalled transport does not hold control; stale command zero
+PASS udp_delay_failure
+SIMULATION NVS incomplete/transport exit: stalled transport does not hold control; stale command zero
+PASS storage_delay_transport_exit
+PASS concurrent_parameters_20000

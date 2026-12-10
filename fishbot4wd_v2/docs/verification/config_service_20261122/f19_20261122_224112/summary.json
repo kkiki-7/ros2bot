@@ -1,0 +1,15 @@
+{
+  "run_id": "f19_20261122_224112",
+  "ended": "2026-11-22T22:48:00.736536+08:00",
+  "native_test_groups": 15,
+  "native_status": "PASS",
+  "platformio": "PASS",
+  "firmware_sha256": "28ca371133da96a6b9bca4f8cbcb1fc57debd8f899af7be95579670466e0c477",
+  "flashed": false,
+  "ros_services_called": false,
+  "nodes_started": false,
+  "real_hardware_measurements": null,
+  "real_link": "BLOCKED",
+  "physical_state_source": "user report: powered off; no separate supply/verified motor inhibit",
+  "domain0_resampled": false
+}

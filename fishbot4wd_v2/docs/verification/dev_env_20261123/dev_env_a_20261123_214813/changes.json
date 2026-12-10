@@ -1,0 +1,27 @@
+{
+  "run_id": "dev_env_a_20261123_214813",
+  "hash_algorithm": "SHA256",
+  "production_code_modified": false,
+  "project_configuration_modified": false,
+  "dependencies_modified": false,
+  "changes": [
+    {
+      "path": "tools/verify_control_io_isolation.py",
+      "kind": "test_runner_only",
+      "baseline_sha256": "fe71ec7911e7217480c74104b46713b9c8e24f1f5b46e2f42d5c814e52b1a28c",
+      "baseline_source": "docs/verification/fault_management_20261123/f02_f03_20261123_193714/sources/tools/verify_control_io_isolation.py",
+      "after_sha256": "a1580474f3b7b9f004918108f26187b840ba656b6bd1db579a3a0e6532ca2015",
+      "change": "Pass FISHBOT_NATIVE_TEST=1 and FISHBOT_TEST_REARM_SEAM=1 to the host-only compilation because the shared reset fixture uses the test-only VERIFIED_LOCAL authority."
+    },
+    {
+      "path": "docs/FISHBOT4WD_ARCHITECTURE_AND_OPTIMIZATION_STATUS_2026-11-22.md",
+      "kind": "progress_documentation",
+      "baseline_sha256": "8823274ed29ab4ae962ea3330c168cfe018823b81e4477df76ff445fb1a3eb92",
+      "baseline_source": "docs/verification/fault_management_20261123/f03_b_20261123_205640/manifest.json",
+      "change": "Record DEV-ENV-A host test results, toolchain status, sanitizer limitation, and blocked ESP32 build."
+    }
+  ],
+  "generated_artifacts": [
+    "docs/verification/dev_env_20261123/dev_env_a_20261123_214813/"
+  ]
+}

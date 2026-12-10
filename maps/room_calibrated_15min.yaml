@@ -1,0 +1,7 @@
+image: room_calibrated_15min.pgm
+mode: trinary
+resolution: 0.05000000074505806
+origin: [-5.448815958789158, -2.9809828837772234, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

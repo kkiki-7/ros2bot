@@ -1,0 +1,13 @@
+{
+  "run_id": "static_check",
+  "sources": [
+    "/home/kiki/fishbot4wd_v2/tools/verify_static_chain.py"
+  ],
+  "missing_configs": [],
+  "files": {
+    "check.json": "b4d9bd357c826d36a63c42bbbd64970869fb889e0e2195214685b256eb3f7bd3",
+    "messages.jsonl": "ef41d9e340885f59f62aa004cd14fa16f0e559f22903c732300e53066f50c2d7",
+    "events.jsonl": "60004771f00c752d66e239e260b1b2121cfda51b364f42371201a00924a08cd0",
+    "configs/0_verify_static_chain.py": "004759d11fa390f0b6e1def840562a79de0ab99debf7cc680eae9dd6ce955ec8"
+  }
+}
