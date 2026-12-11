@@ -23,7 +23,8 @@ controller_server:
       movement_time_allowance: 20.0
     general_goal_checker:
       plugin: nav2_controller::SimpleGoalChecker
-      xy_goal_tolerance: 0.15
+      # 2026-12-11 路径规划优化：0.15 -> 0.10 m，点选目标到达更准（配合下面抬高的末段最低速度，不会在死区里磨蹭）。
+      xy_goal_tolerance: 0.10
       yaw_goal_tolerance: 0.35
       stateful: true
     PathHandler:
@@ -53,8 +54,11 @@ controller_server:
       rotate_to_heading_min_angle: 0.6
       use_rotate_to_heading: true
       allow_reversing: false
-      min_approach_linear_velocity: 0.02
-      approach_velocity_scaling_dist: 0.3
+      # 2026-12-11 路径规划优化：0.02 -> 0.04 m/s。0.02 低于电机静摩擦死区，末段会“发指令但车不动”，
+      # 进度检查器 20 s 后判失败或停在容差边缘；0.04 能稳定把车送进 0.10 m 容差。
+      min_approach_linear_velocity: 0.04
+      # 0.3 -> 0.4 m：离目标 0.4 m 开始平滑减速，减少冲过目标。
+      approach_velocity_scaling_dist: 0.4
       # TEMPORARY A/B TEST: decide whether to restore true after measured results.
       # 2026-12-10 V3-S1: false -> true，弯道按曲率自动降速，避免高速带转向导致打滑和点云畸变。
       use_regulated_linear_velocity_scaling: true
@@ -141,8 +145,11 @@ global_costmap:
           max_obstacle_height: 1.0
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
-        inflation_radius: 0.35
-        cost_scaling_factor: 4.0
+        # 2026-12-11 路径规划优化：0.35 -> 0.55 m、4.0 -> 3.0。代价从墙边向外缓慢衰减，
+        # 配合 Theta* 的 w_traversal_cost，全局路径自动走通道中间，不再贴墙/擦禁行带边缘。
+        # 只改全局代价地图；局部代价地图保持 0.35 不变，不影响窄处通过性。
+        inflation_radius: 0.55
+        cost_scaling_factor: 3.0
       always_send_full_costmap: true
 
 planner_server:
@@ -153,10 +160,19 @@ planner_server:
     planner_plugins: [GridBased]
     allow_partial_planning: false
     GridBased:
-      plugin: nav2_navfn_planner::NavfnPlanner
-      tolerance: 0.10
-      use_astar: true
+      # 2026-12-11 路径规划优化：NavfnPlanner -> ThetaStarPlanner（任意角度 A*）。
+      #   离线 A/B（同一地图 12 组起终点，tools/plan_ab_compare.py，结果在 maps/plan_ab_20261211/）：
+      #     弯折度均值 513° -> 145°（-72%），最大单步转折 74° -> 30°，路径长度 6.48 -> 6.15 m（-5%），
+      #     最小离墙 0.15 -> 0.14 m（持平，由窄处决定）。Smac2D（含加强平滑）只到 330°，仍有 8 邻域锯齿，未采用。
+      #   NavFn 输出贴栅格的蛇形折线，RPP 跟踪时频繁小幅转向；Theta* 在无遮挡处直接拉直线，只在障碍处拐弯。
+      plugin: nav2_theta_star_planner::ThetaStarPlanner
+      how_many_corners: 8
+      w_euc_cost: 1.0
+      # 代价惩罚权重：越大越远离膨胀区（配合上面全局膨胀 0.55 m），2.0 与 5.0 实测几乎相同，取 5.0。
+      w_traversal_cost: 5.0
+      use_final_approach_orientation: false
       allow_unknown: false
+      terminal_checking_interval: 5000
 
 bt_navigator:
   ros__parameters:

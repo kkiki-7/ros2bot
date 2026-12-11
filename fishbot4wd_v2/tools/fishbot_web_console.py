@@ -709,6 +709,9 @@ class FishbotWebConsole(Node):
         self.nav_handle = None
         self.nav_seq = 0
         self.nav_owns_gate = False
+        self.nav_stats = None  # 本次导航的统计（成绩单），finish_nav 时汇总
+        self.nav_report = None  # 上一次导航的成绩单
+        self.nav_log_path = Path.home() / "fishbot_maps" / "nav_runs.jsonl"
 
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
@@ -787,6 +790,13 @@ class FishbotWebConsole(Node):
             self.plan = [[round(x, 3), round(y, 3)] for x, y in thin]
             self.plan_length = length
             self.plan_time = time.monotonic()
+            st = self.nav_stats
+            if st is not None and pts:
+                st["plans"] += 1
+                if st["first_plan_len"] is None:
+                    st["first_plan_len"] = length
+                    st["first_plan_turn"] = path_turn_deg(pts)
+                    st["straight"] = math.hypot(pts[-1][0] - pts[0][0], pts[-1][1] - pts[0][1])
 
     def on_scan(self, msg):
         with self.lock:
@@ -830,6 +840,13 @@ class FishbotWebConsole(Node):
         if r is None:
             return
         with self.lock:
+            st = self.nav_stats
+            if st is not None and self.nav["state"] in ("sending", "active"):
+                if st["last"] is not None:
+                    st["travel"] += math.hypot(r["x"] - st["last"][0], r["y"] - st["last"][1])
+                st["last"] = (r["x"], r["y"])
+                if abs(self.odom_wz) > 0.03 and abs(self.odom_vx) < 0.01:
+                    st["spin_s"] += 0.2  # 定时器周期 0.2 s
             if not self.trail or math.hypot(r["x"] - self.trail[-1][0], r["y"] - self.trail[-1][1]) >= 0.04:
                 self.trail.append([round(r["x"], 3), round(r["y"], 3)])
 
@@ -1001,6 +1018,8 @@ class FishbotWebConsole(Node):
             with self.lock:
                 self.nav_owns_gate = True
 
+        planner = self.planner_name()  # HTTP 线程里同步读，避免在执行器回调里阻塞
+
         # 3) 下发 NavigateToPose
         goal = NavigateToPose.Goal()
         pose = PoseStamped()
@@ -1017,9 +1036,12 @@ class FishbotWebConsole(Node):
             self.mode = "nav"
             self.nav = {"state": "sending", "goal": {"x": x, "y": y, "yaw": yaw}, "message": "",
                         "distance_remaining": None, "recoveries": 0,
-                        "started": time.monotonic(), "finished": None}
+                        "started": time.monotonic(), "finished": None, "report": None}
             self.plan = []
             self.plan_length = 0.0
+            self.nav_stats = {"start": self.robot_pose(), "first_plan_len": None, "first_plan_turn": None,
+                              "straight": None, "plans": 0, "travel": 0.0, "spin_s": 0.0, "last": None,
+                              "planner": planner}
 
         accepted = threading.Event()
         holder = {}
@@ -1083,11 +1105,72 @@ class FishbotWebConsole(Node):
             self.nav["finished"] = time.monotonic()
             if self.mode == "nav":
                 self.mode = "locked"
+            st, self.nav_stats = self.nav_stats, None
+            goal = self.nav.get("goal")
+            started = self.nav.get("started")
+        # 安全动作优先：先取消目标、锁死门控、恢复时限，成绩单放最后且绝不允许抛出
         if cancel and handle is not None:
             handle.cancel_goal_async()
         if owns:
             self.disable_gate_async()
         self.restore_gate_max_run()
+        try:
+            report = self.make_nav_report(state, st, goal, started)
+        except Exception as e:  # noqa: BLE001 统计失败不影响导航收尾
+            self.get_logger().warning(f"生成导航成绩单失败：{e!r}")
+            report = None
+        if report is not None:
+            with self.lock:
+                self.nav_report = report
+                self.nav["report"] = report
+                self.nav["message"] = message + "｜" + report["text"]
+
+    def make_nav_report(self, state, st, goal, started):
+        """导航成绩单：到达误差、用时、规划路径长度/弯折度、实际行驶、原地转向用时。"""
+        if st is None or goal is None:
+            return None
+        end = self.robot_pose()
+        rep = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "state": state,
+               "planner": st.get("planner"), "goal": goal, "start": st["start"], "end": end,
+               "elapsed_s": round(time.monotonic() - started, 1) if started else None,
+               "plan_len_m": None if st["first_plan_len"] is None else round(st["first_plan_len"], 3),
+               "straight_m": None if st["straight"] is None else round(st["straight"], 3),
+               "plan_turn_deg": None if st["first_plan_turn"] is None else round(st["first_plan_turn"], 1),
+               "replans": st["plans"], "travel_m": round(st["travel"], 3), "spin_s": round(st["spin_s"], 1)}
+        if end is not None:
+            rep["error_m"] = round(math.hypot(goal["x"] - end["x"], goal["y"] - end["y"]), 3)
+        parts = []
+        if rep.get("error_m") is not None:
+            parts.append(f"到达误差 {rep['error_m'] * 100:.1f} cm")
+        if rep["elapsed_s"] is not None:
+            parts.append(f"用时 {rep['elapsed_s']:.0f} s")
+        if rep["plan_len_m"] is not None:
+            parts.append(f"规划路径 {rep['plan_len_m']:.2f} m（直线 {rep['straight_m']:.2f} m，弯折 {rep['plan_turn_deg']:.0f}°）")
+        parts.append(f"实际行驶 {rep['travel_m']:.2f} m，原地转向 {rep['spin_s']:.0f} s")
+        rep["text"] = "，".join(parts)
+        try:
+            self.nav_log_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.nav_log_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rep, ensure_ascii=False) + "\n")
+        except OSError as e:
+            self.get_logger().warning(f"写导航成绩单失败：{e}")
+        return rep
+
+    def planner_name(self):
+        """从规划器参数读插件名（缓存），用于成绩单标注优化前/后。只能在 HTTP 线程调用。"""
+        if getattr(self, "_planner_name", None):
+            return self._planner_name
+        cli = getattr(self, "_planner_get_cli", None)
+        if cli is None:
+            cli = self._planner_get_cli = self.create_client(GetParameters, "/planner_server/get_parameters")
+        if not cli.wait_for_service(timeout_sec=0.5):
+            return None
+        fut = cli.call_async(GetParameters.Request(names=["GridBased.plugin"]))
+        done = threading.Event()
+        fut.add_done_callback(lambda _f: done.set())
+        if done.wait(1.0) and fut.result() is not None and fut.result().values:
+            self._planner_name = fut.result().values[0].string_value
+        return getattr(self, "_planner_name", None)
 
     def cancel_nav(self):
         if self.nav["state"] in ("sending", "active"):
@@ -1166,6 +1249,30 @@ class FishbotWebConsole(Node):
                 "plan_length": self.plan_length if plan_fresh else 0.0,
                 "trail": list(self.trail),
             }
+
+
+def path_turn_deg(pts, step=0.10):
+    """路径弯折度：按 step 米重采样后，相邻线段航向变化绝对值之和（度）。
+    楼梯状折线数值大，顺滑路径数值小；直线约为 0。"""
+    if len(pts) < 2:
+        return 0.0
+    res = [pts[0]]
+    acc = 0.0
+    for a, b in zip(pts, pts[1:]):
+        acc += math.hypot(b[0] - a[0], b[1] - a[1])
+        if acc >= step:
+            res.append(b)
+            acc = 0.0
+    if res[-1] != pts[-1]:
+        res.append(pts[-1])
+    total = 0.0
+    prev = None
+    for a, b in zip(res, res[1:]):
+        h = math.atan2(b[1] - a[1], b[0] - a[0])
+        if prev is not None:
+            total += abs((h - prev + math.pi) % (2 * math.pi) - math.pi)
+        prev = h
+    return math.degrees(total)
 
 
 def make_handler(node: FishbotWebConsole):
