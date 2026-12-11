@@ -163,6 +163,15 @@
   - 传感：/scan 时间戳比收到时刻早 64~85 ms；`range readings` 0 次；验收期间 SLAM 没有 Message Filter 丢帧。
   - 局限：20 s 里大部分时间在原地转向，建图质量的改善要靠更长的围栏内探索来验证。
 
+- [x] **2026-12-11 15:13 V3-S2 航向验收通过（L4 低速原地转，每次均经用户确认）**
+  - 配置：VM `~/fishbot_ws` 同步 ekf.yaml（imu0 启用、odom1 注释）与 description.launch.py（`use_laser_odom` 默认 false），单测 9 passed；`description.launch.py use_ekf:=true` 在默认域运行，/odometry/filtered 30 Hz，静止 12 s 漂 0.00007 rad，`odom→base_footprint` 只有 EKF 发布。
+  - 工具：新增 `tools/spin360_imu_stop.py`（只转不走、wz≤0.5、IMU 到角即停、轮子 4 s 无进展停、IMU 8 s 无进展停、IMU 断流 0.5 s 停、60 s 超时、任何退出连发 1 s 零速，`--raw` 记录原始序列）。
+  - 第 1 次（wz 0.35）：odom +144°，IMU −25°，EKF −5°；用户目测逆时针约半圈。被“IMU 无进展”保护在 16.6 s 停下。**原因未查明**（当时未记录原始数据；ZUPT 单次修正上限 0.02 rad/s，解释不了）。
+  - 第 2 次（固定 20 s）：IMU +158.5°、EKF +158.6°、odom +185.7°；gz 每秒均值 0.13~0.15、标准差约 0.01，gx/gy 平稳，排除采样混叠。
+  - 第 3、4 次（按 IMU 转满 360° 停）：IMU 360.9°/361.2°，EKF 361.1°/361.1°，odom 420.4°/416.6°，用时约 46 s，平均 0.137 rad/s。**第 4 次用户目测车头回到参照物，偏差 <5° ✅**（第 3 次用户未观察）。
+  - 结论：EKF 航向跟随陀螺，原地转向时轮式里程计高估约 16%（打滑），陀螺可作为航向来源。
+  - 遗留：① 第 1 次 IMU 异常需复现排查（之后每次实车测试都带 `--raw`）；② 加速度计约 +3% 未标定；③ EKF 版 description 仍在 VM 默认域运行，起 mapping/导航前须确认不重复发布 TF；④ L4 正式放行前确认“有命令但编码器无进展”保护（本脚本已自带，velocity_gate 路径未验证）。
+
 - [x] **2026-12-11 方案 B 固件烧录与 L3 静止体检：通过（用户确认接受“重启后自检通过即解锁”并授权烧录）**
   - 烧录：firmware.bin sha256 `153035c2…8af5`（副本在 VM `backups/flash_faultb_20261211/`），MAC 50:78:7d:09:17:74，哈希校验通过；MTU 2048。
   - 故障：T15/T75 均为 `phase:2,reasons:131072`（仅 COMMAND_STALE，空闲正常），generation 1，只有 source 17。
@@ -209,9 +218,9 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ L3 通过 | 方案 B 固件已上车 | /odom /imu 20 Hz，陀螺零漂 5e-5 rad/s | 下一步：同步 EKF 配置，手推 360° 航向对比 |
+| **🧭 总控 Tech Lead** | ✅ S2 航向验收通过 | 第 4 次按 IMU 转 360° 车头偏差 <5° | EKF 跟随陀螺，轮式高估约 16% | 第 1 次 IMU 异常待复现；下一步可进入 S3/S4 |
 | **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已烧录 | 方案 B 固件 153035c2… | 哈希校验通过 | VM 上 EKF 配置待同步（ekf.yaml 改回 imu0） |
 | **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（仅 L3） | 方案 B 审查 | 复跑单测全过 | L4 前需确认编码器无进展保护 |
 | **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | 禁行区与先停再转 | 缺失掩膜拒绝启动已验证 | 实车行为待现场验收 |
-| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ⚠️ 已结案（不可用） | rf2o 接入 EKF | 编译、隔离测试完成 | rf2o 在 X2K 稀疏 scan 上零漂大，改回以 IMU 为主 |
+| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ✅ EKF 已上线 | use_ekf:=true 在默认域运行 | /odometry/filtered 30 Hz | 建图链路尚未切到 EKF |
 | **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ 完成 | 方案 B 判据与单测 | 38 组新测试 | 待烧录后实测复核阈值 |
