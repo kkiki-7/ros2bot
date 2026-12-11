@@ -42,6 +42,8 @@ from rclpy.qos import (DurabilityPolicy, QoSProfile, ReliabilityPolicy,
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 from std_srvs.srv import SetBool
+from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
+from rcl_interfaces.srv import GetParameters, SetParameters
 from tf2_ros import Buffer, TransformException, TransformListener
 
 HTTP_PORT = 8080
@@ -49,6 +51,11 @@ TELEOP_MAX_VX = 0.25          # m/s，与契约 velocity_gate 硬边界一致
 TELEOP_MAX_WZ = 0.65          # rad/s
 TELEOP_WATCHDOG_S = 0.4
 PLAN_MAX_POINTS = 400
+# 点选导航以“到达目标”为结束条件；门控单次放行时长只作兜底（Nav2 卡住、上位机掉线时最终锁死）。
+# 放行前临时把 velocity_gate 的 max_run_seconds 调到此值，导航结束锁死门控后恢复原值，
+# 自主探索的每轮时长不受影响。
+NAV_GATE_BACKSTOP_S = 600.0
+GATE_NODE = "/fishbot_velocity_gate"
 TRAIL_MAX_POINTS = 500
 
 # 门控拒绝原因 -> 中文提示，帮助用户判断下一步
@@ -278,7 +285,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       地图：滚轮缩放、左键拖动平移。<b>G</b> 进入选目标，<b>Esc</b> 退出。<br/>
       遥控：<b>W/A/S/D</b> 或方向键，<b>Q/E</b> 弧线，<b>空格</b>急停。<br/>
       导航需 VM 上已运行 <code>mapping.launch.py</code> 与 <code>exploration.launch.py</code>；
-      导航时速度由 <code>velocity_gate</code> 限幅保护，单次放行时长受启动参数 <code>max_run_seconds</code> 限制。
+      导航时速度由 <code>velocity_gate</code> 限幅保护，到达目标即停车并锁死门控；单次放行另有 10 分钟兜底时限（导航期间临时放宽，结束后恢复）。
     </div>
   </div>
 
@@ -709,6 +716,9 @@ class FishbotWebConsole(Node):
         self.explore_cli = self.create_client(SetBool, "/autonomy/explore")
         self.gate_cli = self.create_client(SetBool, "/autonomy/enable_motion")
         self.nav_client = ActionClient(self, NavigateToPose, "/navigate_to_pose")
+        self.gate_get_cli = self.create_client(GetParameters, GATE_NODE + "/get_parameters")
+        self.gate_set_cli = self.create_client(SetParameters, GATE_NODE + "/set_parameters")
+        self.gate_saved_max_run = None  # 导航期间放宽前的原值；None 表示未放宽
 
         self.create_subscription(
             OccupancyGrid, "/map", self.on_map,
@@ -836,6 +846,37 @@ class FishbotWebConsole(Node):
         result = future.result()
         return bool(result.success), str(result.message)
 
+    def _wait_future(self, future, timeout=3.0):
+        done = threading.Event()
+        future.add_done_callback(lambda _f: done.set())
+        return future.result() if done.wait(timeout) else None
+
+    def get_gate_max_run(self):
+        if not self.gate_get_cli.wait_for_service(timeout_sec=1.0):
+            return None
+        res = self._wait_future(self.gate_get_cli.call_async(GetParameters.Request(names=["max_run_seconds"])))
+        if res is None or not res.values or res.values[0].type != ParameterType.PARAMETER_DOUBLE:
+            return None
+        return float(res.values[0].double_value)
+
+    def set_gate_max_run(self, seconds, wait=True):
+        if not self.gate_set_cli.service_is_ready() and not self.gate_set_cli.wait_for_service(timeout_sec=1.0):
+            return False
+        param = Parameter(name="max_run_seconds",
+                          value=ParameterValue(type=ParameterType.PARAMETER_DOUBLE, double_value=float(seconds)))
+        future = self.gate_set_cli.call_async(SetParameters.Request(parameters=[param]))
+        if not wait:
+            return True
+        res = self._wait_future(future)
+        return bool(res and res.results and res.results[0].successful)
+
+    def restore_gate_max_run(self):
+        with self.lock:
+            saved, self.gate_saved_max_run = self.gate_saved_max_run, None
+        if saved is not None:
+            if not self.set_gate_max_run(saved, wait=False):
+                self.get_logger().error(f"恢复门控 max_run_seconds={saved} 失败，请手动 ros2 param set")
+
     def disable_gate_async(self):
         if self.gate_cli.service_is_ready():
             self.gate_cli.call_async(SetBool.Request(data=False))
@@ -944,8 +985,18 @@ class FishbotWebConsole(Node):
 
         # 2) 申请门控放行（已由本上位机放行时直接换目标，Nav2 会自动抢占旧目标）
         if not owns:
+            # 以“到达目标”为结束条件：放行前把门控时限放宽为兜底值，结束时恢复
+            prev = self.get_gate_max_run()
+            if prev is None:
+                return False, "读不到门控 max_run_seconds，未放行（门控节点未启动？）"
+            if prev < NAV_GATE_BACKSTOP_S:
+                if not self.set_gate_max_run(NAV_GATE_BACKSTOP_S):
+                    return False, "无法放宽门控时限，未放行"
+                with self.lock:
+                    self.gate_saved_max_run = prev
             ok, msg = self.call_setbool(self.gate_cli, True)
             if not ok:
+                self.restore_gate_max_run()
                 return False, "门控拒绝放行：" + zh_reason(msg)
             with self.lock:
                 self.nav_owns_gate = True
@@ -1036,6 +1087,7 @@ class FishbotWebConsole(Node):
             handle.cancel_goal_async()
         if owns:
             self.disable_gate_async()
+        self.restore_gate_max_run()
 
     def cancel_nav(self):
         if self.nav["state"] in ("sending", "active"):
