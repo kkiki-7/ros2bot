@@ -163,6 +163,21 @@
   - 传感：/scan 时间戳比收到时刻早 64~85 ms；`range readings` 0 次；验收期间 SLAM 没有 Message Filter 丢帧。
   - 局限：20 s 里大部分时间在原地转向，建图质量的改善要靠更长的围栏内探索来验证。
 
+- [x] **2026-12-11 15:56 点选导航（路径规划）测试：通过（用户确认放行，在网页控制台点选）**
+  - 第 1 次 15:50:40：(0.73,0.87)→目标 (-2.26,-0.58)（起点系前 2.23 m、左 0.75 m，禁行带外）。原地转向约 28 s，再直行 32 s 约 2.0 m；15:51:41 门控 `max_run_seconds=60` 到时锁死、控制台取消导航，停在 (-1.19,0.29)，距目标约 1.38 m（用户反馈“偏差大”即为此）。
+  - 已在线 `ros2 param set /fishbot_velocity_gate max_run_seconds 120.0`（导航栈重启后恢复 60）。
+  - 第 2 次 15:55:59：(-1.20,0.29)→(0.65,-0.39)，15:56:49 `Goal succeeded`，停在 (0.54,-0.29)，距目标约 0.15 m（Nav2 默认 xy 容差 0.25 m），用户确认基本符合。
+  - 只读监视全程起点系最大前向 1.24 m，未进入禁行带（≥2.8 m），门控每次结束均重锁。
+  - 待定：120 s 是否写入启动参数；到达容差是否收紧到 0.10 m。
+
+- [x] **2026-12-11 15:35 V3-S4 局部长方形建图（EKF 航向，用户确认放行）：`map_growth_stalled` 正常结束**
+  - 链路：`start_laser.sh`（11.2 Hz，720 点）+ description `use_ekf:=true` + `mapping.launch.py publish_description:=false` + `exploration.launch.py keepout_mask:=maps/keepout_s4.yaml max_linear_speed:=0.07 max_angular_speed:=0.25 max_run_seconds:=60` + 网页控制台 :8080。
+  - 安全：台阶在车头前方约 3.5 m（用户提供）。禁行带 = 起点 (0.017,-0.011,175.45°) 前 2.8~6.5 m、左右各 4 m（`maps/blank_s4` 30×30 m 底图）。`lifecycle_manager_keepout` 启动时 get_state 超时未拉起两个节点，已手动 configure/activate，全局代价地图带内 1358/1358 格致命后才放行。围栏 前 2.0/后 3.0/左右 2.5 m（`explore_supervisor.py --fence`）。
+  - 结果：6 轮 6.9 min，已知格 860→13957（约 35 m²），全程无越界、无故障、无卡滞；最后 3 轮增长 <1% 自动结束。出图 `maps/global_20261211_1528_final*`（含位姿图），长方形美化 `s4_local_rect_rect.png`：8.00 × 4.05 m，墙线 27→16 条，噪点团 91→16。主机副本 `E:\ROS2开发\maps\s4_20261211\`。
+  - 观察：左、右、上墙单层平直无重影；下沿锯齿状，疑为家具/台阶方向的稀疏扫描。
+  - 我方失误：后台等待循环用 `pgrep -f explore_supervisor.py` 匹配到了自身命令行，未能及时通知结束（已停）。
+  - 下一步：在网页控制台“点选导航”测试路径规划（需用户确认）。
+
 - [x] **2026-12-11 15:13 V3-S2 航向验收通过（L4 低速原地转，每次均经用户确认）**
   - 配置：VM `~/fishbot_ws` 同步 ekf.yaml（imu0 启用、odom1 注释）与 description.launch.py（`use_laser_odom` 默认 false），单测 9 passed；`description.launch.py use_ekf:=true` 在默认域运行，/odometry/filtered 30 Hz，静止 12 s 漂 0.00007 rad，`odom→base_footprint` 只有 EKF 发布。
   - 工具：新增 `tools/spin360_imu_stop.py`（只转不走、wz≤0.5、IMU 到角即停、轮子 4 s 无进展停、IMU 8 s 无进展停、IMU 断流 0.5 s 停、60 s 超时、任何退出连发 1 s 零速，`--raw` 记录原始序列）。
@@ -218,9 +233,9 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ S2 航向验收通过 | 第 4 次按 IMU 转 360° 车头偏差 <5° | EKF 跟随陀螺，轮式高估约 16% | 第 1 次 IMU 异常待复现；下一步可进入 S3/S4 |
+| **🧭 总控 Tech Lead** | ✅ 点选导航通过 | 第 2 次到达目标，误差约 0.15 m | 局部图 + 路径规划已打通 | 待定：120 s 固化、容差收紧 |
 | **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已烧录 | 方案 B 固件 153035c2… | 哈希校验通过 | VM 上 EKF 配置待同步（ekf.yaml 改回 imu0） |
 | **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（仅 L3） | 方案 B 审查 | 复跑单测全过 | L4 前需确认编码器无进展保护 |
-| **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | 禁行区与先停再转 | 缺失掩膜拒绝启动已验证 | 实车行为待现场验收 |
+| **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 点选导航通过 | 禁行带 + 围栏 + 门控 | 单次放行在线调到 120 s | 待固化参数 |
 | **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ✅ EKF 已上线 | use_ekf:=true 在默认域运行 | /odometry/filtered 30 Hz | 建图链路尚未切到 EKF |
 | **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ 完成 | 方案 B 判据与单测 | 38 组新测试 | 待烧录后实测复核阈值 |
