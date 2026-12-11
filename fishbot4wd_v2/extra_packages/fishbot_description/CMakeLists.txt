@@ -12,6 +12,7 @@ install(DIRECTORY urdf launch config
 
 install(PROGRAMS
   fishbot_description/odom_tf_broadcaster.py
+  fishbot_description/rf2o_cov_relay.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

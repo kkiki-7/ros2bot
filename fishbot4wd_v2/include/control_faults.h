@@ -104,6 +104,23 @@ struct RearmEvidence {
          no_pending_faults = false, control_snapshot_complete = false,
          no_active_motion_task = false, control_baseline_rebuilt = false;
 };
+// BOOT_LOCKED -> READY 的“开机放行”判据（方案 B）。
+// 只能放行“开机后从未发生过严重故障”的 BOOT_LOCKED；FAULT_LATCHED/REARM_* 永远不能由它解除。
+// 它不含 Authority：开机放行表达的是“自检条件连续成立”，不是人工授权，更不是对已锁存故障的恢复。
+struct BootPolicy {
+    bool approved = false;
+    uint32_t min_valid_cycles = 0;
+};
+struct BootEvidence {
+    uint32_t consecutive_valid_cycles = 0;   // 连续“完整有效批次”数，任何无效/故障拍清零
+    bool encoders_trusted = false,           // 四轮 present/coherent/trusted 且无 limit_event
+         timing_approved = false,            // 时序策略已批准且本拍 dt/skew/新鲜度全部通过
+         baseline_established = false,       // 运动学基线已建立（不是刚 rebase 的那一拍）
+         odom_finite = false,                // 里程计/轮速均为有限值
+         zero_writes_succeeded = false,      // 本拍四轮写零成功（DRIVER_WRITE 未发生）
+         command_invalidated = false,        // 旧命令/epoch 已作废，放行后必须收到新的有效命令
+         no_pending_faults = false;          // 通信侧无待处理故障通知
+};
 class FaultManager {
     FaultStatus status_{};
     bool latched_ = false, exhausted_ = false;
@@ -146,6 +163,7 @@ public:
     const FaultStatus &status() const { return status_; }
     bool locked() const { return latched_ || status_.phase == Phase::BOOT_LOCKED ||
         status_.phase == Phase::REARM_PENDING || status_.phase == Phase::REARM_REJECTED; }
+    bool latched() const { return latched_; }
     bool accepts_command() const { return !locked(); }
     bool permits_output() const { return status_.phase == Phase::READY && !latched_; }
     void report(Reason reason, uint8_t wheels, uint32_t now_ms) {
@@ -167,8 +185,22 @@ public:
         } else if (!locked()) status_.phase = Phase::TRANSIENT_STOP;
     }
     void healthy_cycle() {
-        // Good data alone NEVER releases BOOT_LOCKED or a latched fault.
+        // 单拍“数据好”既不解除 BOOT_LOCKED，也不解除任何锁存；
+        // BOOT_LOCKED 只能经 boot_release() 的多拍判据放行，锁存只能经 begin/commit_rearm()。
         if (!locked()) status_.phase = Phase::READY;
+    }
+    // 开机放行：仅当 phase==BOOT_LOCKED 且从未锁存。成功后代际 +1（使任何旧授权票据失效），
+    // 不清历史原因掩码（历史就是历史）。放行后输出仍要求新的有效速度命令（epoch 已作废）。
+    bool boot_release(const BootEvidence &e, const BootPolicy &policy) {
+        if (status_.phase != Phase::BOOT_LOCKED || latched_ || exhausted_ ||
+            status_.generation == UINT32_MAX) return false;
+        if (!policy.approved || policy.min_valid_cycles == 0 ||
+            e.consecutive_valid_cycles < policy.min_valid_cycles) return false;
+        if (!(e.encoders_trusted && e.timing_approved && e.baseline_established && e.odom_finite &&
+              e.zero_writes_succeeded && e.command_invalidated && e.no_pending_faults)) return false;
+        advance_generation();
+        status_.phase = Phase::READY;
+        return true;
     }
     bool begin_rearm(const RearmEvidence &e, uint32_t now_ms, const RearmPolicy &policy) {
         if (!locked() || status_.phase == Phase::REARM_PENDING ||
@@ -202,3 +234,6 @@ public:
     }
 };
 } // namespace fishbot_safety
+
+// 时序策略常量与统计放在单独头文件（依赖上面的 TimingPolicy/BootPolicy 定义，故置于文件末尾包含）。
+#include "control_timing.h"

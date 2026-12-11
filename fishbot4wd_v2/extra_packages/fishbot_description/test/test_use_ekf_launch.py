@@ -57,6 +57,41 @@ class UseEkfSelectionTests(unittest.TestCase):
         self.assertIn('DeclareLaunchArgument("use_ekf", default_value="false"', mapping)
 
 
+class LaserOdomSelectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.module = _load(PACKAGE / "launch" / "description.launch.py", "description_launch_laser")
+
+    def test_off_starts_nothing(self):
+        self.assertEqual(self.module.select_laser_odom_nodes(False, False), [])
+
+    def test_on_starts_rf2o_and_relay_without_tf(self):
+        nodes = self.module.select_laser_odom_nodes(True, False)
+        self.assertEqual(_executables(nodes), ["rf2o_laser_odometry_node", "rf2o_cov_relay.py"])
+        text = (PACKAGE / "launch" / "description.launch.py").read_text(encoding="utf-8")
+        # rf2o must never compete with the EKF for odom -> base_footprint.
+        self.assertIn('"publish_tf": False', text)
+        self.assertNotIn('"publish_tf": True', text)
+        self.assertIn('"odom_topic": "/odom_rf2o"', text)
+        self.assertIn('"base_frame_id": "base_footprint"', text)
+        self.assertIn('"init_pose_from_topic": ""', text)
+
+    def test_use_laser_odom_defaults_off(self):
+        description = self.module.generate_launch_description()
+        defaults = {e.name: e.default_value[0].text for e in description.entities
+                    if e.__class__.__name__ == "DeclareLaunchArgument"}
+        self.assertEqual(defaults["use_laser_odom"], "false")
+        self.assertEqual(defaults["use_ekf"], "false")
+        text = (PACKAGE / "launch" / "description.launch.py").read_text(encoding="utf-8")
+        self.assertIn('use_laser_odom = laser_arg == "true"', text)
+
+    def test_default_off_launch_is_unchanged(self):
+        # use_ekf=false and use_laser_odom unset: only the legacy broadcaster, no rf2o.
+        self.assertEqual(_executables(self.module.select_odom_tf_nodes(False, False, "x.yaml")),
+                         ["odom_tf_broadcaster.py"])
+        self.assertEqual(self.module.select_laser_odom_nodes(False, False), [])
+
+
 class EkfYamlTests(unittest.TestCase):
     def test_yaml_contract(self):
         yaml = pytest.importorskip("yaml")
@@ -69,8 +104,11 @@ class EkfYamlTests(unittest.TestCase):
         names = ["x", "y", "z", "roll", "pitch", "yaw", "vx", "vy", "vz", "vroll", "vpitch", "vyaw",
                  "ax", "ay", "az"]
         odom = {n for n, f in zip(names, p["odom0_config"]) if f}
-        imu = {n for n, f in zip(names, p["imu0_config"]) if f}
         self.assertEqual(odom, {"vx", "vy", "vyaw"})
+        # rf2o is not fused by default (field test 2026-12-10: large drift); the gyro is.
+        self.assertNotIn("odom1", p)
+        self.assertEqual(p["imu0"], "/imu")
+        imu = {n for n, f in zip(names, p["imu0_config"]) if f}
         self.assertEqual(imu, {"vyaw"})
         self.assertFalse(p["odom0_differential"])
         self.assertEqual(len(p["process_noise_covariance"]), 225)

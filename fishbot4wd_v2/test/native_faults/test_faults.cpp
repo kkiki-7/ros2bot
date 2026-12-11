@@ -33,7 +33,8 @@ static esp_err_t next_io() { return ++call_number == fail_at ? ESP_ERR_INVALID_S
 esp_err_t pcnt_unit_config(const pcnt_config_t *p) { pcnt_configs.push_back(*p); return next_io(); }
 esp_err_t pcnt_counter_pause(pcnt_unit_t) { return next_io(); }
 esp_err_t pcnt_intr_disable(pcnt_unit_t) { return next_io(); }
-esp_err_t pcnt_counter_clear(pcnt_unit_t) { return next_io(); }
+static int pcnt_clear_calls[4] = {};
+esp_err_t pcnt_counter_clear(pcnt_unit_t u) { raw_counts[u] = 0; raw_events[u] = 0; ++pcnt_clear_calls[u]; return next_io(); }
 esp_err_t pcnt_set_filter_value(pcnt_unit_t, uint16_t v) { CHECK(v == 1000); return next_io(); }
 esp_err_t pcnt_filter_enable(pcnt_unit_t) { return next_io(); }
 esp_err_t pcnt_event_enable(pcnt_unit_t, uint32_t) { return next_io(); }
@@ -61,7 +62,7 @@ static struct Config {
 } config;
 PidController pid_controller[4];
 CheckedMotor motor;
-DiagnosticPcnt encoders[4];
+TrustedPcnt encoders[4];
 Kinematics kinematics;
 struct geometry_msgs__msg__Twist { struct { double x = 0, y = 0, z = 0; } linear, angular; };
 #include "command.inc"
@@ -101,9 +102,11 @@ static void reset() {
     fault_status_snapshot = {}; fault_status_captured_ms = 0;
     motion_command = {}; motion_command_epoch = 0; have_encoder_baseline = false; last_encoder_sample_us = 0;
     encoder_timing_policy = {}; pending_pid_configuration = {}; published_samples = 0;
+    boot_valid_cycles = 0; timing_stats = {}; timing_stats_snapshot = {}; timing_stats_captured_ms = 0;
+    for (auto &v : pcnt_clear_calls) v = 0;
     motor = CheckedMotor();
     for (size_t i = 0; i < 4; ++i) {
-        encoders[i] = DiagnosticPcnt();
+        encoders[i] = TrustedPcnt();
         CHECK(encoders[i].init(i, 1, 2)); CHECK(motor.attachMotor(i, 1, 2));
         pid_controller[i] = PidController(); pid_controller[i].reset();
         pid_controller[i].update_pid(.8f, .05f, 0); pid_controller[i].out_limit(-100, 100);
@@ -132,10 +135,12 @@ static void all_zero_attempted() {
     for (size_t i = duty_writes.size() - 4; i < duty_writes.size(); ++i) CHECK(duty_writes[i] == 0);
     for (const auto &pid : pid_controller) CHECK(pid.target_ == 0 && pid.error_sum_ == 0);
 }
-static void production_remains_locked() {
+static void unapproved_timing_remains_locked() {
+    // 时序策略未批准（测试里显式置空）时，即使计数器可信也必须锁存，且不发布测量。
+    encoder_timing_policy = {};
     loop_fishbot_control(); CHECK(control_faults.locked() && !motion_allowed.load());
-    CHECK(control_faults.status().reasons & reason_bit(Reason::COUNTER_UNTRUSTED));
     CHECK(control_faults.status().reasons & reason_bit(Reason::TIMING_UNAPPROVED));
+    CHECK(!(control_faults.status().reasons & reason_bit(Reason::COUNTER_UNTRUSTED)));
     CHECK(published_samples == 0); all_zero_attempted();
 }
 static void raw_read_error() {
@@ -143,22 +148,24 @@ static void raw_read_error() {
         read_fail_wheel = i; auto s = encoders[i].read(); CHECK(!s.present && s.error != 0 && !s.trusted);
     }
 }
-static void diagnostic_never_trusted() {
+static void trusted_first_read_is_baseline() {
     for (int value : {-99, 0, 99}) {
-        raw_counts[0] = value; auto s = encoders[0].read(); CHECK(s.present && s.ticks == value && !s.coherent && !s.trusted);
+        TrustedPcnt e; CHECK(e.init(0, 1, 2)); raw_counts[0] = value;
+        auto s = e.read(); CHECK(s.present && s.coherent && s.trusted && !s.limit_event && s.ticks == 0 && s.error == 0);
     }
 }
-static void diagnostic_limits() {
-    for (int value : {-100, 100}) { raw_counts[0] = value; CHECK(encoders[0].read().limit_event); }
-    raw_counts[0] = 0; raw_events[0] = PCNT_EVT_H_LIM | PCNT_EVT_L_LIM; CHECK(encoders[0].read().limit_event);
+static void limit_event_never_trusted() {
+    // 限值事件位、或读数逼近硬件限值，都必须判 limit_event 且不可信。
+    raw_events[0] = PCNT_EVT_H_LIM; auto a = encoders[0].read(); CHECK(a.limit_event && !a.coherent && !a.trusted);
+    raw_events[0] = 0; raw_counts[1] = 30000; auto b = encoders[1].read(); CHECK(b.limit_event && !b.trusted);
+    raw_counts[2] = -30000; auto c = encoders[2].read(); CHECK(c.limit_event && !c.trusted);
 }
-static void diagnostic_direction_and_wrap() {
-    for (int value : {99, 0, -99, -100, 0, 100}) {
-        raw_counts[0] = value; auto s = encoders[0].read(); CHECK(!s.trusted && !s.coherent);
-    }
+static void hardware_limits_configured() {
+    for (const auto &cfg : pcnt_configs) CHECK(cfg.counter_h_lim == 32767 && cfg.counter_l_lim == -32767);
+    CHECK(pcnt_configs.size() == 8);
 }
 static void initialization_errors() {
-    for (int n = 1; n <= 10; ++n) { DiagnosticPcnt d; call_number = 0; fail_at = n; CHECK(!d.init(0, 1, 2)); CHECK(!d.read().present); }
+    for (int n = 1; n <= 10; ++n) { TrustedPcnt d; call_number = 0; fail_at = n; CHECK(!d.init(0, 1, 2)); CHECK(!d.read().present); }
     fail_at = -1; CHECK(!encoders[0].init(4, 1, 2));
 }
 static void motor_init_and_write_errors() {
@@ -318,12 +325,156 @@ static void commands_concurrent_with_latch() {
     CHECK(control_faults.locked() && !motion_allowed.load()); all_zero_attempted();
 }
 
+// ---- 方案 B：可信计数 + 已批准时序 + 开机放行（走真实 loop_fishbot_control / run_control_cycle / TrustedPcnt）----
+static void tick_clock(uint32_t us = 10000) { clock_us += us; clock_ms += us / 1000; }
+static void hw_move(int unit, int n) {   // 硬件模型：到 ±32767 复位为 0 并置限值事件位；回中由 TrustedPcnt 通过 pcnt_counter_clear 完成
+    int32_t next = raw_counts[unit] + n;
+    while (next >= 32767 || next <= -32767) { raw_events[unit] |= PCNT_EVT_H_LIM; next = next > 0 ? next - 32767 : next + 32767; }
+    raw_counts[unit] = static_cast<int16_t>(next);
+}
+static void run_cycles(int count, int ticks_per_wheel = 0) {
+    for (int i = 0; i < count; ++i) {
+        tick_clock(); for (int u = 0; u < 4; ++u) hw_move(u, ticks_per_wheel);
+        loop_fishbot_control();
+    }
+}
+static void boot_production() { encoder_timing_policy = production_timing_policy(); }
+static void boot_until_ready(int max_cycles = 200) {
+    boot_production();
+    for (int i = 0; i < max_cycles && control_faults.status().phase == Phase::BOOT_LOCKED; ++i) run_cycles(1);
+    CHECK(control_faults.status().phase != Phase::BOOT_LOCKED && !control_faults.latched() && motion_allowed.load());
+}
+static void boot_reaches_ready_with_production_criteria() {
+    boot_production();
+    run_cycles(50);
+    CHECK(control_faults.status().phase == Phase::BOOT_LOCKED && !motion_allowed.load());   // 判据未满足前保持锁定
+    CHECK(published_samples > 0);                                                           // 但有效测量照常对外（静止、零输出）
+    run_cycles(49); CHECK(control_faults.status().phase == Phase::BOOT_LOCKED);             // 1 个基线拍 + 99 个有效拍：还差 1 拍
+    run_cycles(2);
+    CHECK(control_faults.status().phase != Phase::BOOT_LOCKED && !control_faults.locked() && motion_allowed.load());
+    CHECK(!control_faults.latched() && !(control_faults.status().reasons & (reason_bit(Reason::COUNTER_UNTRUSTED) | reason_bit(Reason::TIMING_UNAPPROVED))));
+    for (const auto &pid : pid_controller) CHECK(pid.target_ == 0);
+}
+static void ready_after_boot_still_needs_fresh_command() {
+    boot_until_ready();
+    const size_t before = duty_writes.size(); bool nonzero = false;
+    run_cycles(5);                                                                           // 没有命令：只写零
+    for (size_t i = before; i < duty_writes.size(); ++i) nonzero = nonzero || duty_writes[i] != 0;
+    CHECK(!nonzero);
+    geometry_msgs__msg__Twist msg; msg.linear.x = .05; callback_twist_subscription_(&msg);
+    const size_t mark = duty_writes.size(); run_cycles(2, 1);
+    for (size_t i = mark; i < duty_writes.size(); ++i) nonzero = nonzero || duty_writes[i] != 0;
+    CHECK(nonzero);                                                                           // 新的有效命令才驱动
+}
+static void idle_ready_still_publishes_stationary_odom() {
+    boot_until_ready(); const unsigned before = published_samples; run_cycles(20);
+    CHECK(published_samples >= before + 20);
+}
+static void idle_does_not_churn_epoch_but_keeps_writing_zero() {
+    boot_until_ready(); run_cycles(3);                                                       // 退出“可能有输出”状态
+    const auto epoch = motion_command_epoch.load(); duty_writes.clear();
+    run_cycles(20);
+    CHECK(motion_command_epoch.load() == epoch);                                             // 空闲不自增 epoch
+    CHECK(duty_writes.size() >= 80); for (float v : duty_writes) CHECK(v == 0);              // 但每拍仍重申四轮写零
+    for (const auto &pid : pid_controller) CHECK(pid.target_ == 0 && pid.error_sum_ == 0);
+    geometry_msgs__msg__Twist msg; msg.linear.x = .05; callback_twist_subscription_(&msg);
+    run_cycles(2, 1); const auto moving_epoch = motion_command_epoch.load();                // 有输出
+    run_cycles(60, 1);                                                                       // 命令 500 ms 后过期 -> 完整停车一次
+    CHECK(motion_command_epoch.load() > moving_epoch);
+    const auto after_stop = motion_command_epoch.load(); run_cycles(10); CHECK(motion_command_epoch.load() == after_stop);
+}
+static void idle_zero_write_failure_latches() {
+    boot_until_ready(); run_cycles(3); pwm_fail_wheel = 2; fail_zero = true; run_cycles(1);
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::DRIVER_WRITE)));
+    CHECK(control_faults.status().wheel_masks[static_cast<size_t>(Reason::DRIVER_WRITE)] & 4);
+}
+static void dt_glitch_restarts_boot_counting() {
+    boot_production(); run_cycles(60);
+    tick_clock(1000); loop_fishbot_control();                                                // dt=1 ms < min：瞬态原因，不锁存但清零计数
+    CHECK(control_faults.status().reasons & reason_bit(Reason::DT_SHORT)); CHECK(!control_faults.latched());
+    run_cycles(60); CHECK(control_faults.status().phase == Phase::BOOT_LOCKED);              // 若计数没清零，这里已经放行
+    run_cycles(50); CHECK(control_faults.status().phase != Phase::BOOT_LOCKED && !control_faults.latched());
+}
+static void dt_too_long_and_reordered_at_boot() {
+    boot_production(); run_cycles(10);
+    tick_clock(40000); loop_fishbot_control(); CHECK(control_faults.status().reasons & reason_bit(Reason::DT_LONG) && !control_faults.latched());
+    run_cycles(3); clock_us -= 20000; loop_fishbot_control();                                // 时间倒退：严重故障
+    CHECK(control_faults.status().reasons & reason_bit(Reason::TIME_ORDER) && control_faults.latched());
+    run_cycles(400); CHECK(control_faults.status().phase == Phase::FAULT_LATCHED);
+}
+static void overlimit_increment_at_boot_latches_and_never_ready() {
+    boot_production(); run_cycles(10);
+    tick_clock(); hw_move(1, 5000); loop_fishbot_control();                                  // 10 ms 内 5000 tick，物理上不可能
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::COUNTER_UNTRUSTED)));
+    CHECK(control_faults.status().wheel_masks[static_cast<size_t>(Reason::COUNTER_UNTRUSTED)] == 2);
+    run_cycles(500); CHECK(control_faults.status().phase == Phase::FAULT_LATCHED && !motion_allowed.load());
+}
+static void limit_event_at_boot_latches() {
+    boot_production(); run_cycles(10); raw_events[0] = PCNT_EVT_H_LIM; run_cycles(1);
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::COUNTER_LIMIT)));
+    raw_events[0] = 0; run_cycles(500); CHECK(control_faults.status().phase == Phase::FAULT_LATCHED);
+}
+static void real_fault_after_ready_stays_latched() {
+    boot_until_ready();
+    geometry_msgs__msg__Twist msg; msg.linear.x = .05; callback_twist_subscription_(&msg);
+    read_fail_wheel = 2; run_cycles(1);
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::ENCODER_READ)) && !motion_allowed.load());
+    read_fail_wheel = -1; const unsigned published = published_samples; duty_writes.clear();
+    for (int n = 0; n < 500; ++n) { run_cycles(1); callback_twist_subscription_(&msg); }     // 数据恢复 + 持续命令都不能解锁
+    CHECK(control_faults.status().phase == Phase::FAULT_LATCHED && control_faults.locked() && !motion_allowed.load());
+    CHECK(published_samples == published);                                                   // 锁存后不再发布 /odom
+    for (float v : duty_writes) CHECK(v == 0);
+}
+static void driver_write_failure_at_boot_never_releases() {
+    boot_production(); run_cycles(10); pwm_fail_wheel = 1; fail_zero = true; run_cycles(1);
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::DRIVER_WRITE)));
+    pwm_fail_wheel = -1; fail_zero = false; run_cycles(500);
+    CHECK(control_faults.status().phase == Phase::FAULT_LATCHED && !motion_allowed.load());
+}
+static void nonfinite_after_ready_stays_latched() {
+    boot_until_ready();
+    kinematics.set_kinematic_calib(1, std::numeric_limits<float>::infinity(), 1, 1); run_cycles(2, 1);
+    CHECK(control_faults.latched() && (control_faults.status().reasons & reason_bit(Reason::NONFINITE_ODOM)));
+    kinematics.set_kinematic_calib(1, 1, 1, 1); run_cycles(300);
+    CHECK(control_faults.status().phase == Phase::FAULT_LATCHED);
+}
+static void counter_wraps_through_real_control_loop() {
+    for (int direction : {1, -1}) {
+        reset(); boot_until_ready();
+        for (int n = 0; n < 3000; ++n) {                                                     // 3000*20 = 60000 tick > 16 位范围，3 次回中
+            run_cycles(1, 20 * direction);
+            CHECK(!control_faults.latched() && !(control_faults.status().reasons & reason_bit(Reason::COUNTER_LIMIT)));
+        }
+        CHECK(pcnt_clear_calls[0] >= 3);
+        const float expected = 20.f * direction * 103130.f / 10000.f;                         // dticks*factor/dt = 206.26 mm/s
+        for (size_t i = 0; i < 4; ++i) CHECK(std::abs(kinematics.motor_speed(i) - expected) < 0.01f);
+        CHECK(std::abs(std::abs(kinematics.odom().x) - 6.188f) < 0.1f);  // odom 单位 m：60000 tick * 0.10313 mm = 6.19 m（回中不丢 tick）
+    }
+}
+static void timing_status_is_read_only() {
+    boot_until_ready(); run_cycles(20);
+    const auto generation = control_faults.status().generation; const bool allowed = motion_allowed.load();
+    Serial.output.clear(); print_timing_status();
+    CHECK(Serial.output.find("$timing=samples:") != std::string::npos);
+    CHECK(Serial.output.find("dt_min_us:10000,dt_max_us:10000,dt_avg_us:10000,dt_last_us:10000,span_max_us:0") != std::string::npos);
+    CHECK(Serial.output.find("policy_min_us:5000,policy_max_us:25000,policy_skew_us:4000") != std::string::npos);
+    CHECK(control_faults.status().generation == generation && motion_allowed.load() == allowed);
+}
+static void timing_status_never_waits() {
+    std::promise<void> held;
+    std::thread other([&]() { timing_status_mux.mutex.lock(); held.set_value(); std::this_thread::sleep_for(std::chrono::milliseconds(200)); timing_status_mux.mutex.unlock(); });
+    held.get_future().wait(); const auto start = std::chrono::steady_clock::now();
+    boot_production(); run_cycles(3); Serial.output.clear(); print_timing_status();
+    const bool fast = std::chrono::steady_clock::now() - start < std::chrono::milliseconds(150);
+    other.join(); CHECK(fast && Serial.output.find("$timing=unavailable") != std::string::npos);
+}
+
 int main() {
     struct Case { const char *name; void (*run)(); };
     const Case cases[] = {
-        {"production_remains_locked", production_remains_locked}, {"raw_read_error", raw_read_error},
-        {"diagnostic_never_trusted", diagnostic_never_trusted}, {"diagnostic_limits", diagnostic_limits},
-        {"diagnostic_direction_wrap_untrusted", diagnostic_direction_and_wrap}, {"initialization_errors", initialization_errors},
+        {"unapproved_timing_remains_locked", unapproved_timing_remains_locked}, {"raw_read_error", raw_read_error},
+        {"trusted_first_read_is_baseline", trusted_first_read_is_baseline}, {"limit_event_never_trusted", limit_event_never_trusted},
+        {"hardware_limits_configured", hardware_limits_configured}, {"initialization_errors", initialization_errors},
         {"motor_init_write_errors", motor_init_and_write_errors}, {"normal_four_wheel_control", normal_four_wheel_control},
         {"single_missing", single_missing}, {"multiple_read_failures", multiple_read_failures},
         {"inconsistent_snapshot", inconsistent_snapshot}, {"limit_fault", limit_fault},
@@ -350,7 +501,22 @@ int main() {
         {"saturation_generation", saturated_generation_cannot_grant}, {"nonfinite_odom", nonfinite_odom_rejected},
         {"repeated_transitions_1000", repeated_transitions}, {"locked_samples_keep_baseline", locked_valid_samples_keep_time_baseline},
         {"stop_cancels_pending_grant", transient_stop_cancels_pending_grant},
-        {"commands_concurrent_latch_20000", commands_concurrent_with_latch}};
+        {"commands_concurrent_latch_20000", commands_concurrent_with_latch},
+        {"boot_reaches_ready_with_production_criteria", boot_reaches_ready_with_production_criteria},
+        {"ready_after_boot_needs_fresh_command", ready_after_boot_still_needs_fresh_command},
+        {"idle_ready_publishes_stationary_odom", idle_ready_still_publishes_stationary_odom},
+        {"idle_does_not_churn_epoch", idle_does_not_churn_epoch_but_keeps_writing_zero},
+        {"idle_zero_write_failure_latches", idle_zero_write_failure_latches},
+        {"dt_glitch_restarts_boot_counting", dt_glitch_restarts_boot_counting},
+        {"dt_too_long_and_reordered_at_boot", dt_too_long_and_reordered_at_boot},
+        {"overlimit_increment_at_boot_latches", overlimit_increment_at_boot_latches_and_never_ready},
+        {"limit_event_at_boot_latches", limit_event_at_boot_latches},
+        {"real_fault_after_ready_stays_latched", real_fault_after_ready_stays_latched},
+        {"driver_write_failure_at_boot_never_releases", driver_write_failure_at_boot_never_releases},
+        {"nonfinite_after_ready_stays_latched", nonfinite_after_ready_stays_latched},
+        {"counter_wraps_through_real_control_loop", counter_wraps_through_real_control_loop},
+        {"timing_status_is_read_only", timing_status_is_read_only},
+        {"timing_status_never_waits", timing_status_never_waits}};
     unsigned failed = 0;
     for (const auto &test : cases) {
         try { reset(); test.run(); std::cout << "PASS " << test.name << '\n'; }

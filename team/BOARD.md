@@ -163,6 +163,35 @@
   - 传感：/scan 时间戳比收到时刻早 64~85 ms；`range readings` 0 次；验收期间 SLAM 没有 Message Filter 丢帧。
   - 局限：20 s 里大部分时间在原地转向，建图质量的改善要靠更长的围栏内探索来验证。
 
+- [x] **2026-12-11 方案 B 固件烧录与 L3 静止体检：通过（用户确认接受“重启后自检通过即解锁”并授权烧录）**
+  - 烧录：firmware.bin sha256 `153035c2…8af5`（副本在 VM `backups/flash_faultb_20261211/`），MAC 50:78:7d:09:17:74，哈希校验通过；MTU 2048。
+  - 故障：T15/T75 均为 `phase:2,reasons:131072`（仅 COMMAND_STALE，空闲正常），generation 1，只有 source 17。
+  - 时序：7419 拍，dt 9700~10304 µs，均值 10000，span_max 226 µs，越界 0。
+  - 话题：/odom、/imu、/wheel_speeds 均 20.00 Hz；首个 5 s 窗口 12 Hz 为订阅发现延迟（首帧 2.0 s），之后每窗 20.0 Hz，最大间隔 85 ms。
+  - 静止：/odom 位姿变化 0、twist 0、协方差 1e-6；轮速 0。/imu：gz 均值 +0.00005（std 0.0006）rad/s，frame=imu，orientation_cov[0]=-1。
+  - 观察：加速度合量 10.13（std 0.016），比 9.81 高约 3%，加速度计未标定；EKF 只融合 gz，暂不影响。
+  - /cmd_vel 发布者 0。尚未做手推 360° 航向对比与任何运动测试（L4 需用户确认，且须先确认“有命令但编码器无进展”保护）。
+
+- [ ] **2026-12-11 方案 B（补齐故障管理判据）：代码完成，QA GO（仅限 L3 静止体检），待用户确认“重启后自检通过即解锁”再烧录**
+  - embedded-hw：TrustedPcnt（回绕/回中、增量上限 15840 tick/s、间隔 ≤500 ms）、时序策略 5/25/4 ms（FreeRTOS 1000 Hz 已核对）、开机连续 100 拍有效后放行、只读 `$command=read_timing`、/imu 独立发布。主机单测：故障管理 74、fault_b 38、IMU 26、协方差 4 等，全部 PASS（无 sanitizer）。
+  - devops：VM 编译成功，firmware.bin 906352 B，sha256 `153035c2…8af5`，RAM 35.1%、Flash 43.2%，MTU 2048。
+  - QA：无阻断项。建议 BootEvidence 用真实值、`$fault` 加复位原因、补 `--no-sanitize` 开关。L4 前置：确认“有命令但编码器无进展”保护在 velocity_gate 之后生效。
+  - L3 判读注意：空闲时 COMMAND_STALE 每拍上报，`phase` 常为 2、reasons=131072，属正常。
+
+- [ ] **2026-12-11 13:15 S2 固件已烧录，L3 体检 `NO-GO`（车静止、电机锁死，安全）**
+  - 烧录：`/dev/ttyUSB0` 确认为运控板（MAC 50:78:7d:09:17:74），写入 904928 B，哈希校验通过。烧录前配置文本已备份到 VM `~/fishbot4wd_v2/backups/flash_s2_20261211/`（密码已隐藏）。整片读出旧固件 3 次均因 USB 直通丢字节失败，无二进制备份。
+  - IMU ✅：串口 `$imu=LSM6DS3TR-C,addr=0x6A,status=ok`；陀螺零偏 (0.036,-0.081,-0.023) rad/s，标定 std 0.0006。
+  - **阻塞**：`/odom`、`/imu` 0 帧。串口 `$fault=phase:3,reasons:72`，即 COUNTER_UNTRUSTED + TIMING_UNAPPROVED，四轮。根因：工程源码含 2026-11-22/23 的“故障管理”候选改造（文档注明“未烧录”），编码器时序策略默认不批准、PCNT 计数默认不可信，控制循环每拍判故障停车，传感快照不产生，所以不发布任何数据。
+  - 旧固件比对：板上旧固件日志行号（transport ready@402、current_time@582）只与 `docs/verification/config_service_20261122/f19_20261122_224112/before/src/fishbot.cpp` 吻合，与当前源码相差 622 行。
+  - 待用户决定：A 以旧版主程序为底移植新 IMU 驱动后重烧；B 保留故障管理并补齐时序与计数可信判据（需台架验证）。
+
+- [ ] **2026-12-10 V3-S2 进行中：EKF 与 IMU 固件已编好，待烧录**
+  - EKF：`robot_localization` 已部署（`use_ekf` 开关默认关闭，输出 `/odometry/filtered`），域 92 冒烟测试通过；rf2o 激光里程计接入中。
+  - 固件：LSM6DS3TR-C 驱动、零偏标定、ZUPT、`/odom` 协方差；枚举改名 `IMU_CHIP_*` 修复与 MPU6050_light 宏冲突。主机单测 IMU 26 组、协方差 4 组通过。
+  - VM 编译成功：firmware.bin 904928 B，sha256 `4ce1f7ef…2d21c0`；RAM 35.0%，Flash 43.1%；libmicroros MTU=2048 已确认。
+  - rf2o 激光里程计：已在 VM 编译并在域 93 回放测试，**结论不可用**。静止 vyaw 均值 −0.046、标准差 0.089 rad/s，30 s 漂 −1.2 rad；模拟 0.09 rad/s 转动测不出，0.27 rad/s 发散（X2K scan 约 67% 无回波）。已改为默认不启动（`use_laser_odom` 默认 false），ekf.yaml 注释掉 odom1，恢复 imu0：航向以新 IMU 固件为准。
+  - 未做：烧录（需要用户把运控板 USB 接 VM、车轮离地）及烧录后的 L3 静止体检。
+
 ## 四、待办任务队列（Backlog）
 
 | 优先级 | 任务 | 建议指派 | 阻塞 / 前置条件 |
@@ -180,9 +209,9 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ S1 现场验收通过 | 门控锁死，车静止 | 禁行带在代价地图里生效；先停再转生效 | 下一步：围栏内较长时间建图对比，或进入 S2（IMU 与雷达转速） |
-| **🔧 运维发版官** (`ros2-devops-vm`) | 🟢 运行中 | VM 上雷达、SLAM、Nav2、控制台在运行，门控锁死 | 已同步 3 次，备份齐全 | 导航栈仍是 21:38 启动的版本，用新 launch 需重启 |
-| **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（仅限人工确认后的低速验收） | 两轮审查，单测全过 | S2 时间戳缺陷已修复并实测 | 建议修订 L3 判据 |
+| **🧭 总控 Tech Lead** | ✅ L3 通过 | 方案 B 固件已上车 | /odom /imu 20 Hz，陀螺零漂 5e-5 rad/s | 下一步：同步 EKF 配置，手推 360° 航向对比 |
+| **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已烧录 | 方案 B 固件 153035c2… | 哈希校验通过 | VM 上 EKF 配置待同步（ekf.yaml 改回 imu0） |
+| **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（仅 L3） | 方案 B 审查 | 复跑单测全过 | L4 前需确认编码器无进展保护 |
 | **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | 禁行区与先停再转 | 缺失掩膜拒绝启动已验证 | 实车行为待现场验收 |
-| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ✅ 完成 | 1 s 地图刷新与控制台增量拉取 | /map 1.0 Hz | — |
-| **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ 完成 | 雷达驱动 720 格与精确时间戳 | 11.57 Hz，720 点 | S2：雷达转速固定与 IMU 驱动 |
+| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ⚠️ 已结案（不可用） | rf2o 接入 EKF | 编译、隔离测试完成 | rf2o 在 X2K 稀疏 scan 上零漂大，改回以 IMU 为主 |
+| **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ 完成 | 方案 B 判据与单测 | 38 组新测试 | 待烧录后实测复核阈值 |

@@ -13,6 +13,7 @@ from verify_config_service import function_source
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--no-sanitize', action='store_true', help='工具链缺 libasan/libubsan（如 CLion mingw）时使用')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     source = root / 'src/fishbot.cpp'
@@ -37,7 +38,7 @@ def main():
             'void stop_fishbot_motion()', 'static void run_control_cycle(', 'void loop_fishbot_control()',
             'void callback_twist_subscription_(const void *msgin)')))
         binary = str(scratch / 'faults')
-        command = ['g++', '-std=c++11', '-DFISHBOT_NATIVE_TEST=1', '-DFISHBOT_TEST_REARM_SEAM=1', '-Wall', '-Wextra', '-Werror', '-g', '-fsanitize=address,undefined,float-cast-overflow',
+        command = ['g++', '-std=c++11', '-DFISHBOT_NATIVE_TEST=1', '-DFISHBOT_TEST_REARM_SEAM=1', '-Wall', '-Wextra', '-Werror', '-g'] + ([] if args.no_sanitize else ['-fsanitize=address,undefined,float-cast-overflow']) + [
                    '-fno-omit-frame-pointer', '-pthread', '-I', str(scratch), '-I', str(root / 'test/native_faults/stubs'),
                    '-I', str(root / 'include'), '-I', str(root / 'lib/Kinematics'), '-I', str(root / 'lib/PidController'),
                    str(paths[1]), str(paths[4]), str(paths[6]), str(paths[7]), '-o', binary]

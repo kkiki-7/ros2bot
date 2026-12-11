@@ -39,7 +39,9 @@ void FishBotDisplay::updateDisplay()
         _display.clearDisplay();
         _display.setCursor(0, 0);
         _display.print("    ");
-        _display.println(version_code_);
+        _display.print(version_code_);
+        _display.print(" ");
+        _display.println(imu_tag_);
         _display.print("mode:");
         _display.println(mode_);
         _display.print("motion:");
@@ -105,6 +107,11 @@ void FishBotDisplay::updateDisplay()
 void FishBotDisplay::updateVersionCode(String version_code)
 {
     version_code_ = version_code;
+}
+
+void FishBotDisplay::updateImuInfo(String imu_tag)
+{
+    imu_tag_ = imu_tag;
 }
 
 void FishBotDisplay::updateBatteryInfo(float &battery_info)

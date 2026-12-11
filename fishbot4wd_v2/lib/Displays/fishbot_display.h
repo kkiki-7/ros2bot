@@ -38,6 +38,7 @@ private:
     uint32_t baudrate_;
     String mode_;
     String version_code_;
+    String imu_tag_;
     uint8_t display_mode_;
 
     int64_t current_time;
@@ -70,6 +71,7 @@ public:
     void updateWIFISSID(String ssid);
     void updateWIFIPSWD(String pswd);
     void updateVersionCode(String version_code);
+    void updateImuInfo(String imu_tag); // IMU 识别结果，显示在标题行末尾
     void updateMotionMode(String mode);
     String twoDigits(int digits);
     FishBotDisplay();

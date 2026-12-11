@@ -100,7 +100,7 @@ static std::atomic<int> wifi_disconnect_reason{0};
 /*========================FishBot控制相关====================*/
 // Stream *microros_serial;         // Serial 模式下microros使用的串口指针
 PidController pid_controller[4]; // PID 控制器数组，用于控制机器人的左右两个电机。
-DiagnosticPcnt encoders[4];     // Raw diagnostics are explicitly NOT trusted accumulated ticks.
+TrustedPcnt encoders[4];         // 可信累计计数后端（见 pcnt_accumulator.h 的判据与推导）。
 CheckedMotor motor;            // Same synchronous MCPWM operations, now with checked results.
 Kinematics kinematics;           // 计算机器人的运动学模型
 FishBotConfig config;            // 存储机器人的各种配置信息，例如电机功率、PID 参数等
@@ -120,11 +120,19 @@ static std::atomic<uint32_t> pending_control_faults{0};
 static portMUX_TYPE fault_status_mux = portMUX_INITIALIZER_UNLOCKED;
 static fishbot_safety::FaultStatus fault_status_snapshot{};
 static uint32_t fault_status_captured_ms = 0;
-// No certified timing contract or trusted counter backend exists in this
-// candidate. There is NO config/serial/ROS setter for these prerequisites.
-static fishbot_safety::TimingPolicy encoder_timing_policy{};
+// 方案 B：编码器后端为 TrustedPcnt（有推导依据的可信累计），时序策略来自 control_timing.h
+// 的具名常量（依据控制任务 10 ms 绝对节拍）。仍然没有任何 config/串口/ROS 入口可以改写这些前提。
+static fishbot_safety::TimingPolicy encoder_timing_policy = fishbot_safety::production_timing_policy();
+static const fishbot_safety::BootPolicy boot_policy = fishbot_safety::production_boot_policy();
 static bool have_encoder_baseline = false;
 static uint32_t last_encoder_sample_us = 0;
+// 开机放行计数：BOOT_LOCKED 期间连续“完整有效批次”数。任何故障/无效批次都会清零（见 record_control_fault）。
+static uint32_t boot_valid_cycles = 0;
+// 实测时序统计：控制任务唯一写入，串口 `$command=read_timing` 通过 try-lock 取快照（只读）。
+static fishbot_safety::TimingStats timing_stats;
+static portMUX_TYPE timing_status_mux = portMUX_INITIALIZER_UNLOCKED;
+static fishbot_safety::TimingStats timing_stats_snapshot{};
+static uint32_t timing_stats_captured_ms = 0;
 
 static void publish_fault_snapshot()
 {
@@ -135,8 +143,17 @@ static void publish_fault_snapshot()
     portEXIT_CRITICAL(&fault_status_mux);
 }
 
+static void publish_timing_snapshot()
+{
+    if (!portTRY_ENTER_CRITICAL(&timing_status_mux, portMUX_TRY_LOCK)) return; // 锁忙则丢弃，控制周期不等待
+    timing_stats_snapshot = timing_stats;
+    timing_stats_captured_ms = millis();
+    portEXIT_CRITICAL(&timing_status_mux);
+}
+
 static void record_control_fault(Reason reason, uint8_t wheels)
 {
+    boot_valid_cycles = 0; // 任何故障/停止原因都让开机放行重新计数
     control_faults.report(reason, wheels, millis());
     if (fishbot_safety::serious(reason))
     {
@@ -188,6 +205,27 @@ static void print_control_fault_status()
             static_cast<unsigned>(i), static_cast<unsigned>(snapshot.wheel_masks[i]),
             static_cast<unsigned long>(snapshot.counts[i]), static_cast<unsigned long>(snapshot.first_reason_ms[i]));
 }
+
+__attribute__((unused)) static void print_timing_status() // 仅 deal_command 调用；原生测试桩可能不引用
+{
+    fishbot_safety::TimingStats t{}; uint32_t captured = 0;
+    if (!portTRY_ENTER_CRITICAL(&timing_status_mux, portMUX_TRY_LOCK))
+    {
+        Serial.println("$timing=unavailable"); return;
+    }
+    t = timing_stats_snapshot; captured = timing_stats_captured_ms;
+    portEXIT_CRITICAL(&timing_status_mux);
+    // dt = 相邻两批编码器读取完成时刻之差；span = 一批四路读取的总跨度（即实测 skew）。
+    Serial.printf("$timing=samples:%lu,dt_min_us:%lu,dt_max_us:%lu,dt_avg_us:%lu,dt_last_us:%lu,span_max_us:%lu,"
+        "order_err:%lu,below_min:%lu,above_max:%lu,policy_min_us:%lu,policy_max_us:%lu,policy_skew_us:%lu,age_ms:%lu\n",
+        static_cast<unsigned long>(t.samples), static_cast<unsigned long>(t.min_dt_us),
+        static_cast<unsigned long>(t.max_dt_us), static_cast<unsigned long>(t.average_dt_us()),
+        static_cast<unsigned long>(t.last_dt_us), static_cast<unsigned long>(t.max_span_us),
+        static_cast<unsigned long>(t.order_errors), static_cast<unsigned long>(t.below_min),
+        static_cast<unsigned long>(t.above_max), static_cast<unsigned long>(encoder_timing_policy.min_dt_us),
+        static_cast<unsigned long>(encoder_timing_policy.max_dt_us), static_cast<unsigned long>(encoder_timing_policy.max_skew_us),
+        static_cast<unsigned long>(millis() - captured));
+}
 // FAULT_MANAGEMENT_END
 
 // SENSOR_SNAPSHOT_BEGIN
@@ -223,6 +261,24 @@ static void update_sensor_snapshot(bool outputs_zero)
     portEXIT_CRITICAL(&sensor_snapshot_mux);
 }
 
+// 在 transport 核采样 IMU 并做有限值检查。wheels_are_still 仅供 ZUPT 使用，未知时必须传 false。
+static void sample_imu_into(SensorSnapshot &snapshot, bool wheels_are_still)
+{
+    snapshot.imu_valid = imu.isEnable();
+    if (!snapshot.imu_valid)
+        return;
+    snapshot.imu_valid = imu.update(wheels_are_still, millis());
+    imu.getImuDriverData(snapshot.imu);
+    snapshot.imu_stamp_ms = rmw_uros_epoch_millis();
+    const float values[] = {snapshot.imu.angular_velocity.x, snapshot.imu.angular_velocity.y,
+        snapshot.imu.angular_velocity.z, snapshot.imu.linear_acceleration.x,
+        snapshot.imu.linear_acceleration.y, snapshot.imu.linear_acceleration.z,
+        snapshot.imu.orientation.x, snapshot.imu.orientation.y,
+        snapshot.imu.orientation.z, snapshot.imu.orientation.w};
+    for (float value : values)
+        snapshot.imu_valid = snapshot.imu_valid && std::isfinite(value);
+}
+
 static bool read_sensor_snapshot(SensorSnapshot &snapshot)
 {
     if (!portTRY_ENTER_CRITICAL(&sensor_snapshot_mux, portMUX_TRY_LOCK))
@@ -239,24 +295,81 @@ static bool read_sensor_snapshot(SensorSnapshot &snapshot)
     // IMU is sampled by this transport reader, with its own acquisition stamp.
     // The installed driver has no I2C-success result: validity below cannot
     // prove bus freshness on hardware (F06/F15 remains open).
-    snapshot.imu_valid = imu.isEnable();
-    if (snapshot.imu_valid)
-    {
-        imu.update();
-        imu.getImuDriverData(snapshot.imu);
-        snapshot.imu_stamp_ms = rmw_uros_epoch_millis();
-        const float values[] = {snapshot.imu.angular_velocity.x, snapshot.imu.angular_velocity.y,
-            snapshot.imu.angular_velocity.z, snapshot.imu.linear_acceleration.x,
-            snapshot.imu.linear_acceleration.y, snapshot.imu.linear_acceleration.z,
-            snapshot.imu.orientation.x, snapshot.imu.orientation.y,
-            snapshot.imu.orientation.z, snapshot.imu.orientation.w};
-        for (float value : values)
-            snapshot.imu_valid = snapshot.imu_valid && std::isfinite(value);
-    }
+    // 零速更新(ZUPT)所需的“四轮静止”来自控制核已拷出的快照副本，不跨核直接访问控制数据。
+    sample_imu_into(snapshot, imu_math::wheels_still(snapshot.wheel, snapshot.outputs_zero));
     return snapshot.fault_epoch == motion_command_epoch.load(std::memory_order_acquire) &&
         static_cast<uint32_t>(millis() - snapshot.captured_ms) <= CMD_VEL_TIMEOUT_MS;
 }
+
+// 只取 IMU：编码器批次无效/锁存/过期（read_sensor_snapshot 返回 false）时 /imu 仍要发布。
+// IMU 只依赖自己的 I2C 读取与时间同步；此时不知道四轮是否静止，ZUPT 输入按“未静止”处理。
+// 返回 true 表示 snapshot.imu 可发布；odom/wheel 字段保持零值，调用方不得发布。
+__attribute__((unused)) static bool read_imu_only_snapshot(SensorSnapshot &snapshot) // 仅发布回调使用；快照单测桩不引用
+{
+    snapshot = SensorSnapshot{};
+    if (!rmw_uros_epoch_synchronized())
+        return false;
+    sample_imu_into(snapshot, false);
+    return snapshot.imu_valid;
+}
 // SENSOR_SNAPSHOT_END
+
+// ---- /odom、/imu 协方差（现场未标定的经验值，随实测再调）----
+// /odom pose 对角线：x,y=(0.05)^2，yaw=(0.2)^2，z/roll/pitch 不可观测填 1e6。
+// /odom twist 对角线：vx=(0.02)^2，vy=(0.01)^2(差速车)，wz=(0.3)^2(打滑严重，航向主要靠 IMU)；
+//   vz/wx/wy 不可观测填 1e6；四轮静止时 vx/vy/wz 收紧到 1e-6，供 EKF 做零速锁定。
+// /imu：不估计姿态 orientation_covariance[0]=-1；gyro 约 (0.02)^2，acc 约 (0.1)^2。
+static void apply_static_covariances()
+{
+    for (int i = 0; i < 36; ++i)
+    {
+        odom_msg.pose.covariance[i] = 0.0;
+        odom_msg.twist.covariance[i] = 0.0;
+    }
+    odom_msg.pose.covariance[0] = 0.05 * 0.05;
+    odom_msg.pose.covariance[7] = 0.05 * 0.05;
+    odom_msg.pose.covariance[14] = 1e6;
+    odom_msg.pose.covariance[21] = 1e6;
+    odom_msg.pose.covariance[28] = 1e6;
+    odom_msg.pose.covariance[35] = 0.2 * 0.2;
+    odom_msg.twist.covariance[0] = 0.02 * 0.02;
+    odom_msg.twist.covariance[7] = 0.01 * 0.01;
+    odom_msg.twist.covariance[14] = 1e6;
+    odom_msg.twist.covariance[21] = 1e6;
+    odom_msg.twist.covariance[28] = 1e6;
+    odom_msg.twist.covariance[35] = 0.3 * 0.3;
+    for (int i = 0; i < 9; ++i)
+    {
+        imu_msg.orientation_covariance[i] = 0.0;
+        imu_msg.angular_velocity_covariance[i] = 0.0;
+        imu_msg.linear_acceleration_covariance[i] = 0.0;
+    }
+    imu_msg.orientation_covariance[0] = -1.0;
+    for (int i = 0; i < 9; i += 4) // 对角线 0,4,8
+    {
+        imu_msg.angular_velocity_covariance[i] = 0.02 * 0.02;
+        imu_msg.linear_acceleration_covariance[i] = 0.1 * 0.1;
+    }
+}
+
+static void set_odom_twist_covariance(bool still)
+{
+    odom_msg.twist.covariance[0] = still ? 1e-6 : 0.02 * 0.02;
+    odom_msg.twist.covariance[7] = still ? 1e-6 : 0.01 * 0.01;
+    odom_msg.twist.covariance[35] = still ? 1e-6 : 0.3 * 0.3;
+}
+
+// 串口输出 IMU 识别结果与零偏（setup 与 read_config 时调用，只读）。
+static void log_imu_status()
+{
+    Serial.printf("\n$imu=%s,addr=0x%02X,who(6A/6B/68)=%d/%d/%d,status=%s,enabled=%d\n",
+                  imu.chipName(), imu.address(), imu.who6a(), imu.who6b(), imu.who68(),
+                  imu.initError(), imu.isEnable() ? 1 : 0);
+    if (imu.isEnable() && imu.bias().calibrated())
+        Serial.printf("$imu_gyro_bias=%.5f,%.5f,%.5f rad/s,calib_std=%.5f,zupt_updates=%lu\n",
+                      imu.bias().bias()[0], imu.bias().bias()[1], imu.bias().bias()[2],
+                      imu.bias().last_calib_std(), static_cast<unsigned long>(imu.bias().zupt_updates()));
+}
 
 // PID_CONFIGURATION_HANDOFF_BEGIN
 // Only the control task may mutate live PID controllers after setup. Transport
@@ -401,8 +514,8 @@ bool setup_fishbot()
     button.attachDoubleClick(doubleClick);
     button.attachClick(oneClick);
     button.attachLongPressStop(longPressClick);
-    // 初始化IMU
-    imu.begin(12, 13);  // IMU 的 I2C：SDA=GPIO12, SCL=GPIO13（与 OLED 共用）
+    // IMU 初始化放在电机/编码器就绪且输出确认为 0 之后（见本函数末尾），
+    // 因为 LSM6DS3 的静止标定最长阻塞约 7.5 s，期间电机 IN 引脚不能处于未配置状态。
     // 2.设置IO 电机&编码器
     const uint8_t motor_pins[4][2] = {{5, 4}, {15, 16}, {3, 8}, {46, 9}};
     const uint8_t encoder_pins[4][2] = {{6, 7}, {18, 17}, {20, 19}, {11, 10}};
@@ -411,6 +524,9 @@ bool setup_fishbot()
         if (!motor.attachMotor(i, motor_pins[i][0], motor_pins[i][1])) failed |= uint8_t{1} << i;
     for (size_t i = 0; i < 4; ++i)
         if (!encoders[i].init(i, encoder_pins[i][0], encoder_pins[i][1])) failed |= uint8_t{1} << i;
+    // 明确把四路输出写 0，并检查返回值；任何一路失败都按初始化故障处理。
+    for (size_t i = 0; i < 4; ++i)
+        if (!motor.updateMotorSpeed(static_cast<int8_t>(i), 0)) failed |= uint8_t{1} << i;
     if (failed)
     {
         record_control_fault(Reason::INIT, failed);
@@ -435,6 +551,12 @@ bool setup_fishbot()
     analogReadResolution(12);
     analogSetAttenuation(ADC_11db);
     battery_voltage = 5.02 * ((float)analogReadMilliVolts(14) * 1e-3);
+    // 6.初始化IMU：电机输出已为 0。I2C：SDA=GPIO12, SCL=GPIO13，OLED 已在前面 display.init()
+    //   里先做过 Wire.begin(12,13,400k)，这里复用同一总线。按 WHO_AM_I 自动识别
+    //   LSM6DS3TR-C / LSM6DS3 / MPU6050；LSM6DS3 系列静止采集约 2 s 估计陀螺零偏，期间请勿碰车。
+    imu.begin(12, 13);
+    log_imu_status();
+    display.updateImuInfo(imu.chipShortName());
     return true;
 }
 
@@ -455,10 +577,15 @@ static void deal_command(char key[32], char value[32])
             // 调用 "config.config_str()" 函数来获取当前配置，并通过串口输出到终端
             // "config.config_str()" 函数的作用是将当前配置转化为一个字符串类型，以便于输出或存储
             Serial.print(config.config_str());
+            log_imu_status();
         }
         else if (strcmp(value, "read_fault") == 0)
         {
             print_control_fault_status(); // Read-only, cannot rearm or clear anything.
+        }
+        else if (strcmp(value, "read_timing") == 0)
+        {
+            print_timing_status(); // 只读：实测 dt/skew 统计，不能改策略、不能解锁。
         }
         return;
     }
@@ -541,6 +668,7 @@ bool create_fishbot_transport()
     odom_msg.header.frame_id = micro_ros_string_utilities_set(odom_msg.header.frame_id, odom_frameid_str.c_str());
     odom_msg.child_frame_id = micro_ros_string_utilities_set(odom_msg.child_frame_id, odom_child_frameid_str.c_str());
     imu_msg.header.frame_id = micro_ros_string_utilities_set(imu_msg.header.frame_id, "imu");
+    apply_static_covariances();
     const unsigned int timer_timeout = config.odom_publish_period();
     delay(500);
     // 默认的内存分配器 allocator
@@ -653,13 +781,39 @@ void stop_fishbot_motion()
 }
 
 // A complete batch is the seam for offline fault injection; the real entry
-// below always obtains its batch from the diagnostic-only PCNT adapter.
+// below obtains its batch from the TrustedPcnt backend.
 static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
 {
     process_control_safety_events();
     apply_pending_pid_configuration();
     static float out_motor_speed[4];
     static uint8_t index = 0;
+    // 上一次写出的输出可能非零（进入写输出循环时置位；经 stop_fishbot_motion 确认归零后清除）。初值保守为 true。
+    static bool outputs_possibly_nonzero = true;
+    // 实测 dt/skew 统计（只读诊断，不参与判定；判定在 validate_batch）。
+    timing_stats.add(batch.started_us, batch.finished_us, encoder_timing_policy);
+    publish_timing_snapshot();
+    // 零输出下的测量快照：本拍批次已通过全部校验且四轮写零成功时，/odom 照常交给通信核。
+    // 已锁存（FAULT_LATCHED/REARM_*）时不发布：锁存原因可能正是计数器/里程计不可信，宁可无数据也不发错数据。
+    auto publish_stationary = [&]() { if (!control_faults.latched()) update_sensor_snapshot(true); };
+    // 空闲（无有效命令且输出已确认归零）时只重申四轮写零并复位 PID，不作废 epoch：
+    // epoch 每拍自增会让通信核在取样 IMU 的间隙里反复使 /odom 快照二次校验失败，白白丢帧。
+    // 写零失败仍按 DRIVER_WRITE 锁存并走完整停车。
+    auto reassert_zero = [&]()
+    {
+        uint8_t failed = 0;
+        for (size_t i = 0; i < 4; ++i)
+        {
+            pid_controller[i].reset();
+            pid_controller[i].update_target(0.0f);
+            if (!motor.updateMotorSpeed(i, 0)) failed |= uint8_t{1} << i;
+        }
+        if (failed)
+        {
+            record_control_fault(Reason::DRIVER_WRITE, failed);
+            stop_fishbot_motion();
+        }
+    };
     const auto validation = fishbot_safety::validate_batch(batch, last_encoder_sample_us,
         have_encoder_baseline, micros(), encoder_timing_policy);
     if (!validation.valid())
@@ -668,6 +822,7 @@ static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
             if (validation.reasons & (uint32_t{1} << i))
                 record_control_fault(static_cast<Reason>(i), validation.wheel_masks[i]);
         have_encoder_baseline = false;
+        boot_valid_cycles = 0;
         stop_fishbot_motion();
         return; // No partial group may reach Kinematics or any PID.
     }
@@ -697,7 +852,29 @@ static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
             record_control_fault(Reason::NONFINITE_WHEEL, uint8_t{1} << i);
             stop_fishbot_motion(); return;
         }
-    if (control_faults.locked()) { stop_fishbot_motion(); return; }
+    if (control_faults.status().phase == Phase::BOOT_LOCKED)
+    {
+        // 开机放行（BOOT_LOCKED -> READY）：连续 kBootReleaseValidCycles 个完整有效批次，
+        // 且开机后从未发生过严重故障（否则 phase 已是 FAULT_LATCHED，本分支不会进入）。
+        if (boot_valid_cycles != UINT32_MAX) ++boot_valid_cycles;
+        invalidate_motion_command(); // 放行后必须收到新的有效速度命令，不继承任何旧命令
+        fishbot_safety::BootEvidence evidence;
+        evidence.consecutive_valid_cycles = boot_valid_cycles;
+        evidence.encoders_trusted = true;  // validate_batch 已逐轮检查 present/coherent/trusted/limit/error
+        evidence.timing_approved = encoder_timing_policy.approved;
+        evidence.baseline_established = have_encoder_baseline;
+        evidence.odom_finite = true;       // 上面已逐项检查里程计与四轮速度有限
+        evidence.zero_writes_succeeded = control_faults.status().counts[static_cast<size_t>(Reason::DRIVER_WRITE)] == 0;
+        evidence.command_invalidated = true;
+        evidence.no_pending_faults = pending_control_faults.load(std::memory_order_acquire) == 0;
+        if (control_faults.boot_release(evidence, boot_policy)) publish_fault_snapshot();
+    }
+    if (control_faults.locked())
+    {
+        stop_fishbot_motion();
+        publish_stationary();
+        return;
+    }
     control_faults.healthy_cycle();
     publish_fault_snapshot();
     MotionCommand command;
@@ -714,7 +891,15 @@ static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
     if (!command_fresh)
     {
         record_control_fault(Reason::COMMAND_STALE, 0x0f);
-        stop_fishbot_motion(); return;
+        if (outputs_possibly_nonzero)
+        {
+            stop_fishbot_motion(); // 刚从有输出状态退下来：完整停车（作废 epoch、复位 PID、写零）
+            outputs_possibly_nonzero = false;
+        }
+        else
+            reassert_zero();
+        publish_stationary(); // 无命令的静止状态也要有 /odom（SLAM/EKF 需要）
+        return;
     }
     for (int i = 0; i < 4; ++i)
     {
@@ -765,6 +950,7 @@ static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
         stop_fishbot_motion();
         return;
     }
+    outputs_possibly_nonzero = true;
     for (index = 0; index < 4; ++index)
     {
         if (!motor.updateMotorSpeed(index, out_motor_speed[index]))
@@ -995,6 +1181,7 @@ bool microros_setup_transport_serial_(HardwareSerial &serial)
     odom_msg.header.frame_id = micro_ros_string_utilities_set(odom_msg.header.frame_id, odom_frameid_str.c_str());
     odom_msg.child_frame_id = micro_ros_string_utilities_set(odom_msg.child_frame_id, odom_frameid_str.c_str());
     imu_msg.header.frame_id = micro_ros_string_utilities_set(imu_msg.header.frame_id, "imu");
+    apply_static_covariances();
     const unsigned int timer_timeout = config.odom_publish_period();
     // 初始化数据接收配置
     // 固定缓冲区在 transport/executor 启动之前初始化，不依赖堆分配。
@@ -1020,36 +1207,44 @@ void callback_sensor_publisher_timer_(rcl_timer_t *timer, int64_t last_call_time
     if (timer != NULL)
     {
         SensorSnapshot snapshot;
-        if (!read_sensor_snapshot(snapshot))
+        // /odom 与 /wheel_speeds 只在“本拍编码器批次完整有效且未锁存”时发布（快照由控制核按此条件更新，
+        // 锁存/批次无效/过期都会让 read_sensor_snapshot 返回 false）：宁可无数据，也不把不可信里程计送进 EKF/SLAM。
+        // /imu 不依赖编码器：快照不可用时退化为只取 IMU，IMU 自身有效就照常发布。
+        const bool odom_publishable = read_sensor_snapshot(snapshot);
+        if (!odom_publishable && !read_imu_only_snapshot(snapshot))
             return;
-        // 用于获取当前的时间戳，并将其存储在消息的头部中
-        const int64_t stamp = snapshot.stamp_ms;
-        // 获取机器人的位置和速度信息，并将其存储在一个ROS消息（odom_msg）中
-        odom_t &odom = snapshot.odom; // Local copy; legacy display setters take non-const references.
-        odom_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
-        odom_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
-        odom_msg.pose.pose.position.x = odom.x;
-        odom_msg.pose.pose.position.y = odom.y;
-
-        odom_msg.pose.pose.orientation.w = odom.quaternion.w;
-        odom_msg.pose.pose.orientation.x = odom.quaternion.x;
-        odom_msg.pose.pose.orientation.y = odom.quaternion.y;
-        odom_msg.pose.pose.orientation.z = odom.quaternion.z;
-
-        odom_msg.twist.twist.angular.z = odom.angular_speed;
-        odom_msg.twist.twist.linear.x = odom.linear_x_speed;
-        odom_msg.twist.twist.linear.y = odom.linear_y_speed;
-
-        display.updateBotAngular(odom.angular_speed);
-        display.updateBotLinear(odom.linear_x_speed);
-
-        for (int wi = 0; wi < 4; wi++)
+        if (odom_publishable)
         {
-            wheel_speed_data[wi] = snapshot.wheel[wi];
-        }
-        RCSOFTCHECK(rcl_publish(&wheel_speed_pub, &wheel_speed_msg, NULL));
+            // 用于获取当前的时间戳，并将其存储在消息的头部中
+            const int64_t stamp = snapshot.stamp_ms;
+            // 获取机器人的位置和速度信息，并将其存储在一个ROS消息（odom_msg）中
+            odom_t &odom = snapshot.odom; // Local copy; legacy display setters take non-const references.
+            odom_msg.header.stamp.sec = static_cast<int32_t>(stamp / 1000);              // 秒部分
+            odom_msg.header.stamp.nanosec = static_cast<uint32_t>((stamp % 1000) * 1e6); // 纳秒部分
+            odom_msg.pose.pose.position.x = odom.x;
+            odom_msg.pose.pose.position.y = odom.y;
 
-        RCSOFTCHECK(rcl_publish(&odom_publisher, &odom_msg, NULL));  // 发布 /odom（曾因 MTU=512 一直失败）
+            odom_msg.pose.pose.orientation.w = odom.quaternion.w;
+            odom_msg.pose.pose.orientation.x = odom.quaternion.x;
+            odom_msg.pose.pose.orientation.y = odom.quaternion.y;
+            odom_msg.pose.pose.orientation.z = odom.quaternion.z;
+
+            odom_msg.twist.twist.angular.z = odom.angular_speed;
+            odom_msg.twist.twist.linear.x = odom.linear_x_speed;
+            odom_msg.twist.twist.linear.y = odom.linear_y_speed;
+            set_odom_twist_covariance(imu_math::wheels_still(snapshot.wheel, snapshot.outputs_zero));
+
+            display.updateBotAngular(odom.angular_speed);
+            display.updateBotLinear(odom.linear_x_speed);
+
+            for (int wi = 0; wi < 4; wi++)
+            {
+                wheel_speed_data[wi] = snapshot.wheel[wi];
+            }
+            RCSOFTCHECK(rcl_publish(&wheel_speed_pub, &wheel_speed_msg, NULL));
+
+            RCSOFTCHECK(rcl_publish(&odom_publisher, &odom_msg, NULL));  // 发布 /odom（曾因 MTU=512 一直失败）
+        }
 
         if (snapshot.imu_valid)
         {

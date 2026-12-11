@@ -4,7 +4,8 @@
 # 设计原则
 #   1. 线速度用轮子：/odom 的 vx、vy 来自四轮编码器正解，直线段可信。
 #      vy 在差速车上恒为 0，融合它相当于一个“无侧滑”的非完整约束，协方差由消息自带。
-#   2. 角速度主要用陀螺：轮子原地转向会打滑（指令 0.25 rad/s 实际约 0.1 rad/s），
+#   2. 角速度以陀螺为主（rf2o 激光里程计 2026-12-10 实测零漂大、跟不上转动，已停用，见 odom1 注释）：
+#      原设计为陀螺为主：轮子原地转向会打滑（指令 0.25 rad/s 实际约 0.1 rad/s），
 #      所以 /odom 的 wz 方差由运控板给大 ((0.3)^2)，/imu 的 gz 方差约 (0.02)^2，
 #      卡尔曼增益自然偏向陀螺，无需在此处手工加权。
 #   3. 零速锁定靠协方差，不靠这里的参数：静止时运控板把 /odom twist 协方差压到 1e-6，
@@ -51,7 +52,22 @@ ekf_filter_node:
     # 核对 ekf_filter_node 订阅端的 Reliability。若为 RELIABLE（与 best_effort 发布者不兼容、收不到数据），
     # 处理方式：增加一个 best_effort 订阅 -> 可靠发布的 relay 节点，EKF 改订阅 relay 话题。
 
-    # 陀螺仪：只融合 vyaw（角速度 z）
+    # 激光里程计 rf2o：【默认不融合】。2026-12-10 域 93 实测：静止 vyaw 均值 -0.046、标准差 0.089 rad/s，
+    # 30 s 积分漂 -1.2 rad；模拟 0.09 rad/s 转动几乎测不出，0.27 rad/s 发散。原因是 X2K scan 稀疏（约 67% 无回波）。
+    # 若以后改进 scan 后要重试：取消下面 odom1* 各行注释，并以 use_laser_odom:=true 启动。
+    # odom1: /odom_rf2o_cov
+    # odom1_config: [false, false, false,
+    #                false, false, false,
+    #                false, false, false,
+    #                false, false, true,
+    #                false, false, false]
+    # odom1_differential: false
+    # odom1_relative: false
+    # odom1_queue_size: 10
+    # odom1_nodelay: false
+
+    # 陀螺仪 /imu：只融合 gz。依赖 S2 新固件（LSM6DS3TR-C 驱动 + 零偏标定 + ZUPT）。
+    # 烧录后须先用 L3 静止体检确认 |gz|<0.02 rad/s，再以 use_ekf:=true 启动；旧固件（静止 gz≈65）下不得启用 use_ekf。
     imu0: /imu
     imu0_config: [false, false, false,
                   false, false, false,

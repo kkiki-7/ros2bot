@@ -1,0 +1,7 @@
+PASS publishes_when_odom_snapshot_never_written
+PASS publishes_when_fault_epoch_invalidates_odom
+PASS publishes_when_odom_snapshot_is_stale
+PASS zupt_never_asserted_without_wheel_info
+PASS requires_time_sync
+PASS disabled_or_failed_imu_not_published
+PASS normal_path_unchanged

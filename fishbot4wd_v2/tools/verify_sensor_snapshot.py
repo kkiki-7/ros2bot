@@ -14,6 +14,7 @@ from verify_config_service import function_source
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--no-sanitize", action="store_true", help="工具链缺 libasan/libubsan 时使用")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     source = root / "src/fishbot.cpp"
@@ -40,8 +41,9 @@ def main():
         control = function_source(source, "static void run_control_cycle(")
         assert "imu." not in control and "update_sensor_snapshot(" in control
         assert "snapshot.imu_stamp_ms" in callback
-        command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g", "-fsanitize=address,undefined",
-                   "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), str(harness), "-o", str(scratch / "test_snapshot")]
+        sanitize = [] if args.no_sanitize else ["-fsanitize=address,undefined"]
+        command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g"] + sanitize + [
+                   "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"), str(harness), "-o", str(scratch / "test_snapshot")]
         build = subprocess.run(command, capture_output=True, text=True)
         report.update(compile_command=command, compile_returncode=build.returncode)
         (args.output_dir / "build.log").write_text(build.stdout + build.stderr)

@@ -1,0 +1,4 @@
+PASS pose_diagonal
+PASS twist_diagonal_and_still_switch
+PASS still_follows_wheels_and_outputs
+PASS imu_covariances

@@ -9,6 +9,7 @@
 #include <chrono>
 #include <future>
 #include "types.inc"
+#include "ImuMath.h"
 #define CHECK(c) do { if (!(c)) throw std::runtime_error(#c); } while (0)
 struct portMUX_TYPE { std::mutex mutex; };
 #define portMUX_INITIALIZER_UNLOCKED {}
@@ -33,7 +34,7 @@ static struct ImuSubstitute {
     uint32_t delay_ms = 0;
     unsigned updates = 0;
     bool isEnable() { return enabled; }
-    void update() { now_ms.fetch_add(delay_ms); ++updates; }
+    bool update(bool, uint32_t) { now_ms.fetch_add(delay_ms); ++updates; return true; }
     void getImuDriverData(imu_t &s) {
         s = {}; s.angular_velocity.x = invalid ? std::numeric_limits<float>::infinity() : 3;
         s.linear_acceleration.z = 4; s.orientation.w = 1;

@@ -32,7 +32,7 @@ def main():
         'no_unbounded_control_lock': 'portENTER_CRITICAL(' not in control + snapshot + stop + pid,
         'bounded_uart_batch': 'bytes < 128 && Serial.available()' in text,
         'wifi_display_single_owner': 'display.' not in wifi and 'String(' not in wifi,
-        'synchronous_validated_pwm': control.index('isfinite(out_motor_speed') < control.index('motor.updateMotorSpeed'),
+        'synchronous_validated_pwm': control.index('isfinite(out_motor_speed') < control.index('motor.updateMotorSpeed(index, out_motor_speed'),  # 只约束“计算出的输出”的写入；写零(停车/空闲重申)本就无需先验证
         # The existing config "system=restart" creates one deferred restart task.
         'no_new_task_or_queue': 'xQueueCreate' not in text and text.count('xTaskCreate(') == 1,
     }
