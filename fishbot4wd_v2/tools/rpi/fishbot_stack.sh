@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# 树莓派上整套上位机的启停（与 VM 上手工启动的顺序、参数完全一致）。门控始终保持锁死，本脚本不会让车动。
+#   bash fishbot_stack.sh up --step-bearing 0 [--step-near 2.8]   # 全部启动；按车当前位姿生成台阶禁行带
+#   bash fishbot_stack.sh up --keepout /path/mask.yaml             # 用已有禁行带（必须与本次 SLAM 同一会话）
+#   bash fishbot_stack.sh up --no-keepout                          # 明确不用禁行带（仅限台阶已挡好时）
+#   bash fishbot_stack.sh down | status
+#   bash fishbot_stack.sh restart-nav     # 板子晚上线导致 Nav2 未激活时，只重启导航栈（参数沿用 up 时的）
+# 每个组件用 setsid 启动（独立进程组），down 时按进程组发 SIGTERM，launch 的子进程不会残留。
+set -uo pipefail
+V2="$HOME/fishbot4wd_v2"; T="$V2/tools"; RUN="$HOME/.fishbot/run"; LOG="$HOME/.fishbot/log"
+mkdir -p "$RUN" "$LOG"
+AGENT_IMAGE=microros/micro-ros-agent:jazzy
+LIN=0.12; ANG=0.45; MAXRUN=60.0
+ORDER=(laser description mapping nav console)
+
+ros_env() { set +u; source /opt/ros/lyrical/setup.bash; source "$HOME/fishbot_ws/install/setup.bash"; set -u; export ROS_DOMAIN_ID=0; }
+alive() { local f="$RUN/$1.pid"; [[ -f $f ]] && kill -0 "$(cat "$f")" 2>/dev/null; }
+start() {  # start <名字> <命令...>
+  local name=$1; shift
+  [[ $name == nav ]] && printf '%s\n' "$@" >"$RUN/nav.args"
+  if alive "$name"; then echo "  $name 已在运行（pid $(cat "$RUN/$name.pid")），跳过"; return 0; fi
+  setsid nohup "$@" >"$LOG/$name.log" 2>&1 </dev/null &
+  echo $! >"$RUN/$name.pid"; echo "  $name 启动 pid $!（日志 $LOG/$name.log）"
+}
+wait_for() {  # wait_for <描述> <秒> <命令...>
+  local what=$1 secs=$2; shift 2
+  local deadline=$((SECONDS + secs))   # 按真实经过时间计时（单次检查本身可能耗时数秒）
+  while ((SECONDS < deadline)); do "$@" >/dev/null 2>&1 && { echo "  $what 就绪"; return 0; }; sleep 1; done
+  echo "  !! $what 在 ${secs}s 内未就绪"; return 1
+}
+topic_has_data() { timeout 4 ros2 topic echo --once "$1" >/dev/null 2>&1; }
+
+agent_up() {
+  if docker ps --format '{{.Names}}' | grep -qx micro_ros; then echo "  agent 已在运行"; return; fi
+  if docker ps -a --format '{{.Names}}' | grep -qx micro_ros; then  # 已有容器：直接启动，不删除重建
+    docker start micro_ros >/dev/null && echo "  agent 启动（已有容器 micro_ros）"
+  else
+    docker run -d --name micro_ros --net=host "$AGENT_IMAGE" udp4 --port 8888 >/dev/null && echo "  agent 新建并启动（UDP 8888）"
+  fi
+}
+
+ensure_active() {  # 禁行带生命周期节点偶发未拉起（VM 上见过），手动补 configure/activate
+  for n in filter_mask_server costmap_filter_info_server; do
+    local s="" t
+    for t in $(seq 1 20); do  # 节点刚起来时可能还读不到状态，最多等 20 次
+      s=$(ros2 lifecycle get /$n 2>/dev/null | head -1 | awk '{print $1}'); [[ -n $s ]] && break; sleep 1
+    done
+    [[ -n $s ]] || { echo "  !! 读不到 /$n 状态：禁行带可能未生效，导航前务必核对"; continue; }
+    case "$s" in
+      active) ;;
+      unconfigured) ros2 lifecycle set /$n configure >/dev/null; ros2 lifecycle set /$n activate >/dev/null ;;
+      inactive) ros2 lifecycle set /$n activate >/dev/null ;;
+    esac
+    echo "  $n: $(ros2 lifecycle get /$n 2>/dev/null | head -1)"
+  done
+}
+
+nav_check() {  # Nav2 需要 TF（板子在线）才能激活；无 TF 时 lifecycle_manager 会放弃，给出明确提示
+  if wait_for "Nav2 三个节点 active" 60 bash -c \
+     'for n in planner_server controller_server bt_navigator; do ros2 lifecycle get /$n 2>/dev/null | grep -q "^active" || exit 1; done'; then
+    return 0
+  fi
+  echo "  !! Nav2 未激活（多半是板子未上电、没有 odom/map TF）。板子上线后执行：bash $0 restart-nav"
+  return 1
+}
+
+restart_nav() {
+  ros_env
+  local f="$RUN/nav.args"; [[ -f $f ]] || { echo "没有上次导航栈的启动参数，请用 up 启动"; exit 1; }
+  stop_one nav
+  mapfile -t args <"$f"
+  start nav "${args[@]}"
+  ensure_active; nav_check
+}
+
+up() {
+  local keepout="" bearing="" near=2.8 nokeep=0
+  while (($#)); do
+    case $1 in
+      --keepout) keepout=$2; shift 2 ;;
+      --step-bearing) bearing=$2; shift 2 ;;
+      --step-near) near=$2; shift 2 ;;
+      --no-keepout) nokeep=1; shift ;;
+      *) echo "未知参数 $1"; exit 2 ;;
+    esac
+  done
+  if [[ -z $keepout && -z $bearing && $nokeep == 0 ]]; then
+    echo "必须指定台阶禁行带：--step-bearing <台阶相对车头的角度> 或 --keepout <文件>；台阶已挡好才可 --no-keepout"; exit 2
+  fi
+  local missing=0
+  for f in "$T/start_laser.sh" "$T/start_description.sh" "$T/ros_preflight.sh" "$T/fishbot_web_console.py" \
+           "$T/make_keepout_mask.py" "$T/rpi/session_keepout.py" "$HOME/fishbot_ws/install/setup.bash" \
+           "$HOME/ydlidar_ws/install/ydlidar/lib/ydlidar/ydlidar_node"; do
+    [[ -e $f ]] || { echo "缺文件：$f"; missing=1; }
+  done
+  (( missing == 0 )) || { echo "文件不全，什么都没启动（先运行 deploy_from_host.sh）"; exit 1; }
+  ros_env
+  echo "== 1 micro-ROS agent"; agent_up
+  echo "== 2 雷达";            start laser bash "$T/start_laser.sh"
+  echo "== 3 描述 + EKF";      start description bash "$T/start_description.sh" use_ekf:=true
+  wait_for "/odom" 30 topic_has_data /odom || echo "  （运控板未上电或未连上 agent，继续启动其余部分）"
+  wait_for "/scan" 30 topic_has_data /scan || echo "  （雷达板未上电或未连上，继续）"
+  echo "== 4 SLAM（online_async）"
+  start mapping ros2 launch fishbot_bringup mapping.launch.py publish_description:=false
+  wait_for "slam_toolbox 节点" 60 bash -c "ros2 node list 2>/dev/null | grep -q slam_toolbox" || true
+  if [[ -n $bearing ]]; then
+    echo "== 4b 生成本会话台阶禁行带"
+    keepout=$(/usr/bin/python3 "$T/rpi/session_keepout.py" --bearing "$bearing" --near "$near" | tail -1) || { echo "禁行带生成失败，中止（导航栈不启动）"; exit 1; }
+  fi
+  echo "== 5 导航栈（Theta* + RPP + 门控锁死）"
+  if [[ $nokeep == 1 ]]; then
+    start nav ros2 launch fishbot_autonomy exploration.launch.py \
+      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN
+  else
+    [[ -f $keepout ]] || { echo "禁行带文件不存在：$keepout"; exit 1; }
+    start nav ros2 launch fishbot_autonomy exploration.launch.py keepout_mask:="$keepout" \
+      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN
+    ensure_active
+  fi
+  nav_check
+  echo "== 6 网页控制台 :8080"; start console /usr/bin/python3 "$T/fishbot_web_console.py"
+  sleep 3; status
+}
+
+stop_one() {  # 按进程组 SIGTERM，15 s 不退再 SIGKILL
+  local n=$1 f="$RUN/$1.pid"
+  if alive "$n"; then
+    local p; p=$(cat "$f"); kill -TERM -- "-$p" 2>/dev/null || kill -TERM "$p"
+    for _ in $(seq 1 30); do pgrep -g "$p" >/dev/null 2>&1 || break; sleep 0.5; done
+    pgrep -g "$p" >/dev/null 2>&1 && { kill -KILL -- "-$p" 2>/dev/null; echo "  $n 超时，强制结束"; }
+    echo "  $n 已停"
+  fi
+  rm -f "$f"
+}
+
+down() {
+  local i
+  for ((i = ${#ORDER[@]} - 1; i >= 0; i--)); do stop_one "${ORDER[$i]}"; done
+  docker stop micro_ros >/dev/null 2>&1 && echo "  agent 已停"
+}
+
+status() {
+  echo "== 状态"
+  docker ps --format '{{.Names}} {{.Status}}' | grep micro_ros || echo "micro_ros 未运行"
+  for n in "${ORDER[@]}"; do alive "$n" && echo "$n: 运行中 pid $(cat "$RUN/$n.pid")" || echo "$n: 未运行"; done
+  echo "控制台：http://$(hostname -I | awk '{print $1}'):8080"
+}
+
+case "${1:-}" in
+  up) shift; up "$@" ;;
+  down) down ;;
+  status) status ;;
+  restart-nav) restart_nav ;;
+  *) echo "用法：fishbot_stack.sh up (--step-bearing 角度 | --keepout 文件 | --no-keepout) | down | status | restart-nav"; exit 2 ;;
+esac

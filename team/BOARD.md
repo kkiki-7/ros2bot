@@ -235,6 +235,12 @@
   - 计划参数：0.12 m/s / 0.45 rad/s，max_run 60 s，禁行带照旧，`--fence 8 3 5 5 --max-hours 0.5`，open_space_clearance=0.30。
   - 状态：用户决定今天不建；车与雷达板已断电，VM 进程仍在，门控锁死。下次上电后先做 L3 静止体检再开跑。
 
+- [x] **2026-12-11 树莓派 4B 迁移方案：方案与脚本完成，VM 演练通过，待 Pi 硬件**
+  - 方案：`fishbot4wd_v2/docs/RPI4B_MIGRATION_PLAN_2026-12-11.md`。整套上位机搬到 Pi（Ubuntu 26.04 arm64 + Lyrical ros-base，Tier 1）；Pi 继承 VM 的固定 IP，板子不用改；不装 RViz。参考 linorobot2、TurtleBot 4、Pi 4 基准测试。
+  - 脚本 `tools/rpi/`：rpi_setup.sh（安装/自检/固定 IP）、deploy_from_host.sh（同步+编译+单测）、fishbot_stack.sh（up/down/status/restart-nav，进程组启停）、session_keepout.py（按本次 SLAM 位姿重画台阶禁行带）、pi_health.sh（L3 体检）。
+  - 核验：17 个 arm64 包在官方源均存在；VM 演练全流程通过；演练中发现并修复 4 处缺陷（缺文件不预检、按次数计时、inactive 误判 active、门控检查引号）；禁行带生成与 keepout_s4 逐格一致（11838 格）；down 后无残留进程。
+  - 待办：用户准备 Pi 4B（≥4 GB）、TF 卡、5 V/3 A 供电、散热；之后按方案第 5 节步骤 0~6 执行。演练后 VM 已关机。
+
 ## 四、待办任务队列（Backlog）
 
 | 优先级 | 任务 | 建议指派 | 阻塞 / 前置条件 |
@@ -252,7 +258,7 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ 路径规划优化通过 | 实车 2 段：误差 8.1 / 10.8 cm，用时 33 / 35 s | 空旷模式建图已就绪，今天暂停 | 待办：教室全图、树莓派 4B 迁移 |
+| **🧭 总控 Tech Lead** | ✅ 路径规划优化通过 | 实车 2 段：误差 8.1 / 10.8 cm，用时 33 / 35 s | 树莓派迁移方案完成，VM 演练通过 | 待 Pi 硬件；教室全图待上电 |
 | **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已部署 | Theta* 配置 + 新控制台已在 VM 运行 | 导航栈 0.12/0.45，门控锁死 | colcon 需加 `--base-paths src` |
 | **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（L4 点选导航） | 路径规划优化审查 | 指出问题已修复 | 首测避开窄处（已遵守） |
 | **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | Theta* + 容差 + 末段速度 + 成绩单 | 弯折度 −72% | 原地转向仍偏慢 |
