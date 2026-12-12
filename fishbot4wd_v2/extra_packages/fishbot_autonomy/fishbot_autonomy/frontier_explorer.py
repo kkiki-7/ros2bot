@@ -53,6 +53,8 @@ class FrontierExplorer(Node):
         self.declare_parameter("fence_enabled", False)
         for key in ("x", "y", "yaw", "forward", "back", "left", "right"):
             self.declare_parameter("fence_" + key, 0.0)
+        # 2026-12-11 空旷模式：>0 时只往离障碍至少这么远的开阔区域探索（m），0 关闭；运行时可 ros2 param set
+        self.declare_parameter("open_space_clearance", 0.0)
         fixed = ParameterDescriptor(read_only=True)
         self.declare_parameter("obstacle_retry_seconds", 3.0, fixed)
         self.declare_parameter("max_recovery_attempts", 8, fixed)
@@ -204,6 +206,11 @@ class FrontierExplorer(Node):
     def pose(self):
         tf = self.buffer.lookup_transform("map", "base_footprint", rclpy.time.Time())
         return tf.transform.translation.x, tf.transform.translation.y
+
+    def open_clearance(self):
+        """空旷模式离障阈值（m）；非法值（负数/过大）按 0 关闭处理。"""
+        v = float(self.get_parameter("open_space_clearance").value)
+        return v if 0.0 < v <= 1.5 else 0.0
 
     def fence(self):
         """长方形电子围栏（map 系，运行时可 ros2 param set）；fence_enabled=false 时返回 None。"""
@@ -423,7 +430,8 @@ class FrontierExplorer(Node):
                 grid.info.resolution,
                 (grid.info.origin.position.x, grid.info.origin.position.y, yaw),
                 position, tuple(self.blacklist), getattr(self, "robot_yaw", lambda: None)(),
-                getattr(self, "fence", lambda: None)())
+                getattr(self, "fence", lambda: None)(),
+                getattr(self, "open_clearance", lambda: 0.0)())
             self.report("selecting_frontiers")
             return
         if not self.candidates:

@@ -48,6 +48,7 @@ GAIN_RADIUS = 1.5        # m，目标点周围统计未知格的半窗口（近�
 GAIN_WEIGHT = 0.15       # m / m²
 GAIN_CAP = 1.0           # m，信息增益最多抵消 1 m 代价，避免为大块未知区长途奔袭
 GOAL_CLEARANCE = 0.35    # m，目标点到最近障碍的最小距离（路径本身仍按 0.235 m 膨胀）
+OPEN_GOAL_EXTRA = 0.15   # m，空旷模式下目标点比通行要求再多留的离障距离
 
 
 def unknown_area(unknown, x, y, resolution, radius=GAIN_RADIUS):
@@ -69,13 +70,18 @@ def inside_fence(x, y, fence):
 
 
 def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(), robot_yaw=None,
-                   fence=None):
+                   fence=None, open_clearance=0.0):
+    """open_clearance>0 为“空旷模式”（2026-12-11）：可达性只沿离障碍 ≥ open_clearance 的格子扩展，
+    目标点离障碍 ≥ open_clearance+OPEN_GOAL_EXTRA。窄缝、桌椅间、杂物堆附近的前沿既不会被选为目标，
+    也不会成为通往目标的必经路线。0 表示关闭，行为与旧版完全一致。"""
     grid = np.asarray(data, dtype=np.int16).reshape(height, width)
     free = (grid >= 0) & (grid <= 20)
     unknown = grid < 0
     # Obstacles plus map boundary are inflated to fit the physical robot.
     occupied = grid >= 50
     safe = free & ~inflate(occupied,0.235/resolution) & ~inflate(~free,0.18/resolution)
+    if open_clearance > 0:
+        safe &= ~inflate(occupied, open_clearance/resolution)
     border = max(1,int(math.ceil(0.18/resolution)))
     safe[:border,:] = safe[-border:,:] = False
     safe[:,:border] = safe[:,-border:] = False
@@ -110,6 +116,8 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
     # 新模式下目标点离障碍至少 GOAL_CLEARANCE：路径可经过 0.235 m 安全区，
     # 但终点不放在杂物缝里，避免 RPP 反复“collision ahead”耗尽恢复次数。
     goal_ok = ~inflate(occupied, GOAL_CLEARANCE/resolution) if robot_yaw is not None else True
+    if open_clearance > 0:
+        goal_ok = goal_ok & ~inflate(occupied, (open_clearance+OPEN_GOAL_EXTRA)/resolution)
     goals = []
     for cells in components(frontier):
         size = len(cells)
