@@ -52,6 +52,11 @@ class VelocityGate(Node):
         self.vx = self.wz = 0.0
         self.last_tick = time.monotonic()
         self.last_status = 0.0
+        # 锁死（disabled）后只在前 0.5 s 持续发零速度刹车，之后不再占用 /cmd_vel，
+        # 否则会与网页控制台的手动遥控交替发布（实测 41 Hz = 门控 20 Hz 零速 + 遥控 20 Hz），
+        # 原地转向被零速冲掉。停发后由运控板固件的指令超时保证停车。
+        self.disabled_quiet_after = 0.5
+        self.disabled_since = time.monotonic()
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.publisher = self.create_publisher(Twist, "/cmd_vel", 10)
@@ -315,7 +320,12 @@ class VelocityGate(Node):
         else:
             self.vx = self.wz = 0.0
             self.watchdog.reset()
-        self.publisher.publish(output)
+        if self.enabled or self.escaping:
+            self.disabled_since = None
+        elif self.disabled_since is None:
+            self.disabled_since = now
+        if self.disabled_since is None or now - self.disabled_since < self.disabled_quiet_after:
+            self.publisher.publish(output)
         if now - self.last_status >= 1:
             self.status.publish(String(data=json.dumps({"enabled": self.enabled,
                                 "stop_reason": reason, "vx": output.linear.x,
