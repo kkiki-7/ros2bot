@@ -74,10 +74,43 @@ check() {
   return $FAILS
 }
 
+http_time() {  # Pi 无电池时钟；有些网络（代理 fake-ip）NTP 不通：开机用 HTTP Date 头校时
+  sudo tee /usr/local/sbin/fishbot-httptime.sh >/dev/null <<'SH'
+#!/bin/bash
+for i in $(seq 1 30); do
+  chronyc tracking 2>/dev/null | grep -q "Leap status *: Normal" && exit 0
+  for u in http://www.baidu.com http://ports.ubuntu.com; do
+    d=$(curl -sI --max-time 5 "$u" | grep -i '^date:' | cut -d' ' -f2- | tr -d '\r')
+    [ -n "$d" ] && date -u -s "$d" >/dev/null && { echo "HTTP 校时：$d"; exit 0; }
+  done
+  sleep 5
+done
+exit 1
+SH
+  sudo chmod 755 /usr/local/sbin/fishbot-httptime.sh
+  sudo tee /etc/systemd/system/fishbot-httptime.service >/dev/null <<'UNIT'
+[Unit]
+Description=FishBot: set clock from HTTP Date header (NTP blocked on this network)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/fishbot-httptime.sh
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now fishbot-httptime.service
+}
+
 install_all() {
+  echo "== 0/4 校时（时间不准会导致 apt 校验失败）"
+  http_time
   echo "== 1/4 基础软件源"
-  sudo apt-get update
-  sudo apt-get install -y software-properties-common curl ca-certificates
+  sudo apt-get -o DPkg::Lock::Timeout=900 update
+  sudo apt-get -o DPkg::Lock::Timeout=900 install -y software-properties-common curl ca-certificates iw
   sudo add-apt-repository -y universe
   echo "== 2/4 ROS 2 软件源（官方 ros2-apt-source 包）"
   if ! dpkg -s ros2-apt-source >/dev/null 2>&1; then
@@ -90,9 +123,15 @@ install_all() {
       "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ver}/ros2-apt-source_${ver}.${codename}_all.deb"
     sudo dpkg -i /tmp/ros2-apt-source.deb
   fi
+  # 国内网络下 packages.ros.org 常超时：设置 ROS_APT_MIRROR 改用镜像（签名密钥不变）
+  # 例：ROS_APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu
+  if [[ -n "${ROS_APT_MIRROR:-}" && -f /etc/apt/sources.list.d/ros2.sources ]]; then
+    sudo sed -i -e "s#^URIs:.*#URIs: ${ROS_APT_MIRROR}#" -e "s#^Types:.*#Types: deb#" /etc/apt/sources.list.d/ros2.sources
+    echo "   ROS 源已改为镜像：${ROS_APT_MIRROR}"
+  fi
   echo "== 3/4 安装 ROS 2 $ROS_DISTRO ros-base 与所需组件（不装 RViz）"
-  sudo apt-get update
-  sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
+  sudo apt-get -o DPkg::Lock::Timeout=900 update
+  sudo apt-get -o DPkg::Lock::Timeout=900 install -y --no-install-recommends "${PKGS[@]}"
   grep -q "/opt/ros/$ROS_DISTRO/setup.bash" "$HOME/.bashrc" || \
     echo "source /opt/ros/$ROS_DISTRO/setup.bash" >> "$HOME/.bashrc"
   grep -q "ROS_DOMAIN_ID=0" "$HOME/.bashrc" || echo "export ROS_DOMAIN_ID=0" >> "$HOME/.bashrc"

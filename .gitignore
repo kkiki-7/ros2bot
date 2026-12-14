@@ -38,3 +38,4 @@ secrets*
 **/checkpoints/
 core.bin
 !fishbot4wd_v2/backups/*.zip
+rpi_image/
