@@ -55,6 +55,18 @@ gate_locked=0
 timeout 15 ros2 topic echo --once /autonomy/gate_status 2>/dev/null | head -1 | grep -q '"enabled": false' && gate_locked=1
 judge "门控锁死（enabled=false）" "(( gate_locked == 1 ))"
 pubs=$(ros2 topic info /cmd_vel 2>/dev/null | awk '/Publisher count/{print $3}')
+# 禁行带（防台阶跌落）在位：导航栈运行时，两个禁行带节点必须 active，且 /costmap_filter_info 有数据
+if ros2 node list 2>/dev/null | grep -qx /planner_server; then
+  ko=1
+  for n in filter_mask_server costmap_filter_info_server; do
+    timeout 10 ros2 lifecycle get /$n 2>/dev/null | grep -q '^active' || ko=0
+  done
+  timeout 10 ros2 topic echo --once --qos-durability transient_local --qos-reliability reliable \
+    /costmap_filter_info >/dev/null 2>&1 || ko=0
+  judge "禁行带在位（两个节点 active 且 /costmap_filter_info 有数据）" "(( ko == 1 ))"
+else
+  echo "  [--]   导航栈未运行，跳过禁行带检查"
+fi
 judge "/cmd_vel 发布者只有门控（${pubs:-?} 个，要求 ≤ 1）" "[[ -n '$pubs' ]] && (( pubs <= 1 ))"
 echo "== 体检结束：通过 $PASS 项，失败 $FAIL 项"
 exit $(( FAIL > 0 ))

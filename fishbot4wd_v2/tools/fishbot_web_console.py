@@ -5,7 +5,8 @@
     source /opt/ros/lyrical/setup.bash
     export ROS_DOMAIN_ID=0
     /usr/bin/python3 ~/fishbot4wd_v2/tools/fishbot_web_console.py
-浏览器打开 http://192.168.1.200:8080
+启动日志会打印“控制台：http://<主机>:8080/?t=<口令>”，浏览器必须用这个带口令的链接打开
+（口令也保存在 ~/.fishbot/console_token，权限 0600；可用环境变量 FISHBOT_CONSOLE_TOKEN 指定）。
 
 三种模式（同一时刻只有一个能控制小车）：
   locked  锁定观图：不发布 /cmd_vel，只看图。
@@ -15,9 +16,13 @@
           的限幅与激光包络保护。导航结束/取消/急停都会重新锁死门控。
 """
 import base64
+import hmac
 import json
 import math
+import os
+import secrets
 import signal
+import socket
 import subprocess
 import threading
 import time
@@ -30,7 +35,10 @@ from urllib.parse import parse_qs, urlparse
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped, Twist
+from lifecycle_msgs.msg import State as LifecycleState
+from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
+from nav2_msgs.msg import CostmapFilterInfo
 from nav_msgs.msg import OccupancyGrid, Odometry
 from nav_msgs.msg import Path as NavPath
 from rclpy.action import ActionClient
@@ -56,6 +64,23 @@ PLAN_MAX_POINTS = 400
 # 自主探索的每轮时长不受影响。
 NAV_GATE_BACKSTOP_S = 600.0
 GATE_NODE = "/fishbot_velocity_gate"
+# 门控 max_run_seconds 的默认值（与 exploration.launch.py 的 max_run_seconds 默认一致）。
+# 控制台启动时若发现门控时限 > GATE_RESET_THRESHOLD_S（上次导航崩溃遗留的 600 s），复位为默认值。
+GATE_DEFAULT_MAX_RUN_S = 20.0
+GATE_RESET_THRESHOLD_S = 60.0
+KEEPOUT_NODES = ("filter_mask_server", "costmap_filter_info_server")
+KEEPOUT_DENY_MSG = "禁行带未生效，拒绝导航"
+# --- 鉴权 / HTTP 限制
+TOKEN_HEADER = "X-Fishbot-Token"
+TOKEN_FILE = Path.home() / ".fishbot" / "console_token"
+MAX_BODY_BYTES = 4096
+BODY_READ_TIMEOUT_S = 5.0
+# --- ROS 执行器监管
+ROS_ALIVE_MAX_AGE_S = 2.0          # 心跳超过该时间视为 ROS 已断开
+SPIN_MAX_CONSECUTIVE_FAILURES = 5
+SPIN_RESTART_INTERVAL_S = 0.5
+SPIN_STABLE_RESET_S = 10.0         # 连续稳定运行超过该时间则清零失败计数
+HEARTBEAT_FATAL_S = 15.0           # 心跳停滞超过该时间（spin 卡死）直接退出进程
 TRAIL_MAX_POINTS = 500
 
 # 门控拒绝原因 -> 中文提示，帮助用户判断下一步
@@ -93,6 +118,87 @@ def zh_reason(msg):
     if msg.startswith("other cmd_vel publishers"):
         return f"还有其他程序在发布 /cmd_vel，门控拒绝放行 [{msg}]"
     return msg
+
+
+def token_ok(provided, expected):
+    """恒定时间比较口令；任何一方为空都拒绝。"""
+    if not provided or not expected:
+        return False
+    try:
+        return hmac.compare_digest(str(provided).encode("utf-8"), str(expected).encode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def load_console_token(path=None, env=None):
+    """FISHBOT_CONSOLE_TOKEN 优先；否则沿用 ~/.fishbot/console_token 里已有的口令（重启不变，
+    用户只需记一次链接）；都没有才随机生成。始终以 0600 写回。要换口令：删掉该文件再重启控制台。"""
+    path = Path(path) if path is not None else TOKEN_FILE
+    env = os.environ if env is None else env
+    token = (env.get("FISHBOT_CONSOLE_TOKEN") or "").strip()
+    if not token:
+        try:
+            old = path.read_text(encoding="utf-8").strip()
+        except OSError:
+            old = ""
+        token = old if len(old) >= 16 and old.isascii() else secrets.token_urlsafe(16)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(token + "\n")
+    try:
+        os.chmod(str(path), 0o600)  # 文件已存在时 os.open 的 mode 不生效
+    except OSError:
+        pass
+    return token
+
+
+def guess_host():
+    """取出站网卡地址用于日志里的访问链接（UDP connect 不发包）。"""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+    except OSError:
+        return socket.gethostname()
+
+
+def supervised_spin(executor, log, stop_event, max_failures=SPIN_MAX_CONSECUTIVE_FAILURES,
+                    interval=SPIN_RESTART_INTERVAL_S, stable_s=SPIN_STABLE_RESET_S,
+                    exit_fn=os._exit, sleep=time.sleep, clock=time.monotonic):
+    """executor.spin 监管：异常/意外返回 -> 记录并重启；连续失败超限则退出进程。
+    绝不允许出现“HTTP 还活着但 ROS 回调全死”（急停、遥控看门狗都依赖执行器）。"""
+    failures = 0
+    while not stop_event.is_set():
+        started = clock()
+        try:
+            executor.spin()
+            if stop_event.is_set():
+                return
+            err = "executor.spin() 意外返回"
+        except BaseException as exc:  # noqa: BLE001 含 ExternalShutdownException
+            if stop_event.is_set():
+                return
+            err = f"executor.spin() 异常：{exc!r}"
+        if clock() - started >= stable_s:
+            failures = 0
+        failures += 1
+        log.error(f"{err}（连续第 {failures}/{max_failures} 次）")
+        if failures >= max_failures:
+            log.fatal("ROS 执行器反复失败，进程退出以便运维发现")
+            exit_fn(1)
+            return
+        sleep(interval)
+
+
+def heartbeat_watchdog(node, log, stop_event, fatal_s=HEARTBEAT_FATAL_S, period=1.0,
+                       exit_fn=os._exit, clock=time.monotonic):
+    """心跳长时间不更新（spin 卡死而非抛异常）同样退出进程。"""
+    while not stop_event.wait(period):
+        if clock() - node.ros_heartbeat > fatal_s:
+            log.fatal(f"ROS 执行器心跳停滞超过 {fatal_s:.0f} s，进程退出")
+            exit_fn(1)
+            return
 
 
 HTML_PAGE = r"""<!DOCTYPE html>
@@ -178,6 +284,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div class="badge" id="mapBadge">地图加载中...</div>
         <div class="badge" id="streamBadge">Odom -- Hz | Scan -- Hz</div>
         <div class="badge" id="cursorBadge">光标 --</div>
+        <div class="badge" id="rosBadge" style="display:none;background:#b91c1c;border-color:#fca5a5;color:#fff;font-weight:700">与 ROS 断开</div>
       </div>
       <div class="group">
         <button class="btn-mini" id="toolGoalBtn" onclick="toggleGoalTool()">🎯 设置导航目标 (G)</button>
@@ -185,6 +292,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button class="btn-mini" onclick="fitMap()">🗺️ 全图</button>
       </div>
     </div>
+    <div id="authBanner" style="display:none;position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:20;background:#b91c1c;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;">请用带口令的链接打开（http://主机:8080/?t=口令；口令见控制台日志或 ~/.fishbot/console_token），当前口令缺失或无效</div>
     <div class="tool-hint" id="toolHint">在地图上<b>按下</b>选择目标点，<b>拖动</b>设定朝向，松开即下发（Esc 取消）</div>
     <canvas id="mapCanvas"></canvas>
     <div class="layers">
@@ -291,6 +399,26 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
 <script>
 const $ = (id) => document.getElementById(id);
+// ---------- 口令：?t= 写入 localStorage，所有 /api 请求统一走 api() 带 X-Fishbot-Token ----------
+const TOKEN_KEY = 'fishbot_console_token';
+let memToken = '';
+(function () {
+  const t = new URLSearchParams(location.search).get('t');
+  if (t) {
+    memToken = t;
+    try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+})();
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || memToken; } catch (e) { return memToken; } }
+async function api(url, opts) {
+  opts = opts || {};
+  const headers = Object.assign({}, opts.headers || {}, { 'X-Fishbot-Token': getToken() });
+  const res = await fetch(url, Object.assign({}, opts, { headers }));
+  $('authBanner').style.display = res.status === 403 ? 'block' : 'none';
+  return res;
+}
+if (!getToken()) $('authBanner').style.display = 'block';
 const canvas = $('mapCanvas');
 const ctx = canvas.getContext('2d');
 let mapData = null, mapImg = document.createElement('canvas');
@@ -428,7 +556,7 @@ function checkBoot(d) {
 }
 async function fetchMap() {
   try {
-    const d = await (await fetch('/api/map?since=' + mapSeq + '&boot=' + bootId)).json();
+    const d = await (await api('/api/map?since=' + mapSeq + '&boot=' + bootId)).json();
     if (checkBoot(d)) return;
     if (!d.has_map) { $('mapBadge').textContent = '等待 /map（SLAM 未运行？）'; return; }
     if (d.unchanged) return;
@@ -442,7 +570,7 @@ async function fetchMap() {
 async function fetchCost() {
   if (!$('lyCost').checked) return;
   try {
-    const d = await (await fetch('/api/costmap?since=' + costSeq + '&boot=' + bootId)).json();
+    const d = await (await api('/api/costmap?since=' + costSeq + '&boot=' + bootId)).json();
     if (checkBoot(d)) return;
     if (!d.has_map) { costData = null; costSeq = -1; return; }
     if (d.unchanged) return;
@@ -470,8 +598,11 @@ const NAV_ZH = { idle: '空闲', sending: '⏳ 正在下发目标…', active: '
   failed: '❌ 导航失败', canceled: '⏹ 已取消', rejected: '⛔ 被拒绝' };
 async function fetchLive() {
   try {
-    live = await (await fetch('/api/live')).json();
+    const r = await api('/api/live');
+    if (!r.ok) { $('streamBadge').textContent = r.status === 403 ? '⛔ 口令无效' : '⚠️ 上位机错误 ' + r.status; return; }
+    live = await r.json();
   } catch (e) { $('streamBadge').textContent = '⚠️ 与上位机断开'; return; }
+  $('rosBadge').style.display = live.ros_alive === false ? '' : 'none';
   mode = live.mode; updateModeUI();
   $('streamBadge').textContent = `Odom ${live.odom_hz.toFixed(1)} Hz | Scan ${live.scan_hz.toFixed(1)} Hz`;
   if (live.robot) {
@@ -591,13 +722,14 @@ function updateModeUI() {
   document.querySelectorAll('.pad-btn').forEach(b => b.disabled = mode !== 'teleop');
 }
 async function post(url, body) {
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const res = await api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
   return res.json();
 }
 async function setMode(m) {
   heldInput = { vx: 0, wz: 0 }; activeKeys.clear();
   if (m === 'teleop') setGoalTool(false);
-  try { const d = await post('/api/mode', { mode: m }); mode = d.mode; if (d.message) $('navMsg').textContent = d.message; } catch (e) {}
+  try { const d = await post('/api/mode', { mode: m }); mode = d.mode || 'locked'; if (d.message) $('navMsg').textContent = d.message;
+    $('navMsg').className = 'msg' + (d.ok === false || d.error ? ' err' : ''); } catch (e) {}
   updateModeUI();
 }
 async function sendGoal(x, y, yaw) {
@@ -677,6 +809,12 @@ class FishbotWebConsole(Node):
     def __init__(self):
         super().__init__("fishbot_web_console")
         self.lock = threading.RLock()
+        # cmd_pub 的创建 / publish / 销毁全部在 pub_lock 内完成；加锁顺序固定为 pub_lock -> lock。
+        # 不要在持有 pub_lock 时做任何会阻塞等待执行器的调用（服务调用等），否则会卡死 teleop_tick。
+        self.pub_lock = threading.RLock()
+        self.estop_epoch = 0
+        self.ros_heartbeat = time.monotonic()  # 执行器线程心跳（见 _heartbeat 定时器）
+        self.keepout_info_time = None          # 收到 /costmap_filter_info 的时间；None 表示从未收到
         self.mode = "locked"
         self.cmd_vx = 0.0
         self.cmd_wz = 0.0
@@ -722,6 +860,7 @@ class FishbotWebConsole(Node):
         self.gate_get_cli = self.create_client(GetParameters, GATE_NODE + "/get_parameters")
         self.gate_set_cli = self.create_client(SetParameters, GATE_NODE + "/set_parameters")
         self.gate_saved_max_run = None  # 导航期间放宽前的原值；None 表示未放宽
+        self.keepout_state_clis = {n: self.create_client(GetState, f"/{n}/get_state") for n in KEEPOUT_NODES}
 
         self.create_subscription(
             OccupancyGrid, "/map", self.on_map,
@@ -737,10 +876,23 @@ class FishbotWebConsole(Node):
         self.create_subscription(LaserScan, "/scan", self.on_scan, qos_profile_sensor_data)
         self.create_subscription(Odometry, "/odom", self.on_odom, qos_profile_sensor_data)
         self.create_subscription(String, "/autonomy/gate_status", self.on_gate, 10)
+        # nav2 的 costmap_filter_info_server 以 transient_local 发布，订阅端必须同样 transient_local 才收得到
+        self.create_subscription(
+            CostmapFilterInfo, "/costmap_filter_info", self.on_filter_info,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                       reliability=ReliabilityPolicy.RELIABLE))
         self.create_timer(0.05, self.teleop_tick)
+        self.create_timer(0.5, self._heartbeat)
         self.create_timer(0.2, self.trail_tick)
 
     # ------------------------------------------------------------------ 订阅回调
+    def _heartbeat(self):
+        self.ros_heartbeat = time.monotonic()
+
+    def on_filter_info(self, _msg):
+        with self.lock:
+            self.keepout_info_time = time.monotonic()
+
     def on_map(self, msg):
         raw = grid_bytes(msg.data)
         known = len(raw) - raw.count(b"\xff")
@@ -904,29 +1056,59 @@ class FishbotWebConsole(Node):
         self.disable_gate_async()
 
     # ------------------------------------------------------------------ 遥控
+    def ensure_gate_locked(self):
+        """同步确认门控已锁死：/autonomy/enable_motion(false) 成功，或 gate_status 新鲜且 enabled=false。"""
+        if self.explore_cli.service_is_ready():
+            self.explore_cli.call_async(SetBool.Request(data=False))
+        ok, msg = self.call_setbool(self.gate_cli, False, timeout=2.0)
+        if ok:
+            return True, ""
+        with self.lock:
+            g = dict(self.gate)
+        fresh = bool(g.get("known")) and time.monotonic() - g.get("time", 0.0) < 3.0
+        if fresh and g.get("enabled", True) is False:
+            return True, ""
+        return False, f"无法确认自主导航门控已锁死（{zh_reason(msg)}）"
+
     def set_mode(self, mode):
         mode = "teleop" if mode == "teleop" else "locked"
         msg = ""
         if self.nav["state"] in ("sending", "active"):
             self.finish_nav("canceled", "切换模式，导航已取消")
             msg = "导航已取消"
-        with self.lock:
-            self.mode = mode
-            self.cmd_vx = self.cmd_wz = 0.0
         if mode == "teleop":
-            self.disable_autonomy()
-            if self.cmd_pub is None:
-                self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
-        else:
-            self.release_cmd_pub()
+            epoch = self.estop_epoch
+            # 阻塞的服务调用必须在 pub_lock 之外做，避免卡住执行器线程里的 teleop_tick
+            locked, why = self.ensure_gate_locked()
+            if not locked:
+                with self.lock:
+                    self.mode = "locked"
+                    self.cmd_vx = self.cmd_wz = 0.0
+                self.release_cmd_pub()
+                self.get_logger().warning(f"拒绝进入遥控：{why}")
+                return (msg + "；" if msg else "") + f"拒绝进入遥控：{why}"
+            with self.pub_lock:
+                with self.lock:
+                    if self.estop_epoch != epoch:  # 确认期间用户按了急停
+                        return (msg + "；" if msg else "") + "期间触发了急停，未进入遥控"
+                    self.mode = "teleop"
+                    self.cmd_vx = self.cmd_wz = 0.0
+                if self.cmd_pub is None:
+                    self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
+            return msg
+        with self.lock:
+            self.mode = "locked"
+            self.cmd_vx = self.cmd_wz = 0.0
+        self.release_cmd_pub()
         return msg
 
     def release_cmd_pub(self):
-        if self.cmd_pub is not None:
-            for _ in range(3):
-                self.cmd_pub.publish(Twist())
-            self.destroy_publisher(self.cmd_pub)
-            self.cmd_pub = None
+        with self.pub_lock:
+            if self.cmd_pub is not None:
+                for _ in range(3):
+                    self.cmd_pub.publish(Twist())
+                self.destroy_publisher(self.cmd_pub)
+                self.cmd_pub = None
 
     def set_cmd(self, vx, wz):
         vx = max(-TELEOP_MAX_VX, min(TELEOP_MAX_VX, float(vx)))
@@ -940,17 +1122,20 @@ class FishbotWebConsole(Node):
             self.last_cmd_time = time.monotonic()
 
     def teleop_tick(self):
-        with self.lock:
-            if self.mode != "teleop" or self.cmd_pub is None:
-                return
-            if time.monotonic() - self.last_cmd_time > TELEOP_WATCHDOG_S:
-                self.cmd_vx = self.cmd_wz = 0.0
-            msg = Twist()
-            msg.linear.x, msg.angular.z = self.cmd_vx, self.cmd_wz
-            pub = self.cmd_pub
-        pub.publish(msg)
+        # publish 与 release_cmd_pub（销毁发布者）互斥，防止对已销毁的发布者 publish
+        with self.pub_lock:
+            with self.lock:
+                if self.mode != "teleop" or self.cmd_pub is None:
+                    return
+                if time.monotonic() - self.last_cmd_time > TELEOP_WATCHDOG_S:
+                    self.cmd_vx = self.cmd_wz = 0.0
+                msg = Twist()
+                msg.linear.x, msg.angular.z = self.cmd_vx, self.cmd_wz
+            self.cmd_pub.publish(msg)
 
     def estop(self):
+        with self.lock:
+            self.estop_epoch += 1
         if self.nav["state"] in ("sending", "active"):
             self.finish_nav("canceled", "急停：导航已取消")
         with self.lock:
@@ -972,6 +1157,22 @@ class FishbotWebConsole(Node):
             v = raw[my * m["width"] + mx]
             return v - 256 if v > 127 else v
 
+    def keepout_ready(self):
+        """禁行带在位检查：收到过 /costmap_filter_info，且两个 keepout 节点的生命周期都是 active。"""
+        with self.lock:
+            received = self.keepout_info_time is not None
+        if not received:
+            return False, "未收到 /costmap_filter_info"
+        for name, cli in self.keepout_state_clis.items():
+            if not cli.wait_for_service(timeout_sec=1.0):
+                return False, f"{name} 服务不可用"
+            res = self._wait_future(cli.call_async(GetState.Request()), timeout=2.0)
+            if res is None:
+                return False, f"{name} 状态查询超时"
+            if res.current_state.id != LifecycleState.PRIMARY_STATE_ACTIVE:
+                return False, f"{name} 未激活（{res.current_state.label}）"
+        return True, ""
+
     def send_nav_goal(self, x, y, yaw):
         x, y, yaw = float(x), float(y), float(yaw)
         if not all(math.isfinite(v) for v in (x, y, yaw)):
@@ -983,6 +1184,11 @@ class FishbotWebConsole(Node):
             return False, "目标在未知区域（灰色），请点在已探明的白色空闲区"
         if cell >= 50:
             return False, "目标落在障碍物上，请换一个白色空闲点"
+
+        kept, why = self.keepout_ready()
+        if not kept:
+            self.get_logger().warning(f"{KEEPOUT_DENY_MSG}：{why}")
+            return False, f"{KEEPOUT_DENY_MSG}（{why}）"
 
         with self.lock:
             gate_on = self.gate.get("enabled", False)
@@ -1236,6 +1442,7 @@ class FishbotWebConsole(Node):
             plan_fresh = nav["state"] in ("sending", "active") or now - self.plan_time < 10.0
             return {
                 "mode": self.mode,
+                "ros_alive": now - self.ros_heartbeat < ROS_ALIVE_MAX_AGE_S,
                 "robot": robot,
                 "scan_world": scan_world,
                 "odom_hz": hz(self.odom_times),
@@ -1249,6 +1456,31 @@ class FishbotWebConsole(Node):
                 "plan_length": self.plan_length if plan_fresh else 0.0,
                 "trail": list(self.trail),
             }
+
+
+def reset_gate_max_run_on_startup(node, wait_s=30.0):
+    """控制台启动后：门控时限若 > 阈值（上次崩溃遗留的 600 s 兜底值），复位为默认值。
+    在独立线程里运行（要等服务可用，且依赖执行器处理响应）。"""
+    deadline = time.monotonic() + wait_s
+    while time.monotonic() < deadline:
+        if node.gate_get_cli.wait_for_service(timeout_sec=1.0):
+            break
+    else:
+        node.get_logger().info("启动复位：门控参数服务不可用，跳过")
+        return False
+    cur = node.get_gate_max_run()
+    if cur is None or cur <= GATE_RESET_THRESHOLD_S:
+        return False
+    with node.lock:
+        owns = node.nav_owns_gate
+        gate_on = node.gate.get("enabled", False)
+    if owns or gate_on:  # 门控正在运行（可能是有意长时限的探索），不动
+        node.get_logger().warning(f"门控 max_run_seconds={cur:.0f}s 偏高，但门控正在运行，启动复位跳过")
+        return False
+    ok = node.set_gate_max_run(GATE_DEFAULT_MAX_RUN_S)
+    node.get_logger().warning(
+        f"启动复位：门控 max_run_seconds {cur:.0f}s -> {GATE_DEFAULT_MAX_RUN_S:.0f}s，{'成功' if ok else '失败'}")
+    return ok
 
 
 def path_turn_deg(pts, step=0.10):
@@ -1275,8 +1507,10 @@ def path_turn_deg(pts, step=0.10):
     return math.degrees(total)
 
 
-def make_handler(node: FishbotWebConsole):
+def make_handler(node, token):
     class Handler(BaseHTTPRequestHandler):
+        timeout = BODY_READ_TIMEOUT_S  # StreamRequestHandler 会据此设置 socket 超时，防慢速读占线程
+
         def log_message(self, format, *args):
             return
 
@@ -1289,14 +1523,33 @@ def make_handler(node: FishbotWebConsole):
             self.end_headers()
             self.wfile.write(body)
 
+        def authorized(self):
+            return token_ok(self.headers.get(TOKEN_HEADER, ""), token)
+
         def read_json(self):
-            length = int(self.headers.get("Content-Length", "0"))
+            length = self._body_len
             raw = self.rfile.read(length) if length > 0 else b"{}"
-            return json.loads(raw.decode("utf-8") or "{}")
+            data = json.loads(raw.decode("utf-8") or "{}")
+            if not isinstance(data, dict):
+                raise ValueError("请求体必须是 JSON 对象")
+            return data
 
         def do_GET(self):
             parsed = urlparse(self.path)
             path = parsed.path
+            if path == "/":
+                # 页面本身不含敏感数据，无口令也返回（页面里提示用带口令的链接）
+                body = HTML_PAGE.encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if path.startswith("/api/") and not self.authorized():
+                self.send_json({"ok": False, "error": "forbidden：口令缺失或无效"}, HTTPStatus.FORBIDDEN)
+                return
             since = None
             boot = None
             try:
@@ -1306,14 +1559,7 @@ def make_handler(node: FishbotWebConsole):
                     since = int(qs["since"][0])
             except (ValueError, IndexError):
                 since = None
-            if path == "/":
-                body = HTML_PAGE.encode("utf-8")
-                self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-            elif path == "/api/map":
+            if path == "/api/map":
                 self.send_json(node.get_map_payload(since, boot))
             elif path == "/api/costmap":
                 self.send_json(node.get_cost_payload(since, boot))
@@ -1323,16 +1569,43 @@ def make_handler(node: FishbotWebConsole):
                 self.send_error(HTTPStatus.NOT_FOUND)
 
         def do_POST(self):
+            # 1) 口令  2) Content-Type（挡掉 no-cors text/plain 简单请求）  3) 长度上限
+            if not self.authorized():
+                self.send_json({"ok": False, "error": "forbidden：口令缺失或无效"}, HTTPStatus.FORBIDDEN)
+                return
+            ctype = (self.headers.get("Content-Type") or "").strip().lower()
+            if not ctype.startswith("application/json"):
+                self.send_json({"ok": False, "error": "Content-Type 必须是 application/json"},
+                               HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+                return
+            length_hdr = self.headers.get("Content-Length")
+            if length_hdr is None:
+                self.send_json({"ok": False, "error": "缺少 Content-Length"}, HTTPStatus.LENGTH_REQUIRED)
+                return
+            try:
+                self._body_len = int(length_hdr)
+            except ValueError:
+                self.send_json({"ok": False, "error": "Content-Length 无效"}, HTTPStatus.BAD_REQUEST)
+                return
+            if self._body_len < 0:
+                self.send_json({"ok": False, "error": "Content-Length 无效"}, HTTPStatus.BAD_REQUEST)
+                return
+            if self._body_len > MAX_BODY_BYTES:
+                self.send_json({"ok": False, "error": f"请求体超过 {MAX_BODY_BYTES} 字节"},
+                               HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+                return
             try:
                 if self.path == "/api/mode":
                     d = self.read_json()
+                    requested = "teleop" if d.get("mode") == "teleop" else "locked"
                     message = node.set_mode(d.get("mode", "locked"))
-                    self.send_json({"mode": node.mode, "message": message})
+                    self.send_json({"mode": node.mode, "message": message, "ok": node.mode == requested})
                 elif self.path == "/api/cmd":
                     d = self.read_json()
                     node.set_cmd(d.get("vx", 0.0), d.get("wz", 0.0))
                     self.send_json({"ok": True})
                 elif self.path == "/api/estop":
+                    self.read_json()
                     node.estop()
                     self.send_json({"ok": True, "mode": "locked"})
                 elif self.path == "/api/nav_goal":
@@ -1340,13 +1613,16 @@ def make_handler(node: FishbotWebConsole):
                     ok, err = node.send_nav_goal(d.get("x"), d.get("y"), d.get("yaw", 0.0))
                     self.send_json({"ok": ok, "error": err})
                 elif self.path == "/api/nav_cancel":
+                    self.read_json()
                     node.cancel_nav()
                     self.send_json({"ok": True})
                 elif self.path == "/api/clear_trail":
+                    self.read_json()
                     with node.lock:
                         node.trail.clear()
                     self.send_json({"ok": True})
                 elif self.path == "/api/save_map":
+                    self.read_json()
                     maps_dir = Path.home() / "fishbot_maps"
                     maps_dir.mkdir(parents=True, exist_ok=True)
                     target = str(maps_dir / time.strftime("room_%Y%m%d_%H%M%S"))
@@ -1362,6 +1638,8 @@ def make_handler(node: FishbotWebConsole):
                         self.send_json({"ok": False, "error": proc.stderr[-200:] or "save failed"})
                 else:
                     self.send_error(HTTPStatus.NOT_FOUND)
+            except socket.timeout:
+                self.send_json({"ok": False, "error": "读取请求体超时"}, HTTPStatus.REQUEST_TIMEOUT)
             except Exception as exc:  # noqa: BLE001 - 给前端返回可读错误
                 self.send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
 
@@ -1373,21 +1651,30 @@ def main():
     # 交给下面的 KeyboardInterrupt 处理，走 estop() 后再统一退出。
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node = FishbotWebConsole()
+    token = load_console_token()
     executor = SingleThreadedExecutor()
     executor.add_node(node)
-    threading.Thread(target=executor.spin, daemon=True).start()
+    stop_event = threading.Event()
+    threading.Thread(target=supervised_spin, args=(executor, node.get_logger(), stop_event),
+                     daemon=True, name="ros_spin").start()
+    threading.Thread(target=heartbeat_watchdog, args=(node, node.get_logger(), stop_event),
+                     daemon=True, name="ros_heartbeat_watchdog").start()
+    threading.Thread(target=reset_gate_max_run_on_startup, args=(node,), daemon=True,
+                     name="gate_max_run_reset").start()
 
     def on_term(*_):
         raise KeyboardInterrupt  # kill/systemd 停止时同样走 estop 收尾
 
     signal.signal(signal.SIGTERM, on_term)
-    server = ThreadingHTTPServer(("0.0.0.0", HTTP_PORT), make_handler(node))
-    node.get_logger().info(f"FishBot 上位机已启动：http://<VM_IP>:{HTTP_PORT}")
+    server = ThreadingHTTPServer(("0.0.0.0", HTTP_PORT), make_handler(node, token))
+    node.get_logger().info(f"控制台：http://{guess_host()}:{HTTP_PORT}/?t={token}"
+                           f"（口令也保存在 {TOKEN_FILE}；其它网卡地址把主机部分换掉即可）")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        stop_event.set()
         node.estop()
         time.sleep(0.2)
         server.server_close()

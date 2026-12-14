@@ -76,6 +76,8 @@ struct PidController {
     void update_pid(float p, float i, float d) { ++updates; kp = p; ki = i; kd = d; }
     void out_limit(float l, float h) { ++limits; low = l; high = h; }
 } pid_controller[4];
+static float live_pid_out_limit = 100.0f; // fishbot.cpp 新增：前馈后钳位用的生效 out_limit
+
 struct portMUX_TYPE { std::mutex mutex; };
 #define portMUX_INITIALIZER_UNLOCKED {}
 #define portENTER_CRITICAL(mux) (mux)->mutex.lock()

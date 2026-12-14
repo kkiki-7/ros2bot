@@ -37,6 +37,9 @@ static struct Pid {
     void out_limit(float, float high) { limit = high; }
     float update(float) { return output; }
 } pid_controller[4];
+#include "turn_feedforward.h"
+static float live_pid_out_limit = 100.0f; // fishbot.cpp 新增：前馈后钳位用的生效 out_limit
+
 static struct Motor {
     std::vector<int> values;
     bool updateMotorSpeed(size_t, int16_t value) { values.push_back(value); return true; }
@@ -127,8 +130,11 @@ static void percent_clamp() {
     loop_fishbot_control(); CHECK(motor.values.size() == 4 && motor.values[0] == 100 && motor.values[1] == -100);
 }
 static void normal_outputs() {
+    // 目标 50 mm/s、PID 输出 10：加静摩擦前馈后应为 10 + min(25 + 0.10*50, 60) = 40（2026-12-14 前馈）
+    const float expected = fishbot_ff::pid_with_feedforward(10.0f, 50.0f, 100.0f);
+    CHECK(std::fabs(expected - 40.0f) < 1e-3f);
     fresh_command(); loop_fishbot_control(); CHECK(motor.values.size() == 4);
-    for (int value : motor.values) CHECK(value == 10);
+    for (int value : motor.values) CHECK(std::abs(value - 40) <= 1);
 }
 static void zero_target_nonfinite_wheel() {
     fresh_command(); for (auto &target : motion_command.wheel) target = 0;

@@ -61,6 +61,9 @@ static struct Config {
     float kinematics_pid_kd() { return 0; } float kinematics_pid_out_limit() { return 100; }
 } config;
 PidController pid_controller[4];
+#include "turn_feedforward.h"
+static float live_pid_out_limit = 100.0f; // fishbot.cpp 新增：前馈后钳位用的生效 out_limit
+
 CheckedMotor motor;
 TrustedPcnt encoders[4];
 Kinematics kinematics;

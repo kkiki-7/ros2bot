@@ -8,6 +8,7 @@ from geometry_msgs.msg import Twist, TwistStamped
 from nav_msgs.msg import Odometry
 from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
@@ -22,6 +23,21 @@ class VelocityGate(Node):
     def __init__(self):
         super().__init__("fishbot_velocity_gate")
         self.declare_parameter("max_run_seconds", 20.0)
+        # 启动值即“默认时限”。上位机导航会临时调高；若上位机崩溃没来得及恢复，门控锁死后自动复位。
+        self.default_max_run = float(self.get_parameter("max_run_seconds").value)
+        self.max_run_raised_since = None
+        self.max_run_reset_after = 10.0   # 锁死且时限高于默认值持续多久后复位（给“先调高再放行”留间隙）
+        # 运行时监督（1 Hz）：
+        #  ① keepout_mask 非空时，禁行带两个节点必须一直在 ROS 图里；消失即锁死并拒绝放行（防台阶跌落）
+        #  ② 时限被上位机调高（导航放宽）期间，网页控制台必须在；消失超过 3 s 即锁死并恢复默认时限
+        self.declare_parameter("keepout_mask", "")
+        self.keepout_required = bool(str(self.get_parameter("keepout_mask").value).strip())
+        self.keepout_nodes = ("filter_mask_server", "costmap_filter_info_server")
+        self.supervisor_node = "fishbot_web_console"
+        self.supervisor_grace = 3.0
+        self.supervisor_missing_since = None
+        self.keepout_missing_count = 0
+        self.keepout_reason = ""
         fixed = ParameterDescriptor(read_only=True)
         self.declare_parameter("max_linear_speed", 0.25, fixed)
         self.declare_parameter("max_angular_speed", 0.25, fixed)
@@ -68,6 +84,7 @@ class VelocityGate(Node):
         self.create_service(SetBool, "/autonomy/hold_motion", self.on_hold)
         self.create_service(SetBool, "/autonomy/escape_motion", self.on_escape)
         self.create_timer(0.05, self.tick)
+        self.create_timer(1.0, self.supervise)
 
     def on_command(self, message):
         if self.paused or rclpy.time.Time.from_msg(message.header.stamp).nanoseconds <= self.command_after_ns:
@@ -102,6 +119,8 @@ class VelocityGate(Node):
             self.still_since = None
 
     def health_reason(self):
+        if self.keepout_reason:
+            return self.keepout_reason
         now = time.monotonic()
         if self.scan is None or now - self.scan_time > 0.4:
             return "scan_stale"
@@ -145,7 +164,7 @@ class VelocityGate(Node):
         if self.enabled:
             response.success, response.message = False, "already enabled; run budget is not restarted"
             return response
-        reason = self.health_reason()
+        reason = self.keepout_reason or self.health_reason()   # 禁行带缺失显式拒绝，不依赖健康检查实现
         others = [info.node_name for info in self.get_publishers_info_by_topic("/cmd_vel")
                   if info.node_name != self.get_name()]
         if others:
@@ -226,12 +245,87 @@ class VelocityGate(Node):
         response.success, response.message = True, "escape motion started"
         return response
 
+    def guard_max_run(self, now):
+        """门控锁死期间 max_run_seconds 若长期高于默认值（控制台崩溃遗留），自动恢复默认值。"""
+        if self.enabled:
+            self.max_run_raised_since = None
+            return
+        value = float(self.get_parameter("max_run_seconds").value)
+        if value <= self.default_max_run + 1e-9:
+            self.max_run_raised_since = None
+            return
+        if self.max_run_raised_since is None:
+            self.max_run_raised_since = now
+            return
+        if now - self.max_run_raised_since < self.max_run_reset_after:
+            return
+        self.max_run_raised_since = None
+        try:
+            results = self.set_parameters([Parameter("max_run_seconds", Parameter.Type.DOUBLE,
+                                                     self.default_max_run)])
+            ok = all(r.successful for r in results)
+        except Exception as exc:  # noqa: BLE001 复位失败不能影响停车逻辑
+            ok = False
+            self.get_logger().error(f"复位 max_run_seconds 异常：{exc!r}")
+        if ok:
+            self.get_logger().warning(
+                f"门控已锁死但 max_run_seconds={value:.0f}s 高于默认 {self.default_max_run:.0f}s，已自动恢复默认值")
+        else:
+            self.get_logger().error("复位 max_run_seconds 失败")
+
+    def lock_motion(self, why):
+        """监督触发的锁死：与关闭放行服务同样的清理，并立即发零速刹车。"""
+        self.enabled = False
+        self.paused = False
+        self.escaping = False
+        self.escape_dir = 0
+        self.escape_start_pose = None
+        self.watchdog.reset()
+        self.command_time = 0
+        self.vx = self.wz = 0.0
+        self.publisher.publish(Twist())
+        self.get_logger().error(f"门控监督锁死：{why}")
+
+    def supervise(self, now=None, names=None):
+        now = time.monotonic() if now is None else now
+        if names is None:
+            try:
+                names = set(self.get_node_names())
+            except Exception:  # noqa: BLE001 图查询失败不能影响停车逻辑；保持现状
+                return
+        if self.keepout_required:
+            missing = [n for n in self.keepout_nodes if n not in names]
+            # 连续 2 次（约 2 s）都缺才判定，避免图发现抖动误报
+            self.keepout_missing_count = self.keepout_missing_count + 1 if missing else 0
+            if self.keepout_missing_count >= 2:
+                if not self.keepout_reason:
+                    self.keepout_reason = "keepout_nodes_missing"
+                    if self.enabled or self.escaping:
+                        self.lock_motion(f"禁行带节点缺失 {missing}")
+            elif not missing:
+                self.keepout_reason = ""
+        raised = float(self.get_parameter("max_run_seconds").value) > self.default_max_run + 1e-9
+        if self.enabled and raised and self.supervisor_node not in names:
+            if self.supervisor_missing_since is None:
+                self.supervisor_missing_since = now
+            elif now - self.supervisor_missing_since >= self.supervisor_grace:
+                self.supervisor_missing_since = None
+                self.lock_motion("导航放宽时限期间网页控制台消失")
+                try:
+                    self.set_parameters([Parameter("max_run_seconds", Parameter.Type.DOUBLE,
+                                                   self.default_max_run)])
+                except Exception:  # noqa: BLE001
+                    pass
+        else:
+            self.supervisor_missing_since = None
+
     def tick(self):
         now = time.monotonic()
         dt = min(now-self.last_tick, 0.1)
         self.last_tick = now
         if self.enabled and now-self.enabled_at >= self.get_parameter("max_run_seconds").value:
             self.enabled = False
+        self.guard_max_run(now)
         reason = self.fault_reason or ("disabled" if not self.enabled else self.health_reason())
         vx, wz = 0.0, 0.0
         if not reason and self.escaping:

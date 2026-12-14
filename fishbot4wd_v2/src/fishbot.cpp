@@ -10,6 +10,7 @@
  */
 #include "fishbot.h"
 #include <cmath>
+#include "turn_feedforward.h"
 #include <cstring>
 #include <atomic>
 #include <std_msgs/msg/float32_multi_array.h>
@@ -100,6 +101,7 @@ static std::atomic<int> wifi_disconnect_reason{0};
 /*========================FishBot控制相关====================*/
 // Stream *microros_serial;         // Serial 模式下microros使用的串口指针
 PidController pid_controller[4]; // PID 控制器数组，用于控制机器人的左右两个电机。
+static float live_pid_out_limit = 100.0f; // 控制任务当前生效的 pid_outlimit，供前馈后钳位（仅控制任务读写）
 TrustedPcnt encoders[4];         // 可信累计计数后端（见 pcnt_accumulator.h 的判据与推导）。
 CheckedMotor motor;            // Same synchronous MCPWM operations, now with checked results.
 Kinematics kinematics;           // 计算机器人的运动学模型
@@ -409,6 +411,7 @@ static void apply_pending_pid_configuration()
     {
         pid_controller[i].update_pid(next.kp, next.ki, next.kd);
         pid_controller[i].out_limit(-next.out_limit, next.out_limit);
+        live_pid_out_limit = next.out_limit;
     }
 }
 // PID_CONFIGURATION_HANDOFF_END
@@ -539,6 +542,7 @@ bool setup_fishbot()
         pid_controller[i].update_target(0.0);
         pid_controller[i].update_pid(config.kinematics_pid_kp(), config.kinematics_pid_ki(), config.kinematics_pid_kd());
         pid_controller[i].out_limit(-config.kinematics_pid_out_limit(), config.kinematics_pid_out_limit());
+        live_pid_out_limit = config.kinematics_pid_out_limit();
         kinematics.set_motor_param(i, (config.motion_mode() == CONFIG_MOTION_MODE_MECANUM ? config.motor_param_mspeed_factor() : config.motor_param_dspeed_factor()) * 1000);
     }
     // 4.设置运动学参数
@@ -931,7 +935,9 @@ static void run_control_cycle(const fishbot_safety::EncoderBatch &batch)
                 return;
             }
             // 使用 pid_controller 控制器对电机速度进行 PID 控制
-            out_motor_speed[index] = pid_controller[index].update(measured);
+            // 静摩擦前馈：PID + sign(目标)*min(FF_MIN+GAIN*|目标|, CAP)；之后仍走下面的有限性检查与 ±100 钳位
+            out_motor_speed[index] = fishbot_ff::pid_with_feedforward(
+                pid_controller[index].update(measured), pid_controller[index].target_, live_pid_out_limit);
         }
         if (!std::isfinite(out_motor_speed[index]))
         {
