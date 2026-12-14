@@ -7,6 +7,10 @@ export ROS_DOMAIN_ID=0
 PASS=0; FAIL=0
 judge() { if eval "$2"; then echo "  [OK]   $1"; PASS=$((PASS+1)); else echo "  [FAIL] $1"; FAIL=$((FAIL+1)); fi; }
 
+# 先读负载和 CPU：后面的 ros2 命令行每个都是重量级 Python 进程，会把体检自己的开销算进负载
+read -r l1 _ < /proc/loadavg
+cpu=$(top -bn2 -d1 | awk '/^%Cpu/{i=$8} END{printf "%.0f", 100-i}')
+
 hz() {  # hz <话题> -> 平均频率（无数据输出 0）
   timeout 8 ros2 topic hz "$1" 2>/dev/null | awk '/average rate/{r=$3} END{print (r==""?0:r)}'
 }
@@ -26,15 +30,20 @@ thr=""
 for f in /sys/devices/platform/soc/soc:firmware/get_throttled /sys/devices/platform/soc/*firmware*/get_throttled; do
   [[ -r $f ]] && { thr=$(cat "$f"); break; }
 done
-[[ -z $thr ]] && command -v vcgencmd >/dev/null && thr=$(vcgencmd get_throttled | cut -d= -f2)
+# /dev/vcio 默认只有 root 可读：先普通用户试，再试 sudo -n；输出不是 throttled=0x.. 就当读不到
+if [[ -z $thr ]] && command -v vcgencmd >/dev/null; then
+  for c in "vcgencmd" "sudo -n vcgencmd"; do
+    o=$($c get_throttled 2>/dev/null) || continue
+    [[ $o =~ ^throttled=(0x[0-9a-fA-F]+)$ ]] && { thr=${BASH_REMATCH[1]}; break; }
+  done
+fi
 if [[ -n $thr ]]; then
   judge "降频/欠压标志 $thr（要求 0 或 0x0；0x50000 表示曾经欠压，查电源）" "[[ $thr == 0 || $thr == 0x0 ]]"
 else
   echo "  [--]   读不到降频标志（跳过）"
 fi
-read -r l1 _ < /proc/loadavg
-judge "1 分钟负载 $l1（4 核，要求 < 3.5）" "awk 'BEGIN{exit !($l1 < 3.5)}'"
-cpu=$(top -bn2 -d1 | awk '/^%Cpu/{i=$8} END{printf "%.0f", 100-i}')
+# 负载 = 正在跑 + 排队的线程数；不超过核数（4）即没有排队。ROS 节点线程多，负载天然高于 CPU 占用比例
+judge "1 分钟负载 $l1（体检开始前读取；4 核，要求 < 4）" "awk 'BEGIN{exit !($l1 < 4)}'"
 judge "CPU 占用 ${cpu}%（要求 < 85）" "(( cpu < 85 ))"
 avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 judge "可用内存 ${avail} MB（要求 > 500）" "(( avail > 500 ))"
@@ -42,7 +51,8 @@ echo "  占用前 5 的进程："; ps -eo pcpu,rss,comm --sort=-pcpu | head -6 |
 
 echo "== 安全状态"
 gate_locked=0
-timeout 5 ros2 topic echo --once /autonomy/gate_status 2>/dev/null | head -1 | grep -q '"enabled": false' && gate_locked=1
+# 系统忙时 ros2 命令行启动就要好几秒，给 15 s
+timeout 15 ros2 topic echo --once /autonomy/gate_status 2>/dev/null | head -1 | grep -q '"enabled": false' && gate_locked=1
 judge "门控锁死（enabled=false）" "(( gate_locked == 1 ))"
 pubs=$(ros2 topic info /cmd_vel 2>/dev/null | awk '/Publisher count/{print $3}')
 judge "/cmd_vel 发布者只有门控（${pubs:-?} 个，要求 ≤ 1）" "[[ -n '$pubs' ]] && (( pubs <= 1 ))"

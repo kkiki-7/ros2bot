@@ -29,6 +29,7 @@ wait_for() {  # wait_for <描述> <秒> <命令...>
   echo "  !! $what 在 ${secs}s 内未就绪"; return 1
 }
 topic_has_data() { timeout 4 ros2 topic echo --once "$1" >/dev/null 2>&1; }
+node_up() { ros2 node list 2>/dev/null | grep -qx "/$1"; }
 
 agent_up() {
   if docker ps --format '{{.Names}}' | grep -qx micro_ros; then echo "  agent 已在运行"; return; fi
@@ -39,19 +40,22 @@ agent_up() {
   fi
 }
 
-ensure_active() {  # 禁行带生命周期节点偶发未拉起（VM 上见过），手动补 configure/activate
-  for n in filter_mask_server costmap_filter_info_server; do
-    local s="" t
-    for t in $(seq 1 20); do  # 节点刚起来时可能还读不到状态，最多等 20 次
-      s=$(ros2 lifecycle get /$n 2>/dev/null | head -1 | awk '{print $1}'); [[ -n $s ]] && break; sleep 1
+ensure_active() {  # 生命周期节点未拉起时手动补 configure/activate；默认查禁行带两个节点（VM 上见过偶发未拉起）
+  # 节点刚起来时服务可能还没就绪（会报 Node not found），所以反复读状态、补转换，直到 active 或超时
+  local nodes=("$@"); ((${#nodes[@]})) || nodes=(filter_mask_server costmap_filter_info_server)
+  local n s t
+  for n in "${nodes[@]}"; do
+    s=""
+    for t in $(seq 1 30); do
+      s=$(timeout 8 ros2 lifecycle get /$n 2>/dev/null | head -1 | awk '{print $1}')
+      case "$s" in
+        active) break ;;
+        unconfigured) timeout 10 ros2 lifecycle set /$n configure >/dev/null 2>&1 ;;
+        inactive) timeout 10 ros2 lifecycle set /$n activate >/dev/null 2>&1 ;;
+      esac
+      sleep 1
     done
-    [[ -n $s ]] || { echo "  !! 读不到 /$n 状态：禁行带可能未生效，导航前务必核对"; continue; }
-    case "$s" in
-      active) ;;
-      unconfigured) ros2 lifecycle set /$n configure >/dev/null; ros2 lifecycle set /$n activate >/dev/null ;;
-      inactive) ros2 lifecycle set /$n activate >/dev/null ;;
-    esac
-    echo "  $n: $(ros2 lifecycle get /$n 2>/dev/null | head -1)"
+    if [[ $s == active ]]; then echo "  $n: active"; else echo "  !! /$n 未能激活（状态：${s:-读不到}），导航前务必核对"; fi
   done
 }
 
@@ -98,8 +102,13 @@ up() {
   echo "== 1 micro-ROS agent"; agent_up
   echo "== 2 雷达";            start laser bash "$T/start_laser.sh"
   echo "== 3 描述 + EKF";      start description bash "$T/start_description.sh" use_ekf:=true
-  wait_for "/odom" 30 topic_has_data /odom || echo "  （运控板未上电或未连上 agent，继续启动其余部分）"
-  wait_for "/scan" 30 topic_has_data /scan || echo "  （雷达板未上电或未连上，继续）"
+  # robot_localization 3.11（Pi 的 apt 版本）起 EKF 是生命周期节点，启动后停在 unconfigured，
+  # 不激活就没有 odom->base_footprint 和 /odometry/filtered；旧版本（VM）不是生命周期节点，跳过
+  if wait_for "ekf_filter_node" 20 node_up ekf_filter_node && timeout 10 ros2 lifecycle get /ekf_filter_node >/dev/null 2>&1; then
+    ensure_active ekf_filter_node
+  fi
+  wait_for "/odom" 90 topic_has_data /odom || echo "  （运控板未上电或未连上 agent，继续启动其余部分）"
+  wait_for "/scan" 90 topic_has_data /scan || echo "  （雷达板未上电或未连上，继续）"
   echo "== 4 SLAM（online_async）"
   start mapping ros2 launch fishbot_bringup mapping.launch.py publish_description:=false
   wait_for "slam_toolbox 节点" 60 bash -c "ros2 node list 2>/dev/null | grep -q slam_toolbox" || true

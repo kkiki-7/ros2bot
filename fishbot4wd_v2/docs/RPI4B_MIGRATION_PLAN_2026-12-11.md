@@ -106,3 +106,31 @@ ESP32 运控板 ──Wi-Fi UDP 8888──▶ [Pi] micro-ROS Agent (Docker, jazz
 | 禁行带生成正确性 | 用 S4 起点位姿与方向生成：11838 格，与 VM 上 keepout_s4 **逐格数一致** |
 
 未能在 VM 上验证、需在 Pi 上完成的：arm64 实际安装耗时与空间、Pi 上 CPU/温度/降频、Wi-Fi 下板子连通、带传感器数据时 Nav2 激活与实车导航（第 5 节步骤 3~6）。
+
+## 10. Pi 实机执行记录（2026-12-14，板子上电、车静止、门控锁死）
+
+**硬件与系统**：Raspberry Pi 4B（实测 7.8 GB 内存）、TF 卡 117 GB、Ubuntu 26.04.1 arm64、内核 7.0.0-1017-raspi，主机名 `fishbot-pi`，Wi-Fi `192.168.50.203`，接管固定地址 `192.168.50.200`（开 VM 用监听程序确认：运控板 50.117 → UDP 8888，雷达板 50.175 → TCP 8889，目标都是 50.200；读完已关 VM）。
+
+**安装中遇到并已写进脚本的问题**
+
+| 问题 | 处理 |
+|---|---|
+| 这里的网络 NTP 不通，时钟不准 | `fishbot-httptime` 开机服务，从 HTTP Date 头校时 |
+| 开机自动更新占住 apt 锁 | apt 等锁最多 15 分钟；随后按用户同意**关闭自动更新**（`no_auto_upgrade`） |
+| packages.ros.org 超时（DNS 被代理接管） | `ROS_APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu`，镜像无源码索引，只用二进制源 |
+| Docker Hub 解析偶发失败 | 重试成功；失败时可用 `docker.m.daocloud.io` 加速站 |
+| Pi 接管地址后板子仍发往 VM 网卡 | 从 50.200 ping 两块板子刷新其 ARP 后立即连上 |
+
+**新版软件引起、VM 演练没暴露的问题**
+
+| 问题 | 原因 | 修复 |
+|---|---|---|
+| EKF 无输出 | robot_localization 3.11 的 EKF 是生命周期节点，启动停在 unconfigured | `fishbot_stack.sh` 启动后自动 configure/activate，重试到 active |
+| SLAM 报 Failed to compute odom pose，禁行带生成失败 | 3.11 新参数 `base_link_frame_output` 默认 `base_link`，EKF 发的是 odom->base_link | `ekf.yaml` 加 `base_link_frame_output: base_footprint`（旧版忽略） |
+| 板子重连慢 | 运控板/雷达板重新连上需 30 s 以上 | /odom、/scan 等待放宽到 90 s |
+| 体检误报 | 降频标志需 root；门控读取在系统忙时超时；负载被体检自己的 ros2 命令行抬高 | `sudo -n vcgencmd`；门控读取 15 s；负载在体检开始前读取 |
+
+**L3 静止体检（重启后整套启动）**：/scan 10.7 Hz、/odom 20.0 Hz、/imu 19.9 Hz、/odometry/filtered 30.0 Hz；CPU 54 °C，降频标志 0x0；CPU 占用约 48%；可用内存 5977 MB；门控锁死，/cmd_vel 发布者 1 个；Theta*、0.45 rad/s、禁行带两个节点 active、控制台 200。
+稳定负载 3.0~3.7（4 核，门槛 < 4，处在边缘）。CPU 大户：网页控制台 42%、雷达驱动（Python）42%、velocity_gate 31%、frontier_explorer 18%，需要时按第 6 节降载。
+
+**尚未做**：L4 实车运动（需用户逐次确认）。

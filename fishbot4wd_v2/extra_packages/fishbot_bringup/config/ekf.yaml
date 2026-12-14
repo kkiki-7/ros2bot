@@ -33,6 +33,9 @@ ekf_filter_node:
     map_frame: map
     odom_frame: odom
     base_link_frame: base_footprint
+    # robot_localization 3.11+（树莓派 apt 版本）发布 TF 时用这个参数，默认 base_link；
+    # 不设的话会发 odom->base_link，与 URDF 的 base_footprint->base_link 冲突，SLAM 拿不到位姿。旧版本忽略此参数。
+    base_link_frame_output: base_footprint
     world_frame: odom            # 发布 odom -> base_footprint，而不是 map -> odom
 
     # 轮式里程计：只融合 vx、vy、vyaw

@@ -105,7 +105,16 @@ UNIT
   sudo systemctl enable --now fishbot-httptime.service
 }
 
+no_auto_upgrade() {
+  # 车载电脑不做后台自动更新：运行中自动更新曾把负载拉到 12（4 核），并可能重启服务。需要时手动 apt upgrade。
+  sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1 || true
+  printf 'APT::Periodic::Update-Package-Lists "0";\nAPT::Periodic::Unattended-Upgrade "0";\n' \
+    | sudo tee /etc/apt/apt.conf.d/20auto-upgrades >/dev/null
+  echo "   已关闭自动更新（apt-daily 定时器 + unattended-upgrades）"
+}
+
 install_all() {
+  no_auto_upgrade
   echo "== 0/4 校时（时间不准会导致 apt 校验失败）"
   http_time
   echo "== 1/4 基础软件源"
