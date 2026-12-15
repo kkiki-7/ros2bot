@@ -254,6 +254,7 @@
   - 证据：VM 真实 rclpy 全量 132 passed；test_stack_pid 10 项；pio run 成功；verify_fault_management PASS；verify_control_boundary 11 项 PASS；前馈单测 8 组（ASan/UBSan）。QA 复审：有条件 GO（静止体检可进行；实车前需抬轮验证前馈）。
   - 下次上电按 `fishbot4wd_v2/docs/NEXT_POWERUP_CHECKLIST_2026-12-14.md` 执行；固件尚未烧录。
 - [x] **2026-12-15 树莓派性能压榨（离线开发 + Pi 静止实测，未做任何运动）**：雷达驱动 numpy 整圈解析 + 接收线程替代 200 Hz 轮询；4 个 Python 节点改 EventsExecutor；控制台激光点 numpy 缓存 + HTTP/1.1 长连接；EKF 30→20 Hz；Nav2 与禁行带 7 进程合成 1 个组合容器；micro-ROS agent 脱离 docker 原生运行（docker 守护已停用）；关闭 11 个无用系统服务。实测整机 CPU **47.0%→19.4%**、已用内存 **1746→1349 MB**、CPU 压力 12.7%→5.9%；L3 体检 12 项全过；Pi 上单测 154+9+137+10 全过。详见 `fishbot4wd_v2/docs/proposals/pi_performance_plan_20261215.md`。
+- [x] **2026-12-15 前馈固件烧录 + 转向打滑补偿**：VM 经 USB 烧录 `pid_with_feedforward` 固件（校验通过，配置保留，烧前配置备份在 VM `~/fw_backup_20261215/`，含明文 Wi-Fi 密码，不外传）。架空测试 wz 0.3/0.5/0.65：轮子跟上指令，停发后 0.51~0.55 s 停车。查明“原地转得慢”主因：`calib_dyaw=0.47` 只修正里程计读数，逆解（指令→轮速）没有补偿滑移，指令 0.5 实际只转 ≈0.23。按等效轮距修正：板上 `wheel_dist 170→362`、`calib_dyaw 0.47→1.00`（里程计读数不变，转向轮速 ×2.13）。板上 `calib_dx` 实为 **1.11**（旧记录 1.24/1.457 已过时）。地面转向验证待做。
 
 ## 四、待办任务队列（Backlog）
 
