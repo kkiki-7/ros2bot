@@ -61,7 +61,15 @@ check() {
   for m in numpy yaml serial PIL pytest; do
     /usr/bin/python3 -c "import $m" 2>/dev/null && ok "python3 $m" || bad "缺 python3 $m"
   done
-  if command -v docker >/dev/null; then
+  if [[ $(cat "$HOME/.fishbot/agent_mode" 2>/dev/null) == native ]]; then
+    # 2026-12-15 性能方案 P7：agent 原生运行，docker 守护进程已停用（镜像仍在，可回退）
+    local agent_help; agent_help=$(bash "$(dirname "${BASH_SOURCE[0]}")/agent_native.sh" check 2>&1 || true)
+    if [[ $agent_help == *Usage* ]]; then  # --help 本身返回 1，只看输出
+      ok "agent 原生模式（~/.fishbot/agent）"
+    else
+      bad "agent 原生模式不可用（重新 agent_native.sh extract，或删 ~/.fishbot/agent_mode 回到 docker）"
+    fi
+  elif command -v docker >/dev/null; then
     if docker image inspect "$AGENT_IMAGE" >/dev/null 2>&1 || sudo -n docker image inspect "$AGENT_IMAGE" >/dev/null 2>&1; then
       ok "agent 镜像 $AGENT_IMAGE"
     else

@@ -100,7 +100,7 @@ class EkfYamlTests(unittest.TestCase):
         self.assertEqual((p["world_frame"], p["odom_frame"], p["base_link_frame"], p["map_frame"]),
                          ("odom", "odom", "base_footprint", "map"))
         self.assertTrue(p["two_d_mode"] and p["publish_tf"])
-        self.assertEqual(p["frequency"], 30.0)
+        self.assertEqual(p["frequency"], 20.0)
         names = ["x", "y", "z", "roll", "pitch", "yaw", "vx", "vy", "vz", "vroll", "vpitch", "vyaw",
                  "ax", "ay", "az"]
         odom = {n for n, f in zip(names, p["odom0_config"]) if f}

@@ -15,6 +15,7 @@ from std_msgs.msg import String
 from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformListener, TransformException
 
+from .executor_select import make_executor, spin_node
 from .safety import escape_direction, obstacle_reason, rear_obstacle_reason, scan_points
 from .recovery import MotionWatchdog
 
@@ -435,13 +436,22 @@ class VelocityGate(Node):
 def main():
     rclpy.init()
     node = VelocityGate()
+    executor = make_executor()
     try:
-        rclpy.spin(node)
+        spin_node(node, executor)
     except KeyboardInterrupt:
         pass
     finally:
+        # 2026-12-15 QA M1：收到信号时 context 可能已关闭，publish 会抛异常；
+        # 零速尽力而为（固件另有 500 ms 指令超时停车），但清理必须走完
         for _ in range(5):
-            node.publisher.publish(Twist())
+            try:
+                node.publisher.publish(Twist())
+            except Exception:  # noqa: BLE001
+                break
             time.sleep(0.05)
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            if rclpy.ok():
+                rclpy.shutdown()

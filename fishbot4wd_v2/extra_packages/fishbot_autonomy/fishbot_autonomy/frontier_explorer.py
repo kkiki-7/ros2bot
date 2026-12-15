@@ -17,6 +17,7 @@ from std_msgs.msg import String
 from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformListener, TransformException
 
+from .executor_select import make_executor, spin_node
 from .frontiers import find_frontiers
 from .recovery import ObstaclePersistence, prefer_other_direction
 
@@ -519,15 +520,27 @@ class FrontierExplorer(Node):
 def main():
     rclpy.init()
     node = FrontierExplorer()
+    executor = make_executor()
     try:
-        rclpy.spin(node)
+        spin_node(node, executor)
     except KeyboardInterrupt:
         pass
     finally:
-        node.stop("node_shutdown")
+        try:  # 信号已关闭 context 时，通知门控/取消目标会抛 RCLError；门控自身会因指令过期停车
+            node.stop("node_shutdown")
+        except Exception:  # noqa: BLE001
+            pass
         node.frontier_worker.shutdown(wait=False)
         deadline = time.monotonic()+0.5
-        while time.monotonic()<deadline and rclpy.ok():
-            rclpy.spin_once(node, timeout_sec=0.05)
-        node.destroy_node()
-        rclpy.shutdown()
+        try:  # 2026-12-15 QA M2：收尾 spin 只为把取消请求发出去，出错也不能跳过清理
+            if rclpy.ok():
+                executor.add_node(node)
+            while time.monotonic()<deadline and rclpy.ok():
+                executor.spin_once(timeout_sec=0.05)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            node.destroy_node()
+        finally:
+            if rclpy.ok():
+                rclpy.shutdown()

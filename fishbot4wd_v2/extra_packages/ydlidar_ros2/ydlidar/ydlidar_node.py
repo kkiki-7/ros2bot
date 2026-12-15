@@ -22,7 +22,10 @@ from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
 import struct
 import socket
+import select
+import threading
 import math
+import numpy as np
 from functools import reduce
 import time
 import serial
@@ -770,6 +773,43 @@ class LidarX2NParser:
 
 
 
+class _PointBuffer(list):
+    """X2K 点缓冲：每个包存一个 (FirstSampleAngle, IntervalSampleAngle, 距离原始字节) 片段，
+    并累计点数。一圈结束时再整圈向量化计算角度（小包上逐包调用 numpy 反而更慢）。"""
+
+    def __init__(self):
+        super().__init__()
+        self.points = 0
+
+    def append(self, fragment):
+        super().append(fragment)
+        self.points += len(fragment[2]) // 2
+
+    def clear(self):
+        super().clear()
+        self.points = 0
+
+
+_X2K_CORRECT_LUT = None
+
+
+def _x2k_correct_lut():
+    """distance_raw(0~65535) -> correctAngle(1/64度，int)。
+
+    逐项用旧版的 math.atan 与 int() 向零截断公式生成，保证与逐点算法逐位一致
+    （numpy 的 arctan 可能与 libm 差 1 ulp，截断边界上会出错）。"""
+    global _X2K_CORRECT_LUT
+    if _X2K_CORRECT_LUT is None:
+        lut = np.zeros(65536, dtype=np.int32)
+        k = 180.0 / math.pi
+        for raw in range(1, 65536):
+            dist_mm = raw / 4.0
+            offset = (21.8 * (155.3 - dist_mm)) / 155.3
+            lut[raw] = int(math.atan(offset / dist_mm) * k * 64)
+        _X2K_CORRECT_LUT = lut
+    return _X2K_CORRECT_LUT
+
+
 class LidarX2KParser:
     GRID_POINTS = 720      # 固定输出 720 格（0.5 度）
     MIN_SCAN_POINTS = 50   # 一圈少于此点数不发布
@@ -781,7 +821,7 @@ class LidarX2KParser:
     def __init__(self):
         self.data_buffer = bytearray()
         self.scan_callback = None
-        self.scan_data_buffer = []
+        self.scan_data_buffer = _PointBuffer()
         self.frame_id = 'laser_frame'
         self.angle_offset = -math.pi
         self.range_min = 0.01
@@ -817,8 +857,9 @@ class LidarX2KParser:
         else:
             return False
 
-    def put_raw_frame(self, frame):
-        if not X2KStreamFramer.valid_packet(frame):
+    def put_raw_frame(self, frame, trusted=False):
+        """trusted=True 表示该包已由 X2KStreamFramer 校验过，不再重复校验。"""
+        if not trusted and not X2KStreamFramer.valid_packet(frame):
             return
         if self.check_is_header_frame(frame):
             # 起始包到达 = 上一圈刚结束，先更新周期/结束时刻估计，再输出上一圈
@@ -829,7 +870,7 @@ class LidarX2KParser:
                 self.frame_data_to_scan()
             self.scan_data_buffer.clear()
             self._synced = True
-        self.add_frame_data(frame)
+        self.add_frame_data(frame, trusted=True)
 
     def reset_timing(self):
         """连接重置后清除周期、锁相与同步状态。"""
@@ -893,130 +934,85 @@ class LidarX2KParser:
         self._end_est = self._smooth_end(arrival)
         return True
 
-    def add_frame_data(self, frame):
-        # self.data_buffer.extend(frame)
-        # print(f"frame:{frame.hex()}")
-        if not X2KStreamFramer.valid_packet(frame):
+    def add_frame_data(self, frame, trusted=False):
+        # numpy 整包向量化，结果与旧版逐点算法逐位一致
+        if not trusted and not X2KStreamFramer.valid_packet(frame):
             return
-        if len(self.scan_data_buffer) + frame[3] > 4096:
+        if self.scan_data_buffer.points + frame[3] > 4096:
             # Missing revolution marker: discard the partial scan, not memory.
             self.scan_data_buffer.clear()
         lsn = frame[3]
-        if frame[2]&0x01==0x00:
-            # print("这是普通点云包")
-            pass
-        elif frame[2]&0x01==0x01 and frame[3]==0x01:
-            # print("这是头包")
-            pass
+        if frame[2] & 0x01 == 0x00:
+            pass  # 普通点云包
+        elif frame[2] & 0x01 == 0x01 and frame[3] == 0x01:
+            pass  # 头包
         else:
-            # print(f'这是其他包，扔掉')
-            return
-           
-        # 解析起始角度和结束角度（单位：1/64度，带校验位）
-        fsa = struct.unpack('<H', frame[4:6])[0]
-        lsa = struct.unpack('<H', frame[6:8])[0]
-        
-        # 右移1位去除校验位，得到实际角度值（单位：1/64度）
+            return  # 其他包，扔掉
+
+        # 解析起始角度和结束角度（单位：1/64度，带校验位），右移1位去除校验位
+        fsa, lsa = struct.unpack_from('<HH', frame, 4)
         FirstSampleAngle = fsa >> 1
         LastSampleAngle = lsa >> 1
-        
-        # 计算角度间隔 IntervalSampleAngle（单位：1/64度）
-        # 根据文档：IntervalSampleAngle = (LastSampleAngle - FirstSampleAngle) / (点数 - 1)
+
+        # 角度间隔 IntervalSampleAngle（单位：1/64度）
         if lsn == 1:
             IntervalSampleAngle = 0.0
         else:
             if LastSampleAngle < FirstSampleAngle:
-                # 跨0度情况（如从350度到10度）
                 if (FirstSampleAngle > 270 * 64) and (LastSampleAngle < 90 * 64):
                     # 真的跨0度
                     IntervalSampleAngle = float((360 * 64 + LastSampleAngle - FirstSampleAngle) / (lsn - 1))
                 else:
-                    # 使用上一包的间隔值（这里简化处理，使用当前计算值）
                     IntervalSampleAngle = float((LastSampleAngle - FirstSampleAngle) / (lsn - 1))
             else:
-                # 正常情况
                 IntervalSampleAngle = float((LastSampleAngle - FirstSampleAngle) / (lsn - 1))
-        
-        # print(f"点云数量:{lsn}, 起始角度:{FirstSampleAngle}(1/64度), 结束角度:{LastSampleAngle}(1/64度), 角度间隔:{IntervalSampleAngle}")
-        
-        # 遍历每个采样点（nodeIndex 从 0 开始）
-        for nodeIndex in range(lsn):
-            # 计算采样角度（单位：1/64度）
-            sampleAngle = IntervalSampleAngle * nodeIndex
-            
-            # 读取距离原始值（2字节，小端序）
-            start_index = 10 + nodeIndex * 2
-            end_index = start_index + 2
-            distance_raw = struct.unpack('<H', frame[start_index:end_index])[0]
-            
-            # 提取质量信息（低2位）
-            # 根据文档：qual = ((0xfc | (distance_raw & 0x0003)) << 2)
-            qual = 0
-            
-            # 距离单位转换：原始值除以 4000 转换为米
-            # 根据文档：实际距离(米) = 原始距离值 / 4000
-            distance = distance_raw / 4000.0
-            
-            # 计算角度修正（三角测距几何修正）
-            # 根据文档公式：correctAngle = atan(((21.8 * (155.3 - dist_mm)) / 155.3) / dist_mm) * 180.0 / π * 64
-            # 其中 dist_mm = dist_raw / 4.0
-            if distance_raw == 0:
-                correctAngle = 0
-            else:
-                dist_mm = distance_raw / 4.0  # 转换为毫米
-                # 计算角度修正（单位：1/64度）
-                # 公式：atan((21.8 * (155.3 - dist_mm)) / (155.3 * dist_mm)) * 180.0 / π * 64
-                # 等价于：atan(((21.8 * (155.3 - dist_mm)) / 155.3) / dist_mm) * 180.0 / π * 64
-                if dist_mm > 0:
-                    offset = (21.8 * (155.3 - dist_mm)) / 155.3
-                    angle_correction_rad = math.atan(offset / dist_mm)
-                    correctAngle = int(angle_correction_rad * (180.0 / math.pi) * 64)
-                else:
-                    correctAngle = 0
-            
-            # 计算总角度（单位：1/64度）
-            # 根据文档：totalAngle = FirstSampleAngle + sampleAngle + correctAngle
-            totalAngle = FirstSampleAngle + sampleAngle + correctAngle
-            
-            # 处理角度边界（范围：0 ~ 23040，对应 0° ~ 360°）
-            if totalAngle < 0:
-                totalAngle += 23040  # 23040 = 360 * 64
-            elif totalAngle > 23040:
-                totalAngle -= 23040
-            
-            # 转换为度：角度(度) = totalAngle / 64.0
-            angle = totalAngle / 64.0
-            
-            # print(f"点{nodeIndex+1}: 角度={angle:.2f}°, 距离={distance:.3f}m, 原始距离={distance_raw}, 质量={qual}, 总角度={totalAngle}(1/64度)")
-            
-            intensity = qual
-            self.scan_data_buffer.append(ScanData(angle, distance, intensity))
-        
-        # print(f"修正后：点云数量:{lsn}, 起始角度:{FirstSampleAngle/64.0}°, 结束角度:{LastSampleAngle/64.0}°")
+
+        self.scan_data_buffer.append((FirstSampleAngle, IntervalSampleAngle, bytes(frame[10:10 + 2 * lsn])))
+
+    def buffered_points(self):
+        """整圈向量化展开缓冲，返回 (angle[度], distance[m]) 两个 float64 数组，
+        与旧版逐点算法逐位一致（求和顺序、取整/回绕规则均相同）。"""
+        fragments = self.scan_data_buffer
+        raw = np.frombuffer(b''.join([f[2] for f in fragments]), dtype='<u2')
+        counts = np.fromiter((len(f[2]) // 2 for f in fragments), dtype=np.int64, count=len(fragments))
+        first = np.repeat(np.fromiter((f[0] for f in fragments), dtype=np.float64, count=len(fragments)), counts)
+        interval = np.repeat(np.fromiter((f[1] for f in fragments), dtype=np.float64, count=len(fragments)), counts)
+        starts = np.cumsum(counts) - counts
+        index = (np.arange(len(raw)) - np.repeat(starts, counts)).astype(np.float64)
+        # totalAngle = FirstSampleAngle + sampleAngle + correctAngle（求和顺序与旧版相同）
+        total = (first + interval * index) + _x2k_correct_lut()[raw]
+        # 角度边界 0 ~ 23040（恰等于 23040 不变）
+        total = np.where(total < 0, total + 23040, np.where(total > 23040, total - 23040, total))
+        return total / 64.0, raw / 4000.0
 
     def frame_data_to_scan(self):
         """一圈结束时输出固定 720 格（0.5 度）的 LaserScan，已按最终角度顺序填好，无需再倒序。"""
-        points = self.scan_data_buffer
-        if len(points) < self.MIN_SCAN_POINTS:
+        fragments = self.scan_data_buffer
+        if fragments.points < self.MIN_SCAN_POINTS:
             return  # 点数太少（如开机后第一圈不完整），不发布
 
         n = self.GRID_POINTS
+        angles, dists = self.buffered_points()
+        # 先滤无效点，避免它覆盖同格有效点
+        keep = (dists >= self.range_min) & (dists <= self.range_max)
+        angles = angles[keep]
+        dists = dists[keep]
         # 几何与旧版"倒序后"等价：消息角度 theta = pi - a_raw，
         # 格索引 j = round(720 - a_deg*2) % 720，j=0 对应 theta=-pi
-        best = [None] * n  # 每格保留离格中心最近的有效点: (偏差, 距离)
-        for p in points:
-            if not (self.range_min <= p.distance <= self.range_max):
-                continue  # 先滤无效点，避免它覆盖同格有效点
-            x = n - p.angle * n / 360.0
-            j = int(math.floor(x + 0.5))
-            err = abs(x - j)
-            j %= n
-            if best[j] is None or err < best[j][0]:
-                best[j] = (err, p.distance)
-        ranges = [float('inf')] * n
-        for j, cell in enumerate(best):
-            if cell is not None:
-                ranges[j] = float(cell[1])
+        x = n - angles * n / 360.0
+        jj = np.floor(x + 0.5)
+        err = np.abs(x - jj)
+        jj = jj.astype(np.int64) % n
+        # 每格保留离格中心最近的点；lexsort 稳定，同误差保留先到的点
+        order = np.lexsort((err, jj))
+        js = jj[order]
+        first = np.empty(len(js), dtype=bool)
+        first[:1] = True
+        first[1:] = js[1:] != js[:-1]
+        sel = order[first]
+        ranges_arr = np.full(n, np.inf)
+        ranges_arr[jj[sel]] = dists[sel]
+        ranges = ranges_arr.tolist()
 
         period = self.period
         scan_time = period if period else self.NOMINAL_PERIOD
@@ -1061,6 +1057,9 @@ class LidarX2KParser:
 class FishBotLaserDriverNode(Node):
     def __init__(self):
         super().__init__('fishbot_laser_driver_node')
+        self._rx_lock = threading.RLock()   # 保护连接状态与接收缓冲（接收线程 / 定时器共用）
+        self._rx_stop = threading.Event()
+        self._rx_thread = None
         self.declare_parameter('host', '0.0.0.0')  # Listen on all interfaces
         self.declare_parameter('socket_port', 8889)
         self.declare_parameter('port', '/dev/ttyUSB0')
@@ -1103,8 +1102,11 @@ class FishBotLaserDriverNode(Node):
 
         self.count = 0
 
-        # Drain available TCP chunks per tick; do not busy-poll 1000 times/s.
-        self.create_timer(0.005, self.process_data)
+        # serial / udp 仍由定时器轮询；net 模式下 TCP 由后台接收线程负责，
+        # 定时器先取消，仅在检测到 UDP 数据时（_accept_connection）才重新启用。
+        self.data_timer = self.create_timer(0.005, self.process_data)
+        if self.driver_type == 'net':
+            self.data_timer.cancel()
         self.laser_type = LidarType(self.get_parameter('laser_type').value)
         self.last_connection_time = time.time()
         self.is_receive_laser_type = self.laser_type != LidarType.LIDAR_TYPE_UNKNOWN
@@ -1121,6 +1123,7 @@ class FishBotLaserDriverNode(Node):
         self.laser_m1c1_parser = LidarM1C1Parser()
         self.laser_x2n_parser = LidarX2NParser()
         self.laser_x2k_parser = LidarX2KParser()
+        _x2k_correct_lut()  # 2026-12-15 QA L4：启动时预建查表，避免第一圈卡住接收线程
         
         # 设置 M1C1 解析器的参数和回调函数
         frame_id = self.get_parameter('frame_id').value
@@ -1136,6 +1139,51 @@ class FishBotLaserDriverNode(Node):
         self.laser_x2_parser.add_scan_callback(self._handle_m1c1_scan)
         self.laser_x2n_parser.add_scan_callback(self._handle_m1c1_scan)
         self.laser_x2k_parser.add_scan_callback(self._handle_x2k_scan)
+        if self.driver_type == 'net':
+            self._rx_thread = threading.Thread(
+                target=self._rx_loop, name='ydlidar_tcp_rx', daemon=True)
+            self._rx_thread.start()
+
+    def destroy_node(self):
+        """先让接收线程退出，再销毁节点。"""
+        self._rx_stop.set()
+        thread = self._rx_thread
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=2.0)
+        self._rx_thread = None
+        return super().destroy_node()
+
+    def _rx_loop(self):
+        """TCP 接收线程：select 等监听/连接 socket（0.2 s 超时），accept、recv、解析、发布都在此完成。"""
+        while not self._rx_stop.is_set():
+            try:
+                socks = []
+                conn = self.conn
+                if conn is not None:
+                    socks.append(conn)
+                elif self.protocol_mode is None:
+                    socks.append(self.tcp_sock)
+                if not socks:
+                    # 已确定为 UDP/其他模式：本线程无事可做
+                    self._rx_stop.wait(0.2)
+                    continue
+                readable, _, _ = select.select(socks, [], [], 0.2)
+                with self._rx_lock:
+                    if self.conn is None:
+                        if readable and self.protocol_mode is None:
+                            self._accept_connection()
+                    else:
+                        # 可读（含对端关闭）或超时（用于 5 s 无数据检测）都走同一处理
+                        self.process_data()
+            except (OSError, ValueError):
+                # socket 已被关闭/重置：稍等再重试，避免空转
+                self._rx_stop.wait(0.05)
+            except Exception as exc:  # 防止线程意外退出导致雷达永久断流
+                try:
+                    self.get_logger().error(f'接收线程异常: {exc!r}')
+                except Exception:
+                    pass
+                self._rx_stop.wait(0.1)
 
     def _init_udp(self):
         host = self.get_parameter('host').value
@@ -1177,6 +1225,10 @@ class FishBotLaserDriverNode(Node):
             raise
 
     def _accept_connection(self):
+        with self._rx_lock:
+            self._accept_connection_locked()
+
+    def _accept_connection_locked(self):
         # 如果已经确定了协议模式，不再检查
         if self.protocol_mode is not None:
             return
@@ -1203,6 +1255,7 @@ class FishBotLaserDriverNode(Node):
                 self.last_connection_time = time.time()
                 # 将数据添加到缓冲区
                 self.data_buffer += data
+                self.data_timer.reset()  # UDP 由定时器轮询接收
                 return
         except BlockingIOError:
             pass
@@ -1210,10 +1263,17 @@ class FishBotLaserDriverNode(Node):
         # A single timer is created in __init__; never create one per poll.
 
     def _reset_tcp_connection(self):
+        with self._rx_lock:
+            self._reset_tcp_connection_locked()
+
+    def _reset_tcp_connection_locked(self):
         if self.conn is not None:
             # The ESP is a send-only client. Reset a stalled stream explicitly;
             # a FIN can leave it unaware of the loss until its TCP timeout.
-            self.conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
+            try:
+                self.conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
+            except OSError:
+                pass  # 连接已失效，直接关闭
             self.conn.close()
         self.conn = None
         self.protocol_mode = None
@@ -1233,6 +1293,11 @@ class FishBotLaserDriverNode(Node):
         self.max_receive_gap = 0.0
 
     def process_data(self):
+        with self._rx_lock:
+            self._process_data_locked()
+
+    def _process_data_locked(self):
+        arrival_ns = None  # TCP 数据到达时刻：recv 返回后立刻取
         # print(f"[INFO] 协议模式: {self.protocol_mode}")
         if self.protocol_mode is None:
             return
@@ -1263,6 +1328,7 @@ class FishBotLaserDriverNode(Node):
                         if not data:
                             self._reset_tcp_connection()
                             return
+                        arrival_ns = self.get_clock().now().nanoseconds
                         now = time.monotonic()
                         self.max_receive_gap = max(self.max_receive_gap, now-self.last_data_time)
                         self.last_data_time = now
@@ -1292,11 +1358,13 @@ class FishBotLaserDriverNode(Node):
 
         if self.laser_type == LidarType.LIDAR_TYPE_X2K:
             # 以数据到达时刻作为这批包的观测时间（用于圈结束时刻估计）
-            self.laser_x2k_parser.packet_time_ns = self.get_clock().now().nanoseconds
+            if arrival_ns is None:
+                arrival_ns = self.get_clock().now().nanoseconds
+            self.laser_x2k_parser.packet_time_ns = arrival_ns
             frames = self.x2k_stream.feed(self.data_buffer)
             self.valid_packets += len(frames)
             for frame in frames:
-                self.laser_x2k_parser.put_raw_frame(frame)
+                self.laser_x2k_parser.put_raw_frame(frame, trusted=True)  # framer 已校验
             self.data_buffer.clear()
             return
 

@@ -9,13 +9,14 @@ judge() { if eval "$2"; then echo "  [OK]   $1"; PASS=$((PASS+1)); else echo "  
 
 # 先读负载和 CPU：后面的 ros2 命令行每个都是重量级 Python 进程，会把体检自己的开销算进负载
 read -r l1 _ < /proc/loadavg
+psi=$(awk -F"avg60=" '/^some/{split($2,a," "); print a[1]}' /proc/pressure/cpu 2>/dev/null)
 cpu=$(top -bn2 -d1 | awk '/^%Cpu/{i=$8} END{printf "%.0f", 100-i}')
 
 hz() {  # hz <话题> -> 平均频率（无数据输出 0）
   timeout 8 ros2 topic hz "$1" 2>/dev/null | awk '/average rate/{r=$3} END{print (r==""?0:r)}'
 }
 echo "== 话题频率（各约 8 s）"
-for spec in "/scan 9" "/odom 18" "/imu 18" "/odometry/filtered 25"; do
+for spec in "/scan 9" "/odom 18" "/imu 18" "/odometry/filtered 17"; do
   set -- $spec; r=$(hz "$1"); judge "$1 = ${r} Hz（要求 ≥ $2）" "awk 'BEGIN{exit !($r >= $2)}'"
 done
 
@@ -42,8 +43,10 @@ if [[ -n $thr ]]; then
 else
   echo "  [--]   读不到降频标志（跳过）"
 fi
-# 负载 = 正在跑 + 排队的线程数；不超过核数（4）即没有排队。ROS 节点线程多，负载天然高于 CPU 占用比例
-judge "1 分钟负载 $l1（体检开始前读取；4 核，要求 < 4）" "awk 'BEGIN{exit !($l1 < 4)}'"
+# 2026-12-15：负载会被 SLAM/DDS 线程同时唤醒的瞬间抬高（CPU 只用 22% 时仍在 1.4~4.2 之间跳），
+# 不再作为判据；改看内核 CPU 压力（PSI some avg60：近 60 s 有任务在排队等 CPU 的时间占比）
+echo "  1 分钟负载 $l1（仅参考）"
+judge "CPU 压力 ${psi:-?}%（近 60 s 有任务排队等 CPU 的时间占比，要求 < 30）" "awk 'BEGIN{exit !(\"${psi:-100}\" + 0 < 30)}'"
 judge "CPU 占用 ${cpu}%（要求 < 85）" "(( cpu < 85 ))"
 avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 judge "可用内存 ${avail} MB（要求 > 500）" "(( avail > 500 ))"

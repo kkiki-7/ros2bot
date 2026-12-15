@@ -32,6 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped, Twist
@@ -54,7 +55,15 @@ from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
 from rcl_interfaces.srv import GetParameters, SetParameters
 from tf2_ros import Buffer, TransformException, TransformListener
 
-HTTP_PORT = 8080
+try:
+    from fishbot_autonomy.executor_select import make_executor
+except ImportError:  # 未 source 含 fishbot_autonomy 的工作空间：退回单线程执行器
+    def make_executor():
+        print("[console] 找不到 fishbot_autonomy.executor_select，使用 SingleThreadedExecutor", flush=True)
+        return SingleThreadedExecutor()
+
+HTTP_PORT = int(os.environ.get("FISHBOT_CONSOLE_PORT", "8080"))
+SCAN_WORLD_DECIMALS = 2       # 激光点世界坐标保留位数（厘米）
 TELEOP_MAX_VX = 0.25          # m/s，与契约 velocity_gate 硬边界一致
 TELEOP_MAX_WZ = 0.65          # rad/s
 TELEOP_WATCHDOG_S = 0.4
@@ -95,6 +104,20 @@ GATE_REASON_ZH = {
     "service_unavailable": "找不到 /autonomy/enable_motion（请先启动 exploration.launch.py）",
     "timeout": "门控服务响应超时",
 }
+
+
+def compute_scan_world(scan, lx, ly, lyaw, decimals=SCAN_WORLD_DECIMALS):
+    """LaserScan -> 世界系 [[x, y], ...]（numpy 向量化；无效/超量程点丢弃）。"""
+    r = np.asarray(scan.ranges, dtype=np.float64)
+    idx = np.nonzero(np.isfinite(r) & (r >= scan.range_min) & (r <= scan.range_max))[0]
+    if idx.size == 0:
+        return []
+    r = r[idx]
+    a = lyaw + scan.angle_min + idx * scan.angle_increment
+    pts = np.empty((idx.size, 2), dtype=np.float64)
+    pts[:, 0] = lx + r * np.cos(a)
+    pts[:, 1] = ly + r * np.sin(a)
+    return np.round(pts, decimals).tolist()
 
 
 def yaw_of(q):
@@ -806,6 +829,9 @@ updateSliders(); updateModeUI();
 
 
 class FishbotWebConsole(Node):
+    _scan_cache = None  # (scan, (lx, ly, lyaw), points)；单实例，类属性即默认值
+    _scan_cache_lock = threading.Lock()
+
     def __init__(self):
         super().__init__("fishbot_web_console")
         self.lock = threading.RLock()
@@ -1401,6 +1427,18 @@ class FishbotWebConsole(Node):
                 return {"has_map": True, "unchanged": True, "seq": self.cost_seq, "boot_id": self.boot_id}
             return {**self.latest_cost, "seq": self.cost_seq, "boot_id": self.boot_id}
 
+    def scan_world_cached(self, scan, lx, ly, lyaw):
+        """同一帧 scan（同一对象）且激光 TF 未变时只算一次，多个网页标签共用。"""
+        key = (lx, ly, lyaw)
+        with self._scan_cache_lock:
+            c = self._scan_cache
+            if c is not None and c[0] is scan and c[1] == key:
+                return c[2]
+        pts = compute_scan_world(scan, lx, ly, lyaw)
+        with self._scan_cache_lock:
+            self._scan_cache = (scan, key, pts)  # 持有 scan 引用，保证 `is` 比较不会因 id 复用误判
+        return pts
+
     def get_live_payload(self):
         now = time.monotonic()
         robot = self.robot_pose()
@@ -1412,11 +1450,7 @@ class FishbotWebConsole(Node):
                 tf = self.buffer.lookup_transform("map", scan.header.frame_id, rclpy.time.Time())
                 lyaw = yaw_of(tf.transform.rotation)
                 lx, ly = float(tf.transform.translation.x), float(tf.transform.translation.y)
-                for i in range(len(scan.ranges)):
-                    r = scan.ranges[i]
-                    if math.isfinite(r) and scan.range_min <= r <= scan.range_max:
-                        a = lyaw + scan.angle_min + i * scan.angle_increment
-                        scan_world.append([round(lx + r * math.cos(a), 3), round(ly + r * math.sin(a), 3)])
+                scan_world = self.scan_world_cached(scan, lx, ly, lyaw)
             except TransformException:
                 pass
 
@@ -1509,17 +1543,24 @@ def path_turn_deg(pts, step=0.10):
 
 def make_handler(node, token):
     class Handler(BaseHTTPRequestHandler):
-        timeout = BODY_READ_TIMEOUT_S  # StreamRequestHandler 会据此设置 socket 超时，防慢速读占线程
+        # HTTP/1.1 长连接：所有响应（含 send_error）都带 Content-Length。
+        # timeout 同时是读请求体超时和 keep-alive 空闲超时（空闲连接最多挂 5 s；现有单测要求 <= 5 s）。
+        protocol_version = "HTTP/1.1"
+        timeout = BODY_READ_TIMEOUT_S
 
         def log_message(self, format, *args):
             return
 
         def send_json(self, obj, status=HTTPStatus.OK):
-            body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            body = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            if int(status) >= 400:
+                # 出错时请求体可能没读完，复用连接会把残留字节当成下一个请求：直接关连接
+                self.send_header("Connection", "close")
+                self.close_connection = True
             self.end_headers()
             self.wfile.write(body)
 
@@ -1652,7 +1693,7 @@ def main():
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node = FishbotWebConsole()
     token = load_console_token()
-    executor = SingleThreadedExecutor()
+    executor = make_executor()
     executor.add_node(node)
     stop_event = threading.Event()
     threading.Thread(target=supervised_spin, args=(executor, node.get_logger(), stop_event),

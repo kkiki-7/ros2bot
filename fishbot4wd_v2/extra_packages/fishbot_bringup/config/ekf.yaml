@@ -22,7 +22,7 @@
 #   [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
 ekf_filter_node:
   ros__parameters:
-    frequency: 30.0
+    frequency: 20.0              # 2026-12-15 Pi 性能：30→20，输入 /odom、/imu 都是 20 Hz，多出的只是预测；/tf 总量 -20%
     sensor_timeout: 0.5          # 传感器 0.5 s 无数据则只做预测（/odom 约 20 Hz，/imu 20~50 Hz）
     two_d_mode: true             # 强制 z/roll/pitch 及其速度、加速度为 0
     publish_tf: true

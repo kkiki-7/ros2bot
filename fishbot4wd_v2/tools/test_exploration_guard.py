@@ -7,7 +7,11 @@ import unittest
 from unittest import mock
 
 
-LAUNCH_FILE = Path(__file__).resolve().parents[1] / "extra_packages" / "fishbot_autonomy" / "launch" / "exploration.launch.py"
+_LAUNCH_REL = Path("fishbot_autonomy") / "launch" / "exploration.launch.py"
+# 主机/VM 是仓库布局（extra_packages/）；Pi 部署后包在 ~/fishbot_ws/src/
+LAUNCH_FILE = next((p for p in (Path(__file__).resolve().parents[1] / "extra_packages" / _LAUNCH_REL,
+                                Path.home() / "fishbot_ws" / "src" / _LAUNCH_REL) if p.is_file()),
+                   Path(__file__).resolve().parents[1] / "extra_packages" / _LAUNCH_REL)
 
 
 def load_launch_module():
@@ -16,6 +20,10 @@ def load_launch_module():
     actions = types.ModuleType("launch.actions")
     actions.DeclareLaunchArgument = type("DeclareLaunchArgument", (), {})
     actions.OpaqueFunction = type("OpaqueFunction", (), {})
+    actions.RegisterEventHandler = type("RegisterEventHandler", (), {})
+    actions.SetLaunchConfiguration = type("SetLaunchConfiguration", (), {})
+    event_handlers = types.ModuleType("launch.event_handlers")
+    event_handlers.OnShutdown = type("OnShutdown", (), {})
     substitutions = types.ModuleType("launch.substitutions")
     substitutions.LaunchConfiguration = type("LaunchConfiguration", (), {})
     launch_ros = types.ModuleType("launch_ros")
@@ -43,6 +51,7 @@ def load_launch_module():
         "launch": launch,
         "launch.actions": actions,
         "launch.substitutions": substitutions,
+        "launch.event_handlers": event_handlers,
         "launch_ros": launch_ros,
         "launch_ros.actions": launch_ros_actions,
         "launch_ros.parameter_descriptions": launch_ros_params,

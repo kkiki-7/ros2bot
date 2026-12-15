@@ -28,6 +28,7 @@ _EXPLORATION_NODE_NAMES = frozenset({
     "filter_mask_server",
     "costmap_filter_info_server",
     "lifecycle_manager_keepout",
+    "nav2_container",
 })
 
 
@@ -77,6 +78,39 @@ def _remove_quietly(path):
         pass
 
 
+NAV2_CONTAINER = "nav2_container"
+
+
+def _use_composition(context):
+    return LaunchConfiguration("use_composition").perform(context).strip().lower() in ("true", "1", "yes")
+
+
+def _nav2_container(params, nav_params, tree, linear, angular):
+    """组合模式：Nav2 三个服务器 + 生命周期管理装进一个容器进程（每个节点独立执行器线程）。
+    与独立进程模式参数、节点名、重映射完全相同；禁行带节点由 _keepout_setup 加载进同一容器。"""
+    from launch.conditions import IfCondition
+    from launch_ros.actions import ComposableNodeContainer
+    from launch_ros.descriptions import ComposableNode
+    return ComposableNodeContainer(
+        name=NAV2_CONTAINER, namespace="", package="rclcpp_components",
+        executable="component_container_isolated", output="screen",
+        condition=IfCondition(LaunchConfiguration("use_composition")),
+        composable_node_descriptions=[
+            ComposableNode(package="nav2_controller", plugin="nav2_controller::ControllerServer",
+                           name="controller_server",
+                           parameters=[nav_params, {"FollowPath.desired_linear_vel": linear,
+                                                    "FollowPath.max_angular_vel": angular,
+                                                    "FollowPath.rotate_to_heading_angular_vel": angular}],
+                           remappings=[("cmd_vel", "/autonomy/cmd_vel_raw")]),
+            ComposableNode(package="nav2_planner", plugin="nav2_planner::PlannerServer",
+                           name="planner_server", parameters=[nav_params]),
+            ComposableNode(package="nav2_bt_navigator", plugin="nav2_bt_navigator::BtNavigator",
+                           name="bt_navigator", parameters=[params, {"default_nav_to_pose_bt_xml": tree}]),
+            ComposableNode(package="nav2_lifecycle_manager", plugin="nav2_lifecycle_manager::LifecycleManager",
+                           name="lifecycle_manager_autonomy", parameters=[params]),
+        ])
+
+
 def _keepout_setup(context, params_path):
     mask = LaunchConfiguration("keepout_mask").perform(context).strip()
     if not mask:
@@ -87,9 +121,28 @@ def _keepout_setup(context, params_path):
     handle, tmp_path = tempfile.mkstemp(prefix="fishbot_nav_keepout_", suffix=".yaml")
     with os.fdopen(handle, "w", encoding="utf-8") as stream:
         yaml.safe_dump(add_keepout_filters(config, mask), stream)
-    return [
+    head = [
         RegisterEventHandler(OnShutdown(on_shutdown=lambda *_: _remove_quietly(tmp_path))),
         SetLaunchConfiguration("nav_params_file", tmp_path),
+    ]
+    mask_params = {"yaml_filename": mask, "topic_name": "/keepout_filter_mask", "frame_id": "map"}
+    info_params = {"type": 0, "filter_info_topic": "/costmap_filter_info",
+                   "mask_topic": "/keepout_filter_mask", "base": 0.0, "multiplier": 1.0}
+    manager_params = {"autostart": True, "bond_timeout": 4.0,
+                      "node_names": ["filter_mask_server", "costmap_filter_info_server"]}
+    if _use_composition(context):
+        # 2026-12-15 Pi 性能方案 P5：禁行带 3 个节点装进 Nav2 组合容器（节点名不变）
+        from launch_ros.actions import LoadComposableNodes
+        from launch_ros.descriptions import ComposableNode
+        return head + [LoadComposableNodes(target_container="/" + NAV2_CONTAINER, composable_node_descriptions=[
+            ComposableNode(package="nav2_map_server", plugin="nav2_map_server::MapServer",
+                           name="filter_mask_server", parameters=[mask_params]),
+            ComposableNode(package="nav2_map_server", plugin="nav2_map_server::CostmapFilterInfoServer",
+                           name="costmap_filter_info_server", parameters=[info_params]),
+            ComposableNode(package="nav2_lifecycle_manager", plugin="nav2_lifecycle_manager::LifecycleManager",
+                           name="lifecycle_manager_keepout", parameters=[manager_params]),
+        ])]
+    return head + [
         Node(package="nav2_map_server", executable="map_server", name="filter_mask_server",
              parameters=[{"yaml_filename": mask, "topic_name": "/keepout_filter_mask",
                           "frame_id": "map"}], output="screen"),
@@ -156,6 +209,8 @@ def generate_launch_description():
     angular = ParameterValue(LaunchConfiguration("max_angular_speed"), value_type=float)
     # Falls back to the original yaml unless _keepout_setup overrides it.
     nav_params = LaunchConfiguration("nav_params_file", default=params)
+    from launch.conditions import UnlessCondition
+    separate = UnlessCondition(LaunchConfiguration("use_composition"))
     return LaunchDescription([
         DeclareLaunchArgument("max_run_seconds", default_value="20.0"),
         # YAML supplies the default; an explicit launch override updates both
@@ -163,22 +218,25 @@ def generate_launch_description():
         DeclareLaunchArgument("max_linear_speed", default_value=str(default_linear),
                               description="Defaults to YAML desired_linear_vel; gate supports <= 0.25 m/s"),
         DeclareLaunchArgument("max_angular_speed", default_value="0.25"),
+        DeclareLaunchArgument("use_composition", default_value="false",
+                              description="true: Nav2 与禁行带节点装进一个组合容器进程（省内存，2026-12-15 Pi 性能方案 P5）"),
         DeclareLaunchArgument("keepout_mask", default_value="",
                               description="Keepout mask map yaml; empty disables the keepout filter"),
         OpaqueFunction(function=_guard_existing_nodes),
         # Runs before the Nav2 nodes below; sets nav_params_file only when a mask is given.
         OpaqueFunction(function=_keepout_setup, args=[params]),
         Node(package="nav2_controller", executable="controller_server", name="controller_server",
+             condition=separate,
              parameters=[nav_params, {"FollowPath.desired_linear_vel": linear,
                                   "FollowPath.max_angular_vel": angular,
                                   "FollowPath.rotate_to_heading_angular_vel": angular}],
              remappings=[("cmd_vel","/autonomy/cmd_vel_raw")], output="screen"),
         Node(package="nav2_planner", executable="planner_server", name="planner_server",
-             parameters=[nav_params], output="screen"),
+             parameters=[nav_params], output="screen", condition=separate),
         Node(package="nav2_bt_navigator", executable="bt_navigator", name="bt_navigator",
-             parameters=[params,{"default_nav_to_pose_bt_xml":tree}], output="screen"),
+             parameters=[params,{"default_nav_to_pose_bt_xml":tree}], output="screen", condition=separate),
         Node(package="nav2_lifecycle_manager", executable="lifecycle_manager",
-             name="lifecycle_manager_autonomy", parameters=[params], output="screen"),
+             name="lifecycle_manager_autonomy", parameters=[params], output="screen", condition=separate),
         Node(package="fishbot_autonomy", executable="velocity_gate",
              parameters=[{"max_run_seconds":ParameterValue(LaunchConfiguration("max_run_seconds"),value_type=float),
                           "max_linear_speed": linear, "max_angular_speed": angular,
@@ -187,4 +245,5 @@ def generate_launch_description():
         Node(package="fishbot_autonomy", executable="frontier_explorer",
              parameters=[{"max_run_seconds":ParameterValue(LaunchConfiguration("max_run_seconds"),value_type=float)}],
              output="screen"),
+        _nav2_container(params, nav_params, tree, linear, angular),
     ])

@@ -13,9 +13,13 @@ RUN="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/fishbot"; [[ -d ${RUN%/fishbot} && -
 mkdir -p "$RUN" "$LOG"
 AGENT_IMAGE=microros/micro-ros-agent:jazzy
 LIN=0.12; ANG=0.45; MAXRUN=60.0
+# 2026-12-15 Pi 性能方案 P5：Nav2 + 禁行带装进一个组合容器（NAV_COMPOSE=false 退回独立进程）
+NAV_COMPOSE=${NAV_COMPOSE:-true}
 ORDER=(laser description mapping nav console)
 
-ros_env() { set +u; source /opt/ros/lyrical/setup.bash; source "$HOME/fishbot_ws/install/setup.bash"; set -u; export ROS_DOMAIN_ID=0; }
+ros_env() { set +u; source /opt/ros/lyrical/setup.bash; source "$HOME/fishbot_ws/install/setup.bash"; set -u; export ROS_DOMAIN_ID=0
+  # 2026-12-15 性能方案 P6：ROS 节点日志写到内存盘（RUN 在 tmpfs），减少 SD 卡写入
+  export ROS_LOG_DIR="$RUN/roslog"; mkdir -p "$ROS_LOG_DIR"; }
 proc_start() { awk '{print $22}' "/proc/$1/stat" 2>/dev/null; }   # 进程启动时刻（开机后的时钟滴答）
 pid_of() { awk '{print $1}' "$RUN/$1.pid" 2>/dev/null; }
 alive() {  # pid 存在且启动时刻与记录一致，才算“我们启动的那个进程还活着”
@@ -40,7 +44,18 @@ wait_for() {  # wait_for <描述> <秒> <命令...>
 topic_has_data() { timeout 4 ros2 topic echo --once "$1" >/dev/null 2>&1; }
 node_up() { ros2 node list 2>/dev/null | grep -qx "/$1"; }
 
+# agent 运行方式：docker（默认）或 native（2026-12-15 性能方案 P7，脱离 docker 守护进程，见 agent_native.sh）
+# 优先环境变量 AGENT_MODE，其次 ~/.fishbot/agent_mode 文件
+agent_mode() { local m=${AGENT_MODE:-$(cat "$HOME/.fishbot/agent_mode" 2>/dev/null || true)}; [[ $m == native ]] && echo native || echo docker; }
+
 agent_up() {
+  if [[ $(agent_mode) == native ]]; then
+    if command -v docker >/dev/null && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx micro_ros; then
+      docker stop micro_ros >/dev/null 2>&1 && echo "  已停 docker 版 agent（改用原生）"
+    fi
+    start agent bash "$T/rpi/agent_native.sh" run udp4 --port 8888
+    return
+  fi
   if docker ps --format '{{.Names}}' | grep -qx micro_ros; then echo "  agent 已在运行"; return; fi
   if docker ps -a --format '{{.Names}}' | grep -qx micro_ros; then  # 已有容器：直接启动，不删除重建
     docker start micro_ros >/dev/null && echo "  agent 启动（已有容器 micro_ros）"
@@ -136,7 +151,7 @@ up() {
   echo "== 5 导航栈（Theta* + RPP + 门控锁死）"
   if [[ $nokeep == 1 ]]; then
     start nav ros2 launch fishbot_autonomy exploration.launch.py \
-      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN
+      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN use_composition:=$NAV_COMPOSE
   else
     [[ -f $keepout ]] || { echo "禁行带文件不存在：$keepout"; exit 1; }
     # 禁行带画在本次 SLAM 的 map 坐标系里：文件必须在本次 SLAM 会话开始之后生成，否则台阶位置是错的
@@ -147,11 +162,13 @@ up() {
       exit 1
     fi
     start nav ros2 launch fishbot_autonomy exploration.launch.py keepout_mask:="$keepout" \
-      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN
+      max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN use_composition:=$NAV_COMPOSE
     keepout_or_abort
   fi
   nav_check
   echo "== 6 网页控制台 :8080"; start console bash -c 'while true; do /usr/bin/python3 "$1"; echo "[console] 退出码 $?，2 s 后自动重启"; sleep 2; done' _ "$T/fishbot_web_console.py"   # 控制台在 ROS 执行器失效时会主动退出，这里自动拉起
+  # 2026-12-15 性能方案：启动检查用完 ros2 命令行后停掉它的后台守护（约 100 MB）；以后再用 ros2 命令会自动拉起
+  ros2 daemon stop >/dev/null 2>&1 || true
   sleep 3; status
 }
 
@@ -169,12 +186,18 @@ stop_one() {  # 按进程组 SIGTERM，15 s 不退再 SIGKILL
 down() {
   local i
   for ((i = ${#ORDER[@]} - 1; i >= 0; i--)); do stop_one "${ORDER[$i]}"; done
-  docker stop micro_ros >/dev/null 2>&1 && echo "  agent 已停"
+  stop_one agent
+  command -v docker >/dev/null && docker stop micro_ros >/dev/null 2>&1 && echo "  agent(docker) 已停"
+  return 0
 }
 
 status() {
   echo "== 状态"
-  docker ps --format '{{.Names}} {{.Status}}' | grep micro_ros || echo "micro_ros 未运行"
+  if [[ $(agent_mode) == native ]]; then
+    alive agent && echo "agent(原生): 运行中 pid $(pid_of agent)" || echo "agent(原生): 未运行"
+  else
+    docker ps --format '{{.Names}} {{.Status}}' 2>/dev/null | grep micro_ros || echo "micro_ros 未运行"
+  fi
   for n in "${ORDER[@]}"; do alive "$n" && echo "$n: 运行中 pid $(pid_of "$n")" || echo "$n: 未运行"; done
   local tok="" ip; ip=$(hostname -I | tr ' ' '\n' | grep -m1 '^192\.168\.50\.200$' || hostname -I | awk '{print $1}')
   [[ -r $HOME/.fishbot/console_token ]] && tok="/?t=$(cat "$HOME/.fishbot/console_token")"

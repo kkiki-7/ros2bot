@@ -1,5 +1,5 @@
 """Bounded X2K stream framing, independent of TCP chunk boundaries."""
-import struct
+import numpy as np
 
 
 class X2KStreamFramer:
@@ -18,11 +18,10 @@ class X2KStreamFramer:
             return False
         if packet[2] & 1 and count != 1:
             return False
-        checksum = 0
-        for offset in range(0, len(packet), 2):
-            if offset != 8:
-                checksum ^= struct.unpack_from("<H", packet, offset)[0]
-        return checksum == struct.unpack_from("<H", packet, 8)[0]
+        # 校验和 = 除偏移 8 的字外所有小端 u16 的异或（包长必为偶数）
+        words = np.frombuffer(packet, dtype='<u2')
+        # 计算值 = 全部字异或 ^ words[4]，要求等于 words[4]，即全部字异或为 0
+        return int(np.bitwise_xor.reduce(words)) == 0
 
     def feed(self, data):
         self.buffer.extend(data)
