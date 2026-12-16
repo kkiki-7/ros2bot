@@ -11,12 +11,114 @@
 #ifndef __FISHLOG_H__
 #define __FISHLOG_H__
 
-#include "Arduino.h"
-
 #define LOG_LEVEL_DEBUG 0
 #define LOG_LEVEL_INFO 1
 #define LOG_LEVEL_WARN 2
 #define LOG_LEVEL_NONE 8
+
+#ifdef FISHBOT_NATIVE_TEST
+
+#include <cstdarg>
+#include <cstdint>
+#include <cstdio>
+
+class FishLog
+{
+public:
+    using NativeHook = void (*)(uint8_t level, const char *tag, const char *msg);
+
+private:
+    NativeHook hook_{nullptr};
+    FishLog() = default;
+
+public:
+    static FishLog &getInstance()
+    {
+        static FishLog instance;
+        return instance;
+    }
+    template <typename T>
+    void setLogTarget(T &)
+    {
+    }
+    void setLogTargetNull()
+    {
+    }
+    void setNativeHook(NativeHook hook)
+    {
+        hook_ = hook;
+    }
+    ~FishLog() = default;
+    FishLog(const FishLog &) = delete;
+    FishLog &operator=(const FishLog &) = delete;
+
+    int log(uint8_t level, const char *format, ...)
+    {
+        if (format == nullptr)
+        {
+            return 0;
+        }
+        char buf[256];
+        va_list args;
+        va_start(args, format);
+        int len = std::vsnprintf(buf, sizeof(buf), format, args);
+        va_end(args);
+        if (hook_ != nullptr)
+        {
+            hook_(level, "", buf);
+        }
+        else if (level >= LOG_LEVEL_WARN)
+        {
+            std::fprintf(stderr, "%s", buf);
+        }
+        return len;
+    }
+
+    void nativeEmit(uint8_t level, const char *tag, const char *format, ...)
+    {
+        if (hook_ == nullptr && level < LOG_LEVEL_WARN)
+        {
+            return;
+        }
+        char buf[256];
+        buf[0] = '\0';
+        if (format != nullptr)
+        {
+            va_list args;
+            va_start(args, format);
+            std::vsnprintf(buf, sizeof(buf), format, args);
+            va_end(args);
+        }
+        const char *safe_tag = (tag != nullptr) ? tag : "";
+        if (hook_ != nullptr)
+        {
+            hook_(level, safe_tag, buf);
+        }
+        else if (level >= LOG_LEVEL_WARN)
+        {
+            std::fprintf(stderr, "W[%s]: %s\n", safe_tag, buf);
+        }
+    }
+};
+
+#define fishlog_set_target(stream) FishLog::getInstance().setLogTarget(stream)
+#define fishlog_set_target_null() FishLog::getInstance().setLogTargetNull()
+
+#define fishlog_debug(log_name, fmt, ...)                                                        \
+    do                                                                                           \
+    {                                                                                            \
+        FishLog::getInstance().nativeEmit(LOG_LEVEL_DEBUG, (log_name), (fmt), ##__VA_ARGS__);    \
+    } while (0)
+
+#define FISHLOG_WARN(log_name, fmt, ...)                                                         \
+    do                                                                                           \
+    {                                                                                            \
+        FishLog::getInstance().nativeEmit(LOG_LEVEL_WARN, (log_name), (fmt), ##__VA_ARGS__);     \
+    } while (0)
+
+#else
+
+#include "Arduino.h"
 
 class FishLog
 {
@@ -98,5 +200,7 @@ public:
         FishLog::getInstance().log(LOG_LEVEL_WARN, "[%lu]@%d>W:" fmt "\n",                             \
                                    static_cast<unsigned long>(millis()), __LINE__, ##arg);             \
     } while (0)
+
+#endif // FISHBOT_NATIVE_TEST
 
 #endif // __FISHLOG_H__

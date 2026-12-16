@@ -1,7 +1,7 @@
 // Native unit tests for Wave 1 P0-4: NVS kinematic parameter clamping & Kinematics div-by-zero guard.
 #include "fishbot_config.h"
 #include "Kinematics.h"
-#include "fishlog.h"
+#include "shim/fishlog.h"
 
 #include <cmath>
 #include <cstdio>
