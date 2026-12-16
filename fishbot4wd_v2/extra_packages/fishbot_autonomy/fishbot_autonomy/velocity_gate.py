@@ -149,13 +149,20 @@ class VelocityGate(Node):
             return "map_tf_missing"
         return ""
 
+    def _exit_escape(self, hold_now=None):
+        """集中清理脱困状态；若提供 hold_now，同步重置保持计时等待车体停稳。"""
+        self.escaping = False
+        self.escape_dir = 0
+        self.escape_start_pose = None
+        if hold_now is not None:
+            self.hold_started = hold_now
+            self.still_since = None
+
     def on_enable(self, request, response):
         if not request.data:
             self.enabled = False
             self.paused = False
-            self.escaping = False
-            self.escape_dir = 0
-            self.escape_start_pose = None
+            self._exit_escape()
             self.watchdog.reset()
             self.command_time = 0
             self.vx = self.wz = 0.0
@@ -172,9 +179,7 @@ class VelocityGate(Node):
             reason = f"other cmd_vel publishers: {others}"
         self.enabled = not reason
         self.paused = False
-        self.escaping = False
-        self.escape_dir = 0
-        self.escape_start_pose = None
+        self._exit_escape()
         self.watchdog.reset()
         if self.enabled:
             self.fault_reason = ""
@@ -202,9 +207,7 @@ class VelocityGate(Node):
             response.success, response.message = False, reason
             return response
         self.paused = request.data
-        self.escaping = False
-        self.escape_dir = 0
-        self.escape_start_pose = None
+        self._exit_escape()
         if self.paused:
             self.hold_started = time.monotonic()
             self.still_since = None
@@ -220,9 +223,7 @@ class VelocityGate(Node):
     def on_escape(self, request, response):
         """受控短距直线脱困服务：仅在门控启用且健康时允许按激光包络低速直线脱困。"""
         if not request.data:
-            self.escaping = False
-            self.escape_dir = 0
-            self.escape_start_pose = None
+            self._exit_escape()
             self.vx = self.wz = 0.0
             self.watchdog.reset()
             self.publisher.publish(Twist())
@@ -278,9 +279,7 @@ class VelocityGate(Node):
         """监督触发的锁死：与关闭放行服务同样的清理，并立即发零速刹车。"""
         self.enabled = False
         self.paused = False
-        self.escaping = False
-        self.escape_dir = 0
-        self.escape_start_pose = None
+        self._exit_escape()
         self.watchdog.reset()
         self.command_time = 0
         self.vx = self.wz = 0.0
@@ -326,26 +325,22 @@ class VelocityGate(Node):
         self.last_tick = now
         if self.enabled and now-self.enabled_at >= self.get_parameter("max_run_seconds").value:
             self.enabled = False
+            self._exit_escape()
         self.guard_max_run(now)
         reason = self.fault_reason or ("disabled" if not self.enabled else self.health_reason())
+        if reason and self.escaping:
+            self._exit_escape(hold_now=now if self.enabled else None)
         vx, wz = 0.0, 0.0
         if not reason and self.escaping:
-            if now - self.escape_started >= self.escape_max_seconds:
-                self.escaping = False
-                self.escape_dir = 0
-                self.hold_started = now
-                self.still_since = None
-                reason = "recovery_hold"
-            elif (self.escape_start_pose is not None and self.odom_pose is not None and
-                  math.hypot(self.odom_pose[0] - self.escape_start_pose[0],
-                             self.odom_pose[1] - self.escape_start_pose[1]) >= self.escape_max_distance):
-                self.escaping = False
-                self.escape_dir = 0
-                self.hold_started = now
-                self.still_since = None
-                reason = "recovery_hold"
-            else:
-                try:
+            keep_escaping = False
+            try:
+                if now - self.escape_started >= self.escape_max_seconds:
+                    reason = "recovery_hold"
+                elif (self.escape_start_pose is not None and self.odom_pose is not None and
+                      math.hypot(self.odom_pose[0] - self.escape_start_pose[0],
+                                 self.odom_pose[1] - self.escape_start_pose[1]) >= self.escape_max_distance):
+                    reason = "recovery_hold"
+                else:
                     tf = self.buffer.lookup_transform("base_footprint", self.scan.header.frame_id,
                                                       rclpy.time.Time())
                     q = tf.transform.rotation
@@ -367,17 +362,12 @@ class VelocityGate(Node):
                     if not reason:
                         vx = self.escape_dir * self.escape_speed
                         wz = 0.0
-                    else:
-                        self.escaping = False
-                        self.escape_dir = 0
-                        self.hold_started = now
-                        self.still_since = None
-                except TransformException:
-                    reason = "laser_tf_missing"
-                    self.escaping = False
-                    self.escape_dir = 0
-                    self.hold_started = now
-                    self.still_since = None
+                        keep_escaping = True
+            except TransformException:
+                reason = "laser_tf_missing"
+            finally:
+                if not keep_escaping:
+                    self._exit_escape(hold_now=now)
         else:
             if not reason and self.paused:
                 reason = "recovery_hold"
@@ -407,14 +397,15 @@ class VelocityGate(Node):
             if reason:
                 self.fault_reason = reason
                 self.enabled = False
-                self.escaping = False
-                self.escape_dir = 0
+                self._exit_escape()
                 self.vx = self.wz = 0.0
             else:
                 output.linear.x, output.angular.z = self.vx, self.wz
         else:
             self.vx = self.wz = 0.0
             self.watchdog.reset()
+        if not self.enabled and self.escaping:
+            self._exit_escape()
         if self.enabled or self.escaping:
             self.disabled_since = None
         elif self.disabled_since is None:
