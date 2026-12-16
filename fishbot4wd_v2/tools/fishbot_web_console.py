@@ -35,7 +35,7 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import PoseStamped, Twist
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped, Twist
 from lifecycle_msgs.msg import State as LifecycleState
 from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
@@ -79,6 +79,12 @@ GATE_DEFAULT_MAX_RUN_S = 20.0
 GATE_RESET_THRESHOLD_S = 60.0
 KEEPOUT_NODES = ("filter_mask_server", "costmap_filter_info_server")
 KEEPOUT_DENY_MSG = "禁行带未生效，拒绝导航"
+NAV_GOAL_BUSY_MSG = "已有导航目标正在提交，请稍后再试"
+# --- 重定位（/initialpose）参数约束与标准 2D 协方差
+INITIALPOSE_MAX_ABS_XY = 1000.0    # m，防止异常超大坐标
+INITIALPOSE_MAX_ABS_YAW = 100.0    # rad，防止异常超大偏航角
+INITIALPOSE_COV_XY = 0.25          # x/y 方差 (0.5 m)^2
+INITIALPOSE_COV_YAW = 0.0685       # yaw 方差 (~15 deg)^2
 # --- 鉴权 / HTTP 限制
 TOKEN_HEADER = "X-Fishbot-Token"
 TOKEN_FILE = Path.home() / ".fishbot" / "console_token"
@@ -258,6 +264,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .tool-hint { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); z-index: 10;
     background: rgba(167,139,250,.18); border: 1px solid var(--violet); color: #ddd6fe; border-radius: 8px;
     padding: 6px 12px; font-size: 12px; display: none; }
+  .tool-hint.reloc { background: rgba(56,189,248,.18); border-color: var(--accent); color: #bae6fd; }
   canvas { width: 100%; height: 100%; display: block; cursor: grab; }
   canvas.goal-tool { cursor: crosshair; }
   .side-pane { width: 350px; background: var(--panel); border-left: 1px solid var(--border); padding: 14px;
@@ -265,10 +272,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
   h2 { margin: 0; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
   .card { background: rgba(15,23,42,.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
   .card-title { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
-  .mode-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .mode-btn { padding: 9px 4px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a;
     color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
   .mode-btn.on-locked { background: rgba(245,158,11,.18); border-color: var(--amber); color: #fde68a; }
+  .mode-btn.on-reloc { background: rgba(56,189,248,.2); border-color: var(--accent); color: #bae6fd; }
   .mode-btn.on-teleop { background: rgba(34,197,94,.18); border-color: var(--green); color: #bbf7d0; }
   .mode-btn.on-nav { background: rgba(167,139,250,.2); border-color: var(--violet); color: #ddd6fe; }
   .estop { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #fca5a5; background: var(--red);
@@ -295,6 +303,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .nav-state { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
   .msg { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 6px; word-break: break-all; }
+  .msg.ok { color: #7dd3fc; }
   .msg.err { color: #fca5a5; }
   .hint { font-size: 11px; color: var(--muted); line-height: 1.5; }
   code { color: #7dd3fc; }
@@ -310,6 +319,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div class="badge" id="rosBadge" style="display:none;background:#b91c1c;border-color:#fca5a5;color:#fff;font-weight:700">与 ROS 断开</div>
       </div>
       <div class="group">
+        <button class="btn-mini" id="toolRelocBtn" onclick="toggleRelocTool()">📍 重定位 (R)</button>
         <button class="btn-mini" id="toolGoalBtn" onclick="toggleGoalTool()">🎯 设置导航目标 (G)</button>
         <button class="btn-mini on" id="followBtn" onclick="centerOnRobot()">📌 跟随小车</button>
         <button class="btn-mini" onclick="fitMap()">🗺️ 全图</button>
@@ -344,9 +354,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="card-title">控制模式（同一时刻只有一种模式能驱动小车）</div>
       <div class="mode-row">
         <button id="btnLocked" class="mode-btn" onclick="setMode('locked')">🔒 锁定观图</button>
+        <button id="btnReloc" class="mode-btn" onclick="enterRelocTool()">📍 重定位</button>
         <button id="btnNav" class="mode-btn" onclick="enterNavTool()">🧭 点选导航</button>
         <button id="btnTeleop" class="mode-btn" onclick="setMode('teleop')">🕹️ 手动遥控</button>
       </div>
+      <div class="msg" id="relocMsg" style="display:none;"></div>
     </div>
 
     <button class="estop" onclick="sendEstop()">🛑 急停（空格键）· 取消导航并锁死</button>
@@ -413,7 +425,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
 
     <div class="hint">
-      地图：滚轮缩放、左键拖动平移。<b>G</b> 进入选目标，<b>Esc</b> 退出。<br/>
+      地图：滚轮缩放、左键拖动平移。<b>R</b> 进入重定位，<b>G</b> 进入选目标，<b>Esc</b> 退出。<br/>
       遥控：<b>W/A/S/D</b> 或方向键，<b>Q/E</b> 弧线，<b>空格</b>急停。<br/>
       导航需 VM 上已运行 <code>mapping.launch.py</code> 与 <code>exploration.launch.py</code>；
       导航时速度由 <code>velocity_gate</code> 限幅保护，到达目标即停车并锁死门控；单次放行另有 10 分钟兜底时限（导航期间临时放宽，结束后恢复）。
@@ -450,7 +462,7 @@ let live = null;
 let cam = { x: 0, y: 0, zoom: 60, follow: true };
 let dragging = false, dragStart = { x: 0, y: 0 };
 let mode = 'locked';
-let goalTool = false, goalDraft = null;  // {x,y,yaw,sx,sy}
+let mapTool = null, goalDraft = null;  // mapTool: null | 'goal' | 'reloc'; goalDraft: {x,y,yaw,sx,sy,kind}
 let heldInput = { vx: 0, wz: 0 };
 const activeKeys = new Set();
 
@@ -478,9 +490,9 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 canvas.addEventListener('mousedown', (e) => {
   const [sx, sy] = evPos(e);
-  if (goalTool && e.button === 0) {
+  if (mapTool && e.button === 0) {
     const [wx, wy] = s2w(sx, sy);
-    goalDraft = { x: wx, y: wy, yaw: null, sx, sy };
+    goalDraft = { x: wx, y: wy, yaw: null, sx, sy, kind: mapTool };
     return;
   }
   dragging = true; setFollow(false); dragStart = { x: e.clientX, y: e.clientY };
@@ -508,11 +520,19 @@ window.addEventListener('mouseup', () => {
   if (goalDraft) {
     const g = goalDraft; goalDraft = null;
     let yaw = g.yaw;
-    if (yaw === null) {  // 没拖动：朝向 = 从小车指向目标
-      yaw = (live && live.robot) ? Math.atan2(g.y - live.robot.y, g.x - live.robot.x) : 0;
+    if (g.kind === 'reloc') {
+      if (yaw === null) {  // 没拖动：沿用当前位姿朝向或 0
+        yaw = (live && live.robot) ? live.robot.yaw : 0;
+      }
+      sendInitialPose(g.x, g.y, yaw);
+      setMapTool(null);
+    } else {
+      if (yaw === null) {  // 没拖动：朝向 = 从小车指向目标
+        yaw = (live && live.robot) ? Math.atan2(g.y - live.robot.y, g.x - live.robot.x) : 0;
+      }
+      sendGoal(g.x, g.y, yaw);
+      setMapTool(null);
     }
-    sendGoal(g.x, g.y, yaw);
-    setGoalTool(false);
   }
 });
 function setFollow(on) { cam.follow = on; $('followBtn').classList.toggle('on', on); }
@@ -524,17 +544,35 @@ function fitMap() {
   cam.x = mapData.origin[0] + w / 2; cam.y = mapData.origin[1] + h / 2;
   cam.zoom = Math.max(8, Math.min(400, 0.92 * Math.min(canvas.width / w, canvas.height / h)));
 }
-function setGoalTool(on) {
-  goalTool = on; goalDraft = null;
-  canvas.classList.toggle('goal-tool', on);
-  $('toolHint').style.display = on ? 'block' : 'none';
-  $('toolGoalBtn').classList.toggle('on', on);
+function setMapTool(tool) {
+  mapTool = tool || null; goalDraft = null;
+  canvas.classList.toggle('goal-tool', !!mapTool);
+  const hint = $('toolHint');
+  if (mapTool === 'reloc') {
+    hint.innerHTML = '在地图上<b>按下</b>指定小车位置，<b>拖动</b>拉出车头朝向，松手发送初始位姿（Esc 取消）';
+    hint.className = 'tool-hint reloc';
+    hint.style.display = 'block';
+  } else if (mapTool === 'goal') {
+    hint.innerHTML = '在地图上<b>按下</b>选择目标点，<b>拖动</b>设定朝向，松开即下发（Esc 取消）';
+    hint.className = 'tool-hint';
+    hint.style.display = 'block';
+  } else {
+    hint.style.display = 'none';
+  }
+  $('toolGoalBtn').classList.toggle('on', mapTool === 'goal');
+  $('toolRelocBtn').classList.toggle('on', mapTool === 'reloc');
   updateModeUI();
 }
-function toggleGoalTool() { setGoalTool(!goalTool); }
+function setGoalTool(on) { setMapTool(on ? 'goal' : null); }
+function toggleGoalTool() { if (mapTool === 'goal') setMapTool(null); else enterNavTool(); }
+function toggleRelocTool() { if (mapTool === 'reloc') setMapTool(null); else enterRelocTool(); }
 async function enterNavTool() {
   if (mode === 'teleop') await setMode('locked');
-  setGoalTool(true);
+  setMapTool('goal');
+}
+async function enterRelocTool() {
+  if (mode !== 'locked') await setMode('locked');
+  setMapTool('reloc');
 }
 
 // ---------- 数据获取 ----------
@@ -724,7 +762,14 @@ function draw() {
   }
   if (goalDraft) {
     const yaw = goalDraft.yaw === null ? 0 : goalDraft.yaw;
-    drawArrow(goalDraft.x, goalDraft.y, yaw, Math.max(22, 0.3 * cam.zoom), 'rgba(221,214,254,.95)', 3);
+    if (goalDraft.kind === 'reloc') {
+      const [rx, ry] = w2s(goalDraft.x, goalDraft.y);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rx, ry, Math.max(8, 0.15 * cam.zoom), 0, Math.PI * 2); ctx.stroke();
+      drawArrow(goalDraft.x, goalDraft.y, yaw, Math.max(22, 0.3 * cam.zoom), '#38bdf8', 3);
+    } else {
+      drawArrow(goalDraft.x, goalDraft.y, yaw, Math.max(22, 0.3 * cam.zoom), 'rgba(221,214,254,.95)', 3);
+    }
   }
   requestAnimationFrame(draw);
 }
@@ -735,13 +780,18 @@ fetchMap(); fetchLive();
 
 // ---------- 模式 / 导航 ----------
 function updateModeUI() {
-  const shown = goalTool ? 'nav' : mode;
+  const shown = mapTool === 'goal' ? 'nav' : (mapTool === 'reloc' ? 'reloc' : mode);
   $('btnLocked').className = 'mode-btn' + (shown === 'locked' ? ' on-locked' : '');
+  $('btnReloc').className = 'mode-btn' + (shown === 'reloc' ? ' on-reloc' : '');
   $('btnNav').className = 'mode-btn' + (shown === 'nav' ? ' on-nav' : '');
   $('btnTeleop').className = 'mode-btn' + (shown === 'teleop' ? ' on-teleop' : '');
   const tag = $('modeTag');
-  const map = { locked: ['🔒 安全锁定', '#fbbf24'], teleop: ['🕹️ 遥控中', '#4ade80'], nav: ['🧭 导航中', '#c4b5fd'] };
-  [tag.textContent, tag.style.color] = map[mode] || ['--', '#94a3b8'];
+  if (mapTool === 'reloc' && mode === 'locked') {
+    tag.textContent = '📍 重定位（安全锁定）'; tag.style.color = '#38bdf8';
+  } else {
+    const map = { locked: ['🔒 安全锁定', '#fbbf24'], teleop: ['🕹️ 遥控中', '#4ade80'], nav: ['🧭 导航中', '#c4b5fd'] };
+    [tag.textContent, tag.style.color] = map[mode] || ['--', '#94a3b8'];
+  }
   document.querySelectorAll('.pad-btn').forEach(b => b.disabled = mode !== 'teleop');
 }
 async function post(url, body) {
@@ -750,10 +800,29 @@ async function post(url, body) {
 }
 async function setMode(m) {
   heldInput = { vx: 0, wz: 0 }; activeKeys.clear();
-  if (m === 'teleop') setGoalTool(false);
+  setMapTool(null);
   try { const d = await post('/api/mode', { mode: m }); mode = d.mode || 'locked'; if (d.message) $('navMsg').textContent = d.message;
     $('navMsg').className = 'msg' + (d.ok === false || d.error ? ' err' : ''); } catch (e) {}
   updateModeUI();
+}
+async function sendInitialPose(x, y, yaw) {
+  const el = $('relocMsg');
+  el.style.display = 'block';
+  el.className = 'msg';
+  el.textContent = `⏳ 正在发送初始位姿 (${x.toFixed(2)}, ${y.toFixed(2)}, ${(yaw * 180 / Math.PI).toFixed(0)}°)…`;
+  try {
+    const d = await post('/api/initialpose', { x, y, yaw });
+    if (d.ok) {
+      el.className = 'msg ok';
+      el.textContent = `✅ 已发送初始位姿 (${x.toFixed(2)}, ${y.toFixed(2)}, ${(yaw * 180 / Math.PI).toFixed(0)}°)，请观察红色激光点是否与地图墙体对齐`;
+    } else {
+      el.className = 'msg err';
+      el.textContent = '❌ 重定位失败：' + (d.error || '未知错误');
+    }
+  } catch (e) {
+    el.className = 'msg err';
+    el.textContent = '❌ 重定位请求失败';
+  }
 }
 async function sendGoal(x, y, yaw) {
   $('navState').textContent = NAV_ZH.sending;
@@ -765,7 +834,7 @@ async function sendGoal(x, y, yaw) {
 }
 async function cancelNav() { try { await post('/api/nav_cancel'); } catch (e) {} }
 async function sendEstop() {
-  heldInput = { vx: 0, wz: 0 }; activeKeys.clear(); setGoalTool(false);
+  heldInput = { vx: 0, wz: 0 }; activeKeys.clear(); setMapTool(null);
   document.querySelectorAll('.pad-btn').forEach(b => b.classList.remove('held'));
   try { await post('/api/estop'); } catch (e) {}
   mode = 'locked'; updateModeUI();
@@ -808,7 +877,8 @@ function recomputeKeys() {
 }
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); sendEstop(); return; }
-  if (e.code === 'Escape') { setGoalTool(false); return; }
+  if (e.code === 'Escape') { setMapTool(null); return; }
+  if (e.code === 'KeyR' && mode !== 'teleop') { enterRelocTool(); return; }
   if (e.code === 'KeyG' && mode !== 'teleop') { enterNavTool(); return; }
   if (mode !== 'teleop') return;
   if (keyMap[e.code] && !activeKeys.has(e.code)) { e.preventDefault(); activeKeys.add(e.code); recomputeKeys(); }
@@ -831,6 +901,7 @@ updateSliders(); updateModeUI();
 class FishbotWebConsole(Node):
     _scan_cache = None  # (scan, (lx, ly, lyaw), points)；单实例，类属性即默认值
     _scan_cache_lock = threading.Lock()
+    _nav_goal_lock = threading.Lock()
 
     def __init__(self):
         super().__init__("fishbot_web_console")
@@ -838,6 +909,7 @@ class FishbotWebConsole(Node):
         # cmd_pub 的创建 / publish / 销毁全部在 pub_lock 内完成；加锁顺序固定为 pub_lock -> lock。
         # 不要在持有 pub_lock 时做任何会阻塞等待执行器的调用（服务调用等），否则会卡死 teleop_tick。
         self.pub_lock = threading.RLock()
+        self._nav_goal_lock = threading.Lock()
         self.estop_epoch = 0
         self.ros_heartbeat = time.monotonic()  # 执行器线程心跳（见 _heartbeat 定时器）
         self.keepout_info_time = None          # 收到 /costmap_filter_info 的时间；None 表示从未收到
@@ -880,6 +952,7 @@ class FishbotWebConsole(Node):
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.cmd_pub = None
+        self.initialpose_pub = self.create_publisher(PoseWithCovarianceStamped, "/initialpose", 10)
         self.explore_cli = self.create_client(SetBool, "/autonomy/explore")
         self.gate_cli = self.create_client(SetBool, "/autonomy/enable_motion")
         self.nav_client = ActionClient(self, NavigateToPose, "/navigate_to_pose")
@@ -1170,6 +1243,42 @@ class FishbotWebConsole(Node):
         self.disable_autonomy()
         self.release_cmd_pub()
 
+    # ------------------------------------------------------------------ 重定位（AMCL /initialpose）
+    def send_initial_pose(self, x, y, yaw=0.0):
+        """发布 /initialpose 供 AMCL 重定位；绝不改动门控状态、不发 /cmd_vel、不启用运动。"""
+        if x is None or y is None or yaw is None or any(isinstance(v, bool) for v in (x, y, yaw)):
+            return False, "初始位姿参数无效（需提供有限数值 x, y, yaw）", None
+        try:
+            x, y, yaw = float(x), float(y), float(yaw)
+        except (TypeError, ValueError):
+            return False, "初始位姿参数无效（需提供有限数值 x, y, yaw）", None
+        if not all(math.isfinite(v) for v in (x, y, yaw)):
+            return False, "初始位姿参数无效（不能为 NaN 或 Inf）", None
+        if abs(x) > INITIALPOSE_MAX_ABS_XY or abs(y) > INITIALPOSE_MAX_ABS_XY or abs(yaw) > INITIALPOSE_MAX_ABS_YAW:
+            return False, "初始位姿超出合理范围", None
+        pub = getattr(self, "initialpose_pub", None)
+        if pub is None:
+            return False, "/initialpose 发布者未初始化", None
+
+        msg = PoseWithCovarianceStamped()
+        msg.header.frame_id = "map"
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.pose.pose.position.x = x
+        msg.pose.pose.position.y = y
+        msg.pose.pose.position.z = 0.0
+        msg.pose.pose.orientation.x = 0.0
+        msg.pose.pose.orientation.y = 0.0
+        msg.pose.pose.orientation.z = math.sin(yaw / 2.0)
+        msg.pose.pose.orientation.w = math.cos(yaw / 2.0)
+        cov = [0.0] * 36
+        cov[0] = INITIALPOSE_COV_XY
+        cov[7] = INITIALPOSE_COV_XY
+        cov[35] = INITIALPOSE_COV_YAW
+        msg.pose.covariance = cov
+        pub.publish(msg)
+        self.get_logger().info(f"已发布 /initialpose: x={x:.3f}, y={y:.3f}, yaw={yaw:.3f}")
+        return True, "", {"x": x, "y": y, "yaw": yaw}
+
     # ------------------------------------------------------------------ 导航
     def map_cell_value(self, x, y):
         with self.lock:
@@ -1200,104 +1309,110 @@ class FishbotWebConsole(Node):
         return True, ""
 
     def send_nav_goal(self, x, y, yaw):
-        x, y, yaw = float(x), float(y), float(yaw)
-        if not all(math.isfinite(v) for v in (x, y, yaw)):
-            return False, "目标坐标无效"
-        cell = self.map_cell_value(x, y)
-        if cell is None:
-            return False, "目标在地图范围之外"
-        if cell < 0:
-            return False, "目标在未知区域（灰色），请点在已探明的白色空闲区"
-        if cell >= 50:
-            return False, "目标落在障碍物上，请换一个白色空闲点"
+        if not self._nav_goal_lock.acquire(blocking=False):
+            self.get_logger().warning("并发导航目标请求被拒绝（429）：已有导航目标正在提交")
+            return False, NAV_GOAL_BUSY_MSG
+        try:
+            x, y, yaw = float(x), float(y), float(yaw)
+            if not all(math.isfinite(v) for v in (x, y, yaw)):
+                return False, "目标坐标无效"
+            cell = self.map_cell_value(x, y)
+            if cell is None:
+                return False, "目标在地图范围之外"
+            if cell < 0:
+                return False, "目标在未知区域（灰色），请点在已探明的白色空闲区"
+            if cell >= 50:
+                return False, "目标落在障碍物上，请换一个白色空闲点"
 
-        kept, why = self.keepout_ready()
-        if not kept:
-            self.get_logger().warning(f"{KEEPOUT_DENY_MSG}：{why}")
-            return False, f"{KEEPOUT_DENY_MSG}（{why}）"
+            kept, why = self.keepout_ready()
+            if not kept:
+                self.get_logger().warning(f"{KEEPOUT_DENY_MSG}：{why}")
+                return False, f"{KEEPOUT_DENY_MSG}（{why}）"
 
-        with self.lock:
-            gate_on = self.gate.get("enabled", False)
-            owns = self.nav_owns_gate
-        if gate_on and not owns:
-            return False, "门控已被自主探索等其他程序放行，请先停止探索或按急停后再点选导航"
-
-        # 1) 退出遥控，确保 /cmd_vel 只剩 velocity_gate 一个发布者
-        if self.mode == "teleop":
             with self.lock:
-                self.mode = "locked"
-            self.release_cmd_pub()
-            time.sleep(0.3)  # 等 DDS 注销发布者，否则门控会报 other cmd_vel publishers
+                gate_on = self.gate.get("enabled", False)
+                owns = self.nav_owns_gate
+            if gate_on and not owns:
+                return False, "门控已被自主探索等其他程序放行，请先停止探索或按急停后再点选导航"
 
-        if not self.nav_client.wait_for_server(timeout_sec=1.5):
-            return False, "找不到 Nav2 /navigate_to_pose（请先在 VM 启动 exploration.launch.py）"
-
-        # 2) 申请门控放行（已由本上位机放行时直接换目标，Nav2 会自动抢占旧目标）
-        if not owns:
-            # 以“到达目标”为结束条件：放行前把门控时限放宽为兜底值，结束时恢复
-            prev = self.get_gate_max_run()
-            if prev is None:
-                return False, "读不到门控 max_run_seconds，未放行（门控节点未启动？）"
-            if prev < NAV_GATE_BACKSTOP_S:
-                if not self.set_gate_max_run(NAV_GATE_BACKSTOP_S):
-                    return False, "无法放宽门控时限，未放行"
+            # 1) 退出遥控，确保 /cmd_vel 只剩 velocity_gate 一个发布者
+            if self.mode == "teleop":
                 with self.lock:
-                    self.gate_saved_max_run = prev
-            ok, msg = self.call_setbool(self.gate_cli, True)
-            if not ok:
-                self.restore_gate_max_run()
-                return False, "门控拒绝放行：" + zh_reason(msg)
+                    self.mode = "locked"
+                self.release_cmd_pub()
+                time.sleep(0.3)  # 等 DDS 注销发布者，否则门控会报 other cmd_vel publishers
+
+            if not self.nav_client.wait_for_server(timeout_sec=1.5):
+                return False, "找不到 Nav2 /navigate_to_pose（请先在 VM 启动 exploration.launch.py）"
+
+            # 2) 申请门控放行（已由本上位机放行时直接换目标，Nav2 会自动抢占旧目标）
+            if not owns:
+                # 以“到达目标”为结束条件：放行前把门控时限放宽为兜底值，结束时恢复
+                prev = self.get_gate_max_run()
+                if prev is None:
+                    return False, "读不到门控 max_run_seconds，未放行（门控节点未启动？）"
+                if prev < NAV_GATE_BACKSTOP_S:
+                    if not self.set_gate_max_run(NAV_GATE_BACKSTOP_S):
+                        return False, "无法放宽门控时限，未放行"
+                    with self.lock:
+                        self.gate_saved_max_run = prev
+                ok, msg = self.call_setbool(self.gate_cli, True)
+                if not ok:
+                    self.restore_gate_max_run()
+                    return False, "门控拒绝放行：" + zh_reason(msg)
+                with self.lock:
+                    self.nav_owns_gate = True
+
+            planner = self.planner_name()  # HTTP 线程里同步读，避免在执行器回调里阻塞
+
+            # 3) 下发 NavigateToPose
+            goal = NavigateToPose.Goal()
+            pose = PoseStamped()
+            pose.header.frame_id = "map"
+            pose.header.stamp = self.get_clock().now().to_msg()
+            pose.pose.position.x, pose.pose.position.y = x, y
+            pose.pose.orientation.z = math.sin(yaw / 2.0)
+            pose.pose.orientation.w = math.cos(yaw / 2.0)
+            goal.pose = pose
+
             with self.lock:
-                self.nav_owns_gate = True
+                self.nav_seq += 1
+                seq = self.nav_seq
+                self.mode = "nav"
+                self.nav = {"state": "sending", "goal": {"x": x, "y": y, "yaw": yaw}, "message": "",
+                            "distance_remaining": None, "recoveries": 0,
+                            "started": time.monotonic(), "finished": None, "report": None}
+                self.plan = []
+                self.plan_length = 0.0
+                self.nav_stats = {"start": self.robot_pose(), "first_plan_len": None, "first_plan_turn": None,
+                                  "straight": None, "plans": 0, "travel": 0.0, "spin_s": 0.0, "last": None,
+                                  "planner": planner}
 
-        planner = self.planner_name()  # HTTP 线程里同步读，避免在执行器回调里阻塞
+            accepted = threading.Event()
+            holder = {}
 
-        # 3) 下发 NavigateToPose
-        goal = NavigateToPose.Goal()
-        pose = PoseStamped()
-        pose.header.frame_id = "map"
-        pose.header.stamp = self.get_clock().now().to_msg()
-        pose.pose.position.x, pose.pose.position.y = x, y
-        pose.pose.orientation.z = math.sin(yaw / 2.0)
-        pose.pose.orientation.w = math.cos(yaw / 2.0)
-        goal.pose = pose
+            def on_sent(future):
+                holder["handle"] = future.result()
+                accepted.set()
 
-        with self.lock:
-            self.nav_seq += 1
-            seq = self.nav_seq
-            self.mode = "nav"
-            self.nav = {"state": "sending", "goal": {"x": x, "y": y, "yaw": yaw}, "message": "",
-                        "distance_remaining": None, "recoveries": 0,
-                        "started": time.monotonic(), "finished": None, "report": None}
-            self.plan = []
-            self.plan_length = 0.0
-            self.nav_stats = {"start": self.robot_pose(), "first_plan_len": None, "first_plan_turn": None,
-                              "straight": None, "plans": 0, "travel": 0.0, "spin_s": 0.0, "last": None,
-                              "planner": planner}
-
-        accepted = threading.Event()
-        holder = {}
-
-        def on_sent(future):
-            holder["handle"] = future.result()
-            accepted.set()
-
-        send_future = self.nav_client.send_goal_async(
-            goal, feedback_callback=lambda fb, s=seq: self.on_nav_feedback(s, fb))
-        send_future.add_done_callback(on_sent)
-        if not accepted.wait(3.0) or holder.get("handle") is None or not holder["handle"].accepted:
-            self.finish_nav("rejected", "Nav2 拒绝了该目标（bt_navigator 未激活？）", seq=seq)
-            return False, "Nav2 拒绝了该目标"
-        handle = holder["handle"]
-        with self.lock:
-            if seq != self.nav_seq:  # 期间被急停/取消
-                handle.cancel_goal_async()
-                return False, "目标已被取消"
-            self.nav_handle = handle
-            self.nav["state"] = "active"
-            self.nav["message"] = "Nav2 已接受目标，正在规划并跟随路径"
-        handle.get_result_async().add_done_callback(lambda f, s=seq: self.on_nav_result(s, f))
-        return True, ""
+            send_future = self.nav_client.send_goal_async(
+                goal, feedback_callback=lambda fb, s=seq: self.on_nav_feedback(s, fb))
+            send_future.add_done_callback(on_sent)
+            if not accepted.wait(3.0) or holder.get("handle") is None or not holder["handle"].accepted:
+                self.finish_nav("rejected", "Nav2 拒绝了该目标（bt_navigator 未激活？）", seq=seq)
+                return False, "Nav2 拒绝了该目标"
+            handle = holder["handle"]
+            with self.lock:
+                if seq != self.nav_seq:  # 期间被急停/取消
+                    handle.cancel_goal_async()
+                    return False, "目标已被取消"
+                self.nav_handle = handle
+                self.nav["state"] = "active"
+                self.nav["message"] = "Nav2 已接受目标，正在规划并跟随路径"
+            handle.get_result_async().add_done_callback(lambda f, s=seq: self.on_nav_result(s, f))
+            return True, ""
+        finally:
+            self._nav_goal_lock.release()
 
     def on_nav_feedback(self, seq, feedback_msg):
         fb = feedback_msg.feedback
@@ -1652,7 +1767,15 @@ def make_handler(node, token):
                 elif self.path == "/api/nav_goal":
                     d = self.read_json()
                     ok, err = node.send_nav_goal(d.get("x"), d.get("y"), d.get("yaw", 0.0))
-                    self.send_json({"ok": ok, "error": err})
+                    status = HTTPStatus.TOO_MANY_REQUESTS if (not ok and err == NAV_GOAL_BUSY_MSG) else HTTPStatus.OK
+                    self.send_json({"ok": ok, "error": err}, status)
+                elif self.path == "/api/initialpose":
+                    d = self.read_json()
+                    ok, err, pose = node.send_initial_pose(d.get("x"), d.get("y"), d.get("yaw", 0.0))
+                    if ok:
+                        self.send_json({"ok": True, "pose": pose})
+                    else:
+                        self.send_json({"ok": False, "error": err}, HTTPStatus.BAD_REQUEST)
                 elif self.path == "/api/nav_cancel":
                     self.read_json()
                     node.cancel_nav()
