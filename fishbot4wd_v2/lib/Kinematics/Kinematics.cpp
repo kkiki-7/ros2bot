@@ -11,6 +11,15 @@
  *      你的车是差速，所以只走 else if (MOTION_DIFFERENTIAL_DRIVE) 分支。
  */
 #include "Kinematics.h"        // 类声明：motor_param_t / odom_t / 各函数原型
+#include <cmath>
+#if defined(__has_include)
+#if __has_include("fishlog.h")
+#include "fishlog.h"
+#endif
+#endif
+#ifndef FISHLOG_WARN
+#define FISHLOG_WARN(log_name, fmt, ...) Serial.printf("W[%s]: " fmt "\n", log_name, ##__VA_ARGS__)
+#endif
 
 /**
  * @brief 欧拉角 → 四元数（ROS 的 orientation 必须用四元数）
@@ -232,6 +241,23 @@ void Kinematics::kinematic_inverse(float linear_x_speed, float linear_y_speed, f
     }
 }
 
+bool Kinematics::check_safe_divisor_(float denom, const char *label)
+{
+    constexpr float kMinDivisorAbs = 1e-6f;
+    constexpr uint32_t kDivGuardWarnThrottle = 100;
+    if (std::isfinite(denom) && std::fabs(denom) >= kMinDivisorAbs)
+    {
+        return true;
+    }
+    if ((div_guard_warn_count_ % kDivGuardWarnThrottle) == 0)
+    {
+        FISHLOG_WARN("kinematics", "invalid divisor %s=%f, clamping angular_speed=0 (count=%lu)",
+                     label, static_cast<double>(denom), static_cast<unsigned long>(div_guard_warn_count_ + 1));
+    }
+    ++div_guard_warn_count_;
+    return false;
+}
+
 /**
  * @brief 正解：四个轮子速度 → 车体速度
  * @param wheel1_speed~4 四个轮子的实测速度 mm/s
@@ -246,7 +272,15 @@ void Kinematics::kinematic_forward(float wheel1_speed, float wheel2_speed, float
     {
         linear_x_speed = (wheel1_speed + wheel2_speed + wheel3_speed + wheel4_speed) / 4.0f;   // 四轮平均
         linear_y_speed = (-wheel1_speed + wheel2_speed + wheel3_speed - wheel4_speed) / 4.0f;  // 横移分量
-        angular_speed = float(-wheel1_speed + wheel2_speed - wheel3_speed + wheel4_speed) / (4.0f * (wheel_distance_a_and_b_));  // 旋转分量
+        const float denom = 4.0f * wheel_distance_a_and_b_;
+        if (!check_safe_divisor_(denom, "4*wheel_dist_ab"))
+        {
+            angular_speed = 0.0f;
+        }
+        else
+        {
+            angular_speed = float(-wheel1_speed + wheel2_speed - wheel3_speed + wheel4_speed) / denom;  // 旋转分量
+        }
     }
     else if (motion_motion_ == MOTION_DIFFERENTIAL_DRIVE)   // 差速（你的车）
     {
@@ -254,7 +288,15 @@ void Kinematics::kinematic_forward(float wheel1_speed, float wheel2_speed, float
         linear_y_speed = 0.0f;   // 差速车不能横移，恒为 0（所以 odom 的 y 不会漂）
         // 角速度 = (右轮和 - 左轮和) / (2L)
         // 左轮 = 轮1+轮3，右轮 = 轮2+轮4；除以 2L 是因为每组有两个轮子
-        angular_speed = (wheel2_speed + wheel4_speed - wheel1_speed - wheel3_speed) / (2.0f * wheel_distance_);
+        const float denom = 2.0f * wheel_distance_;
+        if (!check_safe_divisor_(denom, "2*wheel_dist"))
+        {
+            angular_speed = 0.0f;
+        }
+        else
+        {
+            angular_speed = (wheel2_speed + wheel4_speed - wheel1_speed - wheel3_speed) / denom;
+        }
     }
     // Serial.printf(...)   // 调试打印（已注释）
 }

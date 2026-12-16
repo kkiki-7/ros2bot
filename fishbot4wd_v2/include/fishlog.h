@@ -92,4 +92,11 @@ public:
         FishLog::getInstance().log(LOG_LEVEL_DEBUG, "[%d]@%d>D:" fmt "\n", millis(), __LINE__, ##arg); \
     } while (0);
 
+#define FISHLOG_WARN(log_name, fmt, arg...)                                                            \
+    do                                                                                                 \
+    {                                                                                                  \
+        FishLog::getInstance().log(LOG_LEVEL_WARN, "[%lu]@%d>W:" fmt "\n",                             \
+                                   static_cast<unsigned long>(millis()), __LINE__, ##arg);             \
+    } while (0)
+
 #endif // __FISHLOG_H__

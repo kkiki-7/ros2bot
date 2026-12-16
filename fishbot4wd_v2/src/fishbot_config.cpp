@@ -81,7 +81,31 @@ bool FishBotConfig::valid_config_value(String key, String value)
     if (key.length() == 0 || key.length() > 15 || value.length() == 0)
         return false;
     if (!key.startsWith("pid_"))
-        return true;
+    {
+        const char *k = key.c_str();
+        const bool positive_kinematic =
+            std::strcmp(k, "wheel_dist") == 0 ||
+            std::strcmp(k, "wheel_dist_a") == 0 ||
+            std::strcmp(k, "wheel_dist_b") == 0 ||
+            std::strcmp(k, "dspeed_factor") == 0 ||
+            std::strcmp(k, "mspeed_facotr") == 0 ||
+            std::strcmp(k, "mspeed_factor") == 0 ||
+            std::strcmp(k, "calib_mx") == 0 ||
+            std::strcmp(k, "calib_dx") == 0 ||
+            std::strcmp(k, "calib_myaw") == 0 ||
+            std::strcmp(k, "calib_dyaw") == 0;
+        if (!positive_kinematic)
+            return true;
+        const char *start = value.c_str();
+        char *end = nullptr;
+        errno = 0;
+        const float parsed = std::strtof(start, &end);
+        if (end == start || errno == ERANGE || !std::isfinite(parsed) || parsed < 1e-6f)
+            return false;
+        while (std::isspace(static_cast<unsigned char>(*end)))
+            ++end;
+        return *end == '\0';
+    }
     const bool output_limit = std::strcmp(key.c_str(), "pid_outlimit") == 0;
     if (!output_limit && std::strcmp(key.c_str(), "pid_kp") != 0 &&
         std::strcmp(key.c_str(), "pid_ki") != 0 && std::strcmp(key.c_str(), "pid_kd") != 0)
@@ -273,41 +297,62 @@ String FishBotConfig::ros2_twist_topic_name()
     return preferences.getString("twist_topic", CONFIG_DEFAULT_ROS2_CMD_VEL_TOPIC_NAME);
 }
 // 运动学相关配置
+float FishBotConfig::sanitize_positive_param(float value, float default_value)
+{
+    constexpr float kMinPositiveParam = 1e-6f;
+    if (!std::isfinite(value) || value <= 0.0f || value < kMinPositiveParam)
+        return default_value;
+    return value;
+}
+
+float FishBotConfig::load_positive_float_(const char *key, const char *default_str)
+{
+    const float fallback = std::strtof(default_str, nullptr);
+    const float raw = preferences.getString(key, default_str).toFloat();
+    const float sanitized = sanitize_positive_param(raw, fallback);
+    if (sanitized != raw)
+    {
+        fishlog_debug("config", "invalid %s=%.6f, fallback=%.6f",
+                      key, static_cast<double>(raw), static_cast<double>(fallback));
+    }
+    return sanitized;
+}
+
 float FishBotConfig::kinematics_wheel_distance()
 {
-    return preferences.getString("wheel_dist", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE).toFloat();
+    return load_positive_float_("wheel_dist", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE);
 }
 float FishBotConfig::kinematics_wheel_distance_a()
 {
-    return preferences.getString("wheel_dist_a", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE_A).toFloat();
+    return load_positive_float_("wheel_dist_a", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE_A);
 }
 float FishBotConfig::kinematics_wheel_distance_b()
 {
-    return preferences.getString("wheel_dist_b", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE_B).toFloat();
+    return load_positive_float_("wheel_dist_b", CONFIG_DEFAULT_KINEMATIC_WHEEL_DISTANCE_B);
 }
 float FishBotConfig::motor_param_dspeed_factor()
 {
-    return preferences.getString("dspeed_factor", CONFIG_DEFAULT_MOTOR_PARAM_DSPEED_FACTOR).toFloat();
+    return load_positive_float_("dspeed_factor", CONFIG_DEFAULT_MOTOR_PARAM_DSPEED_FACTOR);
 }
 float FishBotConfig::motor_param_mspeed_factor()
 {
-    return preferences.getString("mspeed_facotr", CONFIG_DEFAULT_MOTOR_PARAM_MSPEED_FACTOR).toFloat();
+    return load_positive_float_("mspeed_facotr", CONFIG_DEFAULT_MOTOR_PARAM_MSPEED_FACTOR);
 }
 float FishBotConfig::kinematics_calib_mx()
 {
-    return preferences.getString("calib_mx", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_MX).toFloat();
+    return load_positive_float_("calib_mx", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_MX);
 }
 float FishBotConfig::kinematics_calib_dx()
 {
-    return preferences.getString("calib_dx", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_DX).toFloat();
+    return load_positive_float_("calib_dx", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_DX);
 }
 float FishBotConfig::kinematics_calib_myaw()
 {
-    return preferences.getString("calib_myaw", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_MYAW).toFloat();
+    return load_positive_float_("calib_myaw", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_MYAW);
 }
 float FishBotConfig::kinematics_calib_dyaw()
 {
-    return preferences.getString("calib_dyaw", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_DYAW).toFloat();
+    return load_positive_float_("calib_dyaw", CONFIG_DEFAULT_KINEMATIC_ODOM_CALIB_DYAW);
 }
 float FishBotConfig::kinematics_pid_kp()
 {

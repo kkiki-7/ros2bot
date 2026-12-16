@@ -95,7 +95,8 @@ private:
     float calib_dx_;       // 实际/目标
     float calib_myaw_;    
     float calib_dyaw_;      
-    motion_model_t motion_motion_ = MOTION_DIFFERENTIAL_DRIVE; 
+    motion_model_t motion_motion_ = MOTION_DIFFERENTIAL_DRIVE;
+    uint32_t div_guard_warn_count_ = 0; // 防除零告警计数（节流用）
 public:
     Kinematics(/* args */) = default;
     ~Kinematics() = default;
@@ -123,6 +124,7 @@ public:
 
 private:
     void update_bot_odom_(uint32_t dt);
+    bool check_safe_divisor_(float denom, const char *label);
 };
 
 #endif // __KINEMATICS_H__

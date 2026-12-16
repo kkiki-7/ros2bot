@@ -82,6 +82,7 @@ class FishBotConfig
 private:
     /* data */
     Preferences preferences;
+    float load_positive_float_(const char *key, const char *default_str);
 
 public:
     void init(String namespace_);
@@ -90,6 +91,8 @@ public:
     bool config(String key, String value);
     // Syntax/representation checks only; does not certify physical safe gains.
     bool valid_config_value(String key, String value);
+    // 对必须为正数的运动学/标定参数做防除零夹断（<=0、极小值或非有限数回退到安全默认值）
+    static float sanitize_positive_param(float value, float default_value);
 
     String motion_mode();
     String config_str();
