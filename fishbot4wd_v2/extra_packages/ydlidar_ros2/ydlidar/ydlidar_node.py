@@ -19,6 +19,7 @@
 
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 import struct
 import socket
@@ -1083,7 +1084,7 @@ class FishBotLaserDriverNode(Node):
         elif self.driver_type == 'net':
             self._init_udp()
             self._init_tcp()
-        self.publisher = self.create_publisher(LaserScan, '/scan', 10)
+        self.publisher = self.create_publisher(LaserScan, '/scan', qos_profile_sensor_data)
         self.scan_msg = LaserScan()
         self.scan_msg.header.frame_id = self.get_parameter('frame_id').value
         self.scan_msg.range_min = self.get_parameter('min_range').value
