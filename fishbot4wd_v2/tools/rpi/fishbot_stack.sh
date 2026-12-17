@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # 树莓派上整套上位机的启停（与 VM 上手工启动的顺序、参数完全一致）。门控始终保持锁死，本脚本不会让车动。
-#   bash fishbot_stack.sh up --step-bearing 0 [--step-near 2.8]   # 全部启动；按车当前位姿生成台阶禁行带
-#   bash fishbot_stack.sh up --keepout /path/mask.yaml             # 用已有禁行带（必须与本次 SLAM 同一会话）
+#   bash fishbot_stack.sh up --step-bearing 0 [--step-near 2.8]   # SLAM 建图模式；按车当前位姿生成台阶禁行带
+#   bash fishbot_stack.sh up --keepout /path/mask.yaml             # SLAM 建图模式；用已有禁行带（必须与本次 SLAM 同一会话）
+#   bash fishbot_stack.sh up --map /path/map.yaml --keepout /path/mask.yaml  # 定位模式（map_server + AMCL，加载已存地图）
 #   bash fishbot_stack.sh up --no-keepout                          # 明确不用禁行带（仅限台阶已挡好时）
 #   bash fishbot_stack.sh down | status
 #   bash fishbot_stack.sh restart-nav     # 板子晚上线导致 Nav2 未激活时，只重启导航栈（参数沿用 up 时的）
@@ -110,18 +111,25 @@ restart_nav() {
 }
 
 up() {
-  local keepout="" bearing="" near=2.8 nokeep=0
+  local keepout="" bearing="" near=2.8 nokeep=0 mapfile=""
   while (($#)); do
     case $1 in
       --keepout) keepout=$2; shift 2 ;;
       --step-bearing) bearing=$2; shift 2 ;;
       --step-near) near=$2; shift 2 ;;
       --no-keepout) nokeep=1; shift ;;
+      --map) mapfile=$2; shift 2 ;;
       *) echo "未知参数 $1"; exit 2 ;;
     esac
   done
   if [[ -z $keepout && -z $bearing && $nokeep == 0 ]]; then
     echo "必须指定台阶禁行带：--step-bearing <台阶相对车头的角度> 或 --keepout <文件>；台阶已挡好才可 --no-keepout"; exit 2
+  fi
+  if [[ -n $mapfile ]]; then
+    [[ -f $mapfile ]] || { echo "地图文件不存在：$mapfile"; exit 1; }
+    if [[ -n $bearing ]]; then
+      echo "定位模式（--map）下 AMCL 尚未收到初始位姿，不支持 --step-bearing；请使用静态地图对应的 --keepout <文件> 或确认台阶已挡好后用 --no-keepout"; exit 2
+    fi
   fi
   local missing=0
   for f in "$T/start_laser.sh" "$T/start_description.sh" "$T/ros_preflight.sh" "$T/fishbot_web_console.py" \
@@ -141,12 +149,20 @@ up() {
   fi
   wait_for "/odom" 90 topic_has_data /odom || echo "  （运控板未上电或未连上 agent，继续启动其余部分）"
   wait_for "/scan" 90 topic_has_data /scan || echo "  （雷达板未上电或未连上，继续）"
-  echo "== 4 SLAM（online_async）"
-  start mapping ros2 launch fishbot_bringup mapping.launch.py publish_description:=false
-  wait_for "slam_toolbox 节点" 60 bash -c "ros2 node list 2>/dev/null | grep -q slam_toolbox" || true
-  if [[ -n $bearing ]]; then
-    echo "== 4b 生成本会话台阶禁行带"
-    keepout=$(/usr/bin/python3 "$T/rpi/session_keepout.py" --bearing "$bearing" --near "$near" | tail -1) || { echo "禁行带生成失败，中止（导航栈不启动）"; exit 1; }
+  if [[ -n $mapfile ]]; then
+    echo "== 4 定位模式（map_server + AMCL：$mapfile）"
+    start mapping ros2 launch fishbot_bringup localization.launch.py map:="$mapfile" navigation:=false start_planner:=false
+    wait_for "map_server 节点" 30 node_up map_server || true
+    wait_for "amcl 节点" 30 node_up amcl || true
+    ensure_active map_server amcl || { echo "!! map_server/amcl 未能激活，中止启动"; exit 1; }
+  else
+    echo "== 4 SLAM（online_async）"
+    start mapping ros2 launch fishbot_bringup mapping.launch.py publish_description:=false
+    wait_for "slam_toolbox 节点" 60 bash -c "ros2 node list 2>/dev/null | grep -q slam_toolbox" || true
+    if [[ -n $bearing ]]; then
+      echo "== 4b 生成本会话台阶禁行带"
+      keepout=$(/usr/bin/python3 "$T/rpi/session_keepout.py" --bearing "$bearing" --near "$near" | tail -1) || { echo "禁行带生成失败，中止（导航栈不启动）"; exit 1; }
+    fi
   fi
   echo "== 5 导航栈（Theta* + RPP + 门控锁死）"
   if [[ $nokeep == 1 ]]; then
@@ -154,19 +170,27 @@ up() {
       max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN use_composition:=$NAV_COMPOSE
   else
     [[ -f $keepout ]] || { echo "禁行带文件不存在：$keepout"; exit 1; }
-    # 禁行带画在本次 SLAM 的 map 坐标系里：文件必须在本次 SLAM 会话开始之后生成，否则台阶位置是错的
-    local ms; ms=$(cat "$RUN/mapping.started" 2>/dev/null || true)
-    [[ $ms =~ ^[0-9]+$ ]] || { echo "!! 找不到本次 SLAM 会话开始时刻（$RUN/mapping.started），无法确认禁行带属于本次会话，拒绝使用。请用 --step-bearing 重新生成。"; exit 1; }
-    if (( $(stat -c %Y "$keepout") < ms )); then
-      echo "!! 禁行带文件早于本次 SLAM 会话（$(date -d @"$ms" +%T) 开始），坐标系不对应，拒绝使用。请用 --step-bearing 重新生成。"
-      exit 1
+    if [[ -z $mapfile ]]; then
+      # SLAM 模式下禁行带画在本次 SLAM 的 map 坐标系里：文件必须在本次会话开始之后生成，否则台阶位置是错的
+      local ms; ms=$(cat "$RUN/mapping.started" 2>/dev/null || true)
+      [[ $ms =~ ^[0-9]+$ ]] || { echo "!! 找不到本次 SLAM 会话开始时刻（$RUN/mapping.started），无法确认禁行带属于本次会话，拒绝使用。请用 --step-bearing 重新生成。"; exit 1; }
+      if (( $(stat -c %Y "$keepout") < ms )); then
+        echo "!! 禁行带文件早于本次 SLAM 会话（$(date -d @"$ms" +%T) 开始），坐标系不对应，拒绝使用。请用 --step-bearing 重新生成。"
+        exit 1
+      fi
     fi
     start nav ros2 launch fishbot_autonomy exploration.launch.py keepout_mask:="$keepout" \
       max_linear_speed:=$LIN max_angular_speed:=$ANG max_run_seconds:=$MAXRUN use_composition:=$NAV_COMPOSE
     keepout_or_abort
   fi
-  nav_check
-  echo "== 6 网页控制台 :8080"; start console bash -c 'while true; do /usr/bin/python3 "$1"; echo "[console] 退出码 $?，2 s 后自动重启"; sleep 2; done' _ "$T/fishbot_web_console.py"   # 控制台在 ROS 执行器失效时会主动退出，这里自动拉起
+  if [[ -n $mapfile ]]; then
+    # 定位模式下 AMCL 需先在控制台下发 /initialpose 才会发布 map->odom TF，先起控制台避免死锁
+    echo "== 6 网页控制台 :8080"; start console bash -c 'while true; do /usr/bin/python3 "$1"; echo "[console] 退出码 $?，2 s 后自动重启"; sleep 2; done' _ "$T/fishbot_web_console.py"
+    echo "  （定位模式：请先在控制台点击「重定位」下发初始位姿；若 Nav2 尚未激活，重定位后执行 bash $0 restart-nav）"
+  else
+    nav_check
+    echo "== 6 网页控制台 :8080"; start console bash -c 'while true; do /usr/bin/python3 "$1"; echo "[console] 退出码 $?，2 s 后自动重启"; sleep 2; done' _ "$T/fishbot_web_console.py"   # 控制台在 ROS 执行器失效时会主动退出，这里自动拉起
+  fi
   # 2026-12-15 性能方案：启动检查用完 ros2 命令行后停掉它的后台守护（约 100 MB）；以后再用 ros2 命令会自动拉起
   ros2 daemon stop >/dev/null 2>&1 || true
   sleep 3; status
