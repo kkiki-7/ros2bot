@@ -1,6 +1,6 @@
 # `ROS2开发` 团队实时看板（BOARD）
 
-> 最后更新：2026-12-15（上位机已迁到树莓派 4B：Ubuntu 26.04 arm64 + Lyrical，地址 192.168.50.203，另挂 .200 供板子连接；VM 只做离线开发，与 Pi 不能同时开）
+> 最后更新：2026-12-17（Wave 1 树莓派侧回归与 P0-4 防除零固件烧录后 L3 全部通过；上位机为树莓派 4B Ubuntu 26.04 arm64 + Lyrical，当前地址 `192.168.1.122`，另挂 `192.168.1.200` 供板卡连接；VM 只做离线开发，与 Pi 不能同时开）
 
 ## 一、环境快照
 
@@ -276,6 +276,13 @@
   - 产出完整体检总报告 [ARCH_AUDIT_REPORT_2026-12-16.md](./ARCH_AUDIT_REPORT_2026-12-16.md)，总评 **`REQUEST_CHANGES`**（无需推倒重写，按 5 波次渐进治理）。
   - 识别 **4 项 P0 级隐患**：① `velocity_gate.py` 脱困超时漏清 `escaping`；② `fishbot_web_console.py` `send_nav_goal` 并发竞态污染门控时限；③ `ydlidar_node.py` `/scan` 误用 `RELIABLE` 违背 `BEST_EFFORT` 契约；④ 固件 `fishbot_config.cpp`/`Kinematics.cpp` 非 PID 参数零校验可致除零永久锁存。
   - 识别 **3 个上帝文件**：`fishbot_web_console.py`（1,841 行）、`ydlidar_node.py`（1,497 行）、`fishbot.cpp`（1,411 行），已制定 Wave 1~5 反屎山重构路线。
+- [x] **2026-12-17 Wave 1（P0-1~P0-4）代码审查、单测补齐与树莓派侧回归完成**：
+  - **代码审查与单测**：小龟完成 `origin/main..main`（`8477bc5`…`264c456`）5 个提交逐行审查，**无 Blocker**；第 1 步 Pi 侧编译通过，`fishbot_autonomy` 原生 `pytest` **`172 passed, 0 failed`**。老白已补齐重定位与 P0-1/P0-2 回归单测及 S4/S5 改动入库（`3ce58d1`、`fab4d89`、`a924b05`、`7b8c48a`、`f25f2cd`、`2f17e90`、`c80cfbb`）。
+  - **第 2 步 L3 静止回归（有条件通过，未放行运动）**：雷达板由 `FLASH` 档拨回 `RUN`（`laser2wifi`）档后 `8889/TCP` `ESTAB`（`/scan` `11.296 Hz`）。**P0-3 QoS 复验通过**（`/scan` 发布端 `BEST_EFFORT`；定位模式 `amcl`/`fishbot_web_console`/`fishbot_velocity_gate` 均 `BEST_EFFORT`；建图模式 `slam_toolbox`/`fishbot_web_console` 均 `BEST_EFFORT`）。门控与 `/cmd_vel` 安全检查通过（`enabled=false`，唯一发布者 `fishbot_velocity_gate`；`pi_health.sh` 原 `9/12` 中两项安全 `FAIL` 确认为无 `ros2-daemon` 时 CLI 超时误报）。硬件全 OK（CPU `50 °C`、降频 `0x0`、PSI `8.01%`、CPU `16%`、可用内存 `6431 MB`）。当时观测到 `/odom` 偏低（`17.892 / 15.639 Hz < 18 Hz`），小于诊断为运控板 `.124` 单点无线链路 `45%` 丢包与 55 s 内 3 次 UDP 会话重建（与 Wave 1 无关，不阻塞回归）；`costmap` 的 `/scan` 订阅留待下次 S5 实车验收一并核验。
+  - **Wave 1 P0-4 防除零固件烧录 + 烧录后 L3 复核（12/12 全项 PASS）**：P0-4 固件已烧录进运控板且 NVS 标定参数回读一致；VM 已关机，`.200` 仅由 Pi 占用。运控板重新上电后链路彻底恢复：
+    - 阶段 0（仅起原生 `micro-ROS agent`）：`ping 192.168.1.124` 50 包（`-i 0.2`）**`50/50`，`0%` 丢包**（RTT `2.408 / 10.142 / 42.105 ms`）；`rclpy` 30 s 订阅（`qos_profile_sensor_data`）`/odom` **`20.000 Hz`**（`max_dt=98.52 ms < 150 ms`）、`/imu` **`19.995 Hz`**（`max_dt=98.53 ms`），30 s 内 **0 次会话重建**。
+    - 阶段 1（定位模式 `classroom_complete_20261215` + `keepout_classroom_20261215`）：`pi_health.sh` **`12/12 PASS`（0 失败）**（`/scan 10.730 Hz`、`/odom 20.050 Hz`、`/imu 20.003 Hz`、`/odometry/filtered 19.995 Hz`；CPU `49 °C`、降频 `0x0`、PSI `8.49%`、CPU `16%`、可用内存 `6439 MB`）；单独复测门控 `enabled=false`、`/cmd_vel` 唯一发布者 `fishbot_velocity_gate`，全栈期间 **0 次会话重建**。
+  - **收尾与遗留项**：Pi 已执行 `fishbot_stack.sh down`（`6/6` 停机），`ros2-daemon` 已停并核验无残留（`/tmp` 临时脚本已删）。小龟审查的 3 条非阻塞建议（`/initialpose` 后端模式校验、`on_sent` `try/finally` 及无锁读、`Kinematics.cpp` `id < 4` 越界检查）及 `fishbot_stack.sh:45` `timeout` 补 `-k` 留作后续「Wave 1 补丁」；另 `mspeed_facotr` 拼写与 `dspeed_factor` 负值语义待后续核对。
 
 ## 四、待办任务队列（Backlog）
 
@@ -295,9 +302,9 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ S5 定位模式实车跑通 | 防卡线修复上 Pi（158 passed）+ S5 AMCL 定位 & 网页重定位落地 | 实车 2 段长程定位导航（6.53 m @ 8.8 cm、2.46 m @ 10.0 cm）全过 | 可继续补齐 S5 余下 8 点，或转入全项目反屎山架构体检与公司汇报 |
-| **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已部署到 Pi | agent 原生、docker 停用、系统瘦身 | Pi 单测全过 | VM 与 Pi 不能同时开（抢 .200） |
-| **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（L4 点选导航） | 路径规划优化审查 | 指出问题已修复 | 首测避开窄处（已遵守） |
-| **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | EventsExecutor + 控制台提速 + 组合容器 | 门控 27%→9%，控制台 38%→13% | 组合容器内导航尚未实车复测 |
-| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ✅ 完成 | EKF 30→20 Hz | /odometry/filtered 20 Hz | 待原地转向时复核朝向 |
-| **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ 完成 | 雷达驱动 numpy + 接收线程 | 驱动 42%→10% | 前馈固件待烧录 |
+| **🧭 总控 Tech Lead** | ✅ Wave 1 回归与烧录 L3 通过 | 收口 Wave 1 回归与看板基线更新，准备衔接 Wave 1 补丁 / S5 余下验收 | S5 纯定位已完成 `2/10` 点；Wave 1（P0-1~P0-4）审查无 Blocker、Pi 回归与烧录后 L3 `12/12 PASS` | 推进 Wave 1 非阻塞补丁、S5 余下 8 点实车验收（含 `costmap` `/scan` 订阅核验）及 Wave 2 拆分 |
+| **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已部署到 Pi（停机待命） | 完成 Wave 1 Pi 侧部署与回归后停机清理 | `fishbot_autonomy` `172 passed`；烧录后 L3 `12/12 PASS`；Pi `6/6` 已 `down`，`ros2-daemon` 已停 | VM 与 Pi 不能同时开（抢 `.200`）；后续给 `fishbot_stack.sh:45` 的 `timeout` 补 `-k` 强杀 |
+| **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 PASS（L3 静止体检全绿） | 完成 Wave 1 代码审查、Pi 侧 QoS 复验与烧录后 L3 复核 | `origin/main..main` 无 Blocker；P0-3 `BEST_EFFORT` 通过；烧录后 L3 `12/12 PASS`、门控 `enabled=false` 且独占 `/cmd_vel` | 跟踪 `costmap` `/scan` 订阅（留待 S5 实车验收）与 Wave 1 补丁；L4 运动仍须负责人现场确认 |
+| **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ Wave 1 P0-1/P0-2 完成 | 交付门控脱困清理、控制台并发锁及对应回归单测 | `8477bc5`/`01f0a30` 及回归单测 `fab4d89`/`a924b05` 已入库；S4/S5 组合容器导航已实车跑通 | 后续补丁：`/initialpose` 后端模式校验、`on_sent` `try/finally` 与无锁读；Wave 2 拆分 `fishbot_web_console.py` |
+| **🗺️ 建模与 SLAM** (`ros2-perception-tf`) | ✅ S5 定位模式与 QoS 复验通过 | 配合 Wave 1 定位/建图双模式 `/scan` `BEST_EFFORT` 复验 | `amcl`（定位）与 `slam_toolbox`（建图）均以 `BEST_EFFORT` 订阅 `/scan`；EKF `19.995 Hz` 稳定 | 留待下次 S5 实车验收一并核验 `costmap` `/scan` 订阅与剩余 8 个点位 |
+| **⚡ 嵌入式硬件** (`ros2-embedded-hw`) | ✅ P0-3/P0-4 均已验收 | 交付 P0-3 雷达 QoS 修复与 P0-4 防除零固件烧录验证 | 前馈固件（12-15）与 P0-4 防除零固件（12-17）均已烧录，NVS 参数一致；硬重启后 `.124` 50 包 `0%` 丢包、`/odom 20.000 Hz` | 后续补丁：`Kinematics.cpp` `id < 4` 越界检查、NVS 回退改 `WARN`；核对 `mspeed_facotr` 拼写与 `dspeed_factor` 负值语义 |
