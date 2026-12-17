@@ -20,13 +20,30 @@ import serial
 MASK_KEYS = {"wifi_pswd"}
 
 
+def ask_secret(prompt):
+    """读一次不回显的输入。Windows 终端经 ssh 回车会多出一个换行，
+    所以提问前先清空终端输入缓冲，并忽略空输入（重新提问）。"""
+    while True:
+        try:
+            import termios
+            with open("/dev/tty") as tty:
+                termios.tcflush(tty, termios.TCIFLUSH)
+        except Exception:
+            pass
+        value = getpass.getpass(prompt).strip("\r\n")
+        if value:
+            return value
+        print("（没有收到输入，请重新输入）")
+
+
 def open_port(dev, baud):
     port = serial.Serial()
     port.port, port.baudrate, port.timeout = dev, baud, 0.3
     port.dtr = False  # 避免打开 CH340 时复位板子
     port.rts = False
     port.open()
-    time.sleep(1.5)
+    time.sleep(3.0)  # 打开串口可能复位板子；雷达板约 2 s 才启动完，过早发的命令会丢
+    port.read(65536)
     port.reset_input_buffer()
     return port
 
@@ -95,8 +112,8 @@ def main():
     if a.dry_run:
         return
 
-    pswd = getpass.getpass(f"请输入 Wi-Fi「{a.ssid}」的密码（输入时不显示）：")
-    if not pswd or pswd != getpass.getpass("再输入一次确认：") :
+    pswd = ask_secret(f"请输入 Wi-Fi「{a.ssid}」的密码（输入时不显示）：")
+    if pswd != ask_secret("再输入一次确认："):
         sys.exit("两次密码不一致或为空，未做任何修改。")
 
     for key, value in (("wifi_ssid", a.ssid), ("wifi_pswd", pswd), (ip_key, a.server)):
