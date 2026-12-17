@@ -255,6 +255,27 @@
   - 下次上电按 `fishbot4wd_v2/docs/NEXT_POWERUP_CHECKLIST_2026-12-14.md` 执行；固件尚未烧录。
 - [x] **2026-12-15 树莓派性能压榨（离线开发 + Pi 静止实测，未做任何运动）**：雷达驱动 numpy 整圈解析 + 接收线程替代 200 Hz 轮询；4 个 Python 节点改 EventsExecutor；控制台激光点 numpy 缓存 + HTTP/1.1 长连接；EKF 30→20 Hz；Nav2 与禁行带 7 进程合成 1 个组合容器；micro-ROS agent 脱离 docker 原生运行（docker 守护已停用）；关闭 11 个无用系统服务。实测整机 CPU **47.0%→19.4%**、已用内存 **1746→1349 MB**、CPU 压力 12.7%→5.9%；L3 体检 12 项全过；Pi 上单测 154+9+137+10 全过。详见 `fishbot4wd_v2/docs/proposals/pi_performance_plan_20261215.md`。
 - [x] **2026-12-15 前馈固件烧录 + 转向打滑补偿**：VM 经 USB 烧录 `pid_with_feedforward` 固件（校验通过，配置保留，烧前配置备份在 VM `~/fw_backup_20261215/`，含明文 Wi-Fi 密码，不外传）。架空测试 wz 0.3/0.5/0.65：轮子跟上指令，停发后 0.51~0.55 s 停车。查明“原地转得慢”主因：`calib_dyaw=0.47` 只修正里程计读数，逆解（指令→轮速）没有补偿滑移，指令 0.5 实际只转 ≈0.23。按等效轮距修正：板上 `calib_dyaw 0.47→1.00`、`wheel_dist 170→362→447`（等效轮距；第一轮 362 地面实转 81%、里程计多算 23%，按实测改 447）。**地面原地转向验证（用户确认、雷达预检）**：指令 0.3/0.5 rad/s 实转 0.315/0.536（105%/107%，改前约 47%），里程计与 IMU 偏差 4~7%，停发后 0.47~0.53 s 停稳。注意：板子经服务重启后曾出现 Wi-Fi 延迟 400 ms~1.4 s，再重启一次恢复 4 ms。板上 `calib_dx` 实为 **1.11**（旧记录 1.24/1.457 已过时）。待做：转向变快后 Nav2 短距离导航复测（RPP 旋转参数是在半速下调的）。
+- [x] **2026-12-15 P0 转向补偿后点选导航复测 + S4 空旷模式全局建图 100.5 m² 圆满收官**：
+  - **L3 静止体检**：树莓派全栈（`--step-bearing 0` 台阶禁行带）12/12 全项 PASS（CPU `16%`、温度 `38 °C`、`/scan` `10.80 Hz`、`/odom` `20.04 Hz`、`/odometry/filtered` `20.01 Hz`、禁行带在位、门控锁死）。
+  - **P0 点选导航复测**：前 **11 次**连续点选导航全部 **`succeeded`**（行驶 `0.66~3.44 m`，到达误差 **`8.1~10.9 cm`**）；第 12/13 次停于 `(-1.52, 0.45)` 时经只读探针实锤为车身左侧 `22.6 cm` 真实障碍进入 `velocity_gate` `23.5 cm` 旋转安全圆（13/13 帧触发 `obstacle_in_turn_envelope`）。
+  - **S4 空旷模式全局建图**（保留当前底图，先备份 `pre_s4_backup_20261215`，在线设 `open_space_clearance=0.30`，对称围栏 `8/8/6/6 m` + 台阶禁行带）：实测 **13 轮、`13.1 min` 零故障自动收敛**（`map_growth_stalled`），期间自动触发 `2` 次受控脱困并平滑恢复；已知格从 **`20,867` 扩至 `40,182`（约 `100.5 m²`，净增 `+92.6%`）**；结束后门控自动重锁（`enabled=false, health_reason="", fault_reason=""`）。
+  - **地图交付**：最终图与位姿图已回传主机 `E:\ROS2开发\maps\s4_20261215\global_20261215_2356_final.{pgm,yaml}` 与 `_posegraph.{data,posegraph}`；阶段存盘 `r03`/`r06`/`r09`/`r12` 保留在树莓派。
+- [x] **2026-12-15 深夜 遥控补扫最终全图归档 + “卡线绕圈 & 重复扫描”根因修复与 L1 QA GO**：
+  - **最终全图保存与美化**：在断电前抢先保存遥控补扫完成的完整教室图 `classroom_complete_20261215`（`174×365`，`8.70 m × 18.25 m`，已知 **`43,896` 格 / `109.7 m²`**，主方向偏差仅 **`+0.2°`**），已回传 `E:\ROS2开发\maps\s4_20261215\` 并完成 `map_beautify.py` 美化（生成 `_clean.pgm/.yaml`、`_floorplan.png`、`_compare.png`，噪点块 `272→33`）。
+  - **根因定位（对照用户轨迹图 + 110 行日志）**：① `on_enable()` 每 60s 跨轮清空黑名单；② 到达后无增益“幽灵前沿”不拉黑；③ 卡线打滑原地转 `wz=-0.45` 30s 缺 `map` 系无位移看门狗且卡住点未拉黑；④ 黑名单半径仅 `0.35 m` 过小。详见 [ISSUE_REPORT_LOOP_AND_RESCAN_2026-12-15.md](./ISSUE_REPORT_LOOP_AND_RESCAN_2026-12-15.md)。
+  - **代码修复（`ros2-nav-control`）**：修改 `frontiers.py`（可选 `blacklist_radius`）与 `frontier_explorer.py`（跨轮保留黑名单 + `600 s` TTL + `0.75 m` 半径 + 到达增量 `<30` 格抑制幽灵前沿 + `15 s / 0.20 m` `stuck_in_place` 看门狗双拉黑并走完整安全状态机请求受控脱困），新增 4 项回归单测。
+  - **QA 验收（`ros2-qa-safety`）**：**L1 门禁 `GO`**（主机独立复跑 `50/50 PASS`，含 `test_explorer_recovery` 15 项与 `test_frontiers` 5 项；QA 提出的 2 处判空/防重细节已补齐复测通过）。待明早树莓派上电执行 `deploy_from_host.sh` 同步编译 + 原生单测 + L3 体检。
+- [x] **2026-12-16 昨晚修复上树莓派原生回归（158 passed）+ S5 定位模式（AMCL + 网页重定位）实车跑通**：
+  - **防卡线绕圈修复部署**：`fishbot_autonomy` 增量同步至树莓派并原生编译（`2.38 s`），真实 ROS 2 Lyrical 原生 `pytest` **`158 passed, 9 subtests passed`（0 failed）**，4 项新增回归用例全部通过。
+  - **S5 定位模式改造落地**：`ros2-perception-tf` 为 `localization.launch.py` 新增 `start_planner:=false`（不与组合容器冲突）；`ros2-app-frontend` 为 `fishbot_web_console.py` 新增「📍 重定位」与 `POST /api/initialpose`（`test_console_security.py` 树莓派实测 `44 passed`）；`fishbot_stack.sh` 新增 `--map <yaml>` 定位模式入口（`test_stack_pid.sh` `10/10`）；为 `classroom_complete_20261215.yaml` 生成静态台阶禁行带 `keepout_classroom_20261215.yaml`（`20.44 m²`）。
+  - **S5 L3 体检与实车长程定位导航**：切换加载 `109.7 m²` 教室全图并经网页「📍 重定位」建立 `map->odom` TF，`ros2-qa-safety` L3 体检 **12/12 + 防双 TF 冲突全项 PASS（`GO`）**。实车连续完成 **2 段 AMCL 定位导航**（全 `succeeded`，零 `WARN/ERROR`）：
+    1. `(2.42, 0.06) → (4.61, 5.48)`：实走 **`6.53 m`**，原地转向 `2.8 s`，用时 `56.7 s`，到达误差 **`8.8 cm`** ✅
+    2. `(4.63, 5.39) → (2.85, 6.60)`：实走 **`2.46 m`**，原地转向 `1.0 s`，用时 `23.6 s`，到达误差 **`10.0 cm`** ✅
+    结束后门控自动重锁（`enabled=false`）。（S5 纯定位模式已完成 `2/10` 点，长短距均远优于 `≤ 15 cm` 验收标准。）
+- [x] **2026-12-16 全项目六维代码架构体检完成（`ros2-arch-reviewer` × 2，只读）**：
+  - 产出完整体检总报告 [ARCH_AUDIT_REPORT_2026-12-16.md](./ARCH_AUDIT_REPORT_2026-12-16.md)，总评 **`REQUEST_CHANGES`**（无需推倒重写，按 5 波次渐进治理）。
+  - 识别 **4 项 P0 级隐患**：① `velocity_gate.py` 脱困超时漏清 `escaping`；② `fishbot_web_console.py` `send_nav_goal` 并发竞态污染门控时限；③ `ydlidar_node.py` `/scan` 误用 `RELIABLE` 违背 `BEST_EFFORT` 契约；④ 固件 `fishbot_config.cpp`/`Kinematics.cpp` 非 PID 参数零校验可致除零永久锁存。
+  - 识别 **3 个上帝文件**：`fishbot_web_console.py`（1,841 行）、`ydlidar_node.py`（1,497 行）、`fishbot.cpp`（1,411 行），已制定 Wave 1~5 反屎山重构路线。
 
 ## 四、待办任务队列（Backlog）
 
@@ -274,7 +295,7 @@
 
 | 角色 | 状态 | 当前在做什么 | 当前进度 | 正在解决的问题 |
 | :--- | :--- | :--- | :--- | :--- |
-| **🧭 总控 Tech Lead** | ✅ Pi 性能压榨完成 | 整机 CPU 47%→19%，内存 1746→1349 MB | 新代码已部署到 Pi 并运行（门控锁死） | 待用户在场：烧录前馈固件、抬轮与地面转向验证、导航复测 |
+| **🧭 总控 Tech Lead** | ✅ S5 定位模式实车跑通 | 防卡线修复上 Pi（158 passed）+ S5 AMCL 定位 & 网页重定位落地 | 实车 2 段长程定位导航（6.53 m @ 8.8 cm、2.46 m @ 10.0 cm）全过 | 可继续补齐 S5 余下 8 点，或转入全项目反屎山架构体检与公司汇报 |
 | **🔧 运维发版官** (`ros2-devops-vm`) | ✅ 已部署到 Pi | agent 原生、docker 停用、系统瘦身 | Pi 单测全过 | VM 与 Pi 不能同时开（抢 .200） |
 | **🛡️ 安全官 QA** (`ros2-qa-safety`) | 🟢 GO（L4 点选导航） | 路径规划优化审查 | 指出问题已修复 | 首测避开窄处（已遵守） |
 | **🤖 控制与 Nav2** (`ros2-nav-control`) | ✅ 完成 | EventsExecutor + 控制台提速 + 组合容器 | 门控 27%→9%，控制台 38%→13% | 组合容器内导航尚未实车复测 |
