@@ -10,15 +10,23 @@ def fixture():
     node = SimpleNamespace(
         enabled=True, recovery_stage='', recovery_generation=0,
         recovery_attempts=0, max_recovery_attempts=3, recovery_started=0.,
-        recovery_reason='', obstacle=ObstaclePersistence(), hold=Mock(),
-        goal_handle=Mock(), cancel_pending=False, cancel_started=0.,
+        recovery_reason='', recovery_held_at=0., recovery_escaped=False,
+        recovery_escape_seen=False, recovery_trigger_stop_reason='',
+        obstacle=ObstaclePersistence(), hold=Mock(), escape=None, grid=None,
+        gate_status=None, goal_handle=Mock(), cancel_pending=False, cancel_started=0.,
         pending=False, current_goal={'x': 1., 'y': 0., 'yaw': 0.},
-        blacklist=[], report=Mock(), stop=Mock(), send_current_goal=Mock(),
-        get_logger=Mock(),
+        blacklist=[], blacklist_times=[], blacklist_ttl_seconds=600., blacklist_radius=.75,
+        min_goal_map_gain=30, goal_start_known_cells=None,
+        stuck_timeout_seconds=15., stuck_radius_m=.20, stuck_ref_pose=None, stuck_ref_time=0.,
+        max_empty_frontier_retries=3, empty_frontier_retry_delay=2.,
+        empty_frontier_retries=0, empty_retry_until=0.,
+        progress_reset_distance=.30, last_progress_pose=None,
+        robot_yaw=lambda: None, fence=lambda: None, open_clearance=lambda: 0.,
+        report=Mock(), stop=Mock(), send_current_goal=Mock(), get_logger=Mock(),
     )
-    node.recovery_held = MethodType(FrontierExplorer.recovery_held, node)
-    node.recovery_released = MethodType(FrontierExplorer.recovery_released, node)
-    node.begin_recovery = MethodType(FrontierExplorer.begin_recovery, node)
+    for m in ('recovery_held', 'recovery_released', 'begin_recovery',
+              '_tick_recovery', '_tick_navigating', '_tick_selecting'):
+        setattr(node, m, MethodType(getattr(FrontierExplorer, m), node))
     return node
 
 
