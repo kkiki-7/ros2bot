@@ -133,7 +133,8 @@ up() {
   fi
   local missing=0
   for f in "$T/start_laser.sh" "$T/start_description.sh" "$T/ros_preflight.sh" "$T/fishbot_web_console.py" \
-           "$T/make_keepout_mask.py" "$T/rpi/session_keepout.py" "$HOME/fishbot_ws/install/setup.bash" \
+           "$T/web_console/node.py" "$T/make_keepout_mask.py" "$T/rpi/session_keepout.py" \
+           "$HOME/fishbot_ws/install/setup.bash" \
            "$HOME/ydlidar_ws/install/ydlidar/lib/ydlidar/ydlidar_node"; do
     [[ -e $f ]] || { echo "缺文件：$f"; missing=1; }
   done
