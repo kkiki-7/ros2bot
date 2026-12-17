@@ -4,7 +4,6 @@
 节点用 object.__new__ 构造，不会创建 DDS 参与者，因此无需 ROS_DOMAIN_ID=91）。
 """
 import http.client
-import importlib.util
 import json
 import os
 import socket
@@ -66,10 +65,31 @@ try:
 except ImportError:
     _install_ros_stubs()
 
-_spec = importlib.util.spec_from_file_location("fishbot_web_console_under_test", str(CONSOLE))
-console = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(console)
-Console = console.FishbotWebConsole
+_TOOLS_DIR = str(CONSOLE.parent)
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+from web_console import config as _cfg, geometry as _geo, http_api as _http, node as _node, runtime as _rt, security as _sec  # noqa: E402
+
+console = types.SimpleNamespace(
+    BODY_READ_TIMEOUT_S=_cfg.BODY_READ_TIMEOUT_S,
+    GATE_DEFAULT_MAX_RUN_S=_cfg.GATE_DEFAULT_MAX_RUN_S,
+    INITIALPOSE_NOT_LOCKED_PREFIX=_cfg.INITIALPOSE_NOT_LOCKED_PREFIX,
+    KEEPOUT_NODES=_cfg.KEEPOUT_NODES,
+    MAX_BODY_BYTES=_cfg.MAX_BODY_BYTES,
+    NAV_GATE_BACKSTOP_S=_cfg.NAV_GATE_BACKSTOP_S,
+    NAV_GOAL_BUSY_MSG=_cfg.NAV_GOAL_BUSY_MSG,
+    SPIN_RESTART_INTERVAL_S=_cfg.SPIN_RESTART_INTERVAL_S,
+    TOKEN_HEADER=_cfg.TOKEN_HEADER,
+    compute_scan_world=_geo.compute_scan_world,
+    make_handler=_http.make_handler,
+    FishbotWebConsole=_node.FishbotWebConsole,
+    heartbeat_watchdog=_rt.heartbeat_watchdog,
+    reset_gate_max_run_on_startup=_rt.reset_gate_max_run_on_startup,
+    supervised_spin=_rt.supervised_spin,
+    load_console_token=_sec.load_console_token,
+    token_ok=_sec.token_ok,
+)
+Console = _node.FishbotWebConsole
 
 
 # ---------------------------------------------------------------- 构造不带 ROS 的节点
