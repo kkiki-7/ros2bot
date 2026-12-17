@@ -70,7 +70,7 @@ def inside_fence(x, y, fence):
 
 
 def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(), robot_yaw=None,
-                   fence=None, open_clearance=0.0):
+                   fence=None, open_clearance=0.0, blacklist_radius=0.35):
     """open_clearance>0 为“空旷模式”（2026-12-11）：可达性只沿离障碍 ≥ open_clearance 的格子扩展，
     目标点离障碍 ≥ open_clearance+OPEN_GOAL_EXTRA。窄缝、桌椅间、杂物堆附近的前沿既不会被选为目标，
     也不会成为通往目标的必经路线。0 表示关闭，行为与旧版完全一致。"""
@@ -135,7 +135,7 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
         # inside the controller's 15 cm tolerance. Require real displacement.
         eligible = np.hypot(world_x-robot[0], world_y-robot[1]) >= 0.35
         for bx, by in blacklist:
-            eligible &= np.hypot(world_x-bx, world_y-by) >= 0.35
+            eligible &= np.hypot(world_x-bx, world_y-by) >= blacklist_radius
         if fence is not None:
             eligible &= inside_fence(world_x, world_y, fence)
         ys, xs = ys[eligible], xs[eligible]

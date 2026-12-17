@@ -4,6 +4,7 @@ import math
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped
@@ -29,12 +30,22 @@ def _add_blacklist_entry(node, x, y, now=None):
         node.blacklist_times.append(time.monotonic() if now is None else now)
 
 
+def _count_known_cells(grid):
+    """使用 numpy 快速统计地图已知格数（>= 0），避免在树莓派上慢速 Python 循环。"""
+    if grid is None:
+        return 0
+    data = getattr(grid, "data", None)
+    if data is None or len(data) == 0:
+        return 0
+    return int(np.count_nonzero(np.asarray(data) >= 0))
+
+
 def _prune_blacklist_entries(node, now):
     """移除超过 TTL 的黑名单记录，避免临时被遮挡的前沿永久失效。"""
     times = getattr(node, "blacklist_times", None)
     if times is None or len(times) != len(node.blacklist):
         return
-    ttl = getattr(node, "blacklist_ttl_seconds", 90.0)
+    ttl = getattr(node, "blacklist_ttl_seconds", 600.0)
     kept_points = []
     kept_times = []
     for point, ts in zip(node.blacklist, times):
@@ -75,7 +86,14 @@ class FrontierExplorer(Node):
         self.start_pending = False
         self.blacklist = []
         self.blacklist_times = []
-        self.blacklist_ttl_seconds = 90.0
+        self.blacklist_ttl_seconds = 600.0
+        self.blacklist_radius = 0.75
+        self.min_goal_map_gain = 30
+        self.goal_start_known_cells = None
+        self.stuck_timeout_seconds = 15.0
+        self.stuck_radius_m = 0.20
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
         self.max_empty_frontier_retries = 3
         self.empty_frontier_retry_delay = 2.0
         self.progress_reset_distance = 0.30
@@ -146,6 +164,9 @@ class FrontierExplorer(Node):
         self.recovery_escaped = False
         self.recovery_escape_seen = False
         self.recovery_generation += 1
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
+        self.goal_start_known_cells = None
         self.obstacle.reset()
         if self.selection_future is not None:
             self.selection_future.cancel()
@@ -179,8 +200,10 @@ class FrontierExplorer(Node):
         self.last_progress_pose = None
         self.empty_frontier_retries = 0
         self.empty_retry_until = 0.0
-        self.blacklist = []
-        self.blacklist_times = []
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
+        self.goal_start_known_cells = None
+        _prune_blacklist_entries(self, time.monotonic())
         self.obstacle.reset()
         self.start_pending = True
         future = self.gate.call_async(SetBool.Request(data=True))
@@ -247,6 +270,8 @@ class FrontierExplorer(Node):
         self.recovery_trigger_stop_reason = gate_status.get("stop_reason", "") if isinstance(gate_status, dict) else ""
         self.recovery_stage = "holding"
         self.recovery_started = time.monotonic()
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
         self.obstacle.reset()
         self.hold.call_async(SetBool.Request(data=True)).add_done_callback(
             lambda future: self.recovery_held(future, generation))
@@ -372,10 +397,13 @@ class FrontierExplorer(Node):
                 self.stop("goal_cancel_timeout")
             return
         if self.recovery_stage == "selecting":
-            if (self.recovery_reason == "obstacle_persistent"
-                    and not getattr(self, "recovery_escaped", True)
+            need_escape = (
+                self.recovery_reason == "stuck_in_place"
+                or (self.recovery_reason == "obstacle_persistent"
                     and (getattr(self, "recovery_trigger_stop_reason", "") == "obstacle_in_turn_envelope"
-                         or self.recovery_attempts >= 2)):
+                         or self.recovery_attempts >= 2))
+            )
+            if need_escape and not getattr(self, "recovery_escaped", True):
                 escape_client = getattr(self, "escape", None)
                 if escape_client is not None and escape_client.service_is_ready():
                     self.recovery_stage = "escape_requesting"
@@ -394,6 +422,23 @@ class FrontierExplorer(Node):
                     self.obstacle.ready(time.monotonic(), self.obstacle_retry_seconds)):
                 self.begin_recovery("obstacle_persistent")
                 return
+            if self.goal_handle is not None and not self.recovery_stage and not self.cancel_pending:
+                now = time.monotonic()
+                ref_pose = getattr(self, "stuck_ref_pose", None)
+                if ref_pose is None:
+                    self.stuck_ref_pose = position
+                    self.stuck_ref_time = now
+                elif math.hypot(position[0] - ref_pose[0], position[1] - ref_pose[1]) >= getattr(self, "stuck_radius_m", 0.20):
+                    self.stuck_ref_pose = position
+                    self.stuck_ref_time = now
+                elif now - getattr(self, "stuck_ref_time", now) >= getattr(self, "stuck_timeout_seconds", 15.0):
+                    if self.current_goal is not None:
+                        _add_blacklist_entry(self, self.current_goal["x"], self.current_goal["y"], now=now)
+                    _add_blacklist_entry(self, position[0], position[1], now=now)
+                    self.stuck_ref_pose = None
+                    self.stuck_ref_time = 0.0
+                    self.begin_recovery("stuck_in_place")
+                    return
             if time.monotonic()-self.goal_started > self.get_parameter("goal_timeout_seconds").value:
                 if self.goal_handle is None:
                     self.stop("goal_response_timeout")
@@ -432,7 +477,8 @@ class FrontierExplorer(Node):
                 (grid.info.origin.position.x, grid.info.origin.position.y, yaw),
                 position, tuple(self.blacklist), getattr(self, "robot_yaw", lambda: None)(),
                 getattr(self, "fence", lambda: None)(),
-                getattr(self, "open_clearance", lambda: 0.0)())
+                getattr(self, "open_clearance", lambda: 0.0)(),
+                getattr(self, "blacklist_radius", 0.75))
             self.report("selecting_frontiers")
             return
         if not self.candidates:
@@ -466,6 +512,10 @@ class FrontierExplorer(Node):
 
     def send_current_goal(self):
         self.obstacle.reset()
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
+        grid = getattr(self, "grid", None)
+        self.goal_start_known_cells = _count_known_cells(grid) if grid is not None else None
         target = PoseStamped()
         target.header.frame_id = "map"
         target.header.stamp = self.get_clock().now().to_msg()
@@ -499,14 +549,28 @@ class FrontierExplorer(Node):
     def goal_finished(self, future):
         self.goal_handle = None
         self.cancel_pending = False
+        self.stuck_ref_pose = None
+        self.stuck_ref_time = 0.0
         try:
             status = future.result().status
         except Exception as exc:
+            self.goal_start_known_cells = None
             self.stop("goal_result_error")
             self.get_logger().error(str(exc))
             return
-        if self.enabled and (status != GoalStatus.STATUS_SUCCEEDED or self.recovery_stage):
-            _add_blacklist_entry(self, self.current_goal["x"], self.current_goal["y"])
+        if self.enabled and self.current_goal is not None:
+            goal_point = (self.current_goal["x"], self.current_goal["y"])
+            if status != GoalStatus.STATUS_SUCCEEDED or self.recovery_stage:
+                if not (self.recovery_reason == "stuck_in_place" and goal_point in self.blacklist):
+                    _add_blacklist_entry(self, goal_point[0], goal_point[1])
+            else:
+                start_known = getattr(self, "goal_start_known_cells", None)
+                grid = getattr(self, "grid", None)
+                if start_known is not None and grid is not None:
+                    gain = _count_known_cells(grid) - start_known
+                    if gain < getattr(self, "min_goal_map_gain", 30):
+                        _add_blacklist_entry(self, goal_point[0], goal_point[1])
+        self.goal_start_known_cells = None
         self.report("goal_finished", result_status=status)
         if self.enabled:
             if not self.recovery_stage and status == GoalStatus.STATUS_SUCCEEDED:

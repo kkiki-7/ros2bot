@@ -50,3 +50,18 @@ def test_robot_near_inflated_edge_within_035_still_finds_frontiers():
     # Place robot at y = 0.53 m (~0.22 m from safe, > old 0.20 m cutoff but <= 0.35 m).
     goals = find_frontiers(grid.ravel(), 80, 60, 0.05, (0, 0, 0), (1.5, 0.53))
     assert goals
+
+
+def test_blacklist_radius_075_masks_nearby_frontiers():
+    grid = scene()
+    baseline = find_frontiers(grid.ravel(), 80, 60, 0.05, (0, 0, 0), (1.5, 1.5))
+    assert baseline
+    bl = [(baseline[0]["x"], baseline[0]["y"])]
+    wider = find_frontiers(
+        grid.ravel(), 80, 60, 0.05, (0, 0, 0), (1.5, 1.5),
+        blacklist=bl, blacklist_radius=0.75,
+    )
+    assert all(
+        math.hypot(g["x"] - bx, g["y"] - by) >= 0.75
+        for g in wider for bx, by in bl
+    )

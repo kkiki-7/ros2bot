@@ -265,3 +265,125 @@ def test_turn_envelope_recovery_triggers_escape_before_selecting():
     with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=101.0):
         FrontierExplorer.tick(node)
     assert node.recovery_stage == 'selecting' and node.recovery_escaped
+
+
+def test_on_enable_preserves_unexpired_blacklist_across_rounds():
+    node = fixture()
+    node.enabled = False
+    node.start_pending = False
+    node.pending = False
+    node.goal_handle = None
+    node.grid = SimpleNamespace(data=[0])
+    node.map_time = 700.0
+    node.gate_status = {'enabled': False, 'health_reason': '', 'stop_reason': 'disabled'}
+    node.gate_status_time = 700.0
+    node.action = Mock()
+    node.action.server_is_ready.return_value = True
+    node.gate = Mock()
+    node.gate.service_is_ready.return_value = True
+    node.hold.service_is_ready.return_value = True
+    node.gate_enabled = Mock()
+    node.blacklist = [(1.0, 2.0), (3.0, 4.0)]
+    node.blacklist_times = [50.0, 650.0]  # 第一条已过期(>600s)，第二条未过期(50s)
+    node.blacklist_ttl_seconds = 600.0
+
+    req = SimpleNamespace(data=True)
+    resp = SimpleNamespace(success=False, message='')
+    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=700.0):
+        out = FrontierExplorer.on_enable(node, req, resp)
+    assert out.success is True
+    assert node.blacklist == [(3.0, 4.0)]
+    assert node.blacklist_times == [650.0]
+
+
+def test_goal_succeeded_with_low_map_gain_blacklists_ghost_frontier():
+    import numpy as np
+    node = fixture()
+    node.blacklist_times = []
+    node.min_goal_map_gain = 30
+    node.grid = SimpleNamespace(data=np.array([0] * 100 + [-1] * 100, dtype=np.int8))
+    node.goal_start_known_cells = 90  # 仅新增 10 格 (< 30)
+    node.current_goal = {'x': 2.5, 'y': -1.0, 'yaw': 0.0}
+    result = Mock()
+    result.result.return_value.status = 4  # GoalStatus.STATUS_SUCCEEDED
+    FrontierExplorer.goal_finished(node, result)
+    assert node.blacklist == [(2.5, -1.0)]
+    assert node.goal_start_known_cells is None
+
+    # 若新增 >= 30 格，不应拉黑
+    node.blacklist = []
+    node.blacklist_times = []
+    node.goal_handle = Mock()
+    node.grid = SimpleNamespace(data=[0] * 130 + [-1] * 70)
+    node.goal_start_known_cells = 100  # 新增 30 格 (>= 30)
+    node.current_goal = {'x': 4.0, 'y': 1.0, 'yaw': 0.0}
+    FrontierExplorer.goal_finished(node, result)
+    assert node.blacklist == []
+
+
+def test_stuck_in_place_triggers_recovery_blacklists_and_requests_escape():
+    node = fixture()
+    node.started = 0.0
+    node.grid = SimpleNamespace(
+        info=SimpleNamespace(
+            origin=SimpleNamespace(
+                orientation=SimpleNamespace(w=1., x=0., y=0., z=0.),
+                position=SimpleNamespace(x=0., y=0.)),
+            width=1, height=1, resolution=.05),
+        data=[0])
+    node.goal_started = 95.0
+    node.gate_status = {'enabled': True, 'health_reason': '', 'stop_reason': '', 'escaping': False}
+    node.awaiting_gate_enabled = False
+    node.obstacle_retry_seconds = 3.0
+    node.blacklist_times = []
+    node.stuck_timeout_seconds = 15.0
+    node.stuck_radius_m = 0.20
+    node.stuck_ref_pose = None
+    node.stuck_ref_time = 0.0
+    node.current_goal = {'x': 3.0, 'y': 2.0, 'yaw': 0.0}
+    node.get_parameter = lambda name: SimpleNamespace(value=1200.0 if name == 'max_run_seconds' else 45.0)
+    node.escape = Mock()
+    node.escape.service_is_ready.return_value = True
+    node.recovery_escape_started = MethodType(FrontierExplorer.recovery_escape_started, node)
+
+    # t=100.0 记录参考点 (1.0, 0.5)
+    node.pose = lambda: (1.0, 0.5)
+    node.map_time = node.gate_status_time = 100.0
+    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=100.0):
+        FrontierExplorer.tick(node)
+    assert node.recovery_stage == ''
+    assert node.stuck_ref_pose == (1.0, 0.5)
+
+    # t=110.0 仅在 0.20 m 内微抖（如原地转圈打滑），未满 15s 不触发
+    node.pose = lambda: (1.08, 0.55)
+    node.map_time = node.gate_status_time = 110.0
+    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=110.0):
+        FrontierExplorer.tick(node)
+    assert node.recovery_stage == ''
+
+    # t=115.5 仍在 0.20 m 半径内且超过 15s，触发 stuck_in_place 恢复并拉黑目标与当前位置
+    node.pose = lambda: (1.05, 0.52)
+    node.map_time = node.gate_status_time = 115.5
+    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=115.5):
+        FrontierExplorer.tick(node)
+    assert node.recovery_stage == 'holding'
+    assert node.recovery_reason == 'stuck_in_place'
+    assert (3.0, 2.0) in node.blacklist
+    assert (1.05, 0.52) in node.blacklist
+
+    # 取消旧目标回调 goal_finished 时不应重复拉黑同一目标点
+    node.recovery_stage = 'cancelling'
+    cancel_result = Mock()
+    cancel_result.result.return_value.status = 5
+    FrontierExplorer.goal_finished(node, cancel_result)
+    assert node.blacklist.count((3.0, 2.0)) == 1
+    assert node.recovery_stage == 'selecting'
+
+    # 进入 selecting 阶段时，stuck_in_place 应立即请求 /autonomy/escape_motion 脱困
+    node.goal_handle = None
+    node.recovery_escaped = False
+    node.map_time = node.gate_status_time = 116.5
+    with patch('fishbot_autonomy.frontier_explorer.time.monotonic', return_value=116.5):
+        FrontierExplorer.tick(node)
+    assert node.recovery_stage == 'escape_requesting'
+    node.escape.call_async.assert_called_once()
