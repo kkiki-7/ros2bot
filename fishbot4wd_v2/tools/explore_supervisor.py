@@ -28,6 +28,7 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
 import rclpy
 import tf2_ros
 from nav_msgs.msg import OccupancyGrid
@@ -66,13 +67,28 @@ class Supervisor:
                          reliability=ReliabilityPolicy.RELIABLE)
         self.node.create_subscription(OccupancyGrid, "/map", lambda m: setattr(self, "map", m), qos)
         self.cli = self.node.create_client(SetBool, "/autonomy/explore")
+        self.gate_cli = self.node.create_client(SetBool, "/autonomy/enable_motion")
         self.stamp = time.strftime("%Y%m%d_%H%M")
 
+    def _parse_json_msg(self, name, m):
+        try:
+            data = json.loads(m.data)
+            if not isinstance(data, dict):
+                raise ValueError(f"expected dict, got {type(data).__name__}")
+            return data
+        except (json.JSONDecodeError, TypeError, ValueError) as exc:
+            log(f"忽略异常 {name} JSON：{exc}")
+            return None
+
     def _gate(self, m):
-        self.gate, self.gate_t = json.loads(m.data), time.monotonic()
+        data = self._parse_json_msg("gate_status", m)
+        if data is not None:
+            self.gate, self.gate_t = data, time.monotonic()
 
     def _expl(self, m):
-        self.expl, self.expl_t = json.loads(m.data), time.monotonic()
+        data = self._parse_json_msg("exploration_status", m)
+        if data is not None:
+            self.expl, self.expl_t = data, time.monotonic()
 
     def spin(self, seconds):
         end = time.monotonic() + seconds
@@ -88,14 +104,13 @@ class Supervisor:
         return (r.success, r.message) if r else (False, "timeout")
 
     def gate_off(self):
-        cli = self.node.create_client(SetBool, "/autonomy/enable_motion")
-        if cli.wait_for_service(timeout_sec=2):
-            fut = cli.call_async(SetBool.Request(data=False))
+        if self.gate_cli.wait_for_service(timeout_sec=2):
+            fut = self.gate_cli.call_async(SetBool.Request(data=False))
             rclpy.spin_until_future_complete(self.node, fut, timeout_sec=3)
 
     def known(self):
         m = self.map
-        return sum(1 for v in m.data if v >= 0) if m else 0
+        return int(np.count_nonzero(np.asarray(m.data, dtype=np.int8) != -1)) if m else 0
 
     def pose(self):
         try:
