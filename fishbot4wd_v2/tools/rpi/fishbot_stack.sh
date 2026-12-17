@@ -42,7 +42,7 @@ wait_for() {  # wait_for <描述> <秒> <命令...>
   while ((SECONDS < deadline)); do "$@" >/dev/null 2>&1 && { echo "  $what 就绪"; return 0; }; sleep 1; done
   echo "  !! $what 在 ${secs}s 内未就绪"; return 1
 }
-topic_has_data() { timeout 4 ros2 topic echo --once "$1" >/dev/null 2>&1; }
+topic_has_data() { timeout -s INT -k 2 4 ros2 topic echo --once "$1" >/dev/null 2>&1; }
 node_up() { ros2 node list 2>/dev/null | grep -qx "/$1"; }
 
 # agent 运行方式：docker（默认）或 native（2026-12-15 性能方案 P7，脱离 docker 守护进程，见 agent_native.sh）
@@ -72,11 +72,11 @@ ensure_active() {  # 生命周期节点未拉起时手动补 configure/activate�
   for n in "${nodes[@]}"; do
     s=""
     for t in $(seq 1 30); do
-      s=$(timeout 8 ros2 lifecycle get /$n 2>/dev/null | head -1 | awk '{print $1}')
+      s=$(timeout -s INT -k 2 8 ros2 lifecycle get /$n 2>/dev/null | head -1 | awk '{print $1}')
       case "$s" in
         active) break ;;
-        unconfigured) timeout 10 ros2 lifecycle set /$n configure >/dev/null 2>&1 ;;
-        inactive) timeout 10 ros2 lifecycle set /$n activate >/dev/null 2>&1 ;;
+        unconfigured) timeout -s INT -k 2 10 ros2 lifecycle set /$n configure >/dev/null 2>&1 ;;
+        inactive) timeout -s INT -k 2 10 ros2 lifecycle set /$n activate >/dev/null 2>&1 ;;
       esac
       sleep 1
     done
@@ -144,7 +144,7 @@ up() {
   echo "== 3 描述 + EKF";      start description bash "$T/start_description.sh" use_ekf:=true
   # robot_localization 3.11（Pi 的 apt 版本）起 EKF 是生命周期节点，启动后停在 unconfigured，
   # 不激活就没有 odom->base_footprint 和 /odometry/filtered；旧版本（VM）不是生命周期节点，跳过
-  if wait_for "ekf_filter_node" 20 node_up ekf_filter_node && timeout 10 ros2 lifecycle get /ekf_filter_node >/dev/null 2>&1; then
+  if wait_for "ekf_filter_node" 20 node_up ekf_filter_node && timeout -s INT -k 2 10 ros2 lifecycle get /ekf_filter_node >/dev/null 2>&1; then
     ensure_active ekf_filter_node
   fi
   wait_for "/odom" 90 topic_has_data /odom || echo "  （运控板未上电或未连上 agent，继续启动其余部分）"
@@ -212,6 +212,11 @@ down() {
   for ((i = ${#ORDER[@]} - 1; i >= 0; i--)); do stop_one "${ORDER[$i]}"; done
   stop_one agent
   command -v docker >/dev/null && docker stop micro_ros >/dev/null 2>&1 && echo "  agent(docker) 已停"
+  if command -v ros2 >/dev/null 2>&1; then
+    timeout -s INT -k 2 5 ros2 daemon stop >/dev/null 2>&1 || true
+  elif [[ -f /opt/ros/lyrical/setup.bash ]]; then
+    (set +u; source /opt/ros/lyrical/setup.bash >/dev/null 2>&1; export ROS_DOMAIN_ID=0; timeout -s INT -k 2 5 ros2 daemon stop >/dev/null 2>&1) || true
+  fi
   return 0
 }
 
