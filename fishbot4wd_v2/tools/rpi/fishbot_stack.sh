@@ -12,6 +12,7 @@ V2="$HOME/fishbot4wd_v2"; T="$V2/tools"; LOG="$HOME/.fishbot/log"
 # pid 文件放在运行时目录（tmpfs，重启自动清空），避免重启后 pid 被无关进程复用造成误判/误杀
 RUN="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/fishbot"; [[ -d ${RUN%/fishbot} && -w ${RUN%/fishbot} ]] || RUN="$HOME/.fishbot/run"
 mkdir -p "$RUN" "$LOG"
+chmod 700 "$LOG"
 AGENT_IMAGE=microros/micro-ros-agent:jazzy
 LIN=0.12; ANG=0.45; MAXRUN=60.0
 # 2026-12-15 Pi 性能方案 P5：Nav2 + 禁行带装进一个组合容器（NAV_COMPOSE=false 退回独立进程）

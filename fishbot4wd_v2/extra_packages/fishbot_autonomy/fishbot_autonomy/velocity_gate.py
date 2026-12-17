@@ -63,6 +63,7 @@ class VelocityGate(Node):
         self.watchdog = MotionWatchdog()
         self.enabled_at = 0.0
         self.scan = None
+        self._scan_cache = None
         self.command = Twist()
         self.command_time = self.scan_time = self.odom_time = 0.0
         self.odom_stamp = None
@@ -103,6 +104,21 @@ class VelocityGate(Node):
     def on_scan(self, message):
         self.scan = message
         self.scan_time = time.monotonic()
+        self._scan_cache = None
+
+    def _scan_points(self):
+        scan = self.scan
+        tf = self.buffer.lookup_transform("base_footprint", scan.header.frame_id, rclpy.time.Time())
+        q = tf.transform.rotation
+        yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        mount = (tf.transform.translation.x, tf.transform.translation.y, yaw)
+        key = (scan.header.stamp.sec, scan.header.stamp.nanosec, scan.header.frame_id, mount)
+        if self._scan_cache is not None and self._scan_cache[0] == key:
+            return self._scan_cache[1]
+        points = scan_points(scan.ranges, scan.angle_min, scan.angle_increment,
+                             scan.range_min, scan.range_max, mount)
+        self._scan_cache = (key, points)
+        return points
 
     def on_odom(self, message):
         self.odom_time = time.monotonic()
@@ -341,13 +357,7 @@ class VelocityGate(Node):
                                  self.odom_pose[1] - self.escape_start_pose[1]) >= self.escape_max_distance):
                     reason = "recovery_hold"
                 else:
-                    tf = self.buffer.lookup_transform("base_footprint", self.scan.header.frame_id,
-                                                      rclpy.time.Time())
-                    q = tf.transform.rotation
-                    yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
-                    points = scan_points(self.scan.ranges, self.scan.angle_min, self.scan.angle_increment,
-                                         self.scan.range_min, self.scan.range_max,
-                                         (tf.transform.translation.x, tf.transform.translation.y, yaw))
+                    points = self._scan_points()
                     if len(points) < 20:
                         reason = "insufficient_scan_returns"
                     else:
@@ -377,13 +387,7 @@ class VelocityGate(Node):
                 vx = max(0.0, min(self.max_linear_speed, self.command.linear.x))
                 wz = max(-self.max_angular_speed, min(self.max_angular_speed, self.command.angular.z))
                 try:
-                    tf = self.buffer.lookup_transform("base_footprint", self.scan.header.frame_id,
-                                                      rclpy.time.Time())
-                    q = tf.transform.rotation
-                    yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
-                    points = scan_points(self.scan.ranges, self.scan.angle_min, self.scan.angle_increment,
-                                         self.scan.range_min, self.scan.range_max,
-                                         (tf.transform.translation.x, tf.transform.translation.y, yaw))
+                    points = self._scan_points()
                     reason = obstacle_reason(points, self.command.linear.x, wz, self.vx, self.wz)
                     if len(points) < 20:
                         reason = "insufficient_scan_returns"
