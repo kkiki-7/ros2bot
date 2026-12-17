@@ -112,12 +112,11 @@ class VelocityGate(Node):
         q = tf.transform.rotation
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
         mount = (tf.transform.translation.x, tf.transform.translation.y, yaw)
-        key = (scan.header.stamp.sec, scan.header.stamp.nanosec, scan.header.frame_id, mount)
-        if self._scan_cache is not None and self._scan_cache[0] == key:
-            return self._scan_cache[1]
+        if self._scan_cache is not None and self._scan_cache[0] is scan and self._scan_cache[1] == mount:
+            return self._scan_cache[2]
         points = scan_points(scan.ranges, scan.angle_min, scan.angle_increment,
                              scan.range_min, scan.range_max, mount)
-        self._scan_cache = (key, points)
+        self._scan_cache = (scan, mount, points)
         return points
 
     def on_odom(self, message):

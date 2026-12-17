@@ -76,7 +76,7 @@ class Supervisor:
             if not isinstance(data, dict):
                 raise ValueError(f"expected dict, got {type(data).__name__}")
             return data
-        except (json.JSONDecodeError, TypeError, ValueError) as exc:
+        except (TypeError, ValueError) as exc:
             log(f"忽略异常 {name} JSON：{exc}")
             return None
 

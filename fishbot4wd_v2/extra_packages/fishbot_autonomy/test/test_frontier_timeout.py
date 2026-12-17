@@ -1,36 +1,25 @@
 """Timeouts cancel one goal before exploring another, without releasing a gate."""
-from types import MethodType, SimpleNamespace
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from tf2_ros import TransformException
 
+from explorer_test_helpers import make_fake_explorer
 from fishbot_autonomy.frontier_explorer import FrontierExplorer
-from fishbot_autonomy.recovery import ObstaclePersistence
 
 
 def explorer_fixture():
     handle = Mock()
-    node = SimpleNamespace(
-        enabled=True, started=0., grid=SimpleNamespace(
+    node = make_fake_explorer(
+        grid=SimpleNamespace(
             info=SimpleNamespace(origin=SimpleNamespace(
                 orientation=SimpleNamespace(w=1., x=0., y=0., z=0.),
                 position=SimpleNamespace(x=0., y=0.)),
                 width=1, height=1, resolution=.05), data=[0]),
-        map_time=100., goal_started=0., goal_handle=handle, pending=False,
-        cancel_pending=False, cancel_started=0., blacklist=[], blacklist_times=[], blacklist_ttl_seconds=600.,
-        blacklist_radius=.75, candidates=[], min_goal_map_gain=30, goal_start_known_cells=None,
-        stuck_timeout_seconds=15., stuck_radius_m=.20, stuck_ref_pose=None, stuck_ref_time=0.,
-        max_empty_frontier_retries=3, empty_frontier_retry_delay=2., empty_frontier_retries=0, empty_retry_until=0.,
-        progress_reset_distance=.30, last_progress_pose=None, recovery_held_at=0., recovery_escaped=False,
-        recovery_escape_seen=False, recovery_trigger_stop_reason='', escape=None,
+        map_time=100., goal_handle=handle,
         gate_status={'enabled': True, 'health_reason': '', 'stop_reason': ''}, gate_status_time=100.,
-        awaiting_gate_enabled=False, obstacle=ObstaclePersistence(), obstacle_retry_seconds=3.,
-        recovery_stage='', recovery_attempts=0, max_recovery_attempts=3, recovery_reason='',
-        selection_future=None, selection_started=0., frontier_worker=Mock(), hold=Mock(), begin_recovery=Mock(),
-        current_goal={'x': 1., 'y': 0.}, pose=lambda: (0., 0.), robot_yaw=lambda: None,
-        fence=lambda: None, open_clearance=lambda: 0., stop=Mock(), report=Mock(),
-        get_parameter=lambda name: SimpleNamespace(value=1200. if name == 'max_run_seconds' else 45.))
-    for m in ('_tick_recovery', '_tick_navigating', '_tick_selecting'):
-        setattr(node, m, MethodType(getattr(FrontierExplorer, m), node))
+        begin_recovery=Mock(), current_goal={'x': 1., 'y': 0.}, pose=lambda: (0., 0.),
+        get_parameter=lambda name: SimpleNamespace(value=1200. if name == 'max_run_seconds' else 45.),
+    )
     return node, handle
 
 

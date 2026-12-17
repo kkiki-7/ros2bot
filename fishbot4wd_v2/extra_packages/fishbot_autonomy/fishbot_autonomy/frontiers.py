@@ -118,7 +118,8 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
     goal_ok = ~inflate(occupied, GOAL_CLEARANCE/resolution) if robot_yaw is not None else True
     if open_clearance > 0:
         goal_ok = goal_ok & ~inflate(occupied, (open_clearance+OPEN_GOAL_EXTRA)/resolution)
-    reach_r, pad = 0.6 / resolution, int(math.ceil(0.6 / resolution))
+    reach_r = 0.6 / resolution
+    reach_r2, pad = reach_r * reach_r, int(math.ceil(reach_r))
     base_valid = reachable & (cost >= 0.25) & goal_ok
     goals = []
     for cells in components(frontier):
@@ -128,9 +129,7 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
         cy_all, cx_all = cells[:, 0], cells[:, 1]
         y0, y1 = max(0, int(cy_all.min()) - pad), min(height, int(cy_all.max()) + pad + 1)
         x0, x1 = max(0, int(cx_all.min()) - pad), min(width, int(cx_all.max()) + pad + 1)
-        mask = np.zeros((y1 - y0, x1 - x0), dtype=bool)
-        mask[cy_all - y0, cx_all - x0] = True
-        ys, xs = np.nonzero(base_valid[y0:y1, x0:x1] & inflate(mask, reach_r))
+        ys, xs = np.nonzero(base_valid[y0:y1, x0:x1])
         if not len(xs):
             continue
         ys, xs = ys + y0, xs + x0
@@ -147,9 +146,14 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
         if not len(xs):
             continue
         min_sq = np.full(len(xs), np.iinfo(np.int64).max, dtype=np.int64)
-        for i in range(0, size, 256):
-            d2 = (ys[:, None] - cy_all[i:i+256])**2 + (xs[:, None] - cx_all[i:i+256])**2
+        step = max(1, 2_000_000 // len(xs))
+        for i in range(0, size, step):
+            d2 = (ys[:, None] - cy_all[i:i+step])**2 + (xs[:, None] - cx_all[i:i+step])**2
             np.minimum(min_sq, d2.min(axis=1), out=min_sq)
+        in_reach = min_sq <= reach_r2
+        ys, xs, min_sq = ys[in_reach], xs[in_reach], min_sq[in_reach]
+        if not len(xs):
+            continue
         distances = np.sqrt(min_sq) * resolution
         scores = cost[ys,xs] + 2*distances
         selected = int(np.argmin(scores))
