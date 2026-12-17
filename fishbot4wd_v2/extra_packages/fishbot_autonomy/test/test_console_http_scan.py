@@ -11,6 +11,7 @@ from unittest.mock import Mock
 import pytest
 
 import test_console_security as tcs
+from web_console import geometry as console_geometry
 
 console = tcs.console
 TOKEN = tcs.TOKEN
@@ -54,7 +55,7 @@ def test_scan_cache_computes_once_per_frame(monkeypatch):
     n = tcs.make_node()
     calls = []
     real = console.compute_scan_world
-    monkeypatch.setattr(console, "compute_scan_world", lambda *a, **k: (calls.append(1), real(*a, **k))[1])
+    monkeypatch.setattr(console_geometry, "compute_scan_world", lambda *a, **k: (calls.append(1), real(*a, **k))[1])
     s1, s2 = make_scan(), make_scan()
     a = n.scan_world_cached(s1, 0.0, 0.0, 0.0)
     b = n.scan_world_cached(s1, 0.0, 0.0, 0.0)
