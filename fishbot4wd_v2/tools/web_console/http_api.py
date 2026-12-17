@@ -115,11 +115,7 @@ def make_handler(node, token):
                     d = self.read_json()
                     requested = "teleop" if d.get("mode") == "teleop" else "locked"
                     message = node.set_mode(d.get("mode", "locked"))
-                    lock = getattr(node, "lock", None)
-                    if hasattr(lock, "__enter__"):
-                        with lock:
-                            cur_mode = node.mode
-                    else:
+                    with node.lock:
                         cur_mode = node.mode
                     self.send_json({"mode": cur_mode, "message": message, "ok": cur_mode == requested})
                 elif self.path == "/api/cmd":

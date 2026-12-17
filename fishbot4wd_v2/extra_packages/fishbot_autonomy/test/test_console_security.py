@@ -128,6 +128,7 @@ def make_node():
 @pytest.fixture
 def server():
     node = Mock()
+    node.lock = threading.RLock()
     node.mode = "locked"
     node.get_live_payload.return_value = {"mode": "locked", "ros_alive": True}
     node.get_map_payload.return_value = {"has_map": False}
@@ -237,7 +238,7 @@ def test_post_valid_json_passes_and_bad_json_is_400(server):
 
 
 def test_handler_has_read_timeout():
-    h = console.make_handler(Mock(), TOKEN)
+    h = console.make_handler(Mock(lock=threading.RLock()), TOKEN)
     assert 0 < h.timeout <= 5.0
 
 

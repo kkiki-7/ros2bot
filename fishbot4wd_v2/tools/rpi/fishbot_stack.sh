@@ -18,7 +18,8 @@ LIN=0.12; ANG=0.45; MAXRUN=60.0
 NAV_COMPOSE=${NAV_COMPOSE:-true}
 ORDER=(laser description mapping nav console)
 
-ros_env() { set +u; source /opt/ros/lyrical/setup.bash; source "$HOME/fishbot_ws/install/setup.bash"; set -u; export ROS_DOMAIN_ID=0
+ros_base_env() { set +u; source /opt/ros/lyrical/setup.bash; set -u; export ROS_DOMAIN_ID=0; }
+ros_env() { ros_base_env; set +u; source "$HOME/fishbot_ws/install/setup.bash"; set -u
   # 2026-12-15 性能方案 P6：ROS 节点日志写到内存盘（RUN 在 tmpfs），减少 SD 卡写入
   export ROS_LOG_DIR="$RUN/roslog"; mkdir -p "$ROS_LOG_DIR"; }
 proc_start() { awk '{print $22}' "/proc/$1/stat" 2>/dev/null; }   # 进程启动时刻（开机后的时钟滴答）
@@ -216,7 +217,7 @@ down() {
   if command -v ros2 >/dev/null 2>&1; then
     timeout -s INT -k 2 5 ros2 daemon stop >/dev/null 2>&1 || true
   elif [[ -f /opt/ros/lyrical/setup.bash ]]; then
-    (set +u; source /opt/ros/lyrical/setup.bash >/dev/null 2>&1; export ROS_DOMAIN_ID=0; timeout -s INT -k 2 5 ros2 daemon stop >/dev/null 2>&1) || true
+    (ros_base_env >/dev/null 2>&1; timeout -s INT -k 2 5 ros2 daemon stop >/dev/null 2>&1) || true
   fi
   return 0
 }

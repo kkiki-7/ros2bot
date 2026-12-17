@@ -70,6 +70,7 @@ def test_scan_cache_computes_once_per_frame(monkeypatch):
 @pytest.fixture
 def srv():
     node = Mock()
+    node.lock = threading.RLock()
     node.mode = "locked"
     node.get_live_payload.return_value = {"mode": "locked", "scan_world": [[1.23, 4.56]]}
     node.get_map_payload.return_value = {"has_map": False}
@@ -85,7 +86,7 @@ def srv():
 
 
 def test_handler_is_http11_with_timeout():
-    h = console.make_handler(Mock(), TOKEN)
+    h = console.make_handler(Mock(lock=threading.RLock()), TOKEN)
     assert h.protocol_version == "HTTP/1.1"
     assert 0 < h.timeout <= 60
 
