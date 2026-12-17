@@ -118,17 +118,22 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
     goal_ok = ~inflate(occupied, GOAL_CLEARANCE/resolution) if robot_yaw is not None else True
     if open_clearance > 0:
         goal_ok = goal_ok & ~inflate(occupied, (open_clearance+OPEN_GOAL_EXTRA)/resolution)
+    reach_r, pad = 0.6 / resolution, int(math.ceil(0.6 / resolution))
+    base_valid = reachable & (cost >= 0.25) & goal_ok
     goals = []
     for cells in components(frontier):
         size = len(cells)
         if size < 5:
             continue
-        mask = np.zeros_like(free)
-        mask[cells[:,0],cells[:,1]] = True
-        valid = reachable & inflate(mask,0.6/resolution) & (cost >= 0.25) & goal_ok
-        ys, xs = np.nonzero(valid)
+        cy_all, cx_all = cells[:, 0], cells[:, 1]
+        y0, y1 = max(0, int(cy_all.min()) - pad), min(height, int(cy_all.max()) + pad + 1)
+        x0, x1 = max(0, int(cx_all.min()) - pad), min(width, int(cx_all.max()) + pad + 1)
+        mask = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+        mask[cy_all - y0, cx_all - x0] = True
+        ys, xs = np.nonzero(base_valid[y0:y1, x0:x1] & inflate(mask, reach_r))
         if not len(xs):
             continue
+        ys, xs = ys + y0, xs + x0
         mx, my = (xs+0.5)*resolution, (ys+0.5)*resolution
         world_x, world_y = ox+c*mx-s*my, oy+s*mx+c*my
         # Manhattan path length can exceed 25 cm while the actual goal lies
@@ -141,9 +146,11 @@ def find_frontiers(data, width, height, resolution, origin, robot, blacklist=(),
         ys, xs = ys[eligible], xs[eligible]
         if not len(xs):
             continue
-        distances = np.full(len(xs),np.inf)
-        for cy,cx in cells:
-            distances = np.minimum(distances, np.hypot(ys-cy,xs-cx)*resolution)
+        min_sq = np.full(len(xs), np.iinfo(np.int64).max, dtype=np.int64)
+        for i in range(0, size, 256):
+            d2 = (ys[:, None] - cy_all[i:i+256])**2 + (xs[:, None] - cx_all[i:i+256])**2
+            np.minimum(min_sq, d2.min(axis=1), out=min_sq)
+        distances = np.sqrt(min_sq) * resolution
         scores = cost[ys,xs] + 2*distances
         selected = int(np.argmin(scores))
         x, y = int(xs[selected]), int(ys[selected])
