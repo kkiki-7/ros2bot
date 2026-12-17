@@ -312,8 +312,8 @@ float FishBotConfig::load_positive_float_(const char *key, const char *default_s
     const float sanitized = sanitize_positive_param(raw, fallback);
     if (sanitized != raw)
     {
-        fishlog_debug("config", "invalid %s=%.6f, fallback=%.6f",
-                      key, static_cast<double>(raw), static_cast<double>(fallback));
+        FISHLOG_WARN("config", "invalid %s=%.6f, fallback=%.6f",
+                     key, static_cast<double>(raw), static_cast<double>(fallback));
     }
     return sanitized;
 }

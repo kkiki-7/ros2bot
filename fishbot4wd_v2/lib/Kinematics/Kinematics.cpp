@@ -78,6 +78,12 @@ void Kinematics::TransAngleInPI(float angle, float &out_angle)
  */
 void Kinematics::set_motor_param(uint8_t id, uint32_t speed_factor)
 {
+    if (id >= kMaxMotors)
+    {
+        FISHLOG_WARN("kinematics", "set_motor_param: invalid motor id=%u (max=%u)",
+                     static_cast<unsigned>(id), static_cast<unsigned>(kMaxMotors));
+        return;
+    }
     motor_param_[id].id = id;                           // 记录编号
     motor_param_[id].speed_factor = speed_factor;       // 记录速度因子（本工程由配置传入 ×1000）
     motor_param_[id].last_encoder_tick = 0;             // 上次脉冲数清零（第一次计算时用）
@@ -328,6 +334,12 @@ void Kinematics::set_motion_model(motion_model_t model)
  */
 float Kinematics::motor_speed(uint8_t id)
 {
+    if (id >= kMaxMotors)
+    {
+        FISHLOG_WARN("kinematics", "motor_speed: invalid motor id=%u (max=%u)",
+                     static_cast<unsigned>(id), static_cast<unsigned>(kMaxMotors));
+        return 0.0f;
+    }
     return motor_param_[id].motor_speed;   // 供 PID 和调试话题使用
 }
 

@@ -84,8 +84,11 @@ typedef struct
 
 class Kinematics
 {
+public:
+    static constexpr uint8_t kMaxMotors = 4;
+
 private:
-    motor_param_t motor_param_[4];
+    motor_param_t motor_param_[kMaxMotors];
     odom_t odom_;          // 里程计数据
     float wheel_distance_; // 轮子间距,四轮/两轮差速使用
     float wheel_distance_a_and_b_; // 轮子间距a和b方向

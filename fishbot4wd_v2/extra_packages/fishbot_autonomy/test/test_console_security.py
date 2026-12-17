@@ -90,6 +90,7 @@ def make_node():
     n = object.__new__(Console)
     n.lock = threading.RLock()
     n.pub_lock = threading.RLock()
+    n._nav_goal_lock = threading.Lock()
     n.estop_epoch = 0
     n.ros_heartbeat = time.monotonic()
     n.keepout_info_time = None

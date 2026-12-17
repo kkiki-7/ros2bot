@@ -13,7 +13,7 @@ psi=$(awk -F"avg60=" '/^some/{split($2,a," "); print a[1]}' /proc/pressure/cpu 2
 cpu=$(top -bn2 -d1 | awk '/^%Cpu/{i=$8} END{printf "%.0f", 100-i}')
 
 hz() {  # hz <话题> -> 平均频率（无数据输出 0）
-  timeout 8 ros2 topic hz "$1" 2>/dev/null | awk '/average rate/{r=$3} END{print (r==""?0:r)}'
+  timeout -s INT -k 2 8 ros2 topic hz "$1" 2>/dev/null | awk '/average rate/{r=$3} END{print (r==""?0:r)}'
 }
 echo "== 话题频率（各约 8 s）"
 for spec in "/scan 9" "/odom 18" "/imu 18" "/odometry/filtered 17"; do
@@ -55,16 +55,16 @@ echo "  占用前 5 的进程："; ps -eo pcpu,rss,comm --sort=-pcpu | head -6 |
 echo "== 安全状态"
 gate_locked=0
 # 系统忙时 ros2 命令行启动就要好几秒，给 15 s
-timeout 15 ros2 topic echo --once /autonomy/gate_status 2>/dev/null | head -1 | grep -q '"enabled": false' && gate_locked=1
+timeout -s INT -k 2 15 ros2 topic echo --once /autonomy/gate_status 2>/dev/null | head -1 | grep -q '"enabled": false' && gate_locked=1
 judge "门控锁死（enabled=false）" "(( gate_locked == 1 ))"
 pubs=$(ros2 topic info /cmd_vel 2>/dev/null | awk '/Publisher count/{print $3}')
 # 禁行带（防台阶跌落）在位：导航栈运行时，两个禁行带节点必须 active，且 /costmap_filter_info 有数据
 if ros2 node list 2>/dev/null | grep -qx /planner_server; then
   ko=1
   for n in filter_mask_server costmap_filter_info_server; do
-    timeout 10 ros2 lifecycle get /$n 2>/dev/null | grep -q '^active' || ko=0
+    timeout -s INT -k 2 10 ros2 lifecycle get /$n 2>/dev/null | grep -q '^active' || ko=0
   done
-  timeout 10 ros2 topic echo --once --qos-durability transient_local --qos-reliability reliable \
+  timeout -s INT -k 2 10 ros2 topic echo --once --qos-durability transient_local --qos-reliability reliable \
     /costmap_filter_info >/dev/null 2>&1 || ko=0
   judge "禁行带在位（两个节点 active 且 /costmap_filter_info 有数据）" "(( ko == 1 ))"
 else

@@ -85,6 +85,7 @@ INITIALPOSE_MAX_ABS_XY = 1000.0    # m，防止异常超大坐标
 INITIALPOSE_MAX_ABS_YAW = 100.0    # rad，防止异常超大偏航角
 INITIALPOSE_COV_XY = 0.25          # x/y 方差 (0.5 m)^2
 INITIALPOSE_COV_YAW = 0.0685       # yaw 方差 (~15 deg)^2
+INITIALPOSE_NOT_LOCKED_PREFIX = "当前非锁死状态，禁止重定位"
 # --- 鉴权 / HTTP 限制
 TOKEN_HEADER = "X-Fishbot-Token"
 TOKEN_FILE = Path.home() / ".fishbot" / "console_token"
@@ -901,7 +902,6 @@ updateSliders(); updateModeUI();
 class FishbotWebConsole(Node):
     _scan_cache = None  # (scan, (lx, ly, lyaw), points)；单实例，类属性即默认值
     _scan_cache_lock = threading.Lock()
-    _nav_goal_lock = threading.Lock()
 
     def __init__(self):
         super().__init__("fishbot_web_console")
@@ -1172,11 +1172,14 @@ class FishbotWebConsole(Node):
     def set_mode(self, mode):
         mode = "teleop" if mode == "teleop" else "locked"
         msg = ""
-        if self.nav["state"] in ("sending", "active"):
+        with self.lock:
+            nav_active = self.nav["state"] in ("sending", "active")
+        if nav_active:
             self.finish_nav("canceled", "切换模式，导航已取消")
             msg = "导航已取消"
         if mode == "teleop":
-            epoch = self.estop_epoch
+            with self.lock:
+                epoch = self.estop_epoch
             # 阻塞的服务调用必须在 pub_lock 之外做，避免卡住执行器线程里的 teleop_tick
             locked, why = self.ensure_gate_locked()
             if not locked:
@@ -1235,7 +1238,8 @@ class FishbotWebConsole(Node):
     def estop(self):
         with self.lock:
             self.estop_epoch += 1
-        if self.nav["state"] in ("sending", "active"):
+            nav_active = self.nav["state"] in ("sending", "active")
+        if nav_active:
             self.finish_nav("canceled", "急停：导航已取消")
         with self.lock:
             self.mode = "locked"
@@ -1246,6 +1250,16 @@ class FishbotWebConsole(Node):
     # ------------------------------------------------------------------ 重定位（AMCL /initialpose）
     def send_initial_pose(self, x, y, yaw=0.0):
         """发布 /initialpose 供 AMCL 重定位；绝不改动门控状态、不发 /cmd_vel、不启用运动。"""
+        with self.lock:
+            cur_mode = self.mode
+            gate_enabled = bool(self.gate.get("enabled", False))
+        if cur_mode != "locked" or gate_enabled:
+            reasons = []
+            if cur_mode != "locked":
+                reasons.append(f"当前模式为 {cur_mode}")
+            if gate_enabled:
+                reasons.append("门控已放行（enabled=True）")
+            return False, f"{INITIALPOSE_NOT_LOCKED_PREFIX}（{'，'.join(reasons)}），请先切回锁定模式并确保门控锁死", None
         if x is None or y is None or yaw is None or any(isinstance(v, bool) for v in (x, y, yaw)):
             return False, "初始位姿参数无效（需提供有限数值 x, y, yaw）", None
         try:
@@ -1336,9 +1350,13 @@ class FishbotWebConsole(Node):
                 return False, "门控已被自主探索等其他程序放行，请先停止探索或按急停后再点选导航"
 
             # 1) 退出遥控，确保 /cmd_vel 只剩 velocity_gate 一个发布者
-            if self.mode == "teleop":
-                with self.lock:
+            was_teleop = False
+            with self.lock:
+                if self.mode == "teleop":
                     self.mode = "locked"
+                    self.cmd_vx = self.cmd_wz = 0.0
+                    was_teleop = True
+            if was_teleop:
                 self.release_cmd_pub()
                 time.sleep(0.3)  # 等 DDS 注销发布者，否则门控会报 other cmd_vel publishers
 
@@ -1392,13 +1410,22 @@ class FishbotWebConsole(Node):
             holder = {}
 
             def on_sent(future):
-                holder["handle"] = future.result()
-                accepted.set()
+                try:
+                    holder["handle"] = future.result()
+                except Exception as exc:  # noqa: BLE001
+                    holder["error"] = exc
+                    self.get_logger().error(f"发送导航目标回调异常：{exc!r}")
+                finally:
+                    accepted.set()
 
             send_future = self.nav_client.send_goal_async(
                 goal, feedback_callback=lambda fb, s=seq: self.on_nav_feedback(s, fb))
             send_future.add_done_callback(on_sent)
             if not accepted.wait(3.0) or holder.get("handle") is None or not holder["handle"].accepted:
+                if "error" in holder:
+                    err_msg = f"发送导航目标失败：{holder['error']}"
+                    self.finish_nav("failed", err_msg, seq=seq)
+                    return False, err_msg
                 self.finish_nav("rejected", "Nav2 拒绝了该目标（bt_navigator 未激活？）", seq=seq)
                 return False, "Nav2 拒绝了该目标"
             handle = holder["handle"]
@@ -1520,7 +1547,9 @@ class FishbotWebConsole(Node):
         return getattr(self, "_planner_name", None)
 
     def cancel_nav(self):
-        if self.nav["state"] in ("sending", "active"):
+        with self.lock:
+            nav_active = self.nav["state"] in ("sending", "active")
+        if nav_active:
             self.finish_nav("canceled", "已手动取消导航，门控已重新锁死")
         return True
 
@@ -1755,7 +1784,13 @@ def make_handler(node, token):
                     d = self.read_json()
                     requested = "teleop" if d.get("mode") == "teleop" else "locked"
                     message = node.set_mode(d.get("mode", "locked"))
-                    self.send_json({"mode": node.mode, "message": message, "ok": node.mode == requested})
+                    lock = getattr(node, "lock", None)
+                    if hasattr(lock, "__enter__"):
+                        with lock:
+                            cur_mode = node.mode
+                    else:
+                        cur_mode = node.mode
+                    self.send_json({"mode": cur_mode, "message": message, "ok": cur_mode == requested})
                 elif self.path == "/api/cmd":
                     d = self.read_json()
                     node.set_cmd(d.get("vx", 0.0), d.get("wz", 0.0))
@@ -1775,7 +1810,10 @@ def make_handler(node, token):
                     if ok:
                         self.send_json({"ok": True, "pose": pose})
                     else:
-                        self.send_json({"ok": False, "error": err}, HTTPStatus.BAD_REQUEST)
+                        status = (HTTPStatus.CONFLICT
+                                  if err.startswith(INITIALPOSE_NOT_LOCKED_PREFIX)
+                                  else HTTPStatus.BAD_REQUEST)
+                        self.send_json({"ok": False, "error": err}, status)
                 elif self.path == "/api/nav_cancel":
                     self.read_json()
                     node.cancel_nav()
