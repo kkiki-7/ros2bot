@@ -47,6 +47,16 @@ def _install_ros_stubs():
     sys.modules["lifecycle_msgs.msg"].State.PRIMARY_STATE_ACTIVE = 3
     sys.modules["geometry_msgs.msg"].Twist = lambda: types.SimpleNamespace(
         linear=types.SimpleNamespace(x=0.0), angular=types.SimpleNamespace(z=0.0))
+    sys.modules["geometry_msgs.msg"].PoseWithCovarianceStamped = lambda: types.SimpleNamespace(
+        header=types.SimpleNamespace(frame_id="", stamp=None),
+        pose=types.SimpleNamespace(
+            pose=types.SimpleNamespace(
+                position=types.SimpleNamespace(x=0.0, y=0.0, z=0.0),
+                orientation=types.SimpleNamespace(x=0.0, y=0.0, z=0.0, w=1.0),
+            ),
+            covariance=[0.0] * 36,
+        ),
+    )
 
 
 try:
@@ -97,6 +107,8 @@ def make_node():
     n.explore_cli = Mock(service_is_ready=Mock(return_value=False))
     n.gate_cli = Mock()
     n.get_logger = lambda: Mock()
+    n.get_clock = lambda: Mock(now=Mock(return_value=Mock(to_msg=Mock(return_value="stamp"))))
+    n.initialpose_pub = Mock()
 
     def create_publisher(*_a, **_k):
         p = FakePub(n.violations)
@@ -486,3 +498,89 @@ def test_startup_reset_gate_max_run():
     n.gate = {"known": True, "enabled": True}              # 门控正在运行不动
     assert console.reset_gate_max_run_on_startup(n, wait_s=1.0) is False
     n.set_gate_max_run.assert_not_called()
+
+
+# ---------------------------------------------------------------- 重定位（/initialpose）
+def test_initialpose_http_auth_and_validation(server):
+    port, node = server
+    node.send_initial_pose.return_value = (True, "", {"x": 1.25, "y": -0.5, "yaw": 1.57})
+    # 无口令 / 错口令 / 错误 Content-Type 均拒绝且不调用后端
+    assert request(port, "POST", "/api/initialpose", b'{"x":1,"y":2,"yaw":0}',
+                   {"Content-Type": "application/json"})[0] == 403
+    assert request(port, "POST", "/api/initialpose", b'{"x":1,"y":2,"yaw":0}',
+                   {"Content-Type": "application/json", console.TOKEN_HEADER: "bad"})[0] == 403
+    assert request(port, "POST", "/api/initialpose", b'{"x":1,"y":2,"yaw":0}',
+                   {"Content-Type": "text/plain", console.TOKEN_HEADER: TOKEN})[0] == 415
+    node.send_initial_pose.assert_not_called()
+
+    # 合法请求
+    status, data = request(port, "POST", "/api/initialpose",
+                           b'{"x":1.25,"y":-0.5,"yaw":1.57}', JSON_H)
+    assert status == 200
+    payload = json.loads(data.decode("utf-8"))
+    assert payload == {"ok": True, "pose": {"x": 1.25, "y": -0.5, "yaw": 1.57}}
+    node.send_initial_pose.assert_called_once_with(1.25, -0.5, 1.57)
+
+    # 后端校验失败返回 400
+    node.send_initial_pose.return_value = (False, "初始位姿超出合理范围", None)
+    status, data = request(port, "POST", "/api/initialpose",
+                           b'{"x":9999,"y":0,"yaw":0}', JSON_H)
+    assert status == 400
+    assert json.loads(data.decode("utf-8")) == {"ok": False, "error": "初始位姿超出合理范围"}
+
+
+def test_send_initial_pose_publishes_standard_msg_without_touching_motion():
+    import math
+    n = make_node()
+    ok, err, pose = n.send_initial_pose(2.0, -1.5, math.pi / 2)
+    assert ok is True and err == ""
+    assert pose == {"x": 2.0, "y": -1.5, "yaw": pytest.approx(math.pi / 2)}
+    n.initialpose_pub.publish.assert_called_once()
+    msg = n.initialpose_pub.publish.call_args[0][0]
+    assert msg.header.frame_id == "map"
+    assert msg.pose.pose.position.x == pytest.approx(2.0)
+    assert msg.pose.pose.position.y == pytest.approx(-1.5)
+    assert msg.pose.pose.orientation.z == pytest.approx(math.sin(math.pi / 4))
+    assert msg.pose.pose.orientation.w == pytest.approx(math.cos(math.pi / 4))
+    cov = list(msg.pose.covariance)
+    assert len(cov) == 36
+    assert cov[0] == pytest.approx(0.25)
+    assert cov[7] == pytest.approx(0.25)
+    assert cov[35] == pytest.approx(0.0685)
+    assert sum(1 for i, v in enumerate(cov) if i not in (0, 7, 35) and v != 0.0) == 0
+    # 安全红线：不改动模式、不创建 /cmd_vel 发布者、不触发门控或探索服务
+    assert n.mode == "locked"
+    assert n.cmd_pub is None and n.created == []
+    n.gate_cli.call_async.assert_not_called()
+    n.explore_cli.call_async.assert_not_called()
+
+
+@pytest.mark.parametrize("x,y,yaw", [
+    (None, 0.0, 0.0),
+    (0.0, None, 0.0),
+    (0.0, 0.0, None),
+    (True, 0.0, 0.0),
+    ("abc", 0.0, 0.0),
+    (float("nan"), 0.0, 0.0),
+    (0.0, float("inf"), 0.0),
+    (0.0, 0.0, float("-inf")),
+    (1001.0, 0.0, 0.0),
+    (0.0, -1001.0, 0.0),
+    (0.0, 0.0, 101.0),
+])
+def test_send_initial_pose_rejects_invalid_values(x, y, yaw):
+    n = make_node()
+    ok, err, pose = n.send_initial_pose(x, y, yaw)
+    assert ok is False and err and pose is None
+    n.initialpose_pub.publish.assert_not_called()
+
+
+def test_html_page_includes_reloc_controls(server):
+    port, _ = server
+    status, data = request(port, "GET", "/")
+    html = data.decode("utf-8")
+    assert status == 200
+    assert "btnReloc" in html
+    assert "enterRelocTool()" in html
+    assert "/api/initialpose" in html
+    assert "请观察红色激光点是否与地图墙体对齐" in html
