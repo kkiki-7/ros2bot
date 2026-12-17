@@ -63,6 +63,8 @@ def test_escape_budget_expiry_clears_escaping_and_goes_quiet(gate):
     with patch(MONO, return_value=start):
         assert service(gate.on_escape, True).success
     assert gate.escaping
+    tick_at(gate, start + 0.05)        # 正常拍一次进入脱困周期，清掉 disabled_since
+    assert gate.escaping and gate.disabled_since is None
     gate.publisher.publish.reset_mock()
 
     # 预算到期：当拍锁死并清理脱困状态
