@@ -44,8 +44,16 @@ class BaseLidarParser:
         self.range_max = 16.0
         self.get_time_stamp = None  # 用于获取时间戳的函数
 
+    @staticmethod
+    def _has_complete_samples(frame):
+        """检查帧头与采样区长度是否足够，防止残包/短包越界。"""
+        if not frame or len(frame) < 10:
+            return False
+        lsn = frame[3]
+        return lsn > 0 and len(frame) >= 10 + lsn * 2
+
     def check_frame_checksum(self, frame):
-        if len(frame) < 10:
+        if not frame or len(frame) < 10:
             return False
         check_data = frame[0:8] + frame[10:]
         if len(check_data) % 2 != 0:
@@ -59,9 +67,13 @@ class BaseLidarParser:
         return checksum == struct.unpack('<H', frame[8:10])[0]
 
     def check_is_header_frame(self, frame):
+        if not frame or len(frame) < 4:
+            return False
         return (frame[2] & 0x01) == 0x01 and frame[3] == 0x01
 
     def put_raw_frame(self, frame):
+        if not self._has_complete_samples(frame):
+            return
         if not self.check_frame_checksum(frame):
             return
         if self.check_is_header_frame(frame):

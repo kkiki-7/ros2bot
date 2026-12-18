@@ -87,6 +87,8 @@ class LidarX2KParser(BaseLidarParser):
 
     def put_raw_frame(self, frame, trusted=False):
         """trusted=True 表示该包已由 X2KStreamFramer 校验过，不再重复校验。"""
+        if not self._has_complete_samples(frame):
+            return
         if not trusted and not X2KStreamFramer.valid_packet(frame):
             return
         if self.check_is_header_frame(frame):
@@ -164,6 +166,8 @@ class LidarX2KParser(BaseLidarParser):
 
     def add_frame_data(self, frame, trusted=False):
         # numpy 整包向量化，结果与旧版逐点算法逐位一致
+        if not self._has_complete_samples(frame):
+            return
         if not trusted and not X2KStreamFramer.valid_packet(frame):
             return
         if self.scan_data_buffer.points + frame[3] > 4096:

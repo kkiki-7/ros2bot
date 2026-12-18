@@ -29,9 +29,13 @@ class LidarM1C1Parser(BaseLidarParser):
         self.scan_start_time = None  # 扫描开始时间戳
 
     def check_is_header_frame(self, frame):
+        if not frame or len(frame) < 4:
+            return False
         return frame[2:4] == b'\x01\x01'
 
     def add_frame_data(self, frame):
+        if not self._has_complete_samples(frame):
+            return
         lsn = frame[3]
         fsa = struct.unpack('<H', frame[4:6])[0]
         lsa = struct.unpack('<H', frame[6:8])[0]
@@ -60,6 +64,8 @@ class LidarM1C1Parser(BaseLidarParser):
 
 class LidarX2Parser(BaseLidarParser):
     def add_frame_data(self, frame):
+        if not self._has_complete_samples(frame):
+            return
         lsn = frame[3]
         fsa = struct.unpack('<H', frame[4:6])[0]
         lsa = struct.unpack('<H', frame[6:8])[0]
@@ -88,6 +94,8 @@ class LidarX2Parser(BaseLidarParser):
 
 class LidarX2NParser(BaseLidarParser):
     def add_frame_data(self, frame):
+        if not self._has_complete_samples(frame):
+            return
         lsn = frame[3]
         if frame[2] & 0x01 == 0x00:
             pass  # 普通点云包

@@ -90,6 +90,11 @@ class FishBotLaserDriverNode(Node):
         self.x2k_stream = X2KStreamFramer()
         self.max_buffer_size = 4096  # 最大缓冲区大小，防止无限增长
         self.protocol_mode = None  # None: 未确定, 'tcp': TCP模式, 'udp': UDP模式
+        self.tcp_sock = None
+        self.udp_sock = None
+        self.conn = None
+        self.ser = None
+        self._node_destroyed = False
         self.driver_type = self.get_parameter('protocol').value
         if self.driver_type == 'serial':
             self._init_serial()
@@ -157,37 +162,60 @@ class FishBotLaserDriverNode(Node):
                 target=self._rx_loop, name='ydlidar_tcp_rx', daemon=True)
             self._rx_thread.start()
 
+    def _close_resource(self, attr_name):
+        res = getattr(self, attr_name, None)
+        if res is not None:
+            try:
+                res.close()
+            except Exception:
+                pass
+            setattr(self, attr_name, None)
+
     def destroy_node(self):
-        """先让接收线程退出，再销毁节点。"""
-        self._rx_stop.set()
-        thread = self._rx_thread
-        if thread is not None and thread is not threading.current_thread():
-            thread.join(timeout=2.0)
-        self._rx_thread = None
-        return super().destroy_node()
+        """停止接收线程、关闭全部网络/串口资源并销毁节点（可重复调用）。"""
+        result = True
+        try:
+            self._rx_stop.set()
+            thread = self._rx_thread
+            self._rx_thread = None
+            if thread is not None and thread is not threading.current_thread():
+                thread.join(timeout=2.0)
+        finally:
+            with self._rx_lock:
+                self._close_resource('conn')
+                self._close_resource('tcp_sock')
+                self._close_resource('udp_sock')
+                self._close_resource('ser')
+                self.protocol_mode = None
+            if not getattr(self, '_node_destroyed', False):
+                self._node_destroyed = True
+                result = super().destroy_node()
+        return result
 
     def _rx_loop(self):
         """TCP 接收线程：select 等监听/连接 socket（0.2 s 超时），accept、recv、解析、发布都在此完成。"""
         while not self._rx_stop.is_set():
             try:
-                socks = []
-                conn = self.conn
-                if conn is not None:
-                    socks.append(conn)
-                elif self.protocol_mode is None:
-                    socks.append(self.tcp_sock)
+                with self._rx_lock:
+                    socks = []
+                    if self.conn is not None:
+                        socks.append(self.conn)
+                    elif self.protocol_mode is None and self.tcp_sock is not None:
+                        socks.append(self.tcp_sock)
                 if not socks:
-                    # 已确定为 UDP/其他模式：本线程无事可做
+                    # 已确定为 UDP/其他模式或资源已关闭：本线程无事可做
                     self._rx_stop.wait(0.2)
                     continue
                 readable, _, _ = select.select(socks, [], [], 0.2)
+                if self._rx_stop.is_set():
+                    break
                 with self._rx_lock:
                     if self.conn is None:
                         if readable and self.protocol_mode is None:
-                            self._accept_connection()
+                            self._accept_connection_locked()
                     else:
                         # 可读（含对端关闭）或超时（用于 5 s 无数据检测）都走同一处理
-                        self.process_data()
+                        self._process_data_locked()
             except (OSError, ValueError):
                 # socket 已被关闭/重置：稍等再重试，避免空转
                 self._rx_stop.wait(0.05)
@@ -247,8 +275,8 @@ class FishBotLaserDriverNode(Node):
             return
         
         # 检查是否有 TCP 连接
-        try:
-            if self.conn is None:
+        if self.conn is None and self.tcp_sock is not None:
+            try:
                 self.conn, addr = self.tcp_sock.accept()
                 self.conn.setblocking(False)
                 self.protocol_mode = 'tcp'
@@ -256,22 +284,23 @@ class FishBotLaserDriverNode(Node):
                 self.last_connection_time = time.time()
                 self.last_data_time = time.monotonic()
                 return
-        except BlockingIOError:
-            pass
-        
+            except BlockingIOError:
+                pass
+
         # 检查是否有 UDP 数据
-        try:
-            data, addr = self.udp_sock.recvfrom(4096)
-            if data:
-                self.protocol_mode = 'udp'
-                self.get_logger().info(f"检测到UDP数据，使用UDP协议: {addr}")
-                self.last_connection_time = time.time()
-                # 将数据添加到缓冲区
-                self.data_buffer += data
-                self.data_timer.reset()  # UDP 由定时器轮询接收
-                return
-        except BlockingIOError:
-            pass
+        if self.udp_sock is not None:
+            try:
+                data, addr = self.udp_sock.recvfrom(4096)
+                if data:
+                    self.protocol_mode = 'udp'
+                    self.get_logger().info(f"检测到UDP数据，使用UDP协议: {addr}")
+                    self.last_connection_time = time.time()
+                    # 将数据添加到缓冲区
+                    self.data_buffer += data
+                    self.data_timer.reset()  # UDP 由定时器轮询接收
+                    return
+            except BlockingIOError:
+                pass
         
         # A single timer is created in __init__; never create one per poll.
 
@@ -287,7 +316,10 @@ class FishBotLaserDriverNode(Node):
                 self.conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
             except OSError:
                 pass  # 连接已失效，直接关闭
-            self.conn.close()
+            try:
+                self.conn.close()
+            except OSError:
+                pass
         self.conn = None
         self.protocol_mode = None
         self.data_buffer.clear()
@@ -297,13 +329,19 @@ class FishBotLaserDriverNode(Node):
         self.get_logger().warning('TCP disconnected; waiting for laser board reconnect')
 
     def report_transport(self):
+        with self._rx_lock:
+            mode = self.protocol_mode
+            nbytes = self.network_bytes
+            packets = self.valid_packets
+            age = time.monotonic() - self.last_data_time
+            max_gap = self.max_receive_gap
+            self.network_bytes = self.valid_packets = 0
+            self.max_receive_gap = 0.0
         self.get_logger().info(
-            f'transport={self.protocol_mode} bytes/3s={self.network_bytes} '
-            f'packets/3s={self.valid_packets} '
-            f'last_data_age={time.monotonic()-self.last_data_time:.3f}s '
-            f'max_receive_gap={self.max_receive_gap:.3f}s')
-        self.network_bytes = self.valid_packets = 0
-        self.max_receive_gap = 0.0
+            f'transport={mode} bytes/3s={nbytes} '
+            f'packets/3s={packets} '
+            f'last_data_age={age:.3f}s '
+            f'max_receive_gap={max_gap:.3f}s')
 
     def process_data(self):
         with self._rx_lock:
@@ -360,6 +398,8 @@ class FishBotLaserDriverNode(Node):
             
             # UDP 模式
             elif self.protocol_mode == 'udp':
+                if not self.udp_sock:
+                    return
                 try:
                     # 循环接收 UDP 数据，直到没有数据可接收
                     for _ in range(16):
@@ -367,7 +407,7 @@ class FishBotLaserDriverNode(Node):
                         if data:
                             self.data_buffer += data
                 except BlockingIOError:
-                    pass   
+                    pass
 
         if self.laser_type == LidarType.LIDAR_TYPE_X2K:
             # 以数据到达时刻作为这批包的观测时间（用于圈结束时刻估计）
@@ -404,7 +444,11 @@ class FishBotLaserDriverNode(Node):
             self.data_buffer = self.data_buffer[next_header_pos:]
 
 
-    def parse_frame(self,frame):
+    def parse_frame(self, frame):
+        with self._rx_lock:
+            self._parse_frame_locked(frame)
+
+    def _parse_frame_locked(self, frame):
         if len(frame) < 4:
             return
         # 连接成功后5s内应该收到雷达类型信息
