@@ -13,19 +13,30 @@ from verify_config_service import function_source
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--src-dir', type=Path, help='Optional firmware src/ directory for red proof')
     parser.add_argument('--source', type=Path)
     parser.add_argument('--audit-only', action='store_true')
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    control_src = root / 'src/control_loop.cpp'
-    snapshot_src = root / 'src/sensor_snapshot.cpp'
-    pid_src = root / 'src/pid_handoff.cpp'
-    slow_io_src = root / 'src/slow_io.cpp'
-    transport_src = root / 'src/transport_uros.cpp'
-    fault_src = root / 'src/fault_manager.cpp'
-    fishbot_src = root / 'src/fishbot.cpp'
+    src_dir = args.src_dir.resolve() if args.src_dir else root / 'src'
+    control_src = src_dir / 'control_loop.cpp'
+    snapshot_src = src_dir / 'sensor_snapshot.cpp'
+    pid_src = src_dir / 'pid_handoff.cpp'
+    slow_io_src = src_dir / 'slow_io.cpp'
+    transport_src = src_dir / 'transport_uros.cpp'
+    fault_src = src_dir / 'fault_manager.cpp'
+    fishbot_src = src_dir / 'fishbot.cpp'
     all_sources = (fishbot_src, fault_src, snapshot_src, pid_src, control_src, transport_src, slow_io_src)
+    missing = [str(p) for p in all_sources if not p.is_file()]
+    if missing:
+        args.output_dir.mkdir(parents=True, exist_ok=False)
+        now = datetime.datetime.now().astimezone().isoformat()
+        report = {'started': now, 'ended': now, 'error': 'missing required firmware sources: ' + ', '.join(missing),
+                  'returncode': 1, 'status': 'FAIL'}
+        (args.output_dir / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+        print(json.dumps(report, indent=2))
+        return 1
     all_text = '\n'.join(p.read_text(encoding='utf-8') for p in all_sources)
     control = function_source(control_src, 'static void run_control_cycle(') + function_source(control_src, 'void loop_fishbot_control()')
     snapshot = function_source(snapshot_src, 'void update_sensor_snapshot(')

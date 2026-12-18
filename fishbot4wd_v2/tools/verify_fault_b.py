@@ -56,7 +56,7 @@ def main():
         assert "read_imu_only_snapshot(snapshot)" in callback, "回调必须在编码器快照不可用时回退到 IMU 独立取样"
         assert "imu.isEnable" not in callback and "imu.getImuDriverData" not in callback and "rmw_uros_epoch_millis()" not in callback
         report["suites"]["imu_only"] = build_and_run(
-            base + ["-DFISHBOT_NATIVE_TEST=1", "-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"),
+            base + ["-DFISHBOT_NATIVE_TEST=1", "-pthread", "-I", str(scratch), "-I", str(root / "include"), "-I", str(root / "lib/Imu"),
                     str(root / "test/native_sensor_snapshot/test_imu_only.cpp"), "-o", str(scratch / "imu_only")],
             scratch / "imu_only", args.output_dir, "imu_only")
     failed = any(s["returncode"] != 0 for s in report["suites"].values())

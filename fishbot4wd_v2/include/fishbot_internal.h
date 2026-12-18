@@ -2,31 +2,10 @@
 #define __FISHBOT_INTERNAL_H__
 
 #include "fishbot.h"
+#include "fishbot_types.h"
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
-
-static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
-
-struct MotionCommand {
-    float wheel[4] = {0, 0, 0, 0};
-    uint32_t received_ms = 0;
-    uint32_t epoch = 0;
-    bool valid = false;
-};
-
-struct SensorSnapshot {
-    odom_t odom;
-    float wheel[4];
-    imu_t imu;
-    int64_t stamp_ms;
-    int64_t imu_stamp_ms;
-    uint32_t captured_ms;
-    bool outputs_zero;
-    bool imu_valid;
-    bool valid;
-    uint32_t fault_epoch;
-};
 
 // 硬件与全局对象（fishbot.cpp）
 extern PidController pid_controller[4];

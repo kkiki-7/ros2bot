@@ -9,13 +9,7 @@
 // command snapshot; the motor task independently enforces the timeout even
 // when WiFi, executor, or the host stops making progress.
 #ifdef FISHBOT_NATIVE_TEST
-static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
-struct MotionCommand {
-    float wheel[4] = {0, 0, 0, 0};
-    uint32_t received_ms = 0;
-    uint32_t epoch = 0;
-    bool valid = false;
-};
+#include "fishbot_types.h"
 #endif
 static_assert(ATOMIC_INT_LOCK_FREE == 2, "Control invalidation requires lock-free atomics");
 std::atomic<uint32_t> motion_command_epoch{0};

@@ -7,18 +7,8 @@
 // Control owns kinematics; transport owns Wire/IMU/display after setup.
 // Only fixed-size odom/wheel data crosses cores. No rmw context access here.
 #ifdef FISHBOT_NATIVE_TEST
-struct SensorSnapshot {
-    odom_t odom;
-    float wheel[4];
-    imu_t imu;
-    int64_t stamp_ms;
-    int64_t imu_stamp_ms;
-    uint32_t captured_ms;
-    bool outputs_zero;
-    bool imu_valid;
-    bool valid;
-    uint32_t fault_epoch;
-};
+#define FISHBOT_NEED_SENSOR_SNAPSHOT 1
+#include "fishbot_types.h"
 #endif
 portMUX_TYPE sensor_snapshot_mux = portMUX_INITIALIZER_UNLOCKED;
 SensorSnapshot sensor_snapshot{};

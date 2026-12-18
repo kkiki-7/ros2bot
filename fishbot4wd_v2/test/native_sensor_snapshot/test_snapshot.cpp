@@ -41,7 +41,7 @@ static struct ImuSubstitute {
     }
 } imu;
 static std::atomic<uint32_t> motion_command_epoch{0};
-static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
+#include "fishbot_types.h"
 #ifndef FISHBOT_NATIVE_TEST
 #define FISHBOT_NATIVE_TEST 1
 #endif

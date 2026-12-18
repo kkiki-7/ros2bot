@@ -27,23 +27,37 @@ def function_source(path, signature):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--src-dir", type=Path, help="Optional firmware src/ directory for red proof")
     parser.add_argument("--source", type=Path, help="Optional pre-patch fishbot.cpp for red proof")
     parser.add_argument("--config-source", type=Path, help="Optional pre-patch config implementation")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--case", default="all")
     args = parser.parse_args()
     root = args.project_root.resolve()
-    source = args.source.resolve() if args.source else root / "src/fishbot.cpp"
-    pid_source = root / "src/pid_handoff.cpp"
-    control_source = root / "src/control_loop.cpp"
-    transport_source = root / "src/transport_uros.cpp"
-    config = args.config_source.resolve() if args.config_source else root / "src/fishbot_config.cpp"
+    src_dir = args.src_dir.resolve() if args.src_dir else root / "src"
+    source = args.source.resolve() if args.source else src_dir / "fishbot.cpp"
+    pid_source = src_dir / "pid_handoff.cpp"
+    control_source = src_dir / "control_loop.cpp"
+    transport_source = src_dir / "transport_uros.cpp"
+    config = args.config_source.resolve() if args.config_source else src_dir / "fishbot_config.cpp"
     harness = root / "test/native_config_service/test_config_service.cpp"
     interface = root / "extra_packages/fishbot_interfaces/srv/FishBotConfig.srv"
     # These substitutes exercise the unchanged two-string API, not DDS transport.
     if interface.read_text().split() != ["string", "key", "string", "value", "---", "string", "key", "string", "value"]:
         raise ValueError("Service interface changed; review native substitutes")
     args.output_dir.mkdir(parents=True, exist_ok=False)
+    missing = [str(p) for p in (source, pid_source, control_source, transport_source, config) if not p.is_file()]
+    if missing:
+        report = {
+            "started": datetime.datetime.now().astimezone().isoformat(),
+            "ended": datetime.datetime.now().astimezone().isoformat(),
+            "error": "missing required firmware sources: " + ", ".join(missing),
+            "returncode": 1,
+            "status": "FAIL",
+        }
+        (args.output_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(json.dumps(report, indent=2))
+        return 1
     report = {
         "started": datetime.datetime.now().astimezone().isoformat(),
         "scope": "native actual callback; substituted Arduino/NVS/RTOS/PID; no hardware or DDS",
@@ -65,11 +79,22 @@ def main():
         assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[")
         assert "pid_controller[" not in function_source(source, "void deal_command(char key[32], char value[32])")
         assert "pid_controller[" not in function_source(transport_source, "void callback_config_service_(const void *req, void *res)")
-        report["handoff_present"] = True
-        report["fixed_config_buffers"] = True
+        pid_text = pid_source.read_text(encoding="utf-8")
+        transport_text = transport_source.read_text(encoding="utf-8")
+        report["handoff_present"] = (
+            "PendingPidConfiguration" in pid_text and "apply_pending_pid_configuration" in pid_text
+        )
+        report["fixed_config_buffers"] = "config_string_buffers" in transport_text
+        compile_harness = harness
+        if src_dir != root / "src":
+            compile_harness = scratch / "test_config_service.cpp"
+            compile_harness.write_text(
+                harness.read_text(encoding="utf-8").replace('"../../src/', f'"{src_dir.as_posix()}/'),
+                encoding="utf-8",
+            )
         command = ["g++", "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
                    "-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch),
-                   str(harness), "-o", str(scratch / "test_config_service")]
+                   "-I", str(root / "include"), str(compile_harness), "-o", str(scratch / "test_config_service")]
         build = subprocess.run(command, capture_output=True, text=True)
         (args.output_dir / "build.log").write_text(build.stdout + build.stderr)
         report["compile_command"] = command
@@ -82,6 +107,8 @@ def main():
             report["failed_groups"] = test.stdout.count("FAIL ")
         else:
             report["returncode"] = build.returncode
+    if not (report["handoff_present"] and report["fixed_config_buffers"]):
+        report["returncode"] = 1
     report["ended"] = datetime.datetime.now().astimezone().isoformat()
     report["status"] = "PASS" if report["returncode"] == 0 else "FAIL"
     (args.output_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")

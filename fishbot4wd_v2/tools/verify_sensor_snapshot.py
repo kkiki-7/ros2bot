@@ -43,7 +43,7 @@ def main():
         assert "snapshot.imu_stamp_ms" in callback
         sanitize = [] if args.no_sanitize else ["-fsanitize=address,undefined"]
         command = ["g++", "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-g"] + sanitize + [
-                   "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"), str(harness), "-o", str(scratch / "test_snapshot")]
+                   "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "include"), "-I", str(root / "lib/Imu"), str(harness), "-o", str(scratch / "test_snapshot")]
         build = subprocess.run(command, capture_output=True, text=True)
         report.update(compile_command=command, compile_returncode=build.returncode)
         (args.output_dir / "build.log").write_text(build.stdout + build.stderr)
