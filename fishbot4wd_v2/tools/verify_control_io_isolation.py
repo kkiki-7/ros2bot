@@ -14,10 +14,12 @@ from verify_config_service import function_source
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--src-dir', type=Path, help='Optional firmware src/ directory for red proof')
-    parser.add_argument('--source', type=Path)
+    parser.add_argument('--source', type=Path, help='Deprecated: use --src-dir instead')
     parser.add_argument('--audit-only', action='store_true')
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
+    if args.source is not None:
+        parser.error('--source is no longer supported after the firmware split; use --src-dir <dir> instead')
     root = Path(__file__).resolve().parents[1]
     src_dir = args.src_dir.resolve() if args.src_dir else root / 'src'
     control_src = src_dir / 'control_loop.cpp'

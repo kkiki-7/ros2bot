@@ -22,8 +22,14 @@ def _ensure_stubs():
             importlib.import_module('rclpy')
         except ImportError:
             rclpy_mod = types.ModuleType('rclpy')
+            rclpy_exec_mod = types.ModuleType('rclpy.executors')
             rclpy_node_mod = types.ModuleType('rclpy.node')
             rclpy_qos_mod = types.ModuleType('rclpy.qos')
+
+            class _ExternalShutdownException(Exception):
+                pass
+
+            rclpy_exec_mod.ExternalShutdownException = _ExternalShutdownException
 
             class _Stamp:
                 def __init__(self, sec=0, nanosec=0):
@@ -123,6 +129,7 @@ def _ensure_stubs():
 
             rclpy_node_mod.Node = _Node
             rclpy_qos_mod.qos_profile_sensor_data = object()
+            rclpy_mod.executors = rclpy_exec_mod
             rclpy_mod.node = rclpy_node_mod
             rclpy_mod.qos = rclpy_qos_mod
             rclpy_mod.init = lambda args=None: None
@@ -131,6 +138,7 @@ def _ensure_stubs():
             rclpy_mod.shutdown = lambda: None
             rclpy_mod.try_shutdown = lambda: None
             sys.modules['rclpy'] = rclpy_mod
+            sys.modules['rclpy.executors'] = rclpy_exec_mod
             sys.modules['rclpy.node'] = rclpy_node_mod
             sys.modules['rclpy.qos'] = rclpy_qos_mod
 

@@ -165,7 +165,10 @@ class LidarX2KParser(BaseLidarParser):
         return True
 
     def add_frame_data(self, frame, trusted=False):
-        # numpy 整包向量化，结果与旧版逐点算法逐位一致
+        """解析单包点云并写入缓冲（numpy 整包向量化，与旧版逐点算法逐位一致）。
+
+        前置条件：trusted=True 仅用于已由 put_raw_frame 或 X2KStreamFramer 校验过的完整帧。
+        """
         if not trusted and (not self._has_complete_samples(frame) or not X2KStreamFramer.valid_packet(frame)):
             return
         if self.scan_data_buffer.points + frame[3] > 4096:

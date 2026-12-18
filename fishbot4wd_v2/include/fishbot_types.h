@@ -1,6 +1,9 @@
 #ifndef __FISHBOT_TYPES_H__
 #define __FISHBOT_TYPES_H__
 
+// 轻量共享类型头（不依赖 Arduino 或 micro-ROS）。
+// 注意：下方 SensorSnapshot 依赖 odom_t 与 imu_t，include 本文件（启用 SensorSnapshot）前须先引入 fishbot.h 或 types.inc。
+
 #include <cstdint>
 
 static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;

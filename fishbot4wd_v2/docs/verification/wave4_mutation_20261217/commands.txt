@@ -1,0 +1,61 @@
+# Wave 4 变异红证明记录（2026-12-17 / 2026-12-18）
+# 基线工作树：kkiki-7/wave4-driver-fw（基于 48d51bb + R1~R4 整改）
+# 执行环境：Ubuntu VM（ROS 2 Lyrical，/usr/bin/python3 + g++）；仅 (c) 精准函数内断言复测于 Windows Python（无 g++ 依赖）
+# 说明：每次均复制当前 fishbot4wd_v2/src 到临时目录，通过 --src-dir 传入副本，不修改真实源码。
+
+## a) 改名 pid_handoff.cpp 中的 PendingPidConfiguration
+cp -r src /tmp/verify_w4m_out/src_a
+sed -i 's/PendingPidConfiguration/MutatedPidConfiguration/g' /tmp/verify_w4m_out/src_a/pid_handoff.cpp
+/usr/bin/python3 tools/verify_config_service.py --src-dir /tmp/verify_w4m_out/src_a --output-dir /tmp/verify_w4m_out/out_a
+# 结果：RC=1
+# report.json 关键字段："handoff_present": false, "fixed_config_buffers": true, "compile_returncode": 0, "returncode": 1, "status": "FAIL"
+
+## b) 改名 transport_uros.cpp 中的 config_string_buffers
+cp -r src /tmp/verify_w4m_out/src_b
+sed -i 's/config_string_buffers/mutated_string_buffers/g' /tmp/verify_w4m_out/src_b/transport_uros.cpp
+/usr/bin/python3 tools/verify_config_service.py --src-dir /tmp/verify_w4m_out/src_b --output-dir /tmp/verify_w4m_out/out_b
+# 结果：RC=1
+# report.json 关键字段："handoff_present": true, "fixed_config_buffers": false, "compile_returncode": 0, "returncode": 1, "status": "FAIL"
+
+## c) 将 control_loop.cpp 的 run_control_cycle 中 apply_pending_pid_configuration(); 移到 pid_controller[ 之后
+# 注：顺序断言 assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[") 位于 verify_config_service.py（不在 verify_control_boundary.py）。
+python3 - <<'PY'
+from pathlib import Path
+p = Path('/tmp/src_c/control_loop.cpp')
+t = p.read_text(encoding='utf-8')
+fn_start = t.index('static void run_control_cycle(')
+line = 'apply_pending_pid_configuration();'
+l_idx = t.index(line, fn_start)
+t_no = t[:l_idx] + '// moved' + t[l_idx+len(line):]
+p_idx = t_no.index('pid_controller[', fn_start)
+nl = t_no.index('\n', p_idx)
+p.write_text(t_no[:nl+1] + '        ' + line + '\n' + t_no[nl+1:], encoding='utf-8')
+PY
+python3 tools/verify_config_service.py --src-dir /tmp/src_c --output-dir /tmp/out_c_cfg
+# 结果：RC=1
+# 关键输出：assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[") -> AssertionError
+
+python3 tools/verify_control_boundary.py --src-dir /tmp/verify_w4m_out/src_c --output-dir /tmp/verify_w4m_out/out_c_bnd
+# 结果：RC=0（11/11 PASS；因该脚本测的是控制边界与超时逻辑，不含上述 PID 交接顺序静态断言）
+
+## c2) 针对 verify_control_boundary.py 的语义变异（破坏 control_loop.cpp 超时阈值）
+cp -r src /tmp/verify_w4m_out/src_c2
+sed -i 's/CMD_VEL_TIMEOUT_MS/0x7fffffff/g' /tmp/verify_w4m_out/src_c2/control_loop.cpp
+/usr/bin/python3 tools/verify_control_boundary.py --src-dir /tmp/verify_w4m_out/src_c2 --output-dir /tmp/verify_w4m_out/out_c2_bnd
+# 结果：RC=1
+# report.json 关键字段："returncode": 1, "passed_groups": 10, "failed_groups": 1, "status": "FAIL"
+
+## d) 对 verify_control_io_isolation.py 传入已废弃的 --source 参数（R1）
+/usr/bin/python3 tools/verify_control_io_isolation.py --audit-only --source src/fishbot.cpp --output-dir /tmp/verify_w4m_out/out_d
+# 结果：RC=2（argparse 报错退出，未静默审当前 src）
+# 关键输出：verify_control_io_isolation.py: error: --source is no longer supported after the firmware split; use --src-dir <dir> instead
+
+## e) 未改动的当前 src 基线（三个脚本均返回 0）
+/usr/bin/python3 tools/verify_config_service.py --output-dir /tmp/verify_w4m_out/out_e_verify_config_service
+# 结果：RC=0  "handoff_present": true, "fixed_config_buffers": true, "passed_groups": 26, "failed_groups": 0, "status": "PASS"
+
+/usr/bin/python3 tools/verify_control_boundary.py --output-dir /tmp/verify_w4m_out/out_e_verify_control_boundary
+# 结果：RC=0  "passed_groups": 11, "failed_groups": 0, "status": "PASS"
+
+/usr/bin/python3 tools/verify_control_io_isolation.py --output-dir /tmp/verify_w4m_out/out_e_verify_control_io_isolation
+# 结果：RC=0  "passed_groups": 11, "failed_groups": 0, "status": "PASS"
