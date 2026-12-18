@@ -56,13 +56,13 @@ def _ensure_stubs():
                     return _Time(time.time_ns())
 
             class _Logger:
-                def info(self, msg):
+                def info(self, msg, *args, **kwargs):
                     pass
 
-                def warning(self, msg):
+                def warning(self, msg, *args, **kwargs):
                     pass
 
-                def error(self, msg):
+                def error(self, msg, *args, **kwargs):
                     pass
 
             class _Param:
@@ -129,6 +129,7 @@ def _ensure_stubs():
             rclpy_mod.ok = lambda: True
             rclpy_mod.spin = lambda node: None
             rclpy_mod.shutdown = lambda: None
+            rclpy_mod.try_shutdown = lambda: None
             sys.modules['rclpy'] = rclpy_mod
             sys.modules['rclpy.node'] = rclpy_node_mod
             sys.modules['rclpy.qos'] = rclpy_qos_mod
@@ -213,6 +214,7 @@ from ydlidar.parsers import (  # noqa: E402
     LidarX2NParser,
     LidarX2Parser,
 )
+from ydlidar import ydlidar_node as ydlidar_node_mod  # noqa: E402
 from ydlidar.ydlidar_node import FishBotLaserDriverNode  # noqa: E402
 
 
@@ -467,6 +469,79 @@ def test_concurrent_rx_loop_and_timer_callbacks_are_thread_safe():
                 client.close()
 
 
+def test_main_calls_destroy_node_and_try_shutdown_on_exit():
+    """main() 在正常退出、KeyboardInterrupt 与异常退出时都必须调用 destroy_node 和 try_shutdown。"""
+    for exc_to_raise in (None, KeyboardInterrupt(), RuntimeError('boom')):
+        events = []
+
+        class _FakeNode:
+            def destroy_node(self):
+                events.append('destroy_node')
+
+        orig_init = ydlidar_node_mod.rclpy.init
+        orig_spin = ydlidar_node_mod.rclpy.spin
+        orig_try_shutdown = ydlidar_node_mod.rclpy.try_shutdown
+        orig_cls = ydlidar_node_mod.FishBotLaserDriverNode
+
+        def _fake_spin(node, _exc=exc_to_raise):
+            events.append('spin')
+            if _exc is not None:
+                raise _exc
+
+        ydlidar_node_mod.rclpy.init = lambda args=None: events.append('init')
+        ydlidar_node_mod.rclpy.spin = _fake_spin
+        ydlidar_node_mod.rclpy.try_shutdown = lambda: events.append('try_shutdown')
+        ydlidar_node_mod.FishBotLaserDriverNode = _FakeNode
+        try:
+            if isinstance(exc_to_raise, RuntimeError):
+                raised = False
+                try:
+                    ydlidar_node_mod.main(args=[])
+                except RuntimeError:
+                    raised = True
+                assert raised
+            else:
+                ydlidar_node_mod.main(args=[])
+        finally:
+            ydlidar_node_mod.rclpy.init = orig_init
+            ydlidar_node_mod.rclpy.spin = orig_spin
+            ydlidar_node_mod.rclpy.try_shutdown = orig_try_shutdown
+            ydlidar_node_mod.FishBotLaserDriverNode = orig_cls
+
+        assert events == ['init', 'spin', 'destroy_node', 'try_shutdown'], events
+
+
+def test_destroy_node_warns_when_rx_thread_join_times_out():
+    """接收线程 join 超时未退出时，destroy_node 必须打出 warning。"""
+    warnings = []
+
+    class _HungThread:
+        def join(self, timeout=None):
+            pass
+
+        def is_alive(self):
+            return True
+
+    class _CaptureLogger:
+        def warning(self, msg, *args, **kwargs):
+            warnings.append(str(msg))
+
+    with _driver_node(protocol='net', socket_port=0) as node:
+        orig_thread = node._rx_thread
+        if orig_thread is not None:
+            node._rx_stop.set()
+            orig_thread.join(timeout=2.0)
+        node._rx_thread = _HungThread()
+        orig_get_logger = node.get_logger
+        node.get_logger = lambda: _CaptureLogger()
+        try:
+            node.destroy_node()
+        finally:
+            node.get_logger = orig_get_logger
+
+    assert len(warnings) == 1 and '未按时退出' in warnings[0], warnings
+
+
 if __name__ == '__main__':
     for _fn in (
         test_legacy_and_x2k_parsers_survive_short_empty_and_truncated_packets,
@@ -474,6 +549,8 @@ if __name__ == '__main__':
         test_destroy_node_closes_all_network_resources_and_is_idempotent,
         test_destroy_node_closes_serial_and_handles_join_error,
         test_concurrent_rx_loop_and_timer_callbacks_are_thread_safe,
+        test_main_calls_destroy_node_and_try_shutdown_on_exit,
+        test_destroy_node_warns_when_rx_thread_join_times_out,
     ):
         _fn()
         print(f'PASS: {_fn.__name__}')

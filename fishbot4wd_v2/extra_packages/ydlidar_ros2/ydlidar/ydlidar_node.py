@@ -180,6 +180,8 @@ class FishBotLaserDriverNode(Node):
             self._rx_thread = None
             if thread is not None and thread is not threading.current_thread():
                 thread.join(timeout=2.0)
+                if thread.is_alive():
+                    self.get_logger().warning('ydlidar 接收线程在 2.0 s 内未按时退出，继续关闭资源')
         finally:
             with self._rx_lock:
                 self._close_resource('conn')
@@ -453,21 +455,27 @@ class FishBotLaserDriverNode(Node):
             return
         # 连接成功后5s内应该收到雷达类型信息
         if time.time() - self.last_connection_time < 5 and not self.is_receive_laser_type:
-            print(f"\r[INFO] 正在探测雷达型号，耗时:{time.time() - self.last_connection_time:.2f}s", end="", flush=True)
+            self.get_logger().info(
+                f"正在探测雷达型号，耗时:{time.time() - self.last_connection_time:.2f}s",
+                throttle_duration_sec=1.0,
+            )
             if frame[2] == 0x99:
                 self.laser_type = LidarType(frame[3])
-                print(f"\n[INFO] 雷达型号: {self.laser_type}")
+                self.get_logger().info(f"雷达型号: {self.laser_type}")
                 self.is_receive_laser_type = True
         elif time.time() - self.last_connection_time > 5 and not self.is_receive_laser_type:
-            print(f"\r[INFO] 正在探测雷达型号，耗时:{time.time() - self.last_connection_time:.2f}s", end="", flush=True)
+            self.get_logger().info(
+                f"正在探测雷达型号，耗时:{time.time() - self.last_connection_time:.2f}s",
+                throttle_duration_sec=1.0,
+            )
             if (frame[2]&0x01 == 0x01) and (frame[3]&0x01 == 0x01): # X2雷达
                 if (len(frame)-10) == 3:
                     self.laser_type = LidarType.LIDAR_TYPE_F2
-                    print(f"\n[INFO] 雷达型号: {self.laser_type}")
+                    self.get_logger().info(f"雷达型号: {self.laser_type}")
                     self.is_receive_laser_type = True
                 elif (len(frame)-10) == 2:
                     self.laser_type = LidarType.LIDAR_TYPE_X2K
-                    print(f"\n[INFO] 雷达型号: {self.laser_type}")
+                    self.get_logger().info(f"雷达型号: {self.laser_type}")
                     self.is_receive_laser_type = True
         else:
             if self.laser_type == LidarType.LIDAR_TYPE_X2:
@@ -540,14 +548,13 @@ class FishBotLaserDriverNode(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = FishBotLaserDriverNode()
-    rclpy.spin(node)
-    # try:
-    #     rclpy.spin(node)
-    # except KeyboardInterrupt:
-    #     node.get_logger().info("节点关闭")
-    # finally:
-    #     node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

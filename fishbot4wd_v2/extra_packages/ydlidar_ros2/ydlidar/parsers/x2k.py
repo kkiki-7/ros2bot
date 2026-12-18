@@ -166,9 +166,7 @@ class LidarX2KParser(BaseLidarParser):
 
     def add_frame_data(self, frame, trusted=False):
         # numpy 整包向量化，结果与旧版逐点算法逐位一致
-        if not self._has_complete_samples(frame):
-            return
-        if not trusted and not X2KStreamFramer.valid_packet(frame):
+        if not trusted and (not self._has_complete_samples(frame) or not X2KStreamFramer.valid_packet(frame)):
             return
         if self.scan_data_buffer.points + frame[3] > 4096:
             # Missing revolution marker: discard the partial scan, not memory.
