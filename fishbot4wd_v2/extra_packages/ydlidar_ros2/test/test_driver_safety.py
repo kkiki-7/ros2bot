@@ -311,7 +311,7 @@ def test_legacy_and_x2k_parsers_survive_short_empty_and_truncated_packets():
             parser.put_raw_frame(frame)
             parser.add_frame_data(frame)
             if parser_cls is LidarX2KParser:
-                parser.add_frame_data(frame, trusted=True)
+                parser.put_raw_frame(frame, trusted=True)
         assert len(parser.scan_data_buffer) == 0
         assert scans == []
 
