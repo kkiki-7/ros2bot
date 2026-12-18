@@ -34,6 +34,9 @@ def main():
     args = parser.parse_args()
     root = args.project_root.resolve()
     source = args.source.resolve() if args.source else root / "src/fishbot.cpp"
+    pid_source = root / "src/pid_handoff.cpp"
+    control_source = root / "src/control_loop.cpp"
+    transport_source = root / "src/transport_uros.cpp"
     config = args.config_source.resolve() if args.config_source else root / "src/fishbot_config.cpp"
     harness = root / "test/native_config_service/test_config_service.cpp"
     interface = root / "extra_packages/fishbot_interfaces/srv/FishBotConfig.srv"
@@ -45,38 +48,26 @@ def main():
         "started": datetime.datetime.now().astimezone().isoformat(),
         "scope": "native actual callback; substituted Arduino/NVS/RTOS/PID; no hardware or DDS",
         "case": args.case,
-        "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, config, harness, interface)},
+        "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (source, pid_source, control_source, transport_source, config, harness, interface)},
         "hardware_test": None,
         "flashed": False,
     }
     with tempfile.TemporaryDirectory(prefix="fishbot_f19_") as temporary:
         scratch = Path(temporary)
-        (scratch / "callback.inc").write_text(function_source(source, "void callback_config_service_(const void *req, void *res)"))
         (scratch / "config.inc").write_text(function_source(config, "bool FishBotConfig::config(String key, String value)"))
         validation_signature = "bool FishBotConfig::valid_config_value(String key, String value)"
         validation = function_source(config, validation_signature) if validation_signature in config.read_text(encoding="utf-8") else (
             "bool FishBotConfig::valid_config_value(String, String) { return true; }\n"  # Original unvalidated write path, red proof only.
         )
         (scratch / "validation.inc").write_text(validation)
-        (scratch / "deal.inc").write_text(function_source(source, "static void deal_command(char key[32], char value[32])"))
-        source_text = source.read_text(encoding="utf-8")
-        begin, end = "// PID_CONFIGURATION_HANDOFF_BEGIN", "// PID_CONFIGURATION_HANDOFF_END"
-        handoff = ""
-        if begin in source_text:
-            handoff = "#define FISHBOT_PID_HANDOFF 1\n" + source_text.split(begin, 1)[1].split(end, 1)[0]
-            control = function_source(source, "static void run_control_cycle(" if "static void run_control_cycle(" in source_text else "void loop_fishbot_control()")
-            assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[")
-            assert "pid_controller[" not in function_source(source, "static void deal_command(char key[32], char value[32])")
-            assert "pid_controller[" not in function_source(source, "void callback_config_service_(const void *req, void *res)")
-        (scratch / "handoff.inc").write_text(handoff)
-        report["handoff_present"] = bool(handoff)
-        begin, end = "// CONFIG_MESSAGE_BUFFERS_BEGIN", "// CONFIG_MESSAGE_BUFFERS_END"
-        buffers = ""
-        if begin in source_text:
-            buffers = "#define FISHBOT_CONFIG_BUFFERS 1\n" + source_text.split(begin, 1)[1].split(end, 1)[0]
-        (scratch / "buffers.inc").write_text(buffers)
-        report["fixed_config_buffers"] = bool(buffers)
-        command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
+        control = function_source(control_source, "static void run_control_cycle(")
+        assert control.index("apply_pending_pid_configuration();") < control.index("pid_controller[")
+        assert "pid_controller[" not in function_source(source, "void deal_command(char key[32], char value[32])")
+        assert "pid_controller[" not in function_source(transport_source, "void callback_config_service_(const void *req, void *res)")
+        report["handoff_present"] = True
+        report["fixed_config_buffers"] = True
+        command = ["g++", "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
                    "-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch),
                    str(harness), "-o", str(scratch / "test_config_service")]
         build = subprocess.run(command, capture_output=True, text=True)

@@ -17,12 +17,15 @@ def main():
     parser.add_argument("--no-sanitize", action="store_true", help="工具链缺 libasan/libubsan 时使用")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    source = root / "src/fishbot.cpp"
+    snapshot_source = root / "src/sensor_snapshot.cpp"
+    transport_source = root / "src/transport_uros.cpp"
+    control_source = root / "src/control_loop.cpp"
     kin_header, imu_header = root / "lib/Kinematics/Kinematics.h", root / "lib/Imu/ImuDriver.h"
     harness = root / "test/native_sensor_snapshot/test_snapshot.cpp"
     args.output_dir.mkdir(parents=True, exist_ok=False)
     report = {"started": datetime.datetime.now().astimezone().isoformat(), "scope": "actual snapshot functions/types; std::mutex instead of portMUX; fake sensors",
-              "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, kin_header, imu_header, harness)}}
+              "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in (snapshot_source, transport_source, control_source, kin_header, imu_header, harness)}}
     with tempfile.TemporaryDirectory(prefix="fishbot_snapshot_") as temporary:
         scratch = Path(temporary)
         declarations = []
@@ -31,18 +34,15 @@ def main():
             for name in names:
                 declarations.append(re.search(r"typedef struct\s*\{[^{}]*\}\s*" + name + r";", text).group(0))
         (scratch / "types.inc").write_text("\n".join(declarations))
-        text = source.read_text(encoding="utf-8")
-        region = "static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;\n" + text.split("// SENSOR_SNAPSHOT_BEGIN", 1)[1].split("// SENSOR_SNAPSHOT_END", 1)[0]
-        (scratch / "snapshot.inc").write_text(region)
-        callback = function_source(source, "void callback_sensor_publisher_timer_(rcl_timer_t *timer, int64_t last_call_time)")
+        callback = function_source(transport_source, "void callback_sensor_publisher_timer_(rcl_timer_t *timer, int64_t last_call_time)")
         assert "read_sensor_snapshot(snapshot)" in callback
         assert "stamp = snapshot.stamp_ms" in callback and "rmw_uros_epoch_millis()" not in callback
         assert "kinematics." not in callback and "imu.getImuDriverData" not in callback and "imu.isEnable" not in callback
-        control = function_source(source, "static void run_control_cycle(")
+        control = function_source(control_source, "static void run_control_cycle(")
         assert "imu." not in control and "update_sensor_snapshot(" in control
         assert "snapshot.imu_stamp_ms" in callback
         sanitize = [] if args.no_sanitize else ["-fsanitize=address,undefined"]
-        command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g"] + sanitize + [
+        command = ["g++", "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-g"] + sanitize + [
                    "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"), str(harness), "-o", str(scratch / "test_snapshot")]
         build = subprocess.run(command, capture_output=True, text=True)
         report.update(compile_command=command, compile_returncode=build.returncode)

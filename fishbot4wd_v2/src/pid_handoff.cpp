@@ -3,7 +3,6 @@
 #include <cmath>
 #endif
 
-// PID_CONFIGURATION_HANDOFF_BEGIN
 // Only the control task may mutate live PID controllers after setup. Transport
 // reads NVS outside the lock, then publishes one complete, latest-wins snapshot.
 static portMUX_TYPE pid_configuration_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -44,4 +43,3 @@ void apply_pending_pid_configuration()
         live_pid_out_limit = next.out_limit;
     }
 }
-// PID_CONFIGURATION_HANDOFF_END

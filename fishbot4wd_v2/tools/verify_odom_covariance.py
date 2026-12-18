@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""编译 src/fishbot.cpp 里真实的协方差函数并跑 test/native_odom_covariance（无 ROS/硬件）。
+"""直接编译 src/sensor_snapshot.cpp 里真实的协方差函数并跑 test/native_odom_covariance（无 ROS/硬件）。
 
 用法：python tools/verify_odom_covariance.py --output-dir <新目录> [--cxx g++] [--sanitize]
 """
@@ -17,18 +17,14 @@ def main():
     parser.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    text = (root / "src/fishbot.cpp").read_text(encoding="utf-8").replace("\r\n", "\n")
-    start = text.index("static void apply_static_covariances()")
-    end = text.index("// 串口输出 IMU 识别结果")
     args.output_dir.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="fishbot_cov_") as tmp:
         scratch = Path(tmp)
-        (scratch / "cov_region.inc").write_text(text[start:end], encoding="utf-8")
         exe = scratch / "test_cov"
-        cmd = [args.cxx, "-std=c++11", "-Wall", "-Wextra", "-Werror", "-g"]
+        cmd = [args.cxx, "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-g"]
         if args.sanitize:
             cmd += ["-fsanitize=address,undefined"]
-        cmd += ["-I", str(scratch), "-I", str(root / "lib/Imu"),
+        cmd += ["-I", str(root / "lib/Imu"),
                 str(root / "test/native_odom_covariance/test_covariance.cpp"), "-o", str(exe)]
         build = subprocess.run(cmd, capture_output=True, text=True)
         (args.output_dir / "build.log").write_text(build.stdout + build.stderr)

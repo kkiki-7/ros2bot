@@ -84,7 +84,11 @@ struct portMUX_TYPE { std::mutex mutex; };
 #define portMUX_TRY_LOCK 0
 #define portTRY_ENTER_CRITICAL(mux, timeout) (mux)->mutex.try_lock()
 #define portEXIT_CRITICAL(mux) (mux)->mutex.unlock()
-#include "handoff.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+#define FISHBOT_PID_HANDOFF 1
+#include "../../src/pid_handoff.cpp"
 static void drain_pid() {
 #ifdef FISHBOT_PID_HANDOFF
     apply_pending_pid_configuration();
@@ -103,15 +107,21 @@ static struct SerialSubstitute {
     void print(const char *s) { output += s; }
     void print(const String &s) { output += s.c_str(); }
 } Serial;
+static void log_imu_status() {}
 static void print_control_fault_status() {} // Only read-only dispatcher seam; lock/format tested in native_faults.
-#include "deal.inc"
+static void print_timing_status() {}
+#define FISHBOT_NATIVE_DEAL_ONLY 1
+#include "../../src/fishbot.cpp"
+#undef FISHBOT_NATIVE_DEAL_ONLY
 struct rosidl_runtime_c__String { char *data; size_t size; size_t capacity; };
 struct fishbot_interfaces__srv__FishBotConfig_Request { rosidl_runtime_c__String key, value; };
 struct fishbot_interfaces__srv__FishBotConfig_Response { rosidl_runtime_c__String key, value; };
 static fishbot_interfaces__srv__FishBotConfig_Request config_req;
 static fishbot_interfaces__srv__FishBotConfig_Response config_res;
-#include "buffers.inc"
-#include "callback.inc"
+#define FISHBOT_CONFIG_BUFFERS 1
+#define FISHBOT_NATIVE_CONFIG_ONLY 1
+#include "../../src/transport_uros.cpp"
+#undef FISHBOT_NATIVE_CONFIG_ONLY
 
 struct Text {
     std::vector<char> buffer;

@@ -67,7 +67,6 @@ void oneClick()
     display.updateDisplayMode(display_mode++);
 }
 
-// SLOW_IO_BEGIN
 void service_slow_io()
 {
     // Called only by transport. All post-setup OLED/String/button/ADC access
@@ -109,4 +108,3 @@ void service_slow_io()
     display.updateDisplay();
     button.tick(); // NVS/restart callbacks remain non-real-time work.
 }
-// SLOW_IO_END

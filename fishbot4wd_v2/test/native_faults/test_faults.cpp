@@ -68,12 +68,18 @@ CheckedMotor motor;
 TrustedPcnt encoders[4];
 Kinematics kinematics;
 struct geometry_msgs__msg__Twist { struct { double x = 0, y = 0, z = 0; } linear, angular; };
-#include "command.inc"
-#include "fault.inc"
-#include "handoff.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+void invalidate_motion_command();
+#include "../../src/fault_manager.cpp"
+#include "../../src/pid_handoff.cpp"
 static unsigned published_samples = 0;
 static void update_sensor_snapshot(bool) { ++published_samples; }
-#include "control.inc"
+#include "../../src/control_loop.cpp"
+#define FISHBOT_NATIVE_TWIST_ONLY 1
+#include "../../src/transport_uros.cpp"
+#undef FISHBOT_NATIVE_TWIST_ONLY
 using namespace fishbot_safety;
 
 static uint32_t authorization_sequence = 0;

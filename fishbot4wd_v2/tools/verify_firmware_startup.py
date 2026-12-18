@@ -17,22 +17,20 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    source = root / "src/fishbot.cpp"
+    control_source = root / "src/control_loop.cpp"
     main_source = root / "src/main.cpp"
-    transport_source = args.transport_source or source
+    transport_source = args.transport_source or root / "src/transport_uros.cpp"
     harness = root / "test/native_startup/test_startup.cpp"
     args.output_dir.mkdir(parents=True, exist_ok=False)
     report = {"started": datetime.datetime.now().astimezone().isoformat(), "scope": "native startup; fake tasks/motor/transport; no hardware",
-              "case": args.case, "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, main_source, transport_source, harness)}}
+              "case": args.case, "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (control_source, main_source, transport_source, harness)}}
     with tempfile.TemporaryDirectory(prefix="fishbot_startup_") as temporary:
         scratch = Path(temporary)
         text = main_source.read_text(encoding="utf-8")
         state = text.split("// STARTUP_STATE_BEGIN", 1)[1].split("// STARTUP_STATE_END", 1)[0]
         (scratch / "main.inc").write_text(state + "\n" + "\n".join(function_source(main_source, s) for s in (
             "void fishbot_loop_transport_task(void *param)", "void setup()", "void loop()")))
-        (scratch / "transport.inc").write_text(function_source(transport_source, "bool setup_fishbot_transport()"))
-        (scratch / "stop.inc").write_text(function_source(source, "void stop_fishbot_motion()"))
-        command = ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-g",
+        command = ["g++", "-std=c++11", "-DFISHBOT_NATIVE_TEST=1", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-g",
                    "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread", "-I", str(scratch), "-I", str(root / "include"), str(harness), "-o", str(scratch / "test_startup")]
         if args.transport_source:
             command.insert(1, "-Wno-unused-but-set-variable")  # Existing pre-patch ignored setup_success.

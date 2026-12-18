@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
-from verify_config_service import function_source
 
 
 def main():
@@ -16,9 +15,10 @@ def main():
     parser.add_argument('--no-sanitize', action='store_true', help='工具链缺 libasan/libubsan（如 CLion mingw）时使用')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    source = root / 'src/fishbot.cpp'
     args.output_dir.mkdir(parents=True, exist_ok=False)
-    paths = [source, root / 'src/checked_control_io.cpp', root / 'include/checked_control_io.h',
+    paths = [root / 'src/fault_manager.cpp', root / 'src/pid_handoff.cpp',
+             root / 'src/control_loop.cpp', root / 'src/transport_uros.cpp',
+             root / 'src/checked_control_io.cpp', root / 'include/checked_control_io.h',
              root / 'include/control_faults.h', root / 'lib/Kinematics/Kinematics.cpp',
              root / 'lib/Kinematics/Kinematics.h', root / 'lib/PidController/PidController.cpp',
              root / 'test/native_faults/test_faults.cpp',
@@ -29,19 +29,13 @@ def main():
               'hardware_status': 'BLOCKED_HARDWARE', 'real_authorization_interface': False,
               'sources': {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     with tempfile.TemporaryDirectory(prefix='fishbot_faults_') as tmp:
-        scratch = Path(tmp); text = source.read_text(encoding='utf-8')
-        start = text.index('static constexpr uint32_t CMD_VEL_TIMEOUT_MS')
-        (scratch / 'command.inc').write_text(text[start:text.index('// 初始化失败', start)])
-        for name, marker in [('fault', 'FAULT_MANAGEMENT'), ('handoff', 'PID_CONFIGURATION_HANDOFF')]:
-            (scratch / (name + '.inc')).write_text(text.split('// ' + marker + '_BEGIN', 1)[1].split('// ' + marker + '_END', 1)[0])
-        (scratch / 'control.inc').write_text('\n'.join(function_source(source, s) for s in (
-            'void stop_fishbot_motion()', 'static void run_control_cycle(', 'void loop_fishbot_control()',
-            'void callback_twist_subscription_(const void *msgin)')))
+        scratch = Path(tmp)
         binary = str(scratch / 'faults')
         command = ['g++', '-std=c++11', '-DFISHBOT_NATIVE_TEST=1', '-DFISHBOT_TEST_REARM_SEAM=1', '-Wall', '-Wextra', '-Werror', '-g'] + ([] if args.no_sanitize else ['-fsanitize=address,undefined,float-cast-overflow']) + [
-                   '-fno-omit-frame-pointer', '-pthread', '-I', str(scratch), '-I', str(root / 'test/native_faults/stubs'),
+                   '-fno-omit-frame-pointer', '-pthread', '-I', str(root / 'test/native_faults/stubs'),
                    '-I', str(root / 'include'), '-I', str(root / 'lib/Kinematics'), '-I', str(root / 'lib/PidController'),
-                   str(paths[1]), str(paths[4]), str(paths[6]), str(paths[7]), '-o', binary]
+                   str(root / 'src/checked_control_io.cpp'), str(root / 'lib/Kinematics/Kinematics.cpp'),
+                   str(root / 'lib/PidController/PidController.cpp'), str(root / 'test/native_faults/test_faults.cpp'), '-o', binary]
         build = subprocess.run(command, capture_output=True, text=True, timeout=60)
         (args.output_dir / 'compile.log').write_text(build.stdout + build.stderr)
         report.update(compile_command=command, returncode=build.returncode)

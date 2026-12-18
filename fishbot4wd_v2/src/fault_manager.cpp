@@ -2,7 +2,6 @@
 #include "fishbot_internal.h"
 #endif
 
-// FAULT_MANAGEMENT_BEGIN
 using fishbot_safety::Reason;
 using fishbot_safety::Phase;
 fishbot_safety::FaultManager control_faults;
@@ -117,4 +116,3 @@ void print_timing_status()
         static_cast<unsigned long>(encoder_timing_policy.max_dt_us), static_cast<unsigned long>(encoder_timing_policy.max_skew_us),
         static_cast<unsigned long>(millis() - captured));
 }
-// FAULT_MANAGEMENT_END

@@ -41,7 +41,13 @@ static struct ImuSubstitute {
     }
 } imu;
 static std::atomic<uint32_t> motion_command_epoch{0};
-#include "snapshot.inc"
+static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+#define FISHBOT_NATIVE_SNAPSHOT_ONLY 1
+#include "../../src/sensor_snapshot.cpp"
+#undef FISHBOT_NATIVE_SNAPSHOT_ONLY
 static bool coherent(const SensorSnapshot &s) {
     const float n = s.odom.x;
     bool valid = s.valid && s.odom.y == -n && s.odom.yaw == n + .25f &&

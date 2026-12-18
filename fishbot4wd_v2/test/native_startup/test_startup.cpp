@@ -42,7 +42,12 @@ static struct DisplaySubstitute { void updateTransMode(const char *) {} } displa
 #define CONFIG_TRANSPORT_MODE_SERIAL "serial"
 static bool microros_setup_transport_udp_client_() { return udp_ok; }
 static bool microros_setup_transport_serial_(SerialSubstitute &) { return serial_ok; }
-#include "transport.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+#define FISHBOT_NATIVE_SETUP_TRANSPORT_ONLY 1
+#include "../../src/transport_uros.cpp"
+#undef FISHBOT_NATIVE_SETUP_TRANSPORT_ONLY
 static struct PidSubstitute {
     unsigned resets = 0;
     float target = 1;
@@ -55,7 +60,9 @@ static struct MotorSubstitute {
     bool updateMotorSpeed(size_t index, int value) { ++writes; last[index] = value; return true; }
 } motor;
 static void invalidate_motion_command() { command_valid = false; }
-#include "stop.inc"
+#define FISHBOT_NATIVE_STOP_ONLY 1
+#include "../../src/control_loop.cpp"
+#undef FISHBOT_NATIVE_STOP_ONLY
 struct EndFakeTransportLoop {};
 static bool setup_fishbot() { return hardware_ok; }
 static void loop_fishbot_control() { ++control_calls; }

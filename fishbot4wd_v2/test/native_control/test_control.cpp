@@ -20,8 +20,11 @@ static uint32_t millis() { return now_ms; }
 static uint32_t micros() { return now_ms * 1000; }
 static int64_t rmw_uros_epoch_millis() { return now_ms; }
 static struct SerialStub { void println(const char *) {} void printf(const char *, ...) {} } Serial;
-#include "command.inc"
-#include "fault.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+void invalidate_motion_command();
+#include "../../src/fault_manager.cpp"
 #ifndef F01_HANDOFF_TESTS
 static void apply_pending_pid_configuration() {}
 #endif
@@ -71,9 +74,12 @@ static struct Button { void tick() {} } button;
 static struct Imu { void update() {} } imu;
 struct geometry_msgs__msg__Twist { struct { double x = 0, y = 0, z = 0; } linear, angular; };
 #ifdef F01_HANDOFF_TESTS
-#include "handoff.inc"
+#include "../../src/pid_handoff.cpp"
 #endif
-#include "control.inc"
+#include "../../src/control_loop.cpp"
+#define FISHBOT_NATIVE_TWIST_ONLY 1
+#include "../../src/transport_uros.cpp"
+#undef FISHBOT_NATIVE_TWIST_ONLY
 static void reset() {
     (void)&analogReadMilliVolts; (void)&rmw_uros_epoch_millis; // Kept for optional pre-isolation fixtures.
     now_ms = 100; motion_command = {}; motion_command_epoch.store(0); motor.values.clear(); kinematics = Kinematics();

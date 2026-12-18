@@ -50,15 +50,13 @@ def main():
             for name in names:
                 declarations.append(re.search(r"typedef struct\s*\{[^{}]*\}\s*" + name + r";", text).group(0))
         (scratch / "types.inc").write_text("\n".join(declarations), encoding="utf-8")
-        src = (root / "src/fishbot.cpp").read_text(encoding="utf-8").replace("\r\n", "\n")
-        region = src.split("// SENSOR_SNAPSHOT_BEGIN", 1)[1].split("// SENSOR_SNAPSHOT_END", 1)[0]
-        (scratch / "snapshot_body.inc").write_text(region, encoding="utf-8")
-        callback = src[src.index("void callback_sensor_publisher_timer_"):]
+        transport_src = (root / "src/transport_uros.cpp").read_text(encoding="utf-8").replace("\r\n", "\n")
+        callback = transport_src[transport_src.index("void callback_sensor_publisher_timer_"):]
         callback = callback[:callback.index("\n}\n")]
         assert "read_imu_only_snapshot(snapshot)" in callback, "回调必须在编码器快照不可用时回退到 IMU 独立取样"
         assert "imu.isEnable" not in callback and "imu.getImuDriverData" not in callback and "rmw_uros_epoch_millis()" not in callback
         report["suites"]["imu_only"] = build_and_run(
-            base + ["-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"),
+            base + ["-DFISHBOT_NATIVE_TEST=1", "-pthread", "-I", str(scratch), "-I", str(root / "lib/Imu"),
                     str(root / "test/native_sensor_snapshot/test_imu_only.cpp"), "-o", str(scratch / "imu_only")],
             scratch / "imu_only", args.output_dir, "imu_only")
     failed = any(s["returncode"] != 0 for s in report["suites"].values())

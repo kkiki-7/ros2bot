@@ -4,7 +4,6 @@
 #endif
 
 #if !defined(FISHBOT_NATIVE_TEST) || !defined(FISHBOT_NATIVE_COVARIANCE_ONLY)
-// SENSOR_SNAPSHOT_BEGIN
 // Control owns kinematics; transport owns Wire/IMU/display after setup.
 // Only fixed-size odom/wheel data crosses cores. No rmw context access here.
 #ifdef FISHBOT_NATIVE_TEST
@@ -91,7 +90,6 @@ bool read_imu_only_snapshot(SensorSnapshot &snapshot)
     sample_imu_into(snapshot, false);
     return snapshot.imu_valid;
 }
-// SENSOR_SNAPSHOT_END
 #endif
 
 #if !defined(FISHBOT_NATIVE_TEST) || !defined(FISHBOT_NATIVE_SNAPSHOT_ONLY)

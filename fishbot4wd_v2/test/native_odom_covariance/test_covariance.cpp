@@ -10,7 +10,12 @@
 struct CovBlock { double covariance[36]; };
 static struct { CovBlock pose; CovBlock twist; } odom_msg;
 static struct { double orientation_covariance[9], angular_velocity_covariance[9], linear_acceleration_covariance[9]; } imu_msg;
-#include "cov_region.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+#define FISHBOT_NATIVE_COVARIANCE_ONLY 1
+#include "../../src/sensor_snapshot.cpp"
+#undef FISHBOT_NATIVE_COVARIANCE_ONLY
 
 #define CHECK(c) do { if (!(c)) throw std::runtime_error(std::string(#c) + " @line " + std::to_string(__LINE__)); } while (0)
 static bool eq(double a, double b) { return std::fabs(a - b) < 1e-12; }

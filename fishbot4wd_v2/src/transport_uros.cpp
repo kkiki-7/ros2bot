@@ -47,7 +47,6 @@ static enum states
 #endif
 
 #if !defined(FISHBOT_NATIVE_TEST) || defined(FISHBOT_NATIVE_CONFIG_ONLY)
-// CONFIG_MESSAGE_BUFFERS_BEGIN
 static constexpr size_t keyvalue_capacity = 100; // 单个配置字符串最大有效字节数
 static char config_string_buffers[4][keyvalue_capacity + 1] = {};
 
@@ -59,7 +58,6 @@ static void init_config_service_strings()
     config_res.key = {config_string_buffers[2], 0, sizeof(config_string_buffers[2])};
     config_res.value = {config_string_buffers[3], 0, sizeof(config_string_buffers[3])};
 }
-// CONFIG_MESSAGE_BUFFERS_END
 #endif
 
 #if !defined(FISHBOT_NATIVE_TEST) || defined(FISHBOT_NATIVE_SETUP_TRANSPORT_ONLY)

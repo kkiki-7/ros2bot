@@ -36,7 +36,12 @@ static struct ImuSubstitute {
 } imu;
 static std::atomic<uint32_t> motion_command_epoch{0};
 static constexpr uint32_t CMD_VEL_TIMEOUT_MS = 500;
-#include "snapshot_body.inc"
+#ifndef FISHBOT_NATIVE_TEST
+#define FISHBOT_NATIVE_TEST 1
+#endif
+#define FISHBOT_NATIVE_SNAPSHOT_ONLY 1
+#include "../../src/sensor_snapshot.cpp"
+#undef FISHBOT_NATIVE_SNAPSHOT_ONLY
 
 static void publishes_when_odom_snapshot_never_written() {
     SensorSnapshot s; CHECK(!read_sensor_snapshot(s));                 // 编码器侧没有任何有效快照
