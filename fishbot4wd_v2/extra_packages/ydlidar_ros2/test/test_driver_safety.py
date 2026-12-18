@@ -5,6 +5,7 @@ minimal host environments without rclpy / sensor_msgs / pyserial.
 """
 
 from contextlib import contextmanager
+import importlib
 import math
 import socket
 import struct
@@ -18,7 +19,7 @@ def _ensure_stubs():
     """Install lightweight stubs only when ROS 2 / pyserial modules are absent."""
     if 'rclpy' not in sys.modules:
         try:
-            import rclpy  # noqa: F401
+            importlib.import_module('rclpy')
         except ImportError:
             rclpy_mod = types.ModuleType('rclpy')
             rclpy_node_mod = types.ModuleType('rclpy.node')
@@ -134,19 +135,19 @@ def _ensure_stubs():
 
     if 'sensor_msgs.msg' not in sys.modules:
         try:
-            from sensor_msgs.msg import LaserScan  # noqa: F401
+            importlib.import_module('sensor_msgs.msg')
         except ImportError:
             sensor_msgs_mod = types.ModuleType('sensor_msgs')
             sensor_msgs_msg_mod = types.ModuleType('sensor_msgs.msg')
 
-            class _Stamp:
+            class _MsgStamp:
                 def __init__(self):
                     self.sec = 0
                     self.nanosec = 0
 
                 def __eq__(self, other):
                     return (
-                        isinstance(other, _Stamp)
+                        isinstance(other, _MsgStamp)
                         and self.sec == other.sec
                         and self.nanosec == other.nanosec
                     )
@@ -154,7 +155,7 @@ def _ensure_stubs():
             class _Header:
                 def __init__(self):
                     self.frame_id = ''
-                    self.stamp = _Stamp()
+                    self.stamp = _MsgStamp()
 
             class _LaserScan:
                 def __init__(self):
@@ -176,7 +177,7 @@ def _ensure_stubs():
 
     if 'serial' not in sys.modules:
         try:
-            import serial  # noqa: F401
+            importlib.import_module('serial')
         except ImportError:
             serial_mod = types.ModuleType('serial')
             serial_mod.PARITY_NONE = 'N'
@@ -248,8 +249,12 @@ def _driver_node(protocol='net', socket_port=0):
     orig_declare = FishBotLaserDriverNode.declare_parameter
     overrides = {'protocol': protocol, 'socket_port': socket_port, 'host': '127.0.0.1'}
 
-    def _patched_declare(self, name, value):
-        return orig_declare(self, name, overrides.get(name, value))
+    def _patched_declare(self, name, *args, **kwargs):
+        if args:
+            return orig_declare(self, name, overrides.get(name, args[0]), *args[1:], **kwargs)
+        if 'value' in kwargs:
+            kwargs['value'] = overrides.get(name, kwargs['value'])
+        return orig_declare(self, name, *args, **kwargs)
 
     FishBotLaserDriverNode.declare_parameter = _patched_declare
     node = None
